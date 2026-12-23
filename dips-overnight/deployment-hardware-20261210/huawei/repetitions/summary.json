@@ -1,0 +1,616 @@
+{
+  "blocks": 3,
+  "rows": [
+    {
+      "startUnixTime": 1796888601.954585,
+      "windowEndUnixTime": 1796888611.963305,
+      "windowEndEvent": 35,
+      "windowOnlyPublisher": "worker1",
+      "wholeOnlyPublisher": "worker1",
+      "block": 1,
+      "arm": "fast",
+      "runId": "b686bfee20694aaf8b8f37a6aba6ae75",
+      "durationSeconds": 10.00871992111206,
+      "rate": 111.90242197081659,
+      "windowPublished": 1120,
+      "globalVersion": 64,
+      "workers": {
+        "worker1": {
+          "firstAcceptedInWindow": 1,
+          "lastAcceptedInWindow": 35,
+          "windowDecidedContributions": 35,
+          "windowObservedStepsInComputeAtCutoff": 1,
+          "wholeSubmittedCount": 64,
+          "windowProcessedTokens": 1120,
+          "windowPublishedTokens": 1120,
+          "windowAppliedFraction": 1.0,
+          "windowRejectedTokens": 0,
+          "windowDecidedAfterAppliedTokens": 0,
+          "windowDecidedAfterStaleTokens": 0,
+          "wholeProcessedTokens": 2048,
+          "wholeAcceptedCount": 64,
+          "wholeAppliedTokens": 2048,
+          "firstAcceptedEvent": 1,
+          "lastAcceptedEvent": 64,
+          "acceptedAfterWorker1Finished": 0
+        }
+      },
+      "deltaPctVsFast": null,
+      "worker1FinalDecision": 64,
+      "psRuntimeDiagnostic": "_InactiveRpcError: <_InactiveRpcError of RPC that terminated with:\n\tstatus = StatusCode.INVALID_ARGUMENT\n\tdetails = \"async report requires a running enrolled PS\"\n\tdebug_error_string = \"UNKNOWN:Error received from peer ipv4:127.0.0.1:51871 {created_time:\"2026-12-10T07:43:49.095785865+00:00\", grpc_status:3, grpc_message:\"async report requires a running enrolled PS\"}\"\n>"
+    },
+    {
+      "startUnixTime": 1796888657.133323,
+      "windowEndUnixTime": 1796888667.132584,
+      "windowEndEvent": 42,
+      "windowOnlyPublisher": "worker1",
+      "wholeOnlyPublisher": "worker1",
+      "block": 1,
+      "arm": "normal",
+      "runId": "b7e1e345bd054b3aba3072ecd8c1ebf7",
+      "durationSeconds": 9.999261140823364,
+      "rate": 67.20496550054756,
+      "windowPublished": 672,
+      "globalVersion": 64,
+      "workers": {
+        "worker1": {
+          "firstAcceptedInWindow": 1,
+          "lastAcceptedInWindow": 41,
+          "windowDecidedContributions": 21,
+          "windowObservedStepsInComputeAtCutoff": 0,
+          "wholeSubmittedCount": 64,
+          "windowProcessedTokens": 704,
+          "windowPublishedTokens": 672,
+          "windowAppliedFraction": 0.9545454545454546,
+          "windowRejectedTokens": 0,
+          "windowDecidedAfterAppliedTokens": 32,
+          "windowDecidedAfterStaleTokens": 0,
+          "wholeProcessedTokens": 2048,
+          "wholeAcceptedCount": 64,
+          "wholeAppliedTokens": 2048,
+          "firstAcceptedEvent": 1,
+          "lastAcceptedEvent": 127,
+          "acceptedAfterWorker1Finished": 0
+        },
+        "worker2": {
+          "firstAcceptedInWindow": null,
+          "lastAcceptedInWindow": null,
+          "windowDecidedContributions": 21,
+          "windowObservedStepsInComputeAtCutoff": 0,
+          "wholeSubmittedCount": 64,
+          "windowProcessedTokens": 704,
+          "windowPublishedTokens": 0,
+          "windowAppliedFraction": 0.0,
+          "windowRejectedTokens": 672,
+          "windowDecidedAfterAppliedTokens": 0,
+          "windowDecidedAfterStaleTokens": 32,
+          "wholeProcessedTokens": 2048,
+          "wholeAcceptedCount": 0,
+          "wholeAppliedTokens": 0,
+          "firstAcceptedEvent": null,
+          "lastAcceptedEvent": null,
+          "acceptedAfterWorker1Finished": 0
+        }
+      },
+      "deltaPctVsFast": -39.94324312473401,
+      "worker1FinalDecision": 127,
+      "psRuntimeDiagnostic": "_InactiveRpcError: <_InactiveRpcError of RPC that terminated with:\n\tstatus = StatusCode.INVALID_ARGUMENT\n\tdetails = \"async report requires a running enrolled PS\"\n\tdebug_error_string = \"UNKNOWN:Error received from peer ipv4:127.0.0.1:51871 {created_time:\"2026-12-10T07:44:54.616207057+00:00\", grpc_status:3, grpc_message:\"async report requires a running enrolled PS\"}\"\n>"
+    },
+    {
+      "startUnixTime": 1796888722.852457,
+      "windowEndUnixTime": 1796888732.859302,
+      "windowEndEvent": 30,
+      "windowOnlyPublisher": "worker1",
+      "wholeOnlyPublisher": null,
+      "block": 1,
+      "arm": "delayed",
+      "runId": "7ded7bb47dd24e4b8e36e0b74ba2d9c6",
+      "durationSeconds": 10.006844997406006,
+      "rate": 83.14308857743602,
+      "windowPublished": 832,
+      "globalVersion": 117,
+      "workers": {
+        "worker1": {
+          "firstAcceptedInWindow": 1,
+          "lastAcceptedInWindow": 30,
+          "windowDecidedContributions": 26,
+          "windowObservedStepsInComputeAtCutoff": 0,
+          "wholeSubmittedCount": 64,
+          "windowProcessedTokens": 832,
+          "windowPublishedTokens": 832,
+          "windowAppliedFraction": 1.0,
+          "windowRejectedTokens": 0,
+          "windowDecidedAfterAppliedTokens": 0,
+          "windowDecidedAfterStaleTokens": 0,
+          "wholeProcessedTokens": 2048,
+          "wholeAcceptedCount": 64,
+          "wholeAppliedTokens": 2048,
+          "firstAcceptedEvent": 1,
+          "lastAcceptedEvent": 74,
+          "acceptedAfterWorker1Finished": 0
+        },
+        "worker2": {
+          "firstAcceptedInWindow": null,
+          "lastAcceptedInWindow": null,
+          "windowDecidedContributions": 4,
+          "windowObservedStepsInComputeAtCutoff": 1,
+          "wholeSubmittedCount": 64,
+          "windowProcessedTokens": 128,
+          "windowPublishedTokens": 0,
+          "windowAppliedFraction": 0.0,
+          "windowRejectedTokens": 128,
+          "windowDecidedAfterAppliedTokens": 0,
+          "windowDecidedAfterStaleTokens": 0,
+          "wholeProcessedTokens": 2048,
+          "wholeAcceptedCount": 53,
+          "wholeAppliedTokens": 1696,
+          "firstAcceptedEvent": 76,
+          "lastAcceptedEvent": 128,
+          "acceptedAfterWorker1Finished": 53
+        }
+      },
+      "deltaPctVsFast": -25.70036723680638,
+      "worker1FinalDecision": 74,
+      "psRuntimeDiagnostic": "_InactiveRpcError: <_InactiveRpcError of RPC that terminated with:\n\tstatus = StatusCode.INVALID_ARGUMENT\n\tdetails = \"async report requires a running enrolled PS\"\n\tdebug_error_string = \"UNKNOWN:Error received from peer ipv4:127.0.0.1:51871 {created_time:\"2026-12-10T07:47:37.201195657+00:00\", grpc_status:3, grpc_message:\"async report requires a running enrolled PS\"}\"\n>"
+    },
+    {
+      "startUnixTime": 1796890396.485312,
+      "windowEndUnixTime": 1796890406.494462,
+      "windowEndEvent": 35,
+      "windowOnlyPublisher": "worker1",
+      "wholeOnlyPublisher": "worker1",
+      "block": 2,
+      "arm": "fast",
+      "runId": "548bfc7142434d28ba60a3bd21584a55",
+      "durationSeconds": 10.00915002822876,
+      "rate": 111.89761336789529,
+      "windowPublished": 1120,
+      "globalVersion": 64,
+      "workers": {
+        "worker1": {
+          "firstAcceptedInWindow": 1,
+          "lastAcceptedInWindow": 35,
+          "windowDecidedContributions": 35,
+          "windowObservedStepsInComputeAtCutoff": 0,
+          "wholeSubmittedCount": 64,
+          "windowProcessedTokens": 1120,
+          "windowPublishedTokens": 1120,
+          "windowAppliedFraction": 1.0,
+          "windowRejectedTokens": 0,
+          "windowDecidedAfterAppliedTokens": 0,
+          "windowDecidedAfterStaleTokens": 0,
+          "wholeProcessedTokens": 2048,
+          "wholeAcceptedCount": 64,
+          "wholeAppliedTokens": 2048,
+          "firstAcceptedEvent": 1,
+          "lastAcceptedEvent": 64,
+          "acceptedAfterWorker1Finished": 0
+        }
+      },
+      "deltaPctVsFast": null,
+      "worker1FinalDecision": 64,
+      "psRuntimeDiagnostic": "_InactiveRpcError: <_InactiveRpcError of RPC that terminated with:\n\tstatus = StatusCode.INVALID_ARGUMENT\n\tdetails = \"async report requires a running enrolled PS\"\n\tdebug_error_string = \"UNKNOWN:Error received from peer ipv4:127.0.0.1:51871 {grpc_message:\"async report requires a running enrolled PS\", grpc_status:3, created_time:\"2026-12-10T08:13:42.917774853+00:00\"}\"\n>"
+    },
+    {
+      "startUnixTime": 1796890165.535132,
+      "windowEndUnixTime": 1796890175.541183,
+      "windowEndEvent": 32,
+      "windowOnlyPublisher": "worker1",
+      "wholeOnlyPublisher": "worker1",
+      "block": 2,
+      "arm": "normal",
+      "runId": "5241e08beac046cbb933c52c6bba6524",
+      "durationSeconds": 10.006051063537598,
+      "rate": 51.169037290419794,
+      "windowPublished": 512,
+      "globalVersion": 64,
+      "workers": {
+        "worker1": {
+          "firstAcceptedInWindow": 1,
+          "lastAcceptedInWindow": 31,
+          "windowDecidedContributions": 16,
+          "windowObservedStepsInComputeAtCutoff": 0,
+          "wholeSubmittedCount": 64,
+          "windowProcessedTokens": 544,
+          "windowPublishedTokens": 512,
+          "windowAppliedFraction": 0.9411764705882353,
+          "windowRejectedTokens": 0,
+          "windowDecidedAfterAppliedTokens": 32,
+          "windowDecidedAfterStaleTokens": 0,
+          "wholeProcessedTokens": 2048,
+          "wholeAcceptedCount": 64,
+          "wholeAppliedTokens": 2048,
+          "firstAcceptedEvent": 1,
+          "lastAcceptedEvent": 127,
+          "acceptedAfterWorker1Finished": 0
+        },
+        "worker2": {
+          "firstAcceptedInWindow": null,
+          "lastAcceptedInWindow": null,
+          "windowDecidedContributions": 16,
+          "windowObservedStepsInComputeAtCutoff": 1,
+          "wholeSubmittedCount": 64,
+          "windowProcessedTokens": 512,
+          "windowPublishedTokens": 0,
+          "windowAppliedFraction": 0.0,
+          "windowRejectedTokens": 512,
+          "windowDecidedAfterAppliedTokens": 0,
+          "windowDecidedAfterStaleTokens": 0,
+          "wholeProcessedTokens": 2048,
+          "wholeAcceptedCount": 0,
+          "wholeAppliedTokens": 0,
+          "firstAcceptedEvent": null,
+          "lastAcceptedEvent": null,
+          "acceptedAfterWorker1Finished": 0
+        }
+      },
+      "deltaPctVsFast": -54.2715561571568,
+      "worker1FinalDecision": 127,
+      "psRuntimeDiagnostic": "_InactiveRpcError: <_InactiveRpcError of RPC that terminated with:\n\tstatus = StatusCode.INVALID_ARGUMENT\n\tdetails = \"async report requires a running enrolled PS\"\n\tdebug_error_string = \"UNKNOWN:Error received from peer ipv4:127.0.0.1:51871 {created_time:\"2026-12-10T08:10:09.358327281+00:00\", grpc_status:3, grpc_message:\"async report requires a running enrolled PS\"}\"\n>"
+    },
+    {
+      "startUnixTime": 1796890237.90631,
+      "windowEndUnixTime": 1796890247.908601,
+      "windowEndEvent": 35,
+      "windowOnlyPublisher": "worker1",
+      "wholeOnlyPublisher": null,
+      "block": 2,
+      "arm": "delayed",
+      "runId": "e2835911f6874a0d957f953e62ea7b70",
+      "durationSeconds": 10.002290964126587,
+      "rate": 99.17727884120023,
+      "windowPublished": 992,
+      "globalVersion": 119,
+      "workers": {
+        "worker1": {
+          "firstAcceptedInWindow": 1,
+          "lastAcceptedInWindow": 35,
+          "windowDecidedContributions": 31,
+          "windowObservedStepsInComputeAtCutoff": 0,
+          "wholeSubmittedCount": 64,
+          "windowProcessedTokens": 992,
+          "windowPublishedTokens": 992,
+          "windowAppliedFraction": 1.0,
+          "windowRejectedTokens": 0,
+          "windowDecidedAfterAppliedTokens": 0,
+          "windowDecidedAfterStaleTokens": 0,
+          "wholeProcessedTokens": 2048,
+          "wholeAcceptedCount": 64,
+          "wholeAppliedTokens": 2048,
+          "firstAcceptedEvent": 1,
+          "lastAcceptedEvent": 72,
+          "acceptedAfterWorker1Finished": 0
+        },
+        "worker2": {
+          "firstAcceptedInWindow": null,
+          "lastAcceptedInWindow": null,
+          "windowDecidedContributions": 4,
+          "windowObservedStepsInComputeAtCutoff": 1,
+          "wholeSubmittedCount": 64,
+          "windowProcessedTokens": 128,
+          "windowPublishedTokens": 0,
+          "windowAppliedFraction": 0.0,
+          "windowRejectedTokens": 128,
+          "windowDecidedAfterAppliedTokens": 0,
+          "windowDecidedAfterStaleTokens": 0,
+          "wholeProcessedTokens": 2048,
+          "wholeAcceptedCount": 55,
+          "wholeAppliedTokens": 1760,
+          "firstAcceptedEvent": 74,
+          "lastAcceptedEvent": 128,
+          "acceptedAfterWorker1Finished": 55
+        }
+      },
+      "deltaPctVsFast": -11.367833632763311,
+      "worker1FinalDecision": 72,
+      "psRuntimeDiagnostic": "_InactiveRpcError: <_InactiveRpcError of RPC that terminated with:\n\tstatus = StatusCode.INVALID_ARGUMENT\n\tdetails = \"async report requires a running enrolled PS\"\n\tdebug_error_string = \"UNKNOWN:Error received from peer ipv4:127.0.0.1:51871 {grpc_message:\"async report requires a running enrolled PS\", grpc_status:3, created_time:\"2026-12-10T08:12:49.941567141+00:00\"}\"\n>"
+    },
+    {
+      "startUnixTime": 1796890612.997414,
+      "windowEndUnixTime": 1796890623.003271,
+      "windowEndEvent": 36,
+      "windowOnlyPublisher": "worker1",
+      "wholeOnlyPublisher": "worker1",
+      "block": 3,
+      "arm": "fast",
+      "runId": "66f46d6560564f9694b302f95e742270",
+      "durationSeconds": 10.005856990814209,
+      "rate": 115.13256696128914,
+      "windowPublished": 1152,
+      "globalVersion": 64,
+      "workers": {
+        "worker1": {
+          "firstAcceptedInWindow": 1,
+          "lastAcceptedInWindow": 36,
+          "windowDecidedContributions": 36,
+          "windowObservedStepsInComputeAtCutoff": 1,
+          "wholeSubmittedCount": 64,
+          "windowProcessedTokens": 1152,
+          "windowPublishedTokens": 1152,
+          "windowAppliedFraction": 1.0,
+          "windowRejectedTokens": 0,
+          "windowDecidedAfterAppliedTokens": 0,
+          "windowDecidedAfterStaleTokens": 0,
+          "wholeProcessedTokens": 2048,
+          "wholeAcceptedCount": 64,
+          "wholeAppliedTokens": 2048,
+          "firstAcceptedEvent": 1,
+          "lastAcceptedEvent": 64,
+          "acceptedAfterWorker1Finished": 0
+        }
+      },
+      "deltaPctVsFast": null,
+      "worker1FinalDecision": 64,
+      "psRuntimeDiagnostic": "_InactiveRpcError: <_InactiveRpcError of RPC that terminated with:\n\tstatus = StatusCode.INVALID_ARGUMENT\n\tdetails = \"async report requires a running enrolled PS\"\n\tdebug_error_string = \"UNKNOWN:Error received from peer ipv4:127.0.0.1:51871 {created_time:\"2026-12-10T08:17:18.794040861+00:00\", grpc_status:3, grpc_message:\"async report requires a running enrolled PS\"}\"\n>"
+    },
+    {
+      "startUnixTime": 1796890667.619976,
+      "windowEndUnixTime": 1796890677.619844,
+      "windowEndEvent": 39,
+      "windowOnlyPublisher": "worker1",
+      "wholeOnlyPublisher": "worker1",
+      "block": 3,
+      "arm": "normal",
+      "runId": "4a5df3d675bc4e46a2d0a281a7984c76",
+      "durationSeconds": 9.999867916107178,
+      "rate": 64.00084534807975,
+      "windowPublished": 640,
+      "globalVersion": 64,
+      "workers": {
+        "worker1": {
+          "firstAcceptedInWindow": 1,
+          "lastAcceptedInWindow": 39,
+          "windowDecidedContributions": 20,
+          "windowObservedStepsInComputeAtCutoff": 0,
+          "wholeSubmittedCount": 64,
+          "windowProcessedTokens": 640,
+          "windowPublishedTokens": 640,
+          "windowAppliedFraction": 1.0,
+          "windowRejectedTokens": 0,
+          "windowDecidedAfterAppliedTokens": 0,
+          "windowDecidedAfterStaleTokens": 0,
+          "wholeProcessedTokens": 2048,
+          "wholeAcceptedCount": 64,
+          "wholeAppliedTokens": 2048,
+          "firstAcceptedEvent": 1,
+          "lastAcceptedEvent": 127,
+          "acceptedAfterWorker1Finished": 0
+        },
+        "worker2": {
+          "firstAcceptedInWindow": null,
+          "lastAcceptedInWindow": null,
+          "windowDecidedContributions": 19,
+          "windowObservedStepsInComputeAtCutoff": 0,
+          "wholeSubmittedCount": 64,
+          "windowProcessedTokens": 640,
+          "windowPublishedTokens": 0,
+          "windowAppliedFraction": 0.0,
+          "windowRejectedTokens": 608,
+          "windowDecidedAfterAppliedTokens": 0,
+          "windowDecidedAfterStaleTokens": 32,
+          "wholeProcessedTokens": 2048,
+          "wholeAcceptedCount": 0,
+          "wholeAppliedTokens": 0,
+          "firstAcceptedEvent": null,
+          "lastAcceptedEvent": null,
+          "acceptedAfterWorker1Finished": 0
+        }
+      },
+      "deltaPctVsFast": -44.41117136769941,
+      "worker1FinalDecision": 127,
+      "psRuntimeDiagnostic": "_InactiveRpcError: <_InactiveRpcError of RPC that terminated with:\n\tstatus = StatusCode.INVALID_ARGUMENT\n\tdetails = \"async report requires a running enrolled PS\"\n\tdebug_error_string = \"UNKNOWN:Error received from peer ipv4:127.0.0.1:51871 {grpc_message:\"async report requires a running enrolled PS\", grpc_status:3, created_time:\"2026-12-10T08:18:28.141215138+00:00\"}\"\n>"
+    },
+    {
+      "startUnixTime": 1796890451.890568,
+      "windowEndUnixTime": 1796890461.897117,
+      "windowEndEvent": 32,
+      "windowOnlyPublisher": "worker1",
+      "wholeOnlyPublisher": null,
+      "block": 3,
+      "arm": "delayed",
+      "runId": "1b1ee722bff848dfad536544511ac268",
+      "durationSeconds": 10.006548881530762,
+      "rate": 92.73926615327125,
+      "windowPublished": 928,
+      "globalVersion": 118,
+      "workers": {
+        "worker1": {
+          "firstAcceptedInWindow": 1,
+          "lastAcceptedInWindow": 32,
+          "windowDecidedContributions": 29,
+          "windowObservedStepsInComputeAtCutoff": 0,
+          "wholeSubmittedCount": 64,
+          "windowProcessedTokens": 960,
+          "windowPublishedTokens": 928,
+          "windowAppliedFraction": 0.9666666666666667,
+          "windowRejectedTokens": 0,
+          "windowDecidedAfterAppliedTokens": 32,
+          "windowDecidedAfterStaleTokens": 0,
+          "wholeProcessedTokens": 2048,
+          "wholeAcceptedCount": 64,
+          "wholeAppliedTokens": 2048,
+          "firstAcceptedEvent": 1,
+          "lastAcceptedEvent": 73,
+          "acceptedAfterWorker1Finished": 0
+        },
+        "worker2": {
+          "firstAcceptedInWindow": null,
+          "lastAcceptedInWindow": null,
+          "windowDecidedContributions": 3,
+          "windowObservedStepsInComputeAtCutoff": 0,
+          "wholeSubmittedCount": 64,
+          "windowProcessedTokens": 128,
+          "windowPublishedTokens": 0,
+          "windowAppliedFraction": 0.0,
+          "windowRejectedTokens": 96,
+          "windowDecidedAfterAppliedTokens": 0,
+          "windowDecidedAfterStaleTokens": 32,
+          "wholeProcessedTokens": 2048,
+          "wholeAcceptedCount": 54,
+          "wholeAppliedTokens": 1728,
+          "firstAcceptedEvent": 75,
+          "lastAcceptedEvent": 128,
+          "acceptedAfterWorker1Finished": 54
+        }
+      },
+      "deltaPctVsFast": -19.450014360877724,
+      "worker1FinalDecision": 73,
+      "psRuntimeDiagnostic": "_InactiveRpcError: <_InactiveRpcError of RPC that terminated with:\n\tstatus = StatusCode.INVALID_ARGUMENT\n\tdetails = \"async report requires a running enrolled PS\"\n\tdebug_error_string = \"UNKNOWN:Error received from peer ipv4:127.0.0.1:51871 {grpc_message:\"async report requires a running enrolled PS\", grpc_status:3, created_time:\"2026-12-10T08:16:27.71551733+00:00\"}\"\n>"
+    }
+  ],
+  "byArm": {
+    "fast": {
+      "rate": {
+        "median": 111.90242197081659,
+        "min": 111.89761336789529,
+        "max": 115.13256696128914
+      },
+      "worker1WindowFraction": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "worker1WindowProcessedTokens": {
+        "median": 1120,
+        "min": 1120,
+        "max": 1152
+      },
+      "worker1WindowPublishedTokens": {
+        "median": 1120,
+        "min": 1120,
+        "max": 1152
+      },
+      "worker1WholeAcceptedCount": {
+        "median": 64,
+        "min": 64,
+        "max": 64
+      }
+    },
+    "normal": {
+      "rate": {
+        "median": 64.00084534807975,
+        "min": 51.169037290419794,
+        "max": 67.20496550054756
+      },
+      "worker1WindowFraction": {
+        "median": 0.9545454545454546,
+        "min": 0.9411764705882353,
+        "max": 1.0
+      },
+      "worker1WindowProcessedTokens": {
+        "median": 640,
+        "min": 544,
+        "max": 704
+      },
+      "worker1WindowPublishedTokens": {
+        "median": 640,
+        "min": 512,
+        "max": 672
+      },
+      "worker1WholeAcceptedCount": {
+        "median": 64,
+        "min": 64,
+        "max": 64
+      },
+      "worker2WindowPublishedTokens": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "worker2WindowProcessedTokens": {
+        "median": 640,
+        "min": 512,
+        "max": 704
+      },
+      "worker2WholeAcceptedCount": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "worker2AcceptedAfterWorker1Finished": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "worker2WindowFraction": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "worker2WholeFraction": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "pairedDeltaPercent": {
+        "median": -44.41117136769941,
+        "min": -54.2715561571568,
+        "max": -39.94324312473401
+      },
+      "percentChangeBetweenArmMedians": -42.806559303273396
+    },
+    "delayed": {
+      "rate": {
+        "median": 92.73926615327125,
+        "min": 83.14308857743602,
+        "max": 99.17727884120023
+      },
+      "worker1WindowFraction": {
+        "median": 1.0,
+        "min": 0.9666666666666667,
+        "max": 1.0
+      },
+      "worker1WindowProcessedTokens": {
+        "median": 960,
+        "min": 832,
+        "max": 992
+      },
+      "worker1WindowPublishedTokens": {
+        "median": 928,
+        "min": 832,
+        "max": 992
+      },
+      "worker1WholeAcceptedCount": {
+        "median": 64,
+        "min": 64,
+        "max": 64
+      },
+      "worker2WindowPublishedTokens": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "worker2WindowProcessedTokens": {
+        "median": 128,
+        "min": 128,
+        "max": 128
+      },
+      "worker2WholeAcceptedCount": {
+        "median": 54,
+        "min": 53,
+        "max": 55
+      },
+      "worker2AcceptedAfterWorker1Finished": {
+        "median": 54,
+        "min": 53,
+        "max": 55
+      },
+      "worker2WindowFraction": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "worker2WholeFraction": {
+        "median": 0.84375,
+        "min": 0.828125,
+        "max": 0.859375
+      },
+      "pairedDeltaPercent": {
+        "median": -19.450014360877724,
+        "min": -25.70036723680638,
+        "max": -11.367833632763311
+      },
+      "percentChangeBetweenArmMedians": -17.12488030200362
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "controlRevision": 2332,
+  "jobId": "fafc708bbaca4f9da2185f06a9eaf0c3",
+  "runId": "8f96d264926e481ab7986e6877c03019",
+  "status": "SUCCEEDED",
+  "reason": "all Workers completed requested steps",
+  "targetStatus": "SUCCEEDED",
+  "version": 3,
+  "psIds": [
+    "ps0"
+  ],
+  "partitionDigest": "d6f2530362da34b6af8434991b02403ed6316ade299768022350192f48d754c9",
+  "preparedPSs": [],
+  "formalMetadataCommit": false,
+  "durableStep": null,
+  "checkpointState": null,
+  "snapshotUnixTime": 1796888310.7068815,
+  "nodes": {
+    "worker:worker1": {
+      "instanceId": "da7090403f2e4bf5b3d911a85215da34",
+      "lastHeartbeat": 2741105.944714769,
+      "progressAt": 2740998.798206965,
+      "exited": true,
+      "phase": "EXITED",
+      "localStep": 3,
+      "trainingPhase": "COMPLETING",
+      "microBatchSize": 1,
+      "exitReason": "all Workers completed requested steps"
+    },
+    "ps:ps0": {
+      "instanceId": "b1fe9bc44f47449da9f35edee91ae3f2",
+      "lastHeartbeat": 2741106.712082207,
+      "progressAt": 2740737.015239541,
+      "exited": true,
+      "phase": "EXITED",
+      "exitReason": "all Workers completed requested steps"
+    }
+  },
+  "finishedWorkers": [
+    "worker:worker1"
+  ],
+  "unconfirmedCleanup": [],
+  "events": [
+    {
+      "event": "registered",
+      "node": "worker:worker1"
+    },
+    {
+      "event": "registered",
+      "node": "ps:ps0"
+    },
+    {
+      "event": "running",
+      "workers": 1
+    },
+    {
+      "event": "stop-requested",
+      "target": "SUCCEEDED",
+      "reason": "all Workers completed requested steps"
+    }
+  ],
+  "eventHistory": {
+    "total": 4,
+    "retained": 4,
+    "journal": "/trial/jobs/deployment-hw-20261210-solo4-pilot-r1/state/master.events.jsonl"
+  },
+  "failureEvents": [],
+  "pendingWorkerFailures": {},
+  "roleFailureObservationSeconds": 0,
+  "asyncAlignment": null,
+  "drainRequest": null,
+  "drainRejection": null,
+  "workerRecoveryEnabled": false,
+  "workerRecovery": null,
+  "psReplicationRequest": null,
+  "workerHealth": {
+    "elapsedSeconds": 370.5854505719617,
+    "workers": {
+      "worker1": {
+        "registered": true,
+        "exited": true,
+        "localStep": 3,
+        "phase": "COMPLETING",
+        "heartbeatAgeSeconds": 0.7681428692303598,
+        "progressAgeSeconds": 107.91465067304671
+      }
+    }
+  }
+}

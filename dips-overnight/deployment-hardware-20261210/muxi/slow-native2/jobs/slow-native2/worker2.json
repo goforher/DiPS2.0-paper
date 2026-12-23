@@ -1,0 +1,25 @@
+{
+  "master": "127.0.0.1:53641",
+  "tokenFile": "worker2.token",
+  "sessionFile": "runtime-session.json",
+  "gpuDevices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "tensorParallelSize": 1,
+  "pipelineParallelSize": 4,
+  "dataParallelSize": 1,
+  "expertParallelSize": 1,
+  "expertTensorParallelSize": 1,
+  "contextParallelSize": 1,
+  "datasetDirectory": "/shared",
+  "output": "runs/worker2",
+  "requireIdleGpu": true,
+  "ioTimeoutSeconds": 7200,
+  "timeoutSeconds": 43200,
+  "backend": "megatron",
+  "platform": "metax",
+  "verifyStateDigest": false
+}

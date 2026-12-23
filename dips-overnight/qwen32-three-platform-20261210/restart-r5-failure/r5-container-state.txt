@@ -1,0 +1,2 @@
+Thu Dec 10 07:18:57 UTC 2026
+Id=6eacc690f17321f87e50fad2741f8476a28aee4ad50d60de2144f5950a19d5dd State={"Dead":false,"Error":"","ExitCode":137,"FinishedAt":"2026-12-10T07:14:47.98949131Z","OOMKilled":false,"Paused":false,"Pid":0,"Restarting":false,"Running":false,"StartedAt":"2026-12-10T07:02:32.591240212Z","Status":"exited"} Labels={"description":"vLLM-Kunlun main-0.11.0 universal image for Kunlun XPU (uv_base)","dips.experiment":"q32-three-20261210-r5","maintainer":"ljay","version":"vllm-kunlun-main-0.11.0"}

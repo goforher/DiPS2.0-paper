@@ -1,0 +1,6 @@
+{
+  "unix": 1796881537.1775694,
+  "pythonpath": "/workspace/src:/usr/local/Ascend/ascend-toolkit/latest/python/site-packages:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe",
+  "output": "{\"passed\": true, \"device\": \"npu:0\", \"dtype\": \"torch.bfloat16\", \"tbe\": \"/usr/local/Ascend/ascend-toolkit/latest/python/site-packages/tbe/__init__.py\", \"sum\": 16.0}\n",
+  "passed": true
+}

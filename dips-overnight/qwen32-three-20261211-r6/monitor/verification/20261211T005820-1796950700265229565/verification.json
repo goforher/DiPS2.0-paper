@@ -1,0 +1,231 @@
+{
+  "status": "PASS",
+  "job": "q32-three-20261211-r6",
+  "readStartedUnix": 1796950700.2651966,
+  "checkedUnix": 1796950700.277807,
+  "inputManifest": {
+    "ps-events.jsonl": {
+      "source": "/data/di-ps/overnight-20261202/qwen32-three-platform-20261210/artifacts/verification/q32-three-20261211-r6/monitor/ps-events.jsonl",
+      "bytes": 95393,
+      "sha256": "70fc52bc74983c968390f4aa74bae291076c80c9810e7ec43e35402348ddbae6",
+      "sourceMtimeUnix": 1796950689.8400078,
+      "readCompletedUnix": 1796950700.2656994
+    },
+    "master.json": {
+      "source": "/data/di-ps/overnight-20261202/qwen32-three-platform-20261210/artifacts/verification/q32-three-20261211-r6/monitor/master.json",
+      "bytes": 3210,
+      "sha256": "563baa3f5a3ab89d13d818bfdeef8a820568ba4c503779767d2be7d962082235",
+      "sourceMtimeUnix": 1796950690.0599992,
+      "readCompletedUnix": 1796950700.2657633
+    },
+    "resources.jsonl": {
+      "source": "/data/di-ps/overnight-20261202/qwen32-three-platform-20261210/artifacts/verification/q32-three-20261211-r6/resources.jsonl",
+      "bytes": 1573308,
+      "sha256": "dfc98ef992abf022c64926780f76ddee18312512e89d7c7380a87d8ffa549ce9",
+      "sourceMtimeUnix": 1796950695.8917735,
+      "readCompletedUnix": 1796950700.2692945
+    }
+  },
+  "inputIssues": [],
+  "rounds": {
+    "1": {
+      "passed": true,
+      "publicationPassed": true,
+      "publications": [
+        {
+          "event": "published",
+          "label": "q32-three-20261211-r6",
+          "monoNs": 12175270681698968,
+          "unixNs": 1796949663563668236,
+          "baseVersion": 0,
+          "runId": "938d6f21ed14442d94b7bf996a7ce3c3",
+          "psId": "ps0",
+          "version": 1,
+          "contributions": {
+            "worker1": 2048,
+            "worker3": 2048,
+            "worker2": 2048
+          }
+        }
+      ],
+      "downloads": {
+        "worker1": {
+          "passed": true,
+          "ranks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "eventCount": 8,
+          "lastUnixNs": 1796949907326274636
+        },
+        "worker2": {
+          "passed": true,
+          "ranks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "eventCount": 8,
+          "lastUnixNs": 1796949905445765719
+        },
+        "worker3": {
+          "passed": true,
+          "ranks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "eventCount": 8,
+          "lastUnixNs": 1796949904976440278
+        }
+      }
+    },
+    "2": {
+      "passed": true,
+      "publicationPassed": true,
+      "publications": [
+        {
+          "event": "published",
+          "label": "q32-three-20261211-r6",
+          "monoNs": 12176167919814436,
+          "unixNs": 1796950560801783680,
+          "baseVersion": 1,
+          "runId": "938d6f21ed14442d94b7bf996a7ce3c3",
+          "psId": "ps0",
+          "version": 2,
+          "contributions": {
+            "worker1": 2048,
+            "worker2": 2048,
+            "worker3": 2048
+          }
+        }
+      ],
+      "downloads": {
+        "worker1": {
+          "passed": true,
+          "ranks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "eventCount": 8,
+          "lastUnixNs": 1796950628720513629
+        },
+        "worker2": {
+          "passed": true,
+          "ranks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "eventCount": 8,
+          "lastUnixNs": 1796950627523017101
+        },
+        "worker3": {
+          "passed": true,
+          "ranks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "eventCount": 8,
+          "lastUnixNs": 1796950629154787940
+        }
+      }
+    }
+  },
+  "master": {
+    "passed": true,
+    "version": 2,
+    "status": "RUNNING",
+    "reason": "",
+    "failureEvents": []
+  },
+  "workers": {
+    "worker1": {
+      "node": "metax",
+      "passed": true,
+      "localStep": 48,
+      "version": 2,
+      "phase": "UPLOADING",
+      "latest": {
+        "step": 47,
+        "baseVersion": 2,
+        "loss": 3.058076858520508,
+        "seconds": 3.580680705141276,
+        "completedUnixTime": 1796950689.503362
+      },
+      "notReady": null
+    },
+    "worker2": {
+      "node": "huawei",
+      "passed": true,
+      "localStep": 48,
+      "version": 2,
+      "phase": "UPLOADING",
+      "latest": {
+        "step": 47,
+        "baseVersion": 2,
+        "loss": 3.3974339962005615,
+        "seconds": 3.5198529339395463,
+        "completedUnixTime": 1796950691.270663
+      },
+      "notReady": null
+    },
+    "worker3": {
+      "node": "kunlun",
+      "passed": true,
+      "localStep": 45,
+      "version": 2,
+      "phase": "TRAINING",
+      "latest": {
+        "step": 44,
+        "baseVersion": 2,
+        "loss": 2.7032370567321777,
+        "seconds": 4.342388164252043,
+        "completedUnixTime": 1796950695.6128118
+      },
+      "notReady": null
+    }
+  },
+  "freshness": {
+    "passed": true,
+    "maxAgeSeconds": 180,
+    "masterSnapshotUnix": 1796950689.0076869,
+    "resourceSampleUnix": 1796950694.4362278,
+    "masterAgeSeconds": 11.27012014389038,
+    "resourceAgeSeconds": 5.84157919883728
+  },
+  "semantics": "Two complete v1/v2 publication-download rounds plus all three Workers training with baseVersion>=2. Not a three-hour stability or full-model numerical-equivalence claim."
+}

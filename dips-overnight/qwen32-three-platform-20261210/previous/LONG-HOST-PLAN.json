@@ -1,0 +1,8 @@
+{
+  "steps": 352,
+  "H": 16,
+  "smokeMedianLocalSeconds": 3.7894648942165077,
+  "conservativeCycleSeconds": 742.5211953606146,
+  "deadlineUnix": 1796686380.8283675,
+  "note": "Fresh same checkpoint and clean PS; hard budget independent of step estimate"
+}

@@ -1,0 +1,23 @@
+{
+  "checkedUtc": "2026-12-10T08:19:34.508711+00:00",
+  "dedicatedPostgresStatus": "stopped",
+  "emptyDeviceCount": 8,
+  "deviceCount": 8,
+  "newArmExitStatus": {
+    "block-2-delayed": "SUCCEEDED",
+    "block-2-fast": "SUCCEEDED",
+    "block-2-normal": "SUCCEEDED",
+    "block-3-delayed": "SUCCEEDED",
+    "block-3-fast": "SUCCEEDED",
+    "block-3-normal": "SUCCEEDED"
+  },
+  "emptyDevicesBeforeEachNewLaunch": {
+    "block-2-delayed": 8,
+    "block-2-fast": 8,
+    "block-2-normal": 8,
+    "block-3-delayed": 8,
+    "block-3-fast": 8,
+    "block-3-normal": 8
+  },
+  "nativeReceiptsSha256": "f38d2e05944d5167c395ecd297a967ddea6a40ad58e64ae3930022a9db04cc04"
+}

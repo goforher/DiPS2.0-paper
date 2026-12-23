@@ -1,0 +1,32 @@
+2026-12-10T14:41:48+0800 qianfan03 kernel: KLRM: kl3_dev5: [XPUW] err task, pid=550373, comm=python, sess=2, hwq=1, .tk=19039802 .name=_Z19kl3_broadcast_EntryIJPcS0_xiS0_iiS0_jS0_xiiixEEv12LaunchCon .ncl=12 .nco=64 .addr=400a213000 .ksz=5480
+2026-12-10T14:41:48+0800 qianfan03 kernel: KLRM: kl3_dev5: [XPUW] cluster[1]: ..reason[29] task timeout
+2026-12-10T14:41:48+0800 qianfan03 kernel: KLRM: kl3_dev5: [XPUW] cluster[2]: ..reason[29] task timeout
+2026-12-10T14:41:48+0800 qianfan03 kernel: KLRM: kl3_dev5: [XPUW] cluster[3]: ..reason[29] task timeout
+2026-12-10T14:41:48+0800 qianfan03 kernel: KLRM: kl3_dev5: [XPUW] cluster[9]: ..reason[29] task timeout
+2026-12-10T14:41:48+0800 qianfan03 kernel: KLRM: Xid (PCI:0000:9b:00): 0, pid=550373, name=python, KL_XID_KERNEL_EXCEPTION, ch=1
+2026-12-10T14:41:51+0800 qianfan03 kernel: KLRM: kl3_dev0: [XPUW] err task, pid=550370, comm=python, sess=2, hwq=1, .tk=19039802 .name=_Z19kl3_broadcast_EntryIJPcS0_xiS0_iiS0_jS0_xiiixEEv12LaunchCon .ncl=12 .nco=64 .addr=400a213000 .ksz=5480
+2026-12-10T14:41:51+0800 qianfan03 kernel: KLRM: kl3_dev0: [XPUW] cluster[2]: ..reason[29] task timeout
+2026-12-10T14:41:51+0800 qianfan03 kernel: KLRM: kl3_dev0: [XPUW] cluster[9]: ..reason[29] task timeout
+2026-12-10T14:41:51+0800 qianfan03 kernel: KLRM: kl3_dev0: [XPUW] cluster[10]: ..reason[29] task timeout
+2026-12-10T14:41:51+0800 qianfan03 kernel: KLRM: kl3_dev0: [XPUW] cluster[11]: ..reason[29] task timeout
+2026-12-10T14:41:51+0800 qianfan03 kernel: KLRM: Xid (PCI:0000:52:00): 0, pid=550370, name=python, KL_XID_KERNEL_EXCEPTION, ch=1
+2026-12-10T14:41:52+0800 qianfan03 kernel: KLRM: kl3_dev2: [XPUW] err task, pid=550372, comm=python, sess=2, hwq=1, .tk=19039802 .name=_Z19kl3_broadcast_EntryIJPcS0_xiS0_iiS0_jS0_xiiixEEv12LaunchCon .ncl=12 .nco=64 .addr=400a213000 .ksz=5480
+2026-12-10T14:41:52+0800 qianfan03 kernel: KLRM: kl3_dev2: [XPUW] cluster[1]: ..reason[29] task timeout
+2026-12-10T14:41:52+0800 qianfan03 kernel: KLRM: kl3_dev2: [XPUW] cluster[2]: ..reason[29] task timeout
+2026-12-10T14:41:52+0800 qianfan03 kernel: KLRM: kl3_dev2: [XPUW] cluster[3]: ..reason[29] task timeout
+2026-12-10T14:41:52+0800 qianfan03 kernel: KLRM: Xid (PCI:0000:63:00): 0, pid=550372, name=python, KL_XID_KERNEL_EXCEPTION, ch=1
+2026-12-10T14:41:54+0800 qianfan03 kernel: KLRM: kl3_dev4: [XPUW] err task, pid=550374, comm=python, sess=2, hwq=1, .tk=19039802 .name=_Z19kl3_broadcast_EntryIJPcS0_xiS0_iiS0_jS0_xiiixEEv12LaunchCon .ncl=12 .nco=64 .addr=400a213000 .ksz=5480
+2026-12-10T14:41:54+0800 qianfan03 kernel: KLRM: kl3_dev4: [XPUW] cluster[9]: ..reason[29] task timeout
+2026-12-10T14:41:54+0800 qianfan03 kernel: KLRM: Xid (PCI:0000:9a:00): 0, pid=550374, name=python, KL_XID_KERNEL_EXCEPTION, ch=1
+2026-12-10T14:41:56+0800 qianfan03 kernel: KLRM: kl3_dev7: [XPUW] err task, pid=550376, comm=python, sess=2, hwq=1, .tk=19039802 .name=_Z19kl3_broadcast_EntryIJPcS0_xiS0_iiS0_jS0_xiiixEEv12LaunchCon .ncl=12 .nco=64 .addr=400a213000 .ksz=5480
+2026-12-10T14:41:56+0800 qianfan03 kernel: KLRM: kl3_dev7: [XPUW] cluster[3]: ..reason[29] task timeout
+2026-12-10T14:41:56+0800 qianfan03 kernel: KLRM: Xid (PCI:0000:ab:00): 0, pid=550376, name=python, KL_XID_KERNEL_EXCEPTION, ch=1
+2026-12-10T14:41:58+0800 qianfan03 kernel: KLRM: kl3_dev3: [XPUW] err task, pid=550371, comm=python, sess=2, hwq=1, .tk=19039802 .name=_Z19kl3_broadcast_EntryIJPcS0_xiS0_iiS0_jS0_xiiixEEv12LaunchCon .ncl=12 .nco=64 .addr=400a213000 .ksz=5480
+2026-12-10T14:41:58+0800 qianfan03 kernel: KLRM: kl3_dev3: [XPUW] cluster[0]: ..reason[29] task timeout
+2026-12-10T14:41:58+0800 qianfan03 kernel: KLRM: kl3_dev3: [XPUW] cluster[1]: ..reason[29] task timeout
+2026-12-10T14:41:58+0800 qianfan03 kernel: KLRM: kl3_dev3: [XPUW] cluster[2]: ..reason[29] task timeout
+2026-12-10T14:41:58+0800 qianfan03 kernel: KLRM: kl3_dev3: [XPUW] cluster[11]: ..reason[29] task timeout
+2026-12-10T14:41:58+0800 qianfan03 kernel: KLRM: Xid (PCI:0000:66:00): 0, pid=550371, name=python, KL_XID_KERNEL_EXCEPTION, ch=1
+2026-12-10T14:42:00+0800 qianfan03 kernel: KLRM: kl3_dev6: [XPUW] err task, pid=550377, comm=python, sess=2, hwq=1, .tk=19039802 .name=_Z19kl3_broadcast_EntryIJPcS0_xiS0_iiS0_jS0_xiiixEEv12LaunchCon .ncl=12 .nco=64 .addr=400a213000 .ksz=5480
+2026-12-10T14:42:00+0800 qianfan03 kernel: KLRM: kl3_dev6: [XPUW] cluster[6]: ..reason[29] task timeout
+2026-12-10T14:42:00+0800 qianfan03 kernel: KLRM: Xid (PCI:0000:aa:00): 0, pid=550377, name=python, KL_XID_KERNEL_EXCEPTION, ch=1

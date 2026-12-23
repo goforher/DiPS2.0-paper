@@ -1,0 +1,53 @@
+--- a/train_qwen3_8B_3dps.sh
++++ b/train_qwen3_8B_3dps.sh
+@@ -88,7 +88,7 @@
+ TRAIN_ITERS=${TRAIN_ITERS:-500}
+ 
+ SEQ_LENGTH=${SEQ_LENGTH:-64}
+-MAX_POSITION_EMBEDDINGS=40960
++MAX_POSITION_EMBEDDINGS=32768
+ 
+ 
+ DISTRIBUTED_ARGS="
+@@ -125,7 +125,7 @@
+     --weight-decay 1e-2 \
+     --lr-warmup-fraction 0.0 \
+     --attention-dropout 0.0 \
+-    --init-method-std 0.01 \
++    --init-method-std 0.02 \
+     --hidden-dropout 0.0 \
+     --clip-grad 1.0 \
+     --adam-beta1 0.9 \
+@@ -151,17 +151,17 @@
+ GPT_ARGS="
+     --use-mcore-models \
+     --spec mindspeed_llm.tasks.models.spec.qwen3_spec layer_spec \
+-    --qk-layernorm \
++    --add-qkv-bias \
+     --tokenizer-model $TOKENIZER_MODEL \
+     --max-position-embeddings ${MAX_POSITION_EMBEDDINGS} \
+     --vocab-file $VOCAB_FILE \
+-    --num-layers 36 \
+-    --hidden-size 4096 \
+-    --ffn-hidden-size 12288 \
+-    --num-attention-heads 32 \
++    --num-layers 28 \
++    --hidden-size 3584 \
++    --ffn-hidden-size 18944 \
++    --num-attention-heads 28 \
+     --tokenizer-type HuggingFaceTokenizer \
+     --make-vocab-size-divisible-by 1 \
+-    --padded-vocab-size 151936 \
++    --padded-vocab-size 152064 \
+     --rotary-base 1000000 \
+     --untie-embeddings-and-output-weights \
+     --disable-bias-linear \
+@@ -171,7 +171,7 @@
+     --attention-softmax-in-fp32 \
+     --no-gradient-accumulation-fusion \
+     --group-query-attention \
+-    --num-query-groups 8 \
++    --num-query-groups 4 \
+     --cross-entropy-loss-fusion \
+     --no-persist-layer-norm \
+ "

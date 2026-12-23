@@ -1,0 +1,91 @@
+{
+  "prior_moe_implementation": {
+    "command": [
+      "git",
+      "-C",
+      "/home/ailab/fzg/git/Di-PS-Distribute-3nodes",
+      "grep",
+      "-n",
+      "-E",
+      "qwen3_moe|num_experts|gate_proj|experts",
+      "ee3f1ee",
+      "--",
+      "src/di_ps/models/qwen_layout.py",
+      "src/di_ps/models/qwen_runtime.py",
+      "src/di_ps/models/megatron_qwen.py"
+    ],
+    "returncode": 0,
+    "stdout": "ee3f1ee:src/di_ps/models/megatron_qwen.py:53:    moe = config.get(\"model_type\") == \"qwen3_moe\"\nee3f1ee:src/di_ps/models/megatron_qwen.py:54:    qk_norm = config.get(\"model_type\", \"qwen3\") in (\"qwen3\", \"qwen3_moe\")\nee3f1ee:src/di_ps/models/megatron_qwen.py:71:            num_moe_experts=config[\"num_experts\"],\nee3f1ee:src/di_ps/models/megatron_qwen.py:73:            moe_router_topk=config[\"num_experts_per_tok\"],\nee3f1ee:src/di_ps/models/megatron_qwen.py:123:        num_experts=config[\"num_experts\"] if moe else None,\nee3f1ee:src/di_ps/models/megatron_qwen.py:128:        from di_ps.models.megatron_grouped_experts import BF16GroupedExperts\nee3f1ee:src/di_ps/models/megatron_qwen.py:130:        spec.submodules.mlp.submodules.experts.module = BF16GroupedExperts\nee3f1ee:src/di_ps/models/megatron_qwen.py:212:        if model.config.num_moe_experts is None:\nee3f1ee:src/di_ps/models/megatron_qwen.py:227:        if model.config.num_moe_experts is None:\nee3f1ee:src/di_ps/models/qwen_runtime.py:23:                \"num_experts\",\nee3f1ee:src/di_ps/models/qwen_runtime.py:24:                \"num_experts_per_tok\",\nee3f1ee:src/di_ps/models/qwen_runtime.py:28:            if self.kind == \"qwen3_moe\"\nee3f1ee:src/di_ps/models/qwen_runtime.py:34:            \"Qwen3MoeForCausalLM\" if self.kind == \"qwen3_moe\" else \"Qwen3ForCausalLM\"\nee3f1ee:src/di_ps/models/qwen_runtime.py:76:        experts = 0\nee3f1ee:src/di_ps/models/qwen_runtime.py:77:        if self.kind == \"qwen3_moe\":\nee3f1ee:src/di_ps/models/qwen_runtime.py:78:            experts = c.get(\"num_experts\")\nee3f1ee:src/di_ps/models/qwen_runtime.py:79:            topk = c.get(\"num_experts_per_tok\")\nee3f1ee:src/di_ps/models/qwen_runtime.py:82:                type(experts) is not int\nee3f1ee:src/di_ps/models/qwen_runtime.py:83:                or not 1 <= experts <= 256\nee3f1ee:src/di_ps/models/qwen_runtime.py:85:                or not 1 <= topk <= experts\nee3f1ee:src/di_ps/models/qwen_runtime.py:101:        per_layer = 9 + 3 * experts if experts else 11\nee3f1ee:src/di_ps/models/qwen_runtime.py:126:            if experts:\nee3f1ee:src/di_ps/models/qwen_runtime.py:127:                shapes[p + \"mlp.gate.weight\"] = (experts, h)\nee3f1ee:src/di_ps/models/qwen_runtime.py:129:                [p + f\"mlp.experts.{e}.\" for e in range(experts)] if experts else [p + \"mlp.\"]\nee3f1ee:src/di_ps/models/qwen_runtime.py:133:                        prefix + \"gate_proj.weight\": (f, h),\n",
+    "stderr": ""
+  },
+  "runtime_history": {
+    "command": [
+      "git",
+      "-C",
+      "/home/ailab/fzg/git/Di-PS-Distribute-3nodes",
+      "log",
+      "--all",
+      "--reverse",
+      "--format=%H %P %s",
+      "--",
+      "src/di_ps/models/qwen_runtime.py",
+      "src/di_ps/models/qwen_layout.py",
+      "src/di_ps/models/megatron_qwen.py"
+    ],
+    "returncode": 0,
+    "stdout": "cd39873167e65803a7aa3dd4705769895f0d41c2  Initial import of Di-PS three-node distribution\n3fe75050247de4c9a40dae32621e2dc99b8ebda5 ee3f1ee12e6b753f9169e0e565c237c12bc6e4dc Register model families behind one adapter lookup\n999097faa6db4944044463261107610158f27632 3fe75050247de4c9a40dae32621e2dc99b8ebda5 Bind family facts at adapter construction and admit models live\n071e13ac158346217ec6e538674ed849089c724d 9687092e79670190fffcb3645bcc969089c5ad2d Move the Megatron decoder backend out of the model layer\nb04dcf233afca7b8dc2462386584b144d138d044 6a2eb64888f12512e931f8d426975e46fb674188 Move native parameter bindings into the Megatron backend\ne2366e47fc983f64a9866807b866d81fc2570fef 93d081d496d29f15e306340d47fa40b850665a74 feat: decouple model contracts and register native recovery codecs\n",
+    "stderr": ""
+  },
+  "first_moe_mentions": {
+    "command": [
+      "git",
+      "-C",
+      "/home/ailab/fzg/git/Di-PS-Distribute-3nodes",
+      "log",
+      "--all",
+      "--reverse",
+      "--format=%H %P %s",
+      "--name-status",
+      "-S",
+      "qwen3_moe",
+      "--",
+      "src/di_ps"
+    ],
+    "returncode": 0,
+    "stdout": "cd39873167e65803a7aa3dd4705769895f0d41c2  Initial import of Di-PS three-node distribution\n\nA\tsrc/di_ps/cli/__init__.py\nA\tsrc/di_ps/distributed/master.py\nA\tsrc/di_ps/distributed/portable_worker.py\nA\tsrc/di_ps/models/decoder_layout.py\nA\tsrc/di_ps/models/decoder_parallel.py\nA\tsrc/di_ps/models/megatron_qwen.py\nA\tsrc/di_ps/models/qwen_runtime.py\nA\tsrc/di_ps/models/runtime.py\nA\tsrc/di_ps/training/portable_moe.py\nA\tsrc/di_ps/training/portable_parallel_model.py\n43dfc3d5302dfd6cfcf746683ffe8d9aea1211a2 e23123f3d23ef69f8e963e19d67e36d1433605ed Add backend-neutral training plugin contract\n\nA\tsrc/di_ps/backends/megatron/plugin.py\n3fe75050247de4c9a40dae32621e2dc99b8ebda5 ee3f1ee12e6b753f9169e0e565c237c12bc6e4dc Register model families behind one adapter lookup\n\nM\tsrc/di_ps/backends/megatron/plugin.py\nA\tsrc/di_ps/models/adapters/qwen3.py\nM\tsrc/di_ps/models/decoder_layout.py\nM\tsrc/di_ps/models/megatron_qwen.py\nM\tsrc/di_ps/models/qwen_layout.py\nM\tsrc/di_ps/models/runtime.py\n999097faa6db4944044463261107610158f27632 3fe75050247de4c9a40dae32621e2dc99b8ebda5 Bind family facts at adapter construction and admit models live\n\nM\tsrc/di_ps/models/qwen_layout.py\n6ba8497a03a253b52012cc75eeaf2e33a3356de4 071e13ac158346217ec6e538674ed849089c724d Let adapters state facts and backends translate them\n\nA\tsrc/di_ps/backends/megatron/builders.py\nb04dcf233afca7b8dc2462386584b144d138d044 6a2eb64888f12512e931f8d426975e46fb674188 Move native parameter bindings into the Megatron backend\n\nA\tsrc/di_ps/backends/megatron/bindings/__init__.py\n0f7d00bc5aa326b66c7a81e9e7bf2d9d46e4ad6c 4a3661e91c58386181bdc953e458bc3e215936b2 Drive topology checks from model facts\n\nM\tsrc/di_ps/models/decoder_parallel.py\ne2366e47fc983f64a9866807b866d81fc2570fef 93d081d496d29f15e306340d47fa40b850665a74 feat: decouple model contracts and register native recovery codecs\n\nA\tsrc/di_ps/backends/worker_backend.py\nM\tsrc/di_ps/distributed/master.py\ne2d3e531bc94a76af7c33193ead148eb54039a4a e2366e47fc983f64a9866807b866d81fc2570fef feat: decouple training extensions and qualify three-worker execution\n\nM\tsrc/di_ps/backends/worker_backend.py\n1c37c801f758627703af7b716e5039fdc92447da b87ea2028ec7ace8860d8b4c4fccd298ca7586e1 refactor: decouple training providers and checkpoint lifecycles\n\nM\tsrc/di_ps/distributed/portable_worker.py\n",
+    "stderr": ""
+  },
+  "initial_stat": {
+    "command": [
+      "git",
+      "-C",
+      "/home/ailab/fzg/git/Di-PS-Distribute-3nodes",
+      "show",
+      "--format=fuller",
+      "--shortstat",
+      "cd39873"
+    ],
+    "returncode": 0,
+    "stdout": "commit cd39873167e65803a7aa3dd4705769895f0d41c2\nAuthor:     feizaige <411679657@qq.com>\nAuthorDate: Mon Oct 19 16:52:46 2026 +0800\nCommit:     feizaige <411679657@qq.com>\nCommitDate: Mon Oct 19 16:52:46 2026 +0800\n\n    Initial import of Di-PS three-node distribution\n\n 1325 files changed, 547310 insertions(+)\n",
+    "stderr": ""
+  },
+  "current_moe_tests": {
+    "command": [
+      "git",
+      "-C",
+      "/home/ailab/fzg/git/Di-PS-Distribute-3nodes",
+      "grep",
+      "-n",
+      "-E",
+      "30B|235B|qwen3_moe",
+      "bd4c787",
+      "--",
+      "tests/models",
+      "tests/integration",
+      "tests/backends"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

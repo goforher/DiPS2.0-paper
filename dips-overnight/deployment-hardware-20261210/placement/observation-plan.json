@@ -1,0 +1,13 @@
+{
+  "model": "tiny deterministic dense Qwen3, 172672 parameters",
+  "nativeVersion": "9c22017",
+  "workers": "two, both Huawei, four Ascend 910B2 per Worker",
+  "sync": "H=1, all-worker publication",
+  "shards": ["ps0", "ps1"],
+  "AA": ["Huawei", "Huawei"],
+  "AB": ["Huawei", "Muxi"],
+  "psLimitsPerShard": {"logicalCpuCount": 2, "cpuQuotaEquivalent": 2, "memoryBytes": 2147483648, "ingressBitsPerSecond": 200000000, "egressBitsPerSecond": 200000000},
+  "observation": "Sum the actual supervised tokens in unique globally committed versions during a fixed 10 s after the first global publication. Report 10 s from RUNNING separately. Verify completion covers both windows and prefixes have identical version-wise Worker token counts. CPU prediction uses a constant 0.045 s local delay and the real multi-shard TCP protocol. Compare both arms' predictions before starting the native paired trials.",
+  "nativeOrder": ["AA", "AB", "AB", "AA", "AA", "AB"],
+  "variation": "Report per-arm median and observed range, signed split-minus-colocated relative to colocated median. Treat the two CPU architectures and fixed traffic-shaping rates as properties of this deployment."
+}

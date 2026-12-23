@@ -1,0 +1,14 @@
+{
+  "reason": "Run 1 reached only rendezvous hostname lookup and produced no numerical result. Independent review identified a missing nonzero-update assertion in the fixture.",
+  "observed_before_amendment": "Container DNS warnings, no rank results and no RESULT.json; no numerical outcome seen.",
+  "changes": [
+    "Use explicit static rendezvous at 127.0.0.1 instead of --standalone hostname discovery.",
+    "Preserve v1 script; run boundary_regression_v2.py into results-v2.",
+    "Start expert values exactly representable in BF16, so first quantization cannot masquerade as training.",
+    "Use unit-scale FFN inputs and summed squared output loss to obtain representable fixture updates. LR remains 0.05.",
+    "Require nonzero gradients and actual local weight changes in every local expert projection; require every PS BF16 publication to change model values.",
+    "Require the two parent failures to match the expected grouped-name IndexError and sequential-key KeyError, rather than accept arbitrary errors.",
+    "Add a second CPU topology PP1/EP2/EDP2 to exercise real expert-DP replica broadcasts in addition to PP2/EP2/EDP1. Same geometry and numerical recipe."
+  ],
+  "unchanged": "All production functions, patches, geometry, PS kernel parameters, equality tests and publication boundaries. This is a synthetic component experiment, not Qwen training."
+}

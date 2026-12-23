@@ -1,0 +1,130 @@
+{
+  "audit_date": "2026-12-10",
+  "candidate": "Qwen3-30B-A3B-Base",
+  "status": "selected_for_future_matched_validation_not_an_established_cost_reduction",
+  "old_edge": {
+    "repository": "daimeng-3dps-mx:/root/workspace/dlhetero",
+    "parent": "251747b9bd3b2ac34c9cb8626dafac5815265cf4",
+    "commit": "b2406ee773c3758ea6e052b83aaf125e64ed5102"
+  },
+  "new_origin": {
+    "repository": "/home/ailab/fzg/git/Di-PS-Distribute",
+    "parent": "9f242837a6e9e8b85fe648f2d1bc5e2ac21bc478",
+    "commit": "215c5c6f14968a7f2a6a35a97b77d4bc3e72ccea",
+    "scope": "Qwen3 MoE parallelism plus attention/backend/coordination; not isolated model effort"
+  },
+  "adapter_refactor": {
+    "repository": "/home/ailab/fzg/git/Di-PS-Distribute-3nodes",
+    "parent": "ee3f1ee12e6b753f9169e0e565c237c12bc6e4dc",
+    "commit": "3fe75050247de4c9a40dae32621e2dc99b8ebda5",
+    "scope": "registering existing support; not first model support"
+  },
+  "attribution": [
+    {
+      "category": "grouped_mlp_ep_export_install_dispatch",
+      "added": 120,
+      "deleted": 2,
+      "path": "3dps/param_server/client/megatron_send_recv.py",
+      "location": "get_send_state_dict_ep_using_grouped_mlp:413; recover_local_state_ep_using_grouped_mlp:652; _filter_moe_state_dict_using_grouped_mlp:697"
+    },
+    {
+      "category": "shared_ps_shapes",
+      "added": 6,
+      "deleted": 1,
+      "path": "3dps/param_server/common/config.py",
+      "location": "get_param_shapes:190,198,217,218; MOE_INTERMEDIATE_SIZE:123,133"
+    },
+    {
+      "category": "two_target_registry",
+      "added": 1,
+      "deleted": 1,
+      "path": "3dps/param_server/common/config.py",
+      "location": "MODEL_TYPE_LIST:39"
+    },
+    {
+      "category": "qwen3_30b_a3b_geometry",
+      "added": 10,
+      "deleted": 0,
+      "path": "3dps/param_server/common/config.py",
+      "location": "MODEL_PARAM_DICT:87-96"
+    },
+    {
+      "category": "qwen3_235b_a22b_geometry",
+      "added": 10,
+      "deleted": 0,
+      "path": "3dps/param_server/common/config.py",
+      "location": "MODEL_PARAM_DICT:99-108"
+    },
+    {
+      "category": "qwen3_30b_base_checkpoint_path",
+      "added": 1,
+      "deleted": 1,
+      "path": "3dps/param_server/common/config.py",
+      "location": "ckpt:226"
+    },
+    {
+      "category": "shape_comments",
+      "added": 22,
+      "deleted": 0,
+      "path": "3dps/param_server/common/config.py",
+      "location": "two PP/EP shape comment blocks"
+    },
+    {
+      "category": "configuration_blank_lines",
+      "added": 8,
+      "deleted": 0,
+      "path": "3dps/param_server/common/config.py",
+      "location": "new blank lines"
+    },
+    {
+      "category": "export_timing_logs",
+      "added": 5,
+      "deleted": 0,
+      "path": "3dps/param_server/client/megatron_send_recv.py",
+      "location": "inside get_send_state_dict_ep_using_grouped_mlp"
+    },
+    {
+      "category": "get_dim_helper_block",
+      "added": 8,
+      "deleted": 0,
+      "path": "3dps/param_server/client/megatron_send_recv.py",
+      "location": "get_dim:644; six function lines and two blank lines; no call in this patch"
+    },
+    {
+      "category": "generic_patch_initialization",
+      "added": 16,
+      "deleted": 2,
+      "path": "3dps/param_server/__init__.py",
+      "location": "run_once:7; decorator:20; removed import-time apply_patches"
+    },
+    {
+      "category": "ps_recipe_changes",
+      "added": 4,
+      "deleted": 4,
+      "path": "3dps/param_server/common/config.py",
+      "location": "partial-sync threshold, checkpoint cadence, lr, momentum"
+    }
+  ],
+  "attributions_are": "Manual classification of all lines in the actual old patch; not ablation-validated minimal patches. Locations refer to b2406ee source.",
+  "shared_layout_changes": {
+    "added": 126,
+    "deleted": 3,
+    "line_edits": 129,
+    "components": [
+      "grouped_mlp_ep_export_install_dispatch",
+      "shared_ps_shapes"
+    ],
+    "scope": "shared by two models; does not include all deployment, conversion, framework, or vendor work"
+  },
+  "missing_evidence": [
+    "Complete matching Base checkpoint and conversion identity for paired runs",
+    "Same-backend, same-topology, same-input three-step/three-exchange acceptance on both baselines",
+    "New-side target increment measured from a stated baseline, with common capabilities accounted separately",
+    "Full experts/router coverage and step 3 actually consuming v2",
+    "No reliable development-time record"
+  ],
+  "manuscript_action": "Keep validated Qwen2.5 deployment 26 vs 2 table; do not substitute 222 vs 0 or claim a first-family effort ratio.",
+  "hardware_status": "Prior provider audit has no matched first-time physical-platform integration after interface formation.",
+  "reproduction": "python3 dips-overnight/adaptation-case-search/recompute.py",
+  "performed": "Read-only MuXi Git/source inspection and local offline counting; no training, GPU use, remote edits, or weight downloads."
+}

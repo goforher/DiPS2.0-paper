@@ -1,0 +1,205 @@
+{
+  "definition": "line_edits = added + deleted, including comments and whitespace",
+  "old_two_target_moe_commit": {
+    "files": [
+      {
+        "path": "3dps/param_server/__init__.py",
+        "added": 16,
+        "deleted": 2
+      },
+      {
+        "path": "3dps/param_server/client/megatron_send_recv.py",
+        "added": 133,
+        "deleted": 2
+      },
+      {
+        "path": "3dps/param_server/common/config.py",
+        "added": 62,
+        "deleted": 7
+      }
+    ],
+    "file_count": 3,
+    "added": 211,
+    "deleted": 11,
+    "line_edits": 222
+  },
+  "predecessor_moe_and_backend_commit_src_only": {
+    "files": [
+      {
+        "path": "src/di_ps/cli/__init__.py",
+        "added": 7,
+        "deleted": 2
+      },
+      {
+        "path": "src/di_ps/distributed/cli.py",
+        "added": 26,
+        "deleted": 8
+      },
+      {
+        "path": "src/di_ps/distributed/master.py",
+        "added": 16,
+        "deleted": 20
+      },
+      {
+        "path": "src/di_ps/distributed/ps.py",
+        "added": 11,
+        "deleted": 8
+      },
+      {
+        "path": "src/di_ps/distributed/worker.py",
+        "added": 21,
+        "deleted": 8
+      },
+      {
+        "path": "src/di_ps/models/attention.py",
+        "added": 21,
+        "deleted": 0
+      },
+      {
+        "path": "src/di_ps/models/megatron_parallel.py",
+        "added": 102,
+        "deleted": 0
+      },
+      {
+        "path": "src/di_ps/models/megatron_qwen.py",
+        "added": 185,
+        "deleted": 0
+      },
+      {
+        "path": "src/di_ps/models/megatron_te_attention.py",
+        "added": 42,
+        "deleted": 0
+      },
+      {
+        "path": "src/di_ps/models/qwen_layout.py",
+        "added": 113,
+        "deleted": 0
+      },
+      {
+        "path": "src/di_ps/models/qwen_runtime.py",
+        "added": 173,
+        "deleted": 0
+      },
+      {
+        "path": "src/di_ps/models/runtime.py",
+        "added": 77,
+        "deleted": 0
+      },
+      {
+        "path": "src/di_ps/training/host_control.py",
+        "added": 30,
+        "deleted": 0
+      },
+      {
+        "path": "src/di_ps/training/parallel_layout.py",
+        "added": 81,
+        "deleted": 32
+      },
+      {
+        "path": "src/di_ps/training/torch_run_checkpoint.py",
+        "added": 28,
+        "deleted": 10
+      },
+      {
+        "path": "src/di_ps/training/tp_run_wire.py",
+        "added": 3,
+        "deleted": 23
+      },
+      {
+        "path": "src/di_ps/training/tp_run_worker.py",
+        "added": 147,
+        "deleted": 165
+      },
+      {
+        "path": "src/di_ps/weights/local_hf.py",
+        "added": 49,
+        "deleted": 12
+      }
+    ],
+    "file_count": 18,
+    "added": 1132,
+    "deleted": 288,
+    "line_edits": 1420
+  },
+  "glm0414_commit_src_only": {
+    "files": [
+      {
+        "path": "src/di_ps/backends/megatron/bindings/__init__.py",
+        "added": 2,
+        "deleted": 0
+      },
+      {
+        "path": "src/di_ps/backends/megatron/bindings/decoder.py",
+        "added": 16,
+        "deleted": 3
+      },
+      {
+        "path": "src/di_ps/backends/megatron/builders.py",
+        "added": 3,
+        "deleted": 0
+      },
+      {
+        "path": "src/di_ps/backends/megatron/decoder.py",
+        "added": 17,
+        "deleted": 2
+      },
+      {
+        "path": "src/di_ps/backends/megatron/sandwich.py",
+        "added": 104,
+        "deleted": 0
+      },
+      {
+        "path": "src/di_ps/models/adapters/api.py",
+        "added": 8,
+        "deleted": 0
+      },
+      {
+        "path": "src/di_ps/models/adapters/glm4.py",
+        "added": 17,
+        "deleted": 9
+      },
+      {
+        "path": "src/di_ps/models/decoder_layout.py",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "path": "src/di_ps/models/inspect.py",
+        "added": 9,
+        "deleted": 1
+      }
+    ],
+    "file_count": 9,
+    "added": 177,
+    "deleted": 15,
+    "line_edits": 192
+  },
+  "old_edge": "b2406ee773c3758ea6e052b83aaf125e64ed5102 251747b9bd3b2ac34c9cb8626dafac5815265cf4 support QWEN_3_30B_A3B and QWEN_3_235B_A22B",
+  "predecessor_edge": "215c5c6f14968a7f2a6a35a97b77d4bc3e72ccea 9f242837a6e9e8b85fe648f2d1bc5e2ac21bc478 Support Qwen3 MoE parallelism and explicit attention backends",
+  "manual_attribution_total_matches_raw_diff": true,
+  "attribution_note": "Totals are checked; causal necessity is not established by counting.",
+  "source_checks": {
+    "old_checkpoint_path_is_base_variant": true,
+    "moe_exists_at_new_repository_initial_import": true,
+    "moe_native_builder_exists_before_adapter_registration": true,
+    "adapter_registration_is_not_first_moe_support": true,
+    "training_or_numerical_acceptance_test_run_here": false
+  },
+  "interpretation": "These mixed-scope commits are not a paired adaptation-cost measurement. In particular, neither 222-to-0 nor 222-to-1420 is a valid effort comparison.",
+  "input_sha256": {
+    "commit-checks.json": "a67fe7105288191ebc661a72b65f4dc3f8a0817032eddaedd3c938721b836ae2",
+    "glm_patch.patch": "37ce0c7f3c80618752bb8b6a658eafdd20236156e7f728f300b966f386528be8",
+    "modern-history.json": "84d3ffb780a56c0a87e8dd24be59822a3bd26b22bb74658632296115f36bd32f",
+    "moe-origins.json": "3d4ad7e9b5a526b0b795c172ae7474c44dd38aaf688149fb10bc4d28f29b0a9d",
+    "moe-source.json": "76a2722ef0080c41f8d5121930faedecd394bf47ce115d741fb4731434a4e85b",
+    "new_interface_patch.patch": "631ffa27dc9ba8579c1558a2257efecdfce282abeb559ac909a33ba730711335",
+    "new_origins_patch.patch": "deb382cc3c2de6d032a015ee2b004dd0b846e8ba752801c4bc6c32656f2a3dd3",
+    "new_qwen_current.py": "cc0de1e1dbef15d41482845a10f1b41a0fd7895d42213aa1b292542727ccab04",
+    "new_qwen_interface.py": "5eb8d5480981d1531a0e7b2840e3ba04ef12629b543ac5c7f2ee0613e6be5275",
+    "new_qwen_prior_interface.py": "2cc8133a4d6a4310b0297669f1474f92d70f6a05edd4ad0f3de4fc10264da252",
+    "old_moe_patch.patch": "cc6832ff22c4e6b5ab31baa1835f7d15eeb547ba31396d32dae57df4cf7dbddd",
+    "predecessor-moe.json": "13ab81b7a55afcb23be7e8cc5f588954678d7c3920f5d9634bce8656542e9fd7",
+    "recompute.py": "fbca50a171d0fe88896e71d2195d70cb95e084ac38fcacaf8745eb919011d12d",
+    "selection.json": "97496761a4b83fe99267ea8b69ae08e8ed58838d3ccb2715107d37731c2137b5"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "source": "native C500 single-four-device synchronous pilot",
+  "jobId": "fafc708bbaca4f9da2185f06a9eaf0c3",
+  "runId": "8f96d264926e481ab7986e6877c03019",
+  "status": "SUCCEEDED",
+  "finalVersion": 3,
+  "commits": [
+    {
+      "step": 1,
+      "version": 1,
+      "tokens": 128,
+      "completedUnixTime": 1796888096.9136975
+    },
+    {
+      "step": 2,
+      "version": 2,
+      "tokens": 128,
+      "completedUnixTime": 1796888188.9518707
+    },
+    {
+      "step": 3,
+      "version": 3,
+      "tokens": 128,
+      "completedUnixTime": 1796888284.667153
+    }
+  ],
+  "localComputeSeconds": [
+    3.2924473197199404,
+    0.5154040511697531,
+    0.5198562541045249
+  ],
+  "supervisedTokens": [
+    128,
+    128,
+    128
+  ],
+  "timeBetweenAckSeconds": [
+    92.03817319869995,
+    95.71528220176697
+  ]
+}

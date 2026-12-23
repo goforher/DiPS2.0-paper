@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "scope": "offline component evidence checks, not complete model acceptance",
+  "rows": [
+    {
+      "topology": "PP2/EP2/EDP1",
+      "round": 1,
+      "local_changed_elements": 9436638,
+      "bf16_projection_changed_elements": 4227951,
+      "exact_parameter_checks": true,
+      "base_version": 0
+    },
+    {
+      "topology": "PP2/EP2/EDP1",
+      "round": 2,
+      "local_changed_elements": 9436585,
+      "bf16_projection_changed_elements": 4242779,
+      "exact_parameter_checks": true,
+      "base_version": 1
+    },
+    {
+      "topology": "PP2/EP2/EDP1",
+      "round": 3,
+      "local_changed_elements": 9436473,
+      "bf16_projection_changed_elements": 4255206,
+      "exact_parameter_checks": true,
+      "base_version": 2
+    },
+    {
+      "topology": "PP1/EP2/EDP2",
+      "round": 1,
+      "local_changed_elements": 9436638,
+      "bf16_projection_changed_elements": 4227951,
+      "exact_parameter_checks": true,
+      "base_version": 0
+    },
+    {
+      "topology": "PP1/EP2/EDP2",
+      "round": 2,
+      "local_changed_elements": 9436585,
+      "bf16_projection_changed_elements": 4242779,
+      "exact_parameter_checks": true,
+      "base_version": 1
+    },
+    {
+      "topology": "PP1/EP2/EDP2",
+      "round": 3,
+      "local_changed_elements": 9436473,
+      "bf16_projection_changed_elements": 4255206,
+      "exact_parameter_checks": true,
+      "base_version": 2
+    }
+  ],
+  "isolated_patch_counts": {
+    "legacy_exchange": 122,
+    "legacy_expert_schema": 5,
+    "modern_layout": 13,
+    "modern_replica_predicate": 2
+  },
+  "total_model_adaptation_reduction_proven": false
+}

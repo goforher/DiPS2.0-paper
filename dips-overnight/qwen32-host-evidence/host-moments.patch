@@ -1,0 +1,137 @@
+--- /data/di-ps/overnight-20261202/layout-decision/source-bd4c787/src/di_ps/training/device_sharded_adam.py	2026-11-26 16:45:18.000000000 +0900
++++ /data/di-ps/overnight-20261202/qwen3-32b-performance-20261208/source-host-moments/src/di_ps/training/device_sharded_adam.py	2026-12-08 03:05:19.325915474 +0900
+@@ -1,6 +1,10 @@
+ """Device AdamW with FP32 master/moment shards and BF16 gradient shards."""
+ 
+ from dataclasses import dataclass
++import json
++import os
++import time
++from pathlib import Path
+ 
+ import torch
+ import torch.distributed as dist
+@@ -39,6 +43,14 @@
+         self._active = False
+         self._ready = False
+         self._clip = 1.0
++        # Host storage only: Adam arithmetic stays on the original CUDA device.
++        target = int(os.environ.get("DI_PS_GPU_ADAM_HOST_MOMENT_BYTES", "0"))
++        if target < 0:
++            raise ValueError("negative host moment budget")
++        self._host_moment_names = set()
++        self._host_moment_bytes = 0
++        self._host_moment_target = target
++        self._host_step = 0
+         for name, parameter in named_parameters:
+             if not parameter.requires_grad:
+                 continue
+@@ -58,6 +70,9 @@
+                 parameter._next_tp_sum_gradient,
+             )
+             self.entries.append(entry)
++            if self._host_moment_bytes < self._host_moment_target:
++                self._host_moment_names.add(name)
++                self._host_moment_bytes += master.numel() * 8
+             decay = options["weight_decay"]
+             if exclude_norm_and_bias_decay and (parameter.ndim <= 1 or name.endswith(".bias")):
+                 decay = 0.0
+@@ -228,39 +243,74 @@
+     def step(self, closure=None):
+         if closure is not None or not self._ready:
+             raise ValueError("device-sharded AdamW step requires finalized gradients")
++        started = time.perf_counter()
++        timing = dict(hostToDeviceSeconds=0.0, offloadedAdamGpuSeconds=0.0,
++                      deviceToHostSeconds=0.0, hostToDeviceBytes=0, deviceToHostBytes=0)
+         for entry in self.entries:
+             master = entry.master
+             group = self._groups[master]
+             state = self.state[master]
++            offloaded = entry.name in self._host_moment_names
+             if not state:
++                moment_device = "cpu" if offloaded else master.device
+                 state.update(
+                     step=torch.zeros((), device="cpu"),
+-                    exp_avg=torch.zeros_like(master),
+-                    exp_avg_sq=torch.zeros_like(master),
++                    exp_avg=torch.zeros_like(master, device=moment_device),
++                    exp_avg_sq=torch.zeros_like(master, device=moment_device),
+                 )
+             for offset in range(0, master.numel(), self.block_elements):
+                 section = slice(offset, offset + self.block_elements)
+                 gradient = entry.gradient[section].float().mul_(self._clip)
++                if offloaded:
++                    torch.cuda.synchronize(master.device)
++                    began = time.perf_counter()
++                    first = state["exp_avg"][section].to(master.device, non_blocking=False)
++                    second = state["exp_avg_sq"][section].to(master.device, non_blocking=False)
++                    torch.cuda.synchronize(master.device)
++                    timing["hostToDeviceSeconds"] += time.perf_counter() - began
++                    timing["hostToDeviceBytes"] += first.numel() * 8
++                    began = time.perf_counter()
++                else:
++                    first, second = state["exp_avg"][section], state["exp_avg_sq"][section]
+                 adamw(
+-                    [master[section]],
+-                    [gradient],
+-                    [state["exp_avg"][section]],
+-                    [state["exp_avg_sq"][section]],
+-                    [],
++                    [master[section]], [gradient], [first], [second], [],
+                     [state["step"].clone()],
+-                    amsgrad=False,
+-                    beta1=group["betas"][0],
+-                    beta2=group["betas"][1],
+-                    lr=group["lr"],
+-                    weight_decay=group["weight_decay"],
+-                    eps=group["eps"],
+-                    maximize=False,
+-                    foreach=False,
++                    amsgrad=False, beta1=group["betas"][0], beta2=group["betas"][1],
++                    lr=group["lr"], weight_decay=group["weight_decay"],
++                    eps=group["eps"], maximize=False, foreach=False,
+                 )
++                if offloaded:
++                    torch.cuda.synchronize(master.device)
++                    timing["offloadedAdamGpuSeconds"] += time.perf_counter() - began
++                    began = time.perf_counter()
++                    state["exp_avg"][section].copy_(first, non_blocking=False)
++                    state["exp_avg_sq"][section].copy_(second, non_blocking=False)
++                    torch.cuda.synchronize(master.device)
++                    timing["deviceToHostSeconds"] += time.perf_counter() - began
++                    timing["deviceToHostBytes"] += first.numel() * 8
++                del first, second, gradient
+             state["step"].add_(1)
+             entry.gradient = None
+             self._gather_weights(entry)
++        torch.cuda.synchronize(self.entries[0].master.device)
+         self._ready = False
++        timing.update(step=self._host_step, rank=dist.get_rank(),
++                      optimizerWallSeconds=time.perf_counter() - started,
++                      hostMomentBytes=self._host_moment_bytes,
++                      allocatedBytes=torch.cuda.memory_allocated(),
++                      reservedBytes=torch.cuda.memory_reserved(),
++                      peakAllocatedBytes=torch.cuda.max_memory_allocated(),
++                      peakReservedBytes=torch.cuda.max_memory_reserved(),
++                      hostMomentParameters=sorted(self._host_moment_names),
++                      arithmetic="unchanged GPU FP32 functional adamw; host stores moments only",
++                      timingBoundary="synchronous staging and synchronization per offloaded block")
++        self._host_step += 1
++        log = os.environ.get("DI_PS_GPU_ADAM_HOST_LOG")
++        if log:
++            path = Path(log) / ("rank-%d.jsonl" % dist.get_rank())
++            path.parent.mkdir(parents=True, exist_ok=True)
++            with path.open("a") as output:
++                output.write(json.dumps(timing) + "\n")
+ 
+     def zero_grad(self, set_to_none=True):
+         self._pending.clear()
+@@ -299,6 +349,8 @@
+             localOptimizerElements=local,
+             masterBytes=local * 4,
+             shardedMomentBytes=moments,
++            hostMomentBytes=sum(t.numel()*t.element_size() for st in self.state.values() for k,t in st.items() if k in ("exp_avg","exp_avg_sq") and t.device.type=="cpu"),
++            deviceMomentBytes=sum(t.numel()*t.element_size() for st in self.state.values() for k,t in st.items() if k in ("exp_avg","exp_avg_sq") and t.device.type=="cuda"),
+             gradientShardBytes=local * 2,
+             optimizerDevice=self.entries[0].master.device.type,
+             masterDtype="FLOAT32",

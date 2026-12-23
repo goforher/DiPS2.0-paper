@@ -1,0 +1,269 @@
+{
+  "status": "DRAFT_NOT_EXECUTED_ON_GPU_OR_PRODUCTION_PS",
+  "baseline": "/home/ailab/fzg/git/Di-PS-Distribute@215c5c6",
+  "adaptation_scope": {
+    "model_core_changes": 0,
+    "PS_algorithm_changes": 0,
+    "separately_counted_common_prerequisite": "modern-sequential-common-sgd0.patch (+4/-7)",
+    "observer_files_are_not_adaptation_lines": true,
+    "all_required_runtime_fixes_must_be_added_after_observed_failure": true
+  },
+  "checkpoint": {
+    "repo": "Qwen/Qwen3-30B-A3B-Base",
+    "revision": "1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9",
+    "parameterCount": 30532122624,
+    "canonicalTensorCount": 18867
+  },
+  "recipe": {
+    "tp": 1,
+    "pp": 4,
+    "dp": 2,
+    "ep": 2,
+    "etp": 1,
+    "cp": 1,
+    "microBatch": 1,
+    "accumulation": 4,
+    "globalBatch": 8,
+    "sequenceLength": 128,
+    "localSteps": 3,
+    "stepsPerSync": 1,
+    "parameter_compute_wire_dtype": "FLOAT32",
+    "allowTF32": false,
+    "innerOptimizer": "SGD",
+    "innerMomentum": 0,
+    "innerWeightDecay": 0,
+    "innerGradientClip": 0,
+    "learningRate": "same explicit constant on both sides; prepare requires --learning-rate",
+    "input": "shared already-tokenized NPZ: tokens[>=24,129], masks[>=24,128]; do not claim target tokenizer equivalence before verification",
+    "labels": "tokens[:,1:]",
+    "inputs": "tokens[:,:-1]",
+    "dataOrder": "row=step0based*8+dp_rank*4+microbatch0based",
+    "maskRule": "binary, each row positive and every microbatch equal supervised token count; do not alter masks silently",
+    "aux": "retain source coefficient c; new uses c/DP then gradient SUM; old c then gradient AVG. Actual vendor aux implementation and PP scale reviewed in AUX-SCALING-REVIEW.json."
+  },
+  "outer_rule": {
+    "new_path": [
+      "distributed/ps.py::DistributedPS.commit",
+      "training/tp_run_ps.py::ParameterServer.aggregate_uploads",
+      "training/numpy_shard_numerics.py::NumpyShardNumerics.aggregateInto",
+      "training/tp_run_ps.py::ParameterServer._apply_numpy"
+    ],
+    "new_rule": "g=FP32(+0+FP32(1*FP32(current-upload))); next=FP32(current-g), one Worker",
+    "new_clipping": "none (norm is reported, not applied)",
+    "new_momentum": 0,
+    "new_learning_rate": 1,
+    "old_alignment": "legacy name=sgd, lr=1, momentum=0, CHECK_GROUP_NORMS=False, use_weighted_avg=True, no Nesterov",
+    "new_source_evidence": [
+      "modern-observer-reference/src/di_ps/distributed/ps.py:197",
+      "modern-observer-reference/src/di_ps/training/tp_run_ps.py:295",
+      "modern-observer-reference/src/di_ps/training/numpy_shard_numerics.py:413"
+    ],
+    "bitwise_note": "next need not equal upload bitwise because the real algorithm performs FP32 subtraction twice; observer computes that rule explicitly"
+  },
+  "rank_map": [
+    {
+      "rank": 0,
+      "logicalDevice": 0,
+      "pp": 0,
+      "dp": 0,
+      "ep": 0,
+      "expertDP": 0,
+      "layers": [
+        0,
+        11
+      ],
+      "experts": [
+        0,
+        63
+      ],
+      "actualPhysicalGPU": "assigned devices[i], reservation must be reconfirmed"
+    },
+    {
+      "rank": 1,
+      "logicalDevice": 1,
+      "pp": 0,
+      "dp": 1,
+      "ep": 1,
+      "expertDP": 0,
+      "layers": [
+        0,
+        11
+      ],
+      "experts": [
+        64,
+        127
+      ],
+      "actualPhysicalGPU": "assigned devices[i], reservation must be reconfirmed"
+    },
+    {
+      "rank": 2,
+      "logicalDevice": 2,
+      "pp": 1,
+      "dp": 0,
+      "ep": 0,
+      "expertDP": 0,
+      "layers": [
+        12,
+        23
+      ],
+      "experts": [
+        0,
+        63
+      ],
+      "actualPhysicalGPU": "assigned devices[i], reservation must be reconfirmed"
+    },
+    {
+      "rank": 3,
+      "logicalDevice": 3,
+      "pp": 1,
+      "dp": 1,
+      "ep": 1,
+      "expertDP": 0,
+      "layers": [
+        12,
+        23
+      ],
+      "experts": [
+        64,
+        127
+      ],
+      "actualPhysicalGPU": "assigned devices[i], reservation must be reconfirmed"
+    },
+    {
+      "rank": 4,
+      "logicalDevice": 4,
+      "pp": 2,
+      "dp": 0,
+      "ep": 0,
+      "expertDP": 0,
+      "layers": [
+        24,
+        35
+      ],
+      "experts": [
+        0,
+        63
+      ],
+      "actualPhysicalGPU": "assigned devices[i], reservation must be reconfirmed"
+    },
+    {
+      "rank": 5,
+      "logicalDevice": 5,
+      "pp": 2,
+      "dp": 1,
+      "ep": 1,
+      "expertDP": 0,
+      "layers": [
+        24,
+        35
+      ],
+      "experts": [
+        64,
+        127
+      ],
+      "actualPhysicalGPU": "assigned devices[i], reservation must be reconfirmed"
+    },
+    {
+      "rank": 6,
+      "logicalDevice": 6,
+      "pp": 3,
+      "dp": 0,
+      "ep": 0,
+      "expertDP": 0,
+      "layers": [
+        36,
+        47
+      ],
+      "experts": [
+        0,
+        63
+      ],
+      "actualPhysicalGPU": "assigned devices[i], reservation must be reconfirmed"
+    },
+    {
+      "rank": 7,
+      "logicalDevice": 7,
+      "pp": 3,
+      "dp": 1,
+      "ep": 1,
+      "expertDP": 0,
+      "layers": [
+        36,
+        47
+      ],
+      "experts": [
+        64,
+        127
+      ],
+      "actualPhysicalGPU": "assigned devices[i], reservation must be reconfirmed"
+    }
+  ],
+  "observations": [
+    "actual HF initialization stream expanded to FP32: full per-canonical-tensor digest and statistics",
+    "PS v0 equals source stream",
+    "all canonical names plus exact storage interval coverage of actual native parameters",
+    "optimizer output immediately before upload",
+    "actual DMA-complete staged upload bytes and PS received bytes/storage",
+    "single-worker production PS expected FP32 result and actual published values",
+    "actual PS sent/readback frames and all post-broadcast installed native bindings",
+    "all canonical binding hashes at first real model forward of steps1/2/3; step3 must equal installed v2",
+    "nonzero local/global updates and three production update versions"
+  ],
+  "summary_fields": [
+    "full FP32 SHA256",
+    "element count",
+    "finite check",
+    "FP64 sum and squared norm for diagnostics only",
+    "min/max",
+    "nine deterministic scalar samples"
+  ],
+  "entry": {
+    "prepare": "PYTHONPATH=SOURCE/src python prepare_modern_sequential.py --source SOURCE --output NEW_RUN --model CHECKPOINT --data SHARED_INPUT --devices 0,1,2,3,4,5,6,7 --learning-rate SAME_LR --sequence 128 --accumulation 4 --observer-tools TOOLS",
+    "prepare_effect": "creates generated config only; never launches; requires new output; loopback roles; exact source/array hashes",
+    "launch_after_GPU_release": "PYTHONPATH=SOURCE/src python -m di_ps.distributed launch --plan NEW_RUN/launch.json",
+    "observer_activation": "generated role commandPrefix includes explicit env PYTHONPATH=TOOLS/observer_site:TOOLS:SOURCE/src and DIPS_MODERN_OBSERVER_DIR=NEW_RUN/observer",
+    "verify": "python TOOLS/verify_modern_observer.py NEW_RUN/observer --output NEW_RUN/observer-validation.json"
+  },
+  "validation": [
+    {
+      "file": "/Users/xile/Documents/iSING/operational paper/dips-overnight/moe-full-pair/tools/modern_observer.py",
+      "ast": "PASS",
+      "sha256": "17b3fcede3ff659c2a73e5be4784379a0b9477929eafafbe23474f2d09183303"
+    },
+    {
+      "file": "/Users/xile/Documents/iSING/operational paper/dips-overnight/moe-full-pair/tools/observer_site/sitecustomize.py",
+      "ast": "PASS",
+      "sha256": "377f2890eae057a65986c8d7daac2e50acc201950c8dd0a321cd83f820646e70"
+    },
+    {
+      "file": "/Users/xile/Documents/iSING/operational paper/dips-overnight/moe-full-pair/tools/verify_modern_observer.py",
+      "ast": "PASS",
+      "sha256": "78726a8e7b81a8078d4f7596faa51fdbf80c713da0c6a8a4b4609b3f2b134193"
+    },
+    {
+      "file": "/Users/xile/Documents/iSING/operational paper/dips-overnight/moe-full-pair/prepare_modern_sequential.py",
+      "ast": "PASS",
+      "sha256": "36e7d6c952ee5652aca5a2d8dcfbdee4cd5e51eb35477a7783ce14a21908b940"
+    },
+    {
+      "storage_interval_descriptor_examples": "PASS (standard-library-only synthetic geometry; no tensor execution)"
+    }
+  ],
+  "unresolved_dynamic": [
+    "Full checkpoint download/verification still pending parent stage at preparation time.",
+    "Eight GPUs remain reserved by another job: no training launched.",
+    "Production import/profile-hook installation not yet executed; Python syntax alone does not establish interception.",
+    "Native FP32 local attention/PP4/EP2 compatibility, memory peak and first complete forward/backward remain untested.",
+    "Complete initial binding, three numerical PS updates/readbacks and actual step3 v2 remain unmeasured.",
+    "Legacy/new loss values and cross-stack updates require separate paired comparison even if each observer passes.",
+    "Observer hooks record actual MoEAuxLossAutoScaler and calculate_per_token_loss, but no runtime values have been emitted yet.",
+    "Target tokenizer identity for reused WikiText token IDs is not yet verified."
+  ],
+  "limits": [
+    "Runtime observer deliberately scans the entire 30B model and synchronizes copies. Timing from this run cannot be used as uninstrumented throughput.",
+    "Only full hashes/statistics and sparse scalar values are retained, not complete payload files; a mismatch localizes the tensor but may need a targeted rerun for exact coordinates.",
+    "Observer aborts on missing coverage/FP32 mismatch; signed-zero or other exact-hash mismatch must be investigated rather than labeled model error automatically.",
+    "SGD0 prerequisite rejects optimizer checkpoint recovery, which is outside this three-step acceptance.",
+    "No paper-ready adaptation reduction exists until both sides complete the same acceptance and all final modifications are counted."
+  ]
+}

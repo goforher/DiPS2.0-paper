@@ -1,0 +1,23 @@
+{
+  "localStep": 7,
+  "exampleCursor": 14,
+  "version": 12,
+  "phase": "TRAINING",
+  "updatedUnixTime": 1796894851.6354475,
+  "latest": {
+    "step": 6,
+    "baseVersion": 11,
+    "loss": 0.13898597657680511,
+    "lossSum": 17.790205001831055,
+    "examples": 2,
+    "supervisedTokens": 128,
+    "seconds": 0.4998435056768358,
+    "startedUnixTime": 1796894500.950104,
+    "completedUnixTime": 1796894763.5521774,
+    "learningRate": 1e-05,
+    "nextLearningRate": 1e-05,
+    "gradNorm": 10.432023048400879,
+    "optimizerStepSucceeded": true,
+    "injectedDelaySeconds": 262.0
+  }
+}

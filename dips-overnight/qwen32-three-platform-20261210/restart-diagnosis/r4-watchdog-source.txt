@@ -1,0 +1,47 @@
+ def launch(self,name):
+  if name.startswith('worker') and not getattr(self,'_deadline_started',False):
+   budget=json.loads((R/'artifacts/verification/q32-three-20261210-r1/BUDGET.json').read_text())
+   deadline=budget['deadlineUnix']
+   if time.time() >= deadline-120:raise RuntimeError('Original three-hour budget exhausted; no restart')
+   budget['inheritedFrom']='q32-three-20261210-r1'
+   write(OUT/'BUDGET.json',budget)
+   self._deadline_started=True
+   for node in self.nodes:
+    receipt=json.loads((OUT/(node+'-container.json')).read_text())
+    code='import time,subprocess; time.sleep(max(0,'+str(deadline-60)+'-time.time())); subprocess.run('+repr((['sudo','-n','docker'] if node in ('metax','kunlun') else ['docker'])+['stop','--time','30',receipt['id']])+',timeout=50)'
+    cmd='nohup python3 -c '+shlex.quote(code)+' > /tmp/'+JOB+'-'+node+'-deadline.log 2>&1 < /dev/null &'
+    base.host(node,['bash','-c',cmd])
+  return super().launch(name)
+ def run(self):
+  rc=super().run()
+  path=self.output/'summary.json'
+  if path.exists():
+   result=json.loads(path.read_text())
+   if str(result.get('failure','')).startswith("TimeoutError('Three-hour budget reached"):
+    result.update(status='BUDGET_STOPPED',orchestratorStatus='FAIL',trainingCompletedAllRequestedSteps=False,
+                  firstSyncGatePassed=(OUT/'FIRST-SYNC-GATE-PASS.json').exists(),budget=json.loads((OUT/'BUDGET.json').read_text()))
+    write(path,result)
+    write(OUT/'BUDGET-STOPPED.json',result)
+    return 0
+  return rc
+ def wait_roles(self):
+  deadline=json.loads((OUT/'BUDGET.json').read_text())['deadlineUnix']
+  while time.time()<deadline-120:
+   codes={k:p.poll() for k,p in self.processes.items()}
+   bad={k:v for k,v in codes.items() if v not in (None,0)}
+   if bad:raise RuntimeError('Roles failed: '+json.dumps(bad))
+   if all(v is not None for v in codes.values()):return codes
+   time.sleep(2)
+  raise TimeoutError('Three-hour budget reached; coordinated cancellation and collection')
+{
+  "firstWorkerLaunchUnix": 1796880796.1026607,
+  "deadlineUnix": 1796891596.1026607,
+  "seconds": 10800,
+  "includes": [
+    "loading",
+    "first H16 qualification",
+    "training",
+    "cleanup"
+  ],
+  "inheritedFrom": "q32-three-20261210-r1"
+}

@@ -1,0 +1,21 @@
+diff --git a/src/di_ps/training/tp_run_worker.py b/src/di_ps/training/tp_run_worker.py
+--- a/src/di_ps/training/tp_run_worker.py
++++ b/src/di_ps/training/tp_run_worker.py
+@@ -402,13 +402,10 @@
+         train = {key: value[index::count] for key, value in train.items()}
+         if len(train["tokens"]) == 0:
+             raise ValueError("Worker dataset partition is empty")
+-    optimizer = torch.optim.AdamW(
+-        model.parameters(),
+-        lr=manifest["learningRate"],
+-        betas=(0.9, 0.95),
+-        eps=1e-8,
+-        weight_decay=0.01,
+-        foreach=False,
++    if any(manifest.get(k) for k in ("checkpointStaging", "durableCheckpoint", "resumeGeneration")):
++        raise ValueError("paired SGD smoke run does not support optimizer checkpoint recovery")
++    optimizer = torch.optim.SGD(
++        model.parameters(), lr=manifest["learningRate"], momentum=0.0, weight_decay=0.0, foreach=False
+     )
+     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lambda _: 1.0)
+     tracker = get_cuda_rng_tracker()

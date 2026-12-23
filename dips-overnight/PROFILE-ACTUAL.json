@@ -1,0 +1,1928 @@
+{
+  "trials": {
+    "h16-b1": {
+      "tag": "h16-b1",
+      "H": 16,
+      "layout": "two4",
+      "tokens": 12288,
+      "seconds": 423.442715883255,
+      "tps": 29.01927353826026,
+      "warmTPS": 30.256137899241914,
+      "cycles": [
+        {
+          "version": 1,
+          "tokens": 4096,
+          "wall": 152.66058325767517,
+          "parts": {
+            "compute": 11.394347906112671,
+            "upload": 10.33794093132019,
+            "aggregate": 85.08734578290023,
+            "apply": 32.00271625700407,
+            "download": 14.105145454406738,
+            "residual": -0.2669130740687251
+          },
+          "cycleStartUnix": 1796240663.242891,
+          "cycleEndUnix": 1796240815.9034743,
+          "computeEndUnix": 1796240674.637239,
+          "downloadEndUnix": 1796240815.9306273,
+          "synchronizationSeconds": 141.29338836669922,
+          "sealSkewSeconds": 0.725848427,
+          "lastSealToServiceSeconds": 4.2562e-05,
+          "bytesEachDirection": 30462466048,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 10.753879223251715,
+              "warmStepMedian": 0.49520226498134434,
+              "firstLocalStep": 3.202986212912947,
+              "lastLocalStep": 0.4893316051457077,
+              "span": 10.77372431755066,
+              "lastLoss": 4.650955816032365e-06
+            },
+            "worker2": {
+              "sumStepMaxSeconds": 11.211952725658193,
+              "warmStepMedian": 0.49203257099725306,
+              "firstLocalStep": 3.7068841208238155,
+              "lastLocalStep": 0.4941395288333297,
+              "span": 11.23090124130249,
+              "lastLoss": 4.650955816032365e-06
+            }
+          },
+          "clipScale": 0.288275650078633,
+          "psPhases": {
+            "legacyNormSeconds": 29.912622606148943,
+            "promoteCurrentSeconds": 14.089276188518852,
+            "differenceSeconds": 5.212300344137475,
+            "candidateNormSeconds": 19.058504918590188,
+            "weightedSumSeconds": 7.425296652596444,
+            "aggregateNormSeconds": 9.367802974767983
+          }
+        },
+        {
+          "version": 2,
+          "tokens": 4096,
+          "wall": 135.24826383590698,
+          "parts": {
+            "compute": 8.049137353897095,
+            "upload": 8.259520292282104,
+            "aggregate": 77.79208804201335,
+            "apply": 27.421364987036213,
+            "download": 14.012648582458496,
+            "residual": -0.2864954217802733
+          },
+          "cycleStartUnix": 1796240815.9034743,
+          "cycleEndUnix": 1796240951.1517382,
+          "computeEndUnix": 1796240823.9526117,
+          "downloadEndUnix": 1796240951.2904654,
+          "synchronizationSeconds": 127.33785367012024,
+          "sealSkewSeconds": 0.325919239,
+          "lastSealToServiceSeconds": 3.9821e-05,
+          "bytesEachDirection": 30462466048,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 7.988814477575943,
+              "warmStepMedian": 0.49512380198575556,
+              "firstLocalStep": 0.5284464978612959,
+              "lastLocalStep": 0.4981834259815514,
+              "span": 8.01198124885559,
+              "lastLoss": 3.637713689386146e-06
+            },
+            "worker2": {
+              "sumStepMaxSeconds": 7.871150126680732,
+              "warmStepMedian": 0.488166136899963,
+              "firstLocalStep": 0.5256520051043481,
+              "lastLocalStep": 0.48779130005277693,
+              "span": 7.8890533447265625,
+              "lastLoss": 3.637713689386146e-06
+            }
+          },
+          "clipScale": 0.5025895853736466,
+          "psPhases": {
+            "legacyNormSeconds": 24.620964359026402,
+            "promoteCurrentSeconds": 10.470381170744076,
+            "differenceSeconds": 5.8915140349417925,
+            "candidateNormSeconds": 19.471109919482842,
+            "weightedSumSeconds": 7.547564952168614,
+            "aggregateNormSeconds": 9.768164260778576
+          }
+        },
+        {
+          "version": 3,
+          "tokens": 4096,
+          "wall": 135.53386878967285,
+          "parts": {
+            "compute": 8.103230953216553,
+            "upload": 8.62178373336792,
+            "aggregate": 77.65690557099879,
+            "apply": 27.6714342108462,
+            "download": 13.710634469985962,
+            "residual": -0.23012014874257147
+          },
+          "cycleStartUnix": 1796240951.1517382,
+          "cycleEndUnix": 1796241086.685607,
+          "computeEndUnix": 1796240959.2549691,
+          "downloadEndUnix": 1796241086.685607,
+          "synchronizationSeconds": 127.4306378364563,
+          "sealSkewSeconds": 0.882457691,
+          "lastSealToServiceSeconds": 4.7741e-05,
+          "bytesEachDirection": 30462466048,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 7.935756911756471,
+              "warmStepMedian": 0.4941312070004642,
+              "firstLocalStep": 0.5111733910162002,
+              "lastLocalStep": 0.497333972947672,
+              "span": 7.953803777694702,
+              "lastLoss": 6.332988391477556e-07
+            },
+            "worker2": {
+              "sumStepMaxSeconds": 7.844321996439248,
+              "warmStepMedian": 0.4880416849628091,
+              "firstLocalStep": 0.5090767468791455,
+              "lastLocalStep": 0.4855674260761589,
+              "span": 7.861806631088257,
+              "lastLoss": 6.332988391477556e-07
+            }
+          },
+          "clipScale": 1.0,
+          "psPhases": {
+            "legacyNormSeconds": 25.564078867901117,
+            "promoteCurrentSeconds": 10.530451485421509,
+            "differenceSeconds": 5.397202999331057,
+            "candidateNormSeconds": 19.249920694855973,
+            "weightedSumSeconds": 7.429288367042318,
+            "aggregateNormSeconds": 9.464044448919594
+          }
+        }
+      ],
+      "totals": {
+        "compute": 27.54671621322632,
+        "upload": 27.219244956970215,
+        "aggregate": 240.53633939591236,
+        "apply": 87.09551545488648,
+        "download": 41.828428506851196,
+        "residual": -0.7835286445915699
+      }
+    },
+    "h16-a1": {
+      "tag": "h16-a1",
+      "H": 16,
+      "layout": "one8",
+      "tokens": 12288,
+      "seconds": 343.67090582847595,
+      "tps": 35.7551360665161,
+      "warmTPS": 37.54018651627519,
+      "cycles": [
+        {
+          "version": 1,
+          "tokens": 4096,
+          "wall": 125.45746183395386,
+          "parts": {
+            "compute": 17.103822231292725,
+            "upload": 9.103157758712769,
+            "aggregate": 48.38376295287162,
+            "apply": 36.14771504513919,
+            "download": 13.06857419013977,
+            "residual": 1.6504296557977796
+          },
+          "cycleStartUnix": 1796241179.4604766,
+          "cycleEndUnix": 1796241304.9179385,
+          "computeEndUnix": 1796241196.5642989,
+          "downloadEndUnix": 1796241304.911902,
+          "synchronizationSeconds": 108.34760308265686,
+          "sealSkewSeconds": 0.0,
+          "lastSealToServiceSeconds": 3.9377e-05,
+          "bytesEachDirection": 15231233024,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 17.090194513555616,
+              "warmStepMedian": 0.9079758189618587,
+              "firstLocalStep": 3.452171372016892,
+              "lastLocalStep": 0.9019294360186905,
+              "span": 17.103822231292725,
+              "lastLoss": 7.910386557341553e-06
+            }
+          },
+          "clipScale": 0.21325441495173306,
+          "psPhases": {
+            "legacyNormSeconds": 12.522992413956672,
+            "promoteCurrentSeconds": 12.900221379473805,
+            "differenceSeconds": 0.027290724916383624,
+            "candidateNormSeconds": 9.641049650730565,
+            "weightedSumSeconds": 3.711647748714313,
+            "aggregateNormSeconds": 9.559876076877117
+          }
+        },
+        {
+          "version": 2,
+          "tokens": 4096,
+          "wall": 111.06778240203857,
+          "parts": {
+            "compute": 14.311051368713379,
+            "upload": 8.756276369094849,
+            "aggregate": 46.55846470920369,
+            "apply": 29.04249269212596,
+            "download": 12.382405042648315,
+            "residual": 0.017092220252379775
+          },
+          "cycleStartUnix": 1796241304.9179385,
+          "cycleEndUnix": 1796241415.9857209,
+          "computeEndUnix": 1796241319.2289898,
+          "downloadEndUnix": 1796241415.9799426,
+          "synchronizationSeconds": 96.75095272064209,
+          "sealSkewSeconds": 0.0,
+          "lastSealToServiceSeconds": 4.4142e-05,
+          "bytesEachDirection": 15231233024,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 14.297965512378141,
+              "warmStepMedian": 0.9015413890592754,
+              "firstLocalStep": 0.7362246830016375,
+              "lastLocalStep": 0.9009649360086769,
+              "span": 14.311051368713379,
+              "lastLoss": 5.628812687064055e-06
+            }
+          },
+          "clipScale": 0.37612619633901484,
+          "psPhases": {
+            "legacyNormSeconds": 13.063955561025068,
+            "promoteCurrentSeconds": 10.763385242549703,
+            "differenceSeconds": 0.024668250931426883,
+            "candidateNormSeconds": 9.555896680569276,
+            "weightedSumSeconds": 3.6630531740374863,
+            "aggregateNormSeconds": 9.468158185249195
+          }
+        },
+        {
+          "version": 3,
+          "tokens": 4096,
+          "wall": 107.14566159248352,
+          "parts": {
+            "compute": 14.245914697647095,
+            "upload": 7.232715606689453,
+            "aggregate": 46.79263735096902,
+            "apply": 26.19852941087447,
+            "download": 12.664427995681763,
+            "residual": 0.01143653062172234
+          },
+          "cycleStartUnix": 1796241415.9857209,
+          "cycleEndUnix": 1796241523.1313825,
+          "computeEndUnix": 1796241430.2316356,
+          "downloadEndUnix": 1796241523.1313825,
+          "synchronizationSeconds": 92.89974689483643,
+          "sealSkewSeconds": 0.0,
+          "lastSealToServiceSeconds": 3.5099e-05,
+          "bytesEachDirection": 15231233024,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 14.23335489584133,
+              "warmStepMedian": 0.8998953308910131,
+              "firstLocalStep": 0.7218016481492668,
+              "lastLocalStep": 0.8997423350811005,
+              "span": 14.245914697647095,
+              "lastLoss": 1.3727665191254346e-06
+            }
+          },
+          "clipScale": 0.7689387101440633,
+          "psPhases": {
+            "legacyNormSeconds": 12.83084653900005,
+            "promoteCurrentSeconds": 10.921522164251655,
+            "differenceSeconds": 0.02626011217944324,
+            "candidateNormSeconds": 9.69688926031813,
+            "weightedSumSeconds": 3.701139072654769,
+            "aggregateNormSeconds": 9.59552278649062
+          }
+        }
+      ],
+      "totals": {
+        "compute": 45.6607882976532,
+        "upload": 25.09214973449707,
+        "aggregate": 141.73486501304433,
+        "apply": 91.38873714813963,
+        "download": 38.11540722846985,
+        "residual": 1.6789584066718817
+      }
+    },
+    "h128-b1": {
+      "tag": "h128-b1",
+      "H": 128,
+      "layout": "two4",
+      "tokens": 98304,
+      "seconds": 574.0285618305206,
+      "tps": 171.25280262452137,
+      "warmTPS": 174.0118509075417,
+      "cycles": [
+        {
+          "version": 1,
+          "tokens": 32768,
+          "wall": 197.40377402305603,
+          "parts": {
+            "compute": 66.29824185371399,
+            "upload": 10.420934915542603,
+            "aggregate": 78.96638016682118,
+            "apply": 27.73610799293965,
+            "download": 13.82300877571106,
+            "residual": 0.15910031832754612
+          },
+          "cycleStartUnix": 1796241618.7571154,
+          "cycleEndUnix": 1796241816.1608894,
+          "computeEndUnix": 1796241685.0553572,
+          "downloadEndUnix": 1796241816.16765,
+          "synchronizationSeconds": 131.11229276657104,
+          "sealSkewSeconds": 0.175792695,
+          "lastSealToServiceSeconds": 3.3495e-05,
+          "bytesEachDirection": 30462466048,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 65.9872190670576,
+              "warmStepMedian": 0.48928129696287215,
+              "firstLocalStep": 3.535978239029646,
+              "lastLocalStep": 0.48774376907385886,
+              "span": 66.11334371566772,
+              "lastLoss": 2.7939675462107516e-08
+            },
+            "worker2": {
+              "sumStepMaxSeconds": 65.39256223244593,
+              "warmStepMedian": 0.48834117501974106,
+              "firstLocalStep": 3.409688230836764,
+              "lastLocalStep": 0.4903302718885243,
+              "span": 65.57311129570007,
+              "lastLoss": 2.7939675462107516e-08
+            }
+          },
+          "clipScale": 0.21687241001735894,
+          "psPhases": {
+            "legacyNormSeconds": 26.305058212019503,
+            "promoteCurrentSeconds": 10.277913825120777,
+            "differenceSeconds": 4.851622660644352,
+            "candidateNormSeconds": 20.345821195747703,
+            "weightedSumSeconds": 7.4389392177108675,
+            "aggregateNormSeconds": 9.726478272117674
+          }
+        },
+        {
+          "version": 2,
+          "tokens": 32768,
+          "wall": 188.42860865592957,
+          "parts": {
+            "compute": 62.837098121643066,
+            "upload": 8.172962665557861,
+            "aggregate": 77.40286378515884,
+            "apply": 26.958482062909752,
+            "download": 13.872034072875977,
+            "residual": -0.8148320522159338
+          },
+          "cycleStartUnix": 1796241816.1608894,
+          "cycleEndUnix": 1796242004.589498,
+          "computeEndUnix": 1796241878.9979875,
+          "downloadEndUnix": 1796242004.7298758,
+          "synchronizationSeconds": 125.73188829421997,
+          "sealSkewSeconds": 1.02816781,
+          "lastSealToServiceSeconds": 3.1316e-05,
+          "bytesEachDirection": 30462466048,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 62.7103740691673,
+              "warmStepMedian": 0.48852766188792884,
+              "firstLocalStep": 0.49652796308510005,
+              "lastLocalStep": 0.4971657919231802,
+              "span": 62.837098121643066,
+              "lastLoss": 1.6763804566721774e-08
+            },
+            "worker2": {
+              "sumStepMaxSeconds": 62.01104691950604,
+              "warmStepMedian": 0.48318967898376286,
+              "firstLocalStep": 0.4936528878752142,
+              "lastLocalStep": 0.4818295231088996,
+              "span": 62.13556718826294,
+              "lastLoss": 1.6763804566721774e-08
+            }
+          },
+          "clipScale": 0.2645491026282369,
+          "psPhases": {
+            "legacyNormSeconds": 25.41320274095051,
+            "promoteCurrentSeconds": 9.745369035750628,
+            "differenceSeconds": 4.662638090085238,
+            "candidateNormSeconds": 20.394196037203074,
+            "weightedSumSeconds": 7.408326383680105,
+            "aggregateNormSeconds": 9.757900921395048
+          }
+        },
+        {
+          "version": 3,
+          "tokens": 32768,
+          "wall": 188.19617915153503,
+          "parts": {
+            "compute": 62.92352509498596,
+            "upload": 8.655073642730713,
+            "aggregate": 76.76334864017554,
+            "apply": 27.23765430203639,
+            "download": 13.7148916721344,
+            "residual": -1.098314200527966
+          },
+          "cycleStartUnix": 1796242004.589498,
+          "cycleEndUnix": 1796242192.7856772,
+          "computeEndUnix": 1796242067.5130231,
+          "downloadEndUnix": 1796242192.7856772,
+          "synchronizationSeconds": 125.27265405654907,
+          "sealSkewSeconds": 0.82626845,
+          "lastSealToServiceSeconds": 3.1349e-05,
+          "bytesEachDirection": 30462466048,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 62.6467246550601,
+              "warmStepMedian": 0.4884728859178722,
+              "firstLocalStep": 0.4958460589405149,
+              "lastLocalStep": 0.4936510920524597,
+              "span": 62.77322435379028,
+              "lastLoss": 1.4901160305669237e-08
+            },
+            "worker2": {
+              "sumStepMaxSeconds": 61.67970460210927,
+              "warmStepMedian": 0.48068841779604554,
+              "firstLocalStep": 0.4985074298456311,
+              "lastLocalStep": 0.47945084096863866,
+              "span": 61.81351041793823,
+              "lastLoss": 1.4901160305669237e-08
+            }
+          },
+          "clipScale": 0.2925733014292491,
+          "psPhases": {
+            "legacyNormSeconds": 25.355752010131255,
+            "promoteCurrentSeconds": 9.572508907178417,
+            "differenceSeconds": 4.64706141827628,
+            "candidateNormSeconds": 20.22665649978444,
+            "weightedSumSeconds": 7.303338026162237,
+            "aggregateNormSeconds": 9.637341123539954
+          }
+        }
+      ],
+      "totals": {
+        "compute": 192.05886507034302,
+        "upload": 27.248971223831177,
+        "aggregate": 233.13259259215556,
+        "apply": 81.93224435788579,
+        "download": 41.409934520721436,
+        "residual": -1.7540459344163537
+      }
+    },
+    "h128-a1": {
+      "tag": "h128-a1",
+      "H": 128,
+      "layout": "one8",
+      "tokens": 98304,
+      "seconds": 667.4837431907654,
+      "tps": 147.27549697327225,
+      "warmTPS": 153.31071687289017,
+      "cycles": [
+        {
+          "version": 1,
+          "tokens": 32768,
+          "wall": 240.0174639225006,
+          "parts": {
+            "compute": 117.99804425239563,
+            "upload": 9.952670097351074,
+            "aggregate": 61.85603115800768,
+            "apply": 35.50069208489731,
+            "download": 12.919666051864624,
+            "residual": 1.7903602779842913
+          },
+          "cycleStartUnix": 1796242284.1288824,
+          "cycleEndUnix": 1796242524.1463463,
+          "computeEndUnix": 1796242402.1269267,
+          "downloadEndUnix": 1796242524.1408784,
+          "synchronizationSeconds": 122.01395177841187,
+          "sealSkewSeconds": 0.0,
+          "lastSealToServiceSeconds": 3.3666e-05,
+          "bytesEachDirection": 15231233024,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 117.88422071537934,
+              "warmStepMedian": 0.899260968901217,
+              "firstLocalStep": 3.4629048469942063,
+              "lastLocalStep": 0.899579593911767,
+              "span": 117.99804425239563,
+              "lastLoss": 9.685753354915505e-08
+            }
+          },
+          "clipScale": 0.15182302674033704,
+          "psPhases": {
+            "legacyNormSeconds": 23.72426481707953,
+            "promoteCurrentSeconds": 13.439227421535179,
+            "differenceSeconds": 0.02810553344897926,
+            "candidateNormSeconds": 10.591838271124288,
+            "weightedSumSeconds": 3.8845743439160287,
+            "aggregateNormSeconds": 10.165865725604817
+          }
+        },
+        {
+          "version": 2,
+          "tokens": 32768,
+          "wall": 217.52220225334167,
+          "parts": {
+            "compute": 115.2635703086853,
+            "upload": 8.352752208709717,
+            "aggregate": 51.428649669047445,
+            "apply": 29.977910863934085,
+            "download": 12.483195543289185,
+            "residual": 0.01612365967594087
+          },
+          "cycleStartUnix": 1796242524.1463463,
+          "cycleEndUnix": 1796242741.6685486,
+          "computeEndUnix": 1796242639.4099166,
+          "downloadEndUnix": 1796242741.6629186,
+          "synchronizationSeconds": 102.25300192832947,
+          "sealSkewSeconds": 0.0,
+          "lastSealToServiceSeconds": 3.4919e-05,
+          "bytesEachDirection": 15231233024,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 115.16061998391524,
+              "warmStepMedian": 0.8993316020350903,
+              "firstLocalStep": 0.7274895841255784,
+              "lastLocalStep": 0.9000254301354289,
+              "span": 115.2635703086853,
+              "lastLoss": 1.1920926823449918e-07
+            }
+          },
+          "clipScale": 0.18957984524969088,
+          "psPhases": {
+            "legacyNormSeconds": 16.495083870133385,
+            "promoteCurrentSeconds": 10.972803740296513,
+            "differenceSeconds": 0.026073230896145105,
+            "candidateNormSeconds": 10.293173766694963,
+            "weightedSumSeconds": 3.726085727568716,
+            "aggregateNormSeconds": 9.895705500850454
+          }
+        },
+        {
+          "version": 3,
+          "tokens": 32768,
+          "wall": 209.9440770149231,
+          "parts": {
+            "compute": 115.05244517326355,
+            "upload": 7.242305517196655,
+            "aggregate": 46.83299845503643,
+            "apply": 28.221101057948545,
+            "download": 12.584477424621582,
+            "residual": 0.010749386856332421
+          },
+          "cycleStartUnix": 1796242741.6685486,
+          "cycleEndUnix": 1796242951.6126256,
+          "computeEndUnix": 1796242856.7209938,
+          "downloadEndUnix": 1796242951.6126256,
+          "synchronizationSeconds": 94.89163184165955,
+          "sealSkewSeconds": 0.0,
+          "lastSealToServiceSeconds": 3.0275e-05,
+          "bytesEachDirection": 15231233024,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 114.94650024990551,
+              "warmStepMedian": 0.8990249868948013,
+              "firstLocalStep": 0.7104046128224581,
+              "lastLocalStep": 0.8987715230323374,
+              "span": 115.05244517326355,
+              "lastLoss": 3.725290076417309e-09
+            }
+          },
+          "clipScale": 0.6251533119693183,
+          "psPhases": {
+            "legacyNormSeconds": 12.426234734011814,
+            "promoteCurrentSeconds": 10.359627329511568,
+            "differenceSeconds": 0.025660949060693383,
+            "candidateNormSeconds": 10.32487106625922,
+            "weightedSumSeconds": 3.742962783901021,
+            "aggregateNormSeconds": 9.933788600144908
+          }
+        }
+      ],
+      "totals": {
+        "compute": 348.3140597343445,
+        "upload": 25.547727823257446,
+        "aggregate": 160.11767928209156,
+        "apply": 93.69970400677994,
+        "download": 37.98733901977539,
+        "residual": 1.8172333245165646
+      }
+    },
+    "h128-a2": {
+      "tag": "h128-a2",
+      "H": 128,
+      "layout": "one8",
+      "tokens": 98304,
+      "seconds": 655.8685750961304,
+      "tps": 149.8836866602301,
+      "warmTPS": 155.6758790967108,
+      "cycles": [
+        {
+          "version": 1,
+          "tokens": 32768,
+          "wall": 234.8979148864746,
+          "parts": {
+            "compute": 118.55300831794739,
+            "upload": 15.697972536087036,
+            "aggregate": 52.32579346001148,
+            "apply": 34.04472792893648,
+            "download": 12.668397426605225,
+            "residual": 1.6080152168869972
+          },
+          "cycleStartUnix": 1796243057.8020134,
+          "cycleEndUnix": 1796243292.6999283,
+          "computeEndUnix": 1796243176.3550217,
+          "downloadEndUnix": 1796243292.6933608,
+          "synchronizationSeconds": 116.33833909034729,
+          "sealSkewSeconds": 0.0,
+          "lastSealToServiceSeconds": 4.5069e-05,
+          "bytesEachDirection": 15231233024,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 118.41981988283806,
+              "warmStepMedian": 0.900912790093571,
+              "firstLocalStep": 3.8080731469672173,
+              "lastLocalStep": 0.9015447299461812,
+              "span": 118.55300831794739,
+              "lastLoss": 9.685753354915505e-08
+            }
+          },
+          "clipScale": 0.15182302674033704,
+          "psPhases": {
+            "legacyNormSeconds": 18.275443122023717,
+            "promoteCurrentSeconds": 10.103524369187653,
+            "differenceSeconds": 0.02578546106815338,
+            "candidateNormSeconds": 10.336481277830899,
+            "weightedSumSeconds": 3.7274637487716973,
+            "aggregateNormSeconds": 9.836182636674494
+          }
+        },
+        {
+          "version": 2,
+          "tokens": 32768,
+          "wall": 209.2935299873352,
+          "parts": {
+            "compute": 115.46223306655884,
+            "upload": 7.450369119644165,
+            "aggregate": 45.94732692092657,
+            "apply": 27.989507862832397,
+            "download": 12.42589020729065,
+            "residual": 0.01820281008258462
+          },
+          "cycleStartUnix": 1796243292.6999283,
+          "cycleEndUnix": 1796243501.9934583,
+          "computeEndUnix": 1796243408.1621614,
+          "downloadEndUnix": 1796243501.9876246,
+          "synchronizationSeconds": 93.82546329498291,
+          "sealSkewSeconds": 0.0,
+          "lastSealToServiceSeconds": 3.4086e-05,
+          "bytesEachDirection": 15231233024,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 115.31837428221479,
+              "warmStepMedian": 0.9004976281430572,
+              "firstLocalStep": 0.7319459938444197,
+              "lastLocalStep": 0.9000295188743621,
+              "span": 115.46223306655884,
+              "lastLoss": 1.1920926823449918e-07
+            }
+          },
+          "clipScale": 0.18957984524969088,
+          "psPhases": {
+            "legacyNormSeconds": 12.295689956052229,
+            "promoteCurrentSeconds": 9.847972034476697,
+            "differenceSeconds": 0.025047815637663007,
+            "candidateNormSeconds": 10.262070902623236,
+            "weightedSumSeconds": 3.721080206800252,
+            "aggregateNormSeconds": 9.775369689567015
+          }
+        },
+        {
+          "version": 3,
+          "tokens": 32768,
+          "wall": 211.67713022232056,
+          "parts": {
+            "compute": 115.22962927818298,
+            "upload": 8.661349296569824,
+            "aggregate": 46.92678721691482,
+            "apply": 28.47919519385323,
+            "download": 12.368767023086548,
+            "residual": 0.011402213713154197
+          },
+          "cycleStartUnix": 1796243501.9934583,
+          "cycleEndUnix": 1796243713.6705885,
+          "computeEndUnix": 1796243617.2230875,
+          "downloadEndUnix": 1796243713.6705885,
+          "synchronizationSeconds": 96.44750094413757,
+          "sealSkewSeconds": 0.0,
+          "lastSealToServiceSeconds": 3.351e-05,
+          "bytesEachDirection": 15231233024,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 115.07471636799164,
+              "warmStepMedian": 0.8998811361379921,
+              "firstLocalStep": 0.7111280129756778,
+              "lastLocalStep": 0.9001202760264277,
+              "span": 115.22962927818298,
+              "lastLoss": 3.725290076417309e-09
+            }
+          },
+          "clipScale": 0.6251533119693183,
+          "psPhases": {
+            "legacyNormSeconds": 12.977614976931363,
+            "promoteCurrentSeconds": 10.292778938775882,
+            "differenceSeconds": 0.025655049132183194,
+            "candidateNormSeconds": 10.202323625795543,
+            "weightedSumSeconds": 3.6852502387482673,
+            "aggregateNormSeconds": 9.723204874433577
+          }
+        }
+      ],
+      "totals": {
+        "compute": 349.2448706626892,
+        "upload": 31.809690952301025,
+        "aggregate": 145.19990759785287,
+        "apply": 90.51343098562211,
+        "download": 37.46305465698242,
+        "residual": 1.637620240682736
+      }
+    },
+    "h128-b2": {
+      "tag": "h128-b2",
+      "H": 128,
+      "layout": "two4",
+      "tokens": 98304,
+      "seconds": 596.8794596195221,
+      "tps": 164.69657049794176,
+      "warmTPS": 171.12048116014304,
+      "cycles": [
+        {
+          "version": 1,
+          "tokens": 32768,
+          "wall": 213.5615096092224,
+          "parts": {
+            "compute": 66.94406175613403,
+            "upload": 12.516351461410522,
+            "aggregate": 85.05574531084858,
+            "apply": 34.886524193920195,
+            "download": 14.746800661087036,
+            "residual": -0.5879737741779536
+          },
+          "cycleStartUnix": 1796243812.0983493,
+          "cycleEndUnix": 1796244025.659859,
+          "computeEndUnix": 1796243879.042411,
+          "downloadEndUnix": 1796244025.9961836,
+          "synchronizationSeconds": 146.95377254486084,
+          "sealSkewSeconds": 0.1370841,
+          "lastSealToServiceSeconds": 4.2833e-05,
+          "bytesEachDirection": 30462466048,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 65.59283970762044,
+              "warmStepMedian": 0.4882109169848263,
+              "firstLocalStep": 3.401258850004524,
+              "lastLocalStep": 0.48404019395820796,
+              "span": 65.77307367324829,
+              "lastLoss": 2.7939675462107516e-08
+            },
+            "worker2": {
+              "sumStepMaxSeconds": 66.7489297403954,
+              "warmStepMedian": 0.4942599900532514,
+              "firstLocalStep": 3.8041622200980783,
+              "lastLocalStep": 0.49324856302700937,
+              "span": 66.94406175613403,
+              "lastLoss": 2.7939675462107516e-08
+            }
+          },
+          "clipScale": 0.21687241001735894,
+          "psPhases": {
+            "legacyNormSeconds": 30.235450591892004,
+            "promoteCurrentSeconds": 12.717651561368257,
+            "differenceSeconds": 5.593518133275211,
+            "candidateNormSeconds": 19.909067023079842,
+            "weightedSumSeconds": 7.549264825182036,
+            "aggregateNormSeconds": 9.02939624292776
+          }
+        },
+        {
+          "version": 2,
+          "tokens": 32768,
+          "wall": 196.70901656150818,
+          "parts": {
+            "compute": 63.29247522354126,
+            "upload": 10.978623867034912,
+            "aggregate": 79.0178805810865,
+            "apply": 30.365228426875547,
+            "download": 13.536715984344482,
+            "residual": -0.48190752137452364
+          },
+          "cycleStartUnix": 1796244025.659859,
+          "cycleEndUnix": 1796244222.3688755,
+          "computeEndUnix": 1796244088.9523342,
+          "downloadEndUnix": 1796244222.4146113,
+          "synchronizationSeconds": 133.46227717399597,
+          "sealSkewSeconds": 0.989429478,
+          "lastSealToServiceSeconds": 3.2869e-05,
+          "bytesEachDirection": 30462466048,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 62.66068403283134,
+              "warmStepMedian": 0.4881538199260831,
+              "firstLocalStep": 0.49936975818127394,
+              "lastLocalStep": 0.48753619310446084,
+              "span": 62.84385848045349,
+              "lastLoss": 1.6763804566721774e-08
+            },
+            "worker2": {
+              "sumStepMaxSeconds": 62.75077240401879,
+              "warmStepMedian": 0.4887087307870388,
+              "firstLocalStep": 0.5021145299542695,
+              "lastLocalStep": 0.4967833769042045,
+              "span": 62.94564247131348,
+              "lastLoss": 1.6763804566721774e-08
+            }
+          },
+          "clipScale": 0.2645491026282369,
+          "psPhases": {
+            "legacyNormSeconds": 26.395156235899776,
+            "promoteCurrentSeconds": 10.638515702215955,
+            "differenceSeconds": 6.464916059281677,
+            "candidateNormSeconds": 19.320195919368416,
+            "weightedSumSeconds": 7.446588779101148,
+            "aggregateNormSeconds": 8.731131275417283
+          }
+        },
+        {
+          "version": 3,
+          "tokens": 32768,
+          "wall": 186.6089334487915,
+          "parts": {
+            "compute": 62.61491537094116,
+            "upload": 7.3232386112213135,
+            "aggregate": 76.00128569407389,
+            "apply": 26.618034955114126,
+            "download": 14.15242075920105,
+            "residual": -0.10096194176003337
+          },
+          "cycleStartUnix": 1796244222.3688755,
+          "cycleEndUnix": 1796244408.977809,
+          "computeEndUnix": 1796244284.9837909,
+          "downloadEndUnix": 1796244408.977809,
+          "synchronizationSeconds": 123.99401807785034,
+          "sealSkewSeconds": 0.009228862,
+          "lastSealToServiceSeconds": 3.101e-05,
+          "bytesEachDirection": 30462466048,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 62.40730531956069,
+              "warmStepMedian": 0.48668426903896034,
+              "firstLocalStep": 0.5134666617959738,
+              "lastLocalStep": 0.4893389630597085,
+              "span": 62.55868077278137,
+              "lastLoss": 1.4901160305669237e-08
+            },
+            "worker2": {
+              "sumStepMaxSeconds": 62.310243234736845,
+              "warmStepMedian": 0.48625639197416604,
+              "firstLocalStep": 0.5077431981917471,
+              "lastLocalStep": 0.48563586198724806,
+              "span": 62.50152826309204,
+              "lastLoss": 1.4901160305669237e-08
+            }
+          },
+          "clipScale": 0.2925733014292491,
+          "psPhases": {
+            "legacyNormSeconds": 24.864072756143287,
+            "promoteCurrentSeconds": 10.174421651754528,
+            "differenceSeconds": 5.861460386309773,
+            "candidateNormSeconds": 19.145434155594558,
+            "weightedSumSeconds": 7.312044166494161,
+            "aggregateNormSeconds": 8.623809450305998
+          }
+        }
+      ],
+      "totals": {
+        "compute": 192.85145235061646,
+        "upload": 30.818213939666748,
+        "aggregate": 240.07491158600897,
+        "apply": 91.86978757590987,
+        "download": 42.43593740463257,
+        "residual": -1.1708432373125106
+      }
+    },
+    "h16-a2": {
+      "tag": "h16-a2",
+      "H": 16,
+      "layout": "one8",
+      "tokens": 12288,
+      "seconds": 441.6961748600006,
+      "tps": 27.820028108449858,
+      "warmTPS": 25.26770782721083,
+      "cycles": [
+        {
+          "version": 1,
+          "tokens": 4096,
+          "wall": 117.49420928955078,
+          "parts": {
+            "compute": 17.08721399307251,
+            "upload": 9.629471063613892,
+            "aggregate": 48.59037251677364,
+            "apply": 27.021376468706876,
+            "download": 13.563969373703003,
+            "residual": 1.6018058736808598
+          },
+          "cycleStartUnix": 1796244510.9983227,
+          "cycleEndUnix": 1796244628.492532,
+          "computeEndUnix": 1796244528.0855367,
+          "downloadEndUnix": 1796244628.4862213,
+          "synchronizationSeconds": 100.40068459510803,
+          "sealSkewSeconds": 0.0,
+          "lastSealToServiceSeconds": 3.3624e-05,
+          "bytesEachDirection": 15231233024,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 17.0669057299383,
+              "warmStepMedian": 0.8980091670528054,
+              "firstLocalStep": 3.5237002870999277,
+              "lastLocalStep": 0.8949712640605867,
+              "span": 17.08721399307251,
+              "lastLoss": 7.910386557341553e-06
+            }
+          },
+          "clipScale": 0.21325441495173306,
+          "psPhases": {
+            "legacyNormSeconds": 15.399290348868817,
+            "promoteCurrentSeconds": 10.073052483145148,
+            "differenceSeconds": 0.02403572527691722,
+            "candidateNormSeconds": 9.754107461310923,
+            "weightedSumSeconds": 3.6333940285257995,
+            "aggregateNormSeconds": 9.686847290489823
+          }
+        },
+        {
+          "version": 2,
+          "tokens": 4096,
+          "wall": 171.9680290222168,
+          "parts": {
+            "compute": 14.25614333152771,
+            "upload": 7.49200701713562,
+            "aggregate": 111.0641988129355,
+            "apply": 26.189304408151656,
+            "download": 12.949359893798828,
+            "residual": 0.017015558667480946
+          },
+          "cycleStartUnix": 1796244628.492532,
+          "cycleEndUnix": 1796244800.460561,
+          "computeEndUnix": 1796244642.7486753,
+          "downloadEndUnix": 1796244800.4546938,
+          "synchronizationSeconds": 157.70601844787598,
+          "sealSkewSeconds": 0.0,
+          "lastSealToServiceSeconds": 3.45e-05,
+          "bytesEachDirection": 15231233024,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 14.23612189060077,
+              "warmStepMedian": 0.8973290203139186,
+              "firstLocalStep": 0.7297276319004595,
+              "lastLocalStep": 0.8974455380812287,
+              "span": 14.25614333152771,
+              "lastLoss": 5.628812687064055e-06
+            }
+          },
+          "clipScale": 0.37612619633901484,
+          "psPhases": {
+            "legacyNormSeconds": 77.79279738478363,
+            "promoteCurrentSeconds": 10.12891361862421,
+            "differenceSeconds": 0.024168528616428375,
+            "candidateNormSeconds": 9.772018587682396,
+            "weightedSumSeconds": 3.63519677426666,
+            "aggregateNormSeconds": 9.690876890905201
+          }
+        },
+        {
+          "version": 3,
+          "tokens": 4096,
+          "wall": 152.23393654823303,
+          "parts": {
+            "compute": 14.209129810333252,
+            "upload": 7.298491716384888,
+            "aggregate": 90.99738557217643,
+            "apply": 27.900296644307673,
+            "download": 11.817028999328613,
+            "residual": 0.01160380570217967
+          },
+          "cycleStartUnix": 1796244800.460561,
+          "cycleEndUnix": 1796244952.6944976,
+          "computeEndUnix": 1796244814.6696908,
+          "downloadEndUnix": 1796244952.6944976,
+          "synchronizationSeconds": 138.02480673789978,
+          "sealSkewSeconds": 0.0,
+          "lastSealToServiceSeconds": 3.2121e-05,
+          "bytesEachDirection": 15231233024,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 14.189123120624572,
+              "warmStepMedian": 0.8974527413956821,
+              "firstLocalStep": 0.7255945974029601,
+              "lastLocalStep": 0.8948816782794893,
+              "span": 14.209129810333252,
+              "lastLoss": 1.3727665191254346e-06
+            }
+          },
+          "clipScale": 0.7689387101440633,
+          "psPhases": {
+            "legacyNormSeconds": 55.26833331771195,
+            "promoteCurrentSeconds": 11.543295480310917,
+            "differenceSeconds": 0.02643477451056242,
+            "candidateNormSeconds": 10.152642124798149,
+            "weightedSumSeconds": 3.8322563907131553,
+            "aggregateNormSeconds": 10.153345955070108
+          }
+        }
+      ],
+      "totals": {
+        "compute": 45.55248713493347,
+        "upload": 24.4199697971344,
+        "aggregate": 250.65195690188557,
+        "apply": 81.1109775211662,
+        "download": 38.330358266830444,
+        "residual": 1.6304252380505204
+      }
+    },
+    "h16-b2": {
+      "tag": "h16-b2",
+      "H": 16,
+      "layout": "two4",
+      "tokens": 12288,
+      "seconds": 420.4689586162567,
+      "tps": 29.224511698650055,
+      "warmTPS": 30.560824418777035,
+      "cycles": [
+        {
+          "version": 1,
+          "tokens": 4096,
+          "wall": 152.40178322792053,
+          "parts": {
+            "compute": 11.05949330329895,
+            "upload": 10.136898756027222,
+            "aggregate": 81.67518996307626,
+            "apply": 35.33036163309589,
+            "download": 14.049342632293701,
+            "residual": 0.15049694012850523
+          },
+          "cycleStartUnix": 1796245054.7052493,
+          "cycleEndUnix": 1796245207.1070325,
+          "computeEndUnix": 1796245065.7647426,
+          "downloadEndUnix": 1796245207.118612,
+          "synchronizationSeconds": 141.3538694381714,
+          "sealSkewSeconds": 0.156548114,
+          "lastSealToServiceSeconds": 5.857e-05,
+          "bytesEachDirection": 30462466048,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 10.836867801845074,
+              "warmStepMedian": 0.49113856814801693,
+              "firstLocalStep": 3.3290904937312007,
+              "lastLocalStep": 0.49090103106573224,
+              "span": 10.857221841812134,
+              "lastLoss": 4.650955816032365e-06
+            },
+            "worker2": {
+              "sumStepMaxSeconds": 10.817418745718896,
+              "warmStepMedian": 0.4895632737316191,
+              "firstLocalStep": 3.32955726608634,
+              "lastLocalStep": 0.48833558475598693,
+              "span": 10.839766263961792,
+              "lastLoss": 4.650955816032365e-06
+            }
+          },
+          "clipScale": 0.288275650078633,
+          "psPhases": {
+            "legacyNormSeconds": 27.008702686987817,
+            "promoteCurrentSeconds": 12.607020874973387,
+            "differenceSeconds": 5.331487444229424,
+            "candidateNormSeconds": 19.952328083105385,
+            "weightedSumSeconds": 7.402213003020734,
+            "aggregateNormSeconds": 9.352388027124107
+          }
+        },
+        {
+          "version": 2,
+          "tokens": 4096,
+          "wall": 133.34731149673462,
+          "parts": {
+            "compute": 8.024620532989502,
+            "upload": 7.654292106628418,
+            "aggregate": 76.57695752894506,
+            "apply": 27.32534649828449,
+            "download": 13.800241708755493,
+            "residual": -0.034146878868341446
+          },
+          "cycleStartUnix": 1796245207.1070325,
+          "cycleEndUnix": 1796245340.454344,
+          "computeEndUnix": 1796245215.131653,
+          "downloadEndUnix": 1796245340.500405,
+          "synchronizationSeconds": 125.36875200271606,
+          "sealSkewSeconds": 0.506689116,
+          "lastSealToServiceSeconds": 3.1288e-05,
+          "bytesEachDirection": 30462466048,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 7.997533865272999,
+              "warmStepMedian": 0.49617628986015916,
+              "firstLocalStep": 0.5408477787859738,
+              "lastLocalStep": 0.49014410097151995,
+              "span": 8.024170160293579,
+              "lastLoss": 3.637713689386146e-06
+            },
+            "worker2": {
+              "sumStepMaxSeconds": 7.976416818797588,
+              "warmStepMedian": 0.49415431916713715,
+              "firstLocalStep": 0.5431249099783599,
+              "lastLocalStep": 0.494125003926456,
+              "span": 8.002331256866455,
+              "lastLoss": 3.637713689386146e-06
+            }
+          },
+          "clipScale": 0.5025895853736466,
+          "psPhases": {
+            "legacyNormSeconds": 24.101557839196175,
+            "promoteCurrentSeconds": 10.227327899541706,
+            "differenceSeconds": 5.378037371207029,
+            "candidateNormSeconds": 20.07000822480768,
+            "weightedSumSeconds": 7.357713266741484,
+            "aggregateNormSeconds": 9.420409284066409
+          }
+        },
+        {
+          "version": 3,
+          "tokens": 4096,
+          "wall": 134.71986389160156,
+          "parts": {
+            "compute": 8.004416227340698,
+            "upload": 7.355851173400879,
+            "aggregate": 79.4155328371562,
+            "apply": 26.37160928733647,
+            "download": 13.671422243118286,
+            "residual": -0.09896787675097585
+          },
+          "cycleStartUnix": 1796245340.454344,
+          "cycleEndUnix": 1796245475.174208,
+          "computeEndUnix": 1796245348.4587603,
+          "downloadEndUnix": 1796245475.174208,
+          "synchronizationSeconds": 126.71544766426086,
+          "sealSkewSeconds": 0.28054384,
+          "lastSealToServiceSeconds": 3.1848e-05,
+          "bytesEachDirection": 30462466048,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 7.927853161934763,
+              "warmStepMedian": 0.49354155268520117,
+              "firstLocalStep": 0.5131360539235175,
+              "lastLocalStep": 0.49783530877903104,
+              "span": 7.947129487991333,
+              "lastLoss": 6.332988391477556e-07
+            },
+            "worker2": {
+              "sumStepMaxSeconds": 7.866003587376326,
+              "warmStepMedian": 0.49060962721705437,
+              "firstLocalStep": 0.5040095206350088,
+              "lastLocalStep": 0.4948081052862108,
+              "span": 7.892376899719238,
+              "lastLoss": 6.332988391477556e-07
+            }
+          },
+          "clipScale": 1.0,
+          "psPhases": {
+            "legacyNormSeconds": 26.220721237827092,
+            "promoteCurrentSeconds": 10.713070299010724,
+            "differenceSeconds": 5.710674114525318,
+            "candidateNormSeconds": 20.006018376443535,
+            "weightedSumSeconds": 7.3498452617786825,
+            "aggregateNormSeconds": 9.393825409002602
+          }
+        }
+      ],
+      "totals": {
+        "compute": 27.08853006362915,
+        "upload": 25.14704203605652,
+        "aggregate": 237.66768032917753,
+        "apply": 89.02731741871685,
+        "download": 41.52100658416748,
+        "residual": 0.017382184509187937
+      }
+    },
+    "h16-b3": {
+      "tag": "h16-b3",
+      "H": 16,
+      "layout": "two4",
+      "tokens": 12288,
+      "seconds": 435.9876775741577,
+      "tps": 28.184282795262988,
+      "warmTPS": 28.400269637320903,
+      "cycles": [
+        {
+          "version": 1,
+          "tokens": 4096,
+          "wall": 146.92917132377625,
+          "parts": {
+            "compute": 11.390695810317993,
+            "upload": 11.413650751113892,
+            "aggregate": 82.22168813087046,
+            "apply": 26.938301268033683,
+            "download": 15.6664137840271,
+            "residual": -0.701578420586884
+          },
+          "cycleStartUnix": 1796245570.9121826,
+          "cycleEndUnix": 1796245717.841354,
+          "computeEndUnix": 1796245582.3028784,
+          "downloadEndUnix": 1796245718.4518945,
+          "synchronizationSeconds": 136.14901614189148,
+          "sealSkewSeconds": 0.174259525,
+          "lastSealToServiceSeconds": 4.6491e-05,
+          "bytesEachDirection": 30462466048,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 10.899397195316851,
+              "warmStepMedian": 0.4931944073177874,
+              "firstLocalStep": 3.391303000971675,
+              "lastLocalStep": 0.4934444660320878,
+              "span": 10.920653343200684,
+              "lastLoss": 4.650955816032365e-06
+            },
+            "worker2": {
+              "sumStepMaxSeconds": 10.768029339145869,
+              "warmStepMedian": 0.49163050716742873,
+              "firstLocalStep": 3.2581518390215933,
+              "lastLocalStep": 0.4990839120000601,
+              "span": 10.787429809570312,
+              "lastLoss": 4.650955816032365e-06
+            }
+          },
+          "clipScale": 0.288275650078633,
+          "psPhases": {
+            "legacyNormSeconds": 30.400862004142255,
+            "promoteCurrentSeconds": 10.889911208301783,
+            "differenceSeconds": 5.81460241926834,
+            "candidateNormSeconds": 19.144463133998215,
+            "weightedSumSeconds": 7.295030030887574,
+            "aggregateNormSeconds": 8.656664811074734
+          }
+        },
+        {
+          "version": 2,
+          "tokens": 4096,
+          "wall": 144.5688750743866,
+          "parts": {
+            "compute": 8.53846001625061,
+            "upload": 8.403252363204956,
+            "aggregate": 79.57920584920794,
+            "apply": 34.91801191074774,
+            "download": 13.72810673713684,
+            "residual": -0.598161802161485
+          },
+          "cycleStartUnix": 1796245717.841354,
+          "cycleEndUnix": 1796245862.410229,
+          "computeEndUnix": 1796245726.379814,
+          "downloadEndUnix": 1796245862.4565067,
+          "synchronizationSeconds": 136.07669281959534,
+          "sealSkewSeconds": 0.723078191,
+          "lastSealToServiceSeconds": 5.0835e-05,
+          "bytesEachDirection": 30462466048,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 7.896433254238218,
+              "warmStepMedian": 0.48849494103342295,
+              "firstLocalStep": 0.5326690133661032,
+              "lastLocalStep": 0.4934238172136247,
+              "span": 7.917801380157471,
+              "lastLoss": 3.637713689386146e-06
+            },
+            "worker2": {
+              "sumStepMaxSeconds": 7.948302038013935,
+              "warmStepMedian": 0.4911869461648166,
+              "firstLocalStep": 0.5343049862422049,
+              "lastLocalStep": 0.4898825101554394,
+              "span": 7.975060939788818,
+              "lastLoss": 3.637713689386146e-06
+            }
+          },
+          "clipScale": 0.5025895853736466,
+          "psPhases": {
+            "legacyNormSeconds": 25.854669491760433,
+            "promoteCurrentSeconds": 11.501684526912868,
+            "differenceSeconds": 5.952577341347933,
+            "candidateNormSeconds": 19.816173922736198,
+            "weightedSumSeconds": 7.457813233602792,
+            "aggregateNormSeconds": 8.975111269392073
+          }
+        },
+        {
+          "version": 3,
+          "tokens": 4096,
+          "wall": 144.48963117599487,
+          "parts": {
+            "compute": 7.906909942626953,
+            "upload": 7.797640562057495,
+            "aggregate": 84.41115753166378,
+            "apply": 30.744818831328303,
+            "download": 13.628259420394897,
+            "residual": 0.0008448879234492779
+          },
+          "cycleStartUnix": 1796245862.410229,
+          "cycleEndUnix": 1796246006.8998601,
+          "computeEndUnix": 1796245870.317139,
+          "downloadEndUnix": 1796246006.8998601,
+          "synchronizationSeconds": 136.58272123336792,
+          "sealSkewSeconds": 0.046574979,
+          "lastSealToServiceSeconds": 3.6912e-05,
+          "bytesEachDirection": 30462466048,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 7.818096728529781,
+              "warmStepMedian": 0.4877545782364905,
+              "firstLocalStep": 0.4963796376250684,
+              "lastLocalStep": 0.48588075675070286,
+              "span": 7.839694499969482,
+              "lastLoss": 6.332988391477556e-07
+            },
+            "worker2": {
+              "sumStepMaxSeconds": 7.881706558167934,
+              "warmStepMedian": 0.4914765926077962,
+              "firstLocalStep": 0.4996409476734698,
+              "lastLocalStep": 0.4953724560327828,
+              "span": 7.906909942626953,
+              "lastLoss": 6.332988391477556e-07
+            }
+          },
+          "clipScale": 1.0,
+          "psPhases": {
+            "legacyNormSeconds": 27.532191715203226,
+            "promoteCurrentSeconds": 12.511685993056744,
+            "differenceSeconds": 7.1151594975963235,
+            "candidateNormSeconds": 20.360212938394397,
+            "weightedSumSeconds": 7.612123558763415,
+            "aggregateNormSeconds": 9.257359821349382
+          }
+        }
+      ],
+      "totals": {
+        "compute": 27.836065769195557,
+        "upload": 27.614543676376343,
+        "aggregate": 246.21205151174217,
+        "apply": 92.60113201010972,
+        "download": 43.02277994155884,
+        "residual": -1.2988953348249197
+      }
+    },
+    "h16-a3": {
+      "tag": "h16-a3",
+      "H": 16,
+      "layout": "one8",
+      "tokens": 12288,
+      "seconds": 460.9291832447052,
+      "tps": 26.659192879693098,
+      "warmTPS": 23.971080047469435,
+      "cycles": [
+        {
+          "version": 1,
+          "tokens": 4096,
+          "wall": 119.18966674804688,
+          "parts": {
+            "compute": 17.524312496185303,
+            "upload": 9.531445503234863,
+            "aggregate": 48.49339281069115,
+            "apply": 28.227006307803094,
+            "download": 13.730941534042358,
+            "residual": 1.6825680960901082
+          },
+          "cycleStartUnix": 1796246103.2581787,
+          "cycleEndUnix": 1796246222.4478455,
+          "computeEndUnix": 1796246120.7824912,
+          "downloadEndUnix": 1796246222.4422264,
+          "synchronizationSeconds": 101.6597352027893,
+          "sealSkewSeconds": 0.0,
+          "lastSealToServiceSeconds": 3.7572e-05,
+          "bytesEachDirection": 15231233024,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 17.51272161351517,
+              "warmStepMedian": 0.8993839020840824,
+              "firstLocalStep": 3.9320484451018274,
+              "lastLocalStep": 0.8973499205894768,
+              "span": 17.524312496185303,
+              "lastLoss": 7.910386557341553e-06
+            }
+          },
+          "clipScale": 0.21325441495173306,
+          "psPhases": {
+            "legacyNormSeconds": 15.354334845207632,
+            "promoteCurrentSeconds": 10.37822001427412,
+            "differenceSeconds": 0.025609263218939304,
+            "candidateNormSeconds": 9.59233380900696,
+            "weightedSumSeconds": 3.690103592351079,
+            "aggregateNormSeconds": 9.432254542596638
+          }
+        },
+        {
+          "version": 2,
+          "tokens": 4096,
+          "wall": 170.55753684043884,
+          "parts": {
+            "compute": 14.292360067367554,
+            "upload": 6.69667649269104,
+            "aggregate": 109.5151600940153,
+            "apply": 27.00647981511429,
+            "download": 13.029951572418213,
+            "residual": 0.016908798832446337
+          },
+          "cycleStartUnix": 1796246222.4478455,
+          "cycleEndUnix": 1796246393.0053823,
+          "computeEndUnix": 1796246236.7402055,
+          "downloadEndUnix": 1796246392.999529,
+          "synchronizationSeconds": 156.25932335853577,
+          "sealSkewSeconds": 0.0,
+          "lastSealToServiceSeconds": 4.6164e-05,
+          "bytesEachDirection": 15231233024,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 14.272414500359446,
+              "warmStepMedian": 0.9004486189223826,
+              "firstLocalStep": 0.7255714549683034,
+              "lastLocalStep": 0.8999142381362617,
+              "span": 14.292360067367554,
+              "lastLoss": 5.628812687064055e-06
+            }
+          },
+          "clipScale": 0.37612619633901484,
+          "psPhases": {
+            "legacyNormSeconds": 75.88244952820241,
+            "promoteCurrentSeconds": 10.490385155659169,
+            "differenceSeconds": 0.024076566565781832,
+            "candidateNormSeconds": 9.73828116664663,
+            "weightedSumSeconds": 3.740818785969168,
+            "aggregateNormSeconds": 9.619600309524685
+          }
+        },
+        {
+          "version": 3,
+          "tokens": 4096,
+          "wall": 171.18197965621948,
+          "parts": {
+            "compute": 14.221928834915161,
+            "upload": 7.2151994705200195,
+            "aggregate": 110.49207807611674,
+            "apply": 25.793470345903188,
+            "download": 13.448617219924927,
+            "residual": 0.010685708839446306
+          },
+          "cycleStartUnix": 1796246393.0053823,
+          "cycleEndUnix": 1796246564.187362,
+          "computeEndUnix": 1796246407.2273111,
+          "downloadEndUnix": 1796246564.187362,
+          "synchronizationSeconds": 156.96005082130432,
+          "sealSkewSeconds": 0.0,
+          "lastSealToServiceSeconds": 3.2849e-05,
+          "bytesEachDirection": 15231233024,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 14.200771543197334,
+              "warmStepMedian": 0.8984965551644564,
+              "firstLocalStep": 0.7137648011557758,
+              "lastLocalStep": 0.9009060198441148,
+              "span": 14.221928834915161,
+              "lastLoss": 1.3727665191254346e-06
+            }
+          },
+          "clipScale": 0.7689387101440633,
+          "psPhases": {
+            "legacyNormSeconds": 78.0412731366232,
+            "promoteCurrentSeconds": 10.01037654839456,
+            "differenceSeconds": 0.023907283786684275,
+            "candidateNormSeconds": 9.462391993496567,
+            "weightedSumSeconds": 3.6251202914863825,
+            "aggregateNormSeconds": 9.309455947950482
+          }
+        }
+      ],
+      "totals": {
+        "compute": 46.03860139846802,
+        "upload": 23.443321466445923,
+        "aggregate": 268.5006309808232,
+        "apply": 81.02695646882057,
+        "download": 40.2095103263855,
+        "residual": 1.7101626037620008
+      }
+    },
+    "h128-b3": {
+      "tag": "h128-b3",
+      "H": 128,
+      "layout": "two4",
+      "tokens": 98304,
+      "seconds": 661.0077197551727,
+      "tps": 148.7183841610962,
+      "warmTPS": 167.9300363734048,
+      "cycles": [
+        {
+          "version": 1,
+          "tokens": 32768,
+          "wall": 270.72921919822693,
+          "parts": {
+            "compute": 67.51577258110046,
+            "upload": 61.78832745552063,
+            "aggregate": 95.67273336695507,
+            "apply": 32.93774223793298,
+            "download": 14.040502548217773,
+            "residual": -1.2258589914999902
+          },
+          "cycleStartUnix": 1796246662.428113,
+          "cycleEndUnix": 1796246933.1573322,
+          "computeEndUnix": 1796246729.9438856,
+          "downloadEndUnix": 1796246933.1780717,
+          "synchronizationSeconds": 203.23418617248535,
+          "sealSkewSeconds": 2.142499005,
+          "lastSealToServiceSeconds": 6.1219e-05,
+          "bytesEachDirection": 30462466048,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 66.86415312299505,
+              "warmStepMedian": 0.4984489260241389,
+              "firstLocalStep": 3.345916493795812,
+              "lastLocalStep": 0.5068340781144798,
+              "span": 67.01602816581726,
+              "lastLoss": 2.7939675462107516e-08
+            },
+            "worker2": {
+              "sumStepMaxSeconds": 65.81255456013605,
+              "warmStepMedian": 0.4911974952556193,
+              "firstLocalStep": 3.220047672279179,
+              "lastLocalStep": 0.4930208600126207,
+              "span": 65.96985793113708,
+              "lastLoss": 2.7939675462107516e-08
+            }
+          },
+          "clipScale": 0.21687241001735894,
+          "psPhases": {
+            "legacyNormSeconds": 46.4033455690369,
+            "promoteCurrentSeconds": 10.482711792457849,
+            "differenceSeconds": 5.001040925271809,
+            "candidateNormSeconds": 17.628783710300922,
+            "weightedSumSeconds": 7.343867179006338,
+            "aggregateNormSeconds": 8.79177588922903
+          }
+        },
+        {
+          "version": 2,
+          "tokens": 32768,
+          "wall": 195.0384316444397,
+          "parts": {
+            "compute": 63.77395176887512,
+            "upload": 10.95180058479309,
+            "aggregate": 78.69313541613519,
+            "apply": 27.898047847207636,
+            "download": 13.969210147857666,
+            "residual": -0.2477141204290092
+          },
+          "cycleStartUnix": 1796246933.1573322,
+          "cycleEndUnix": 1796247128.1957638,
+          "computeEndUnix": 1796246996.931284,
+          "downloadEndUnix": 1796247128.189071,
+          "synchronizationSeconds": 131.25778698921204,
+          "sealSkewSeconds": 2.500791633,
+          "lastSealToServiceSeconds": 3.5377e-05,
+          "bytesEachDirection": 30462466048,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 63.630850514397025,
+              "warmStepMedian": 0.4956236807629466,
+              "firstLocalStep": 0.5137552018277347,
+              "lastLocalStep": 0.49731644336134195,
+              "span": 63.77395176887512,
+              "lastLoss": 1.6763804566721774e-08
+            },
+            "worker2": {
+              "sumStepMaxSeconds": 63.302211264614016,
+              "warmStepMedian": 0.4947844850830734,
+              "firstLocalStep": 0.5233505708165467,
+              "lastLocalStep": 0.48584684915840626,
+              "span": 63.47701168060303,
+              "lastLoss": 1.6763804566721774e-08
+            }
+          },
+          "clipScale": 0.2645491026282369,
+          "psPhases": {
+            "legacyNormSeconds": 27.357093408238143,
+            "promoteCurrentSeconds": 10.806258723139763,
+            "differenceSeconds": 5.98791870707646,
+            "candidateNormSeconds": 18.068393401801586,
+            "weightedSumSeconds": 7.450759280938655,
+            "aggregateNormSeconds": 9.000845570117235
+          }
+        },
+        {
+          "version": 3,
+          "tokens": 32768,
+          "wall": 195.2400689125061,
+          "parts": {
+            "compute": 63.38340950012207,
+            "upload": 8.591756820678711,
+            "aggregate": 82.52886513574049,
+            "apply": 27.32237753365189,
+            "download": 14.417227506637573,
+            "residual": -1.0035675843246281
+          },
+          "cycleStartUnix": 1796247128.1957638,
+          "cycleEndUnix": 1796247323.4358327,
+          "computeEndUnix": 1796247191.5791733,
+          "downloadEndUnix": 1796247323.4358327,
+          "synchronizationSeconds": 131.85665941238403,
+          "sealSkewSeconds": 0.963628312,
+          "lastSealToServiceSeconds": 3.3806e-05,
+          "bytesEachDirection": 30462466048,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 63.23807878419757,
+              "warmStepMedian": 0.49271829379722476,
+              "firstLocalStep": 0.5219100033864379,
+              "lastLocalStep": 0.5003822930157185,
+              "span": 63.38005781173706,
+              "lastLoss": 1.4901160305669237e-08
+            },
+            "worker2": {
+              "sumStepMaxSeconds": 62.23032071813941,
+              "warmStepMedian": 0.48596431873738766,
+              "firstLocalStep": 0.5007188599556684,
+              "lastLocalStep": 0.485817426815629,
+              "span": 62.36687660217285,
+              "lastLoss": 1.4901160305669237e-08
+            }
+          },
+          "clipScale": 0.2925733014292491,
+          "psPhases": {
+            "legacyNormSeconds": 25.92784507293254,
+            "promoteCurrentSeconds": 11.457145263906568,
+            "differenceSeconds": 10.367880631238222,
+            "candidateNormSeconds": 18.192792191170156,
+            "weightedSumSeconds": 7.480140109080821,
+            "aggregateNormSeconds": 9.080935087054968
+          }
+        }
+      ],
+      "totals": {
+        "compute": 194.67313385009766,
+        "upload": 81.33188486099243,
+        "aggregate": 256.89473391883075,
+        "apply": 88.1581676187925,
+        "download": 42.42694020271301,
+        "residual": -2.4771406962536275
+      }
+    },
+    "h128-a3": {
+      "tag": "h128-a3",
+      "H": 128,
+      "layout": "one8",
+      "tokens": 98304,
+      "seconds": 706.329493522644,
+      "tps": 139.1758391819844,
+      "warmTPS": 138.7372950234799,
+      "cycles": [
+        {
+          "version": 1,
+          "tokens": 32768,
+          "wall": 233.96077156066895,
+          "parts": {
+            "compute": 117.8853759765625,
+            "upload": 8.908950328826904,
+            "aggregate": 65.60688632493839,
+            "apply": 27.017818161286414,
+            "download": 12.92897915840149,
+            "residual": 1.6127616106532514
+          },
+          "cycleStartUnix": 1796247418.7213533,
+          "cycleEndUnix": 1796247652.6821249,
+          "computeEndUnix": 1796247536.6067293,
+          "downloadEndUnix": 1796247652.6760612,
+          "synchronizationSeconds": 116.06933188438416,
+          "sealSkewSeconds": 0.0,
+          "lastSealToServiceSeconds": 3.5913e-05,
+          "bytesEachDirection": 15231233024,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 117.71626141481102,
+              "warmStepMedian": 0.8968476722948253,
+              "firstLocalStep": 3.5790690132416785,
+              "lastLocalStep": 0.8954543774016201,
+              "span": 117.8853759765625,
+              "lastLoss": 9.685753354915505e-08
+            }
+          },
+          "clipScale": 0.15182302674033704,
+          "psPhases": {
+            "legacyNormSeconds": 30.712976729031652,
+            "promoteCurrentSeconds": 10.802347834222019,
+            "differenceSeconds": 0.025192080531269312,
+            "candidateNormSeconds": 10.166316949296743,
+            "weightedSumSeconds": 3.7749293595552444,
+            "aggregateNormSeconds": 10.103799280244857
+          }
+        },
+        {
+          "version": 2,
+          "tokens": 32768,
+          "wall": 264.4242992401123,
+          "parts": {
+            "compute": 115.02026796340942,
+            "upload": 6.774515390396118,
+            "aggregate": 102.18865884607658,
+            "apply": 27.89629450906068,
+            "download": 12.528157234191895,
+            "residual": 0.016405296977609396
+          },
+          "cycleStartUnix": 1796247652.6821249,
+          "cycleEndUnix": 1796247917.106424,
+          "computeEndUnix": 1796247767.7023928,
+          "downloadEndUnix": 1796247917.1008217,
+          "synchronizationSeconds": 149.39842891693115,
+          "sealSkewSeconds": 0.0,
+          "lastSealToServiceSeconds": 3.0193e-05,
+          "bytesEachDirection": 15231233024,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 114.84919985989109,
+              "warmStepMedian": 0.8967220988124609,
+              "firstLocalStep": 0.7384451129473746,
+              "lastLocalStep": 0.9047903642058372,
+              "span": 115.02026796340942,
+              "lastLoss": 1.1920926823449918e-07
+            }
+          },
+          "clipScale": 0.18957984524969088,
+          "psPhases": {
+            "legacyNormSeconds": 68.55001007998362,
+            "promoteCurrentSeconds": 10.033581476192921,
+            "differenceSeconds": 0.024243883788585663,
+            "candidateNormSeconds": 9.998096281196922,
+            "weightedSumSeconds": 3.6991604873910546,
+            "aggregateNormSeconds": 9.862287362571806
+          }
+        },
+        {
+          "version": 3,
+          "tokens": 32768,
+          "wall": 207.9444227218628,
+          "parts": {
+            "compute": 115.479975938797,
+            "upload": 6.987746953964233,
+            "aggregate": 46.62717414274812,
+            "apply": 26.434870513621718,
+            "download": 12.401531457901001,
+            "residual": 0.013123714830726385
+          },
+          "cycleStartUnix": 1796247917.106424,
+          "cycleEndUnix": 1796248125.0508468,
+          "computeEndUnix": 1796248032.5864,
+          "downloadEndUnix": 1796248125.0508468,
+          "synchronizationSeconds": 92.4644467830658,
+          "sealSkewSeconds": 0.0,
+          "lastSealToServiceSeconds": 2.7561e-05,
+          "bytesEachDirection": 15231233024,
+          "perWorker": {
+            "worker1": {
+              "sumStepMaxSeconds": 115.31338479276747,
+              "warmStepMedian": 0.9017932410351932,
+              "firstLocalStep": 0.729681100230664,
+              "lastLocalStep": 0.8997510662302375,
+              "span": 115.479975938797,
+              "lastLoss": 3.725290076417309e-09
+            }
+          },
+          "clipScale": 0.6251533119693183,
+          "psPhases": {
+            "legacyNormSeconds": 12.516880413983017,
+            "promoteCurrentSeconds": 10.218023317866027,
+            "differenceSeconds": 0.025678043253719807,
+            "candidateNormSeconds": 10.125141920987517,
+            "weightedSumSeconds": 3.7351391250267625,
+            "aggregateNormSeconds": 9.98538581514731
+          }
+        }
+      ],
+      "totals": {
+        "compute": 348.3856198787689,
+        "upload": 22.671212673187256,
+        "aggregate": 214.42271931376308,
+        "apply": 81.34898318396881,
+        "download": 37.858667850494385,
+        "residual": 1.6422906224615872
+      }
+    }
+  },
+  "points": {
+    "16": {
+      "medians": [
+        27.820028108449858,
+        29.01927353826026
+      ],
+      "ranges": [
+        [
+          26.659192879693098,
+          35.7551360665161
+        ],
+        [
+          28.184282795262988,
+          29.224511698650055
+        ]
+      ],
+      "repeatCriterion": false,
+      "pairDifferencesTPS": [
+        6.73586252825584,
+        -1.404483590200197,
+        -1.5250899155698896
+      ],
+      "winner": "B",
+      "regret": {
+        "\u65e7 profile \u5206\u644a": {
+          "choice": "A",
+          "selectedTPS": 27.820028108449858,
+          "regretTPS": 1.1992454298104036,
+          "regretFraction": 0.041325825342569886
+        },
+        "\u65b0 profile \u5206\u644a": {
+          "choice": "A",
+          "selectedTPS": 27.820028108449858,
+          "regretTPS": 1.1992454298104036,
+          "regretFraction": 0.041325825342569886
+        },
+        "\u65b0 profile Emulator": {
+          "choice": "A",
+          "selectedTPS": 27.820028108449858,
+          "regretTPS": 1.1992454298104036,
+          "regretFraction": 0.041325825342569886
+        }
+      },
+      "representative": [
+        "h16-a2",
+        "h16-b1"
+      ],
+      "stageDiff_BminusA_seconds": {
+        "compute": -18.005770921707153,
+        "upload": 2.7992751598358154,
+        "aggregate": -10.115617505973205,
+        "apply": 5.984537933720276,
+        "download": 3.498070240020752,
+        "residual": -2.4139538826420903
+      }
+    },
+    "128": {
+      "medians": [
+        147.27549697327225,
+        164.69657049794176
+      ],
+      "ranges": [
+        [
+          139.1758391819844,
+          149.8836866602301
+        ],
+        [
+          148.7183841610962,
+          171.25280262452137
+        ]
+      ],
+      "repeatCriterion": false,
+      "pairDifferencesTPS": [
+        -23.97730565124911,
+        -14.812883837711667,
+        -9.542544979111796
+      ],
+      "winner": "B",
+      "regret": {
+        "\u65e7 profile \u5206\u644a": {
+          "choice": "A",
+          "selectedTPS": 147.27549697327225,
+          "regretTPS": 17.42107352466951,
+          "regretFraction": 0.10577678376664937
+        },
+        "\u65b0 profile \u5206\u644a": {
+          "choice": "B",
+          "selectedTPS": 164.69657049794176,
+          "regretTPS": 0.0,
+          "regretFraction": 0.0
+        },
+        "\u65b0 profile Emulator": {
+          "choice": "A",
+          "selectedTPS": 147.27549697327225,
+          "regretTPS": 17.42107352466951,
+          "regretFraction": 0.10577678376664937
+        }
+      },
+      "representative": [
+        "h128-a1",
+        "h128-b2"
+      ],
+      "stageDiff_BminusA_seconds": {
+        "compute": -155.46260738372803,
+        "upload": 5.270486116409302,
+        "aggregate": 79.95723230391741,
+        "apply": -1.829916430870071,
+        "download": 4.448598384857178,
+        "residual": -2.988076561829075
+      }
+    }
+  }
+}

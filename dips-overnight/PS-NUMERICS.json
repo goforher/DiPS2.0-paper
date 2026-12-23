@@ -1,0 +1,3434 @@
+{
+  "source": "completed original oracle receipts only; no allocations proportional to model size",
+  "status": {
+    "baseline-b1": "accepted",
+    "runtime-b1": "accepted",
+    "baseline-a1": "accepted",
+    "baseline-a2": "accepted",
+    "runtime-b2": "accepted",
+    "baseline-b2": "accepted",
+    "baseline-b3": "accepted",
+    "runtime-b3": "accepted",
+    "baseline-a3": "accepted"
+  },
+  "allTerminal": true,
+  "allOriginalOraclesPassed": true,
+  "repeatsHaveSHAMismatch": false,
+  "runs": [
+    {
+      "tag": "baseline-b1",
+      "mode": "baseline",
+      "workers": 2,
+      "modelElements": 7615616512,
+      "stack": {
+        "actualTorch": "2.4.0+metax3.0.0.3",
+        "actualNumpy": "1.26.4",
+        "image": "sha256:912c1213ff84d82807907cf82690e6eef9ffdee1e2303c15bfeb3b6081d3f53d"
+      },
+      "oracleSHA256": "d90d053a328e76ccfdcb0c2ab1c4dc7af6774b2e7e10e32c617ef4eff6e613ca",
+      "inputHashes": {
+        "schema": "b85b7aafdfe04b3914f2a0c9df359707352644ab40f33ac133b6aac1ce04003c",
+        "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+        "sourcePerOwnerAndNames": "0a52db5d34470101ed6b168d3e94280afb95efcd74932b123ac02af20e90c13c",
+        "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+        "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+        "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+      },
+      "clippingPerVersion": [
+        {
+          "version": 1,
+          "legacyTorch": 91.32917958116535,
+          "independentPerTensorFP32": 91.32917958116535,
+          "idealFP64": 95.5984427356314,
+          "legacyRelativeToIdeal": -0.04465829183297787,
+          "clipScale": 0.010949402957921952
+        },
+        {
+          "version": 2,
+          "legacyTorch": 91.0158811691674,
+          "independentPerTensorFP32": 91.0158811691674,
+          "idealFP64": 94.16847972765643,
+          "legacyRelativeToIdeal": -0.0334782781627847,
+          "clipScale": 0.010987093418941345
+        },
+        {
+          "version": 3,
+          "legacyTorch": 90.03788536378033,
+          "independentPerTensorFP32": 90.03788536378033,
+          "idealFP64": 92.15200764135376,
+          "legacyRelativeToIdeal": -0.022941684415616614,
+          "clipScale": 0.011106435750387311
+        }
+      ]
+    },
+    {
+      "tag": "runtime-b1",
+      "mode": "runtime",
+      "workers": 2,
+      "modelElements": 7615616512,
+      "stack": {
+        "actualTorch": "2.6.0+cpu",
+        "actualNumpy": "2.2.4",
+        "image": "sha256:912c1213ff84d82807907cf82690e6eef9ffdee1e2303c15bfeb3b6081d3f53d",
+        "packageIdentitySHA256": "9bad0cb68b3c4ec5fed58055499535003087960301457dc6a0c4943302755589",
+        "verifiedFiles": 16329,
+        "verifiedDistributions": 29,
+        "psExe": "/home/ailab/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/bin/python3.12",
+        "clientsMonitorOracleExe": "/opt/conda/bin/python3.10",
+        "supervisor": "/opt/di-ps-venv/bin/python"
+      },
+      "oracleSHA256": "e89d2601a7cf54f1088593cff6b85408af5c6b3a045098ba8e65a1da33d42de7",
+      "inputHashes": {
+        "schema": "b85b7aafdfe04b3914f2a0c9df359707352644ab40f33ac133b6aac1ce04003c",
+        "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+        "sourcePerOwnerAndNames": "0a52db5d34470101ed6b168d3e94280afb95efcd74932b123ac02af20e90c13c",
+        "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+        "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+        "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+      },
+      "clippingPerVersion": [
+        {
+          "version": 1,
+          "legacyTorch": 91.32917958116535,
+          "independentPerTensorFP32": 91.32917958116535,
+          "idealFP64": 95.5984427356314,
+          "legacyRelativeToIdeal": -0.04465829183297787,
+          "clipScale": 0.010949402957921952
+        },
+        {
+          "version": 2,
+          "legacyTorch": 91.0158811691674,
+          "independentPerTensorFP32": 91.0158811691674,
+          "idealFP64": 94.16847972765643,
+          "legacyRelativeToIdeal": -0.0334782781627847,
+          "clipScale": 0.010987093418941345
+        },
+        {
+          "version": 3,
+          "legacyTorch": 90.03788536378033,
+          "independentPerTensorFP32": 90.03788536378033,
+          "idealFP64": 92.15200764135376,
+          "legacyRelativeToIdeal": -0.022941684415616614,
+          "clipScale": 0.011106435750387311
+        }
+      ]
+    },
+    {
+      "tag": "baseline-a1",
+      "mode": "baseline",
+      "workers": 1,
+      "modelElements": 7615616512,
+      "stack": {
+        "actualTorch": "2.4.0+metax3.0.0.3",
+        "actualNumpy": "1.26.4",
+        "image": "sha256:912c1213ff84d82807907cf82690e6eef9ffdee1e2303c15bfeb3b6081d3f53d"
+      },
+      "oracleSHA256": "0051e8d65b51718adb8c1f3f8a662e0b4ce4ef408d0af4a3f3680bca8dc2838e",
+      "inputHashes": {
+        "schema": "a7904f68e3940f0eb35b5c8d299d911dd9418b75de0e3bf1c653e74a1c390628",
+        "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+        "sourcePerOwnerAndNames": "dd9d1c686143c037dd803a2fb2e0285a202f0858feab2c3852113a0c9a1e10e7",
+        "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+        "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+        "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+      },
+      "clippingPerVersion": [
+        {
+          "version": 1,
+          "legacyTorch": 81.15926423936456,
+          "independentPerTensorFP32": 81.15926423936456,
+          "idealFP64": 85.37997537982564,
+          "legacyRelativeToIdeal": -0.04943443848144269,
+          "clipScale": 0.012321452110867208
+        },
+        {
+          "version": 2,
+          "legacyTorch": 80.75735562957253,
+          "independentPerTensorFP32": 80.75735562957253,
+          "idealFP64": 83.78083607731685,
+          "legacyRelativeToIdeal": -0.03608797177619605,
+          "clipScale": 0.012382772811484151
+        },
+        {
+          "version": 3,
+          "legacyTorch": 79.17104394422718,
+          "independentPerTensorFP32": 79.17104394422718,
+          "idealFP64": 81.52230830007092,
+          "legacyRelativeToIdeal": -0.028841974729041042,
+          "clipScale": 0.012630880402102307
+        }
+      ]
+    },
+    {
+      "tag": "baseline-a2",
+      "mode": "baseline",
+      "workers": 1,
+      "modelElements": 7615616512,
+      "stack": {
+        "actualTorch": "2.4.0+metax3.0.0.3",
+        "actualNumpy": "1.26.4",
+        "image": "sha256:912c1213ff84d82807907cf82690e6eef9ffdee1e2303c15bfeb3b6081d3f53d"
+      },
+      "oracleSHA256": "2074a7a20048b21f78d73e7200fb8df8f0749dda500c74c8bec787de2e8a8045",
+      "inputHashes": {
+        "schema": "a7904f68e3940f0eb35b5c8d299d911dd9418b75de0e3bf1c653e74a1c390628",
+        "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+        "sourcePerOwnerAndNames": "dd9d1c686143c037dd803a2fb2e0285a202f0858feab2c3852113a0c9a1e10e7",
+        "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+        "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+        "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+      },
+      "clippingPerVersion": [
+        {
+          "version": 1,
+          "legacyTorch": 81.15926423936456,
+          "independentPerTensorFP32": 81.15926423936456,
+          "idealFP64": 85.37997537982564,
+          "legacyRelativeToIdeal": -0.04943443848144269,
+          "clipScale": 0.012321452110867208
+        },
+        {
+          "version": 2,
+          "legacyTorch": 80.75735562957253,
+          "independentPerTensorFP32": 80.75735562957253,
+          "idealFP64": 83.78083607731685,
+          "legacyRelativeToIdeal": -0.03608797177619605,
+          "clipScale": 0.012382772811484151
+        },
+        {
+          "version": 3,
+          "legacyTorch": 79.17104394422718,
+          "independentPerTensorFP32": 79.17104394422718,
+          "idealFP64": 81.52230830007092,
+          "legacyRelativeToIdeal": -0.028841974729041042,
+          "clipScale": 0.012630880402102307
+        }
+      ]
+    },
+    {
+      "tag": "runtime-b2",
+      "mode": "runtime",
+      "workers": 2,
+      "modelElements": 7615616512,
+      "stack": {
+        "actualTorch": "2.6.0+cpu",
+        "actualNumpy": "2.2.4",
+        "image": "sha256:912c1213ff84d82807907cf82690e6eef9ffdee1e2303c15bfeb3b6081d3f53d",
+        "packageIdentitySHA256": "9bad0cb68b3c4ec5fed58055499535003087960301457dc6a0c4943302755589",
+        "verifiedFiles": 16329,
+        "verifiedDistributions": 29,
+        "psExe": "/home/ailab/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/bin/python3.12",
+        "clientsMonitorOracleExe": "/opt/conda/bin/python3.10",
+        "supervisor": "/opt/di-ps-venv/bin/python"
+      },
+      "oracleSHA256": "a1d3c101d6e9b606ff6aa75524a0e4fa35e30789ac0dffa23c20cb7064383e45",
+      "inputHashes": {
+        "schema": "b85b7aafdfe04b3914f2a0c9df359707352644ab40f33ac133b6aac1ce04003c",
+        "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+        "sourcePerOwnerAndNames": "0a52db5d34470101ed6b168d3e94280afb95efcd74932b123ac02af20e90c13c",
+        "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+        "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+        "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+      },
+      "clippingPerVersion": [
+        {
+          "version": 1,
+          "legacyTorch": 91.32917958116535,
+          "independentPerTensorFP32": 91.32917958116535,
+          "idealFP64": 95.5984427356314,
+          "legacyRelativeToIdeal": -0.04465829183297787,
+          "clipScale": 0.010949402957921952
+        },
+        {
+          "version": 2,
+          "legacyTorch": 91.0158811691674,
+          "independentPerTensorFP32": 91.0158811691674,
+          "idealFP64": 94.16847972765643,
+          "legacyRelativeToIdeal": -0.0334782781627847,
+          "clipScale": 0.010987093418941345
+        },
+        {
+          "version": 3,
+          "legacyTorch": 90.03788536378033,
+          "independentPerTensorFP32": 90.03788536378033,
+          "idealFP64": 92.15200764135376,
+          "legacyRelativeToIdeal": -0.022941684415616614,
+          "clipScale": 0.011106435750387311
+        }
+      ]
+    },
+    {
+      "tag": "baseline-b2",
+      "mode": "baseline",
+      "workers": 2,
+      "modelElements": 7615616512,
+      "stack": {
+        "actualTorch": "2.4.0+metax3.0.0.3",
+        "actualNumpy": "1.26.4",
+        "image": "sha256:912c1213ff84d82807907cf82690e6eef9ffdee1e2303c15bfeb3b6081d3f53d"
+      },
+      "oracleSHA256": "335b7d8b20da8af17899a3ead373de44d946391322111466ad029a6650009a6e",
+      "inputHashes": {
+        "schema": "b85b7aafdfe04b3914f2a0c9df359707352644ab40f33ac133b6aac1ce04003c",
+        "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+        "sourcePerOwnerAndNames": "0a52db5d34470101ed6b168d3e94280afb95efcd74932b123ac02af20e90c13c",
+        "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+        "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+        "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+      },
+      "clippingPerVersion": [
+        {
+          "version": 1,
+          "legacyTorch": 91.32917958116535,
+          "independentPerTensorFP32": 91.32917958116535,
+          "idealFP64": 95.5984427356314,
+          "legacyRelativeToIdeal": -0.04465829183297787,
+          "clipScale": 0.010949402957921952
+        },
+        {
+          "version": 2,
+          "legacyTorch": 91.0158811691674,
+          "independentPerTensorFP32": 91.0158811691674,
+          "idealFP64": 94.16847972765643,
+          "legacyRelativeToIdeal": -0.0334782781627847,
+          "clipScale": 0.010987093418941345
+        },
+        {
+          "version": 3,
+          "legacyTorch": 90.03788536378033,
+          "independentPerTensorFP32": 90.03788536378033,
+          "idealFP64": 92.15200764135376,
+          "legacyRelativeToIdeal": -0.022941684415616614,
+          "clipScale": 0.011106435750387311
+        }
+      ]
+    },
+    {
+      "tag": "baseline-b3",
+      "mode": "baseline",
+      "workers": 2,
+      "modelElements": 7615616512,
+      "stack": {
+        "actualTorch": "2.4.0+metax3.0.0.3",
+        "actualNumpy": "1.26.4",
+        "image": "sha256:912c1213ff84d82807907cf82690e6eef9ffdee1e2303c15bfeb3b6081d3f53d"
+      },
+      "oracleSHA256": "944a547edbf54e94abcd977e7a952ed80f658a35e7405d8d22e79988bb2a000e",
+      "inputHashes": {
+        "schema": "b85b7aafdfe04b3914f2a0c9df359707352644ab40f33ac133b6aac1ce04003c",
+        "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+        "sourcePerOwnerAndNames": "0a52db5d34470101ed6b168d3e94280afb95efcd74932b123ac02af20e90c13c",
+        "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+        "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+        "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+      },
+      "clippingPerVersion": [
+        {
+          "version": 1,
+          "legacyTorch": 91.32917958116535,
+          "independentPerTensorFP32": 91.32917958116535,
+          "idealFP64": 95.5984427356314,
+          "legacyRelativeToIdeal": -0.04465829183297787,
+          "clipScale": 0.010949402957921952
+        },
+        {
+          "version": 2,
+          "legacyTorch": 91.0158811691674,
+          "independentPerTensorFP32": 91.0158811691674,
+          "idealFP64": 94.16847972765643,
+          "legacyRelativeToIdeal": -0.0334782781627847,
+          "clipScale": 0.010987093418941345
+        },
+        {
+          "version": 3,
+          "legacyTorch": 90.03788536378033,
+          "independentPerTensorFP32": 90.03788536378033,
+          "idealFP64": 92.15200764135376,
+          "legacyRelativeToIdeal": -0.022941684415616614,
+          "clipScale": 0.011106435750387311
+        }
+      ]
+    },
+    {
+      "tag": "runtime-b3",
+      "mode": "runtime",
+      "workers": 2,
+      "modelElements": 7615616512,
+      "stack": {
+        "actualTorch": "2.6.0+cpu",
+        "actualNumpy": "2.2.4",
+        "image": "sha256:912c1213ff84d82807907cf82690e6eef9ffdee1e2303c15bfeb3b6081d3f53d",
+        "packageIdentitySHA256": "9bad0cb68b3c4ec5fed58055499535003087960301457dc6a0c4943302755589",
+        "verifiedFiles": 16329,
+        "verifiedDistributions": 29,
+        "psExe": "/home/ailab/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/bin/python3.12",
+        "clientsMonitorOracleExe": "/opt/conda/bin/python3.10",
+        "supervisor": "/opt/di-ps-venv/bin/python"
+      },
+      "oracleSHA256": "0cbde788c77639014b6f482e1edd658a6c30c6bd68ba058f0568f97ecc89d4e3",
+      "inputHashes": {
+        "schema": "b85b7aafdfe04b3914f2a0c9df359707352644ab40f33ac133b6aac1ce04003c",
+        "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+        "sourcePerOwnerAndNames": "0a52db5d34470101ed6b168d3e94280afb95efcd74932b123ac02af20e90c13c",
+        "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+        "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+        "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+      },
+      "clippingPerVersion": [
+        {
+          "version": 1,
+          "legacyTorch": 91.32917958116535,
+          "independentPerTensorFP32": 91.32917958116535,
+          "idealFP64": 95.5984427356314,
+          "legacyRelativeToIdeal": -0.04465829183297787,
+          "clipScale": 0.010949402957921952
+        },
+        {
+          "version": 2,
+          "legacyTorch": 91.0158811691674,
+          "independentPerTensorFP32": 91.0158811691674,
+          "idealFP64": 94.16847972765643,
+          "legacyRelativeToIdeal": -0.0334782781627847,
+          "clipScale": 0.010987093418941345
+        },
+        {
+          "version": 3,
+          "legacyTorch": 90.03788536378033,
+          "independentPerTensorFP32": 90.03788536378033,
+          "idealFP64": 92.15200764135376,
+          "legacyRelativeToIdeal": -0.022941684415616614,
+          "clipScale": 0.011106435750387311
+        }
+      ]
+    },
+    {
+      "tag": "baseline-a3",
+      "mode": "baseline",
+      "workers": 1,
+      "modelElements": 7615616512,
+      "stack": {
+        "actualTorch": "2.4.0+metax3.0.0.3",
+        "actualNumpy": "1.26.4",
+        "image": "sha256:912c1213ff84d82807907cf82690e6eef9ffdee1e2303c15bfeb3b6081d3f53d"
+      },
+      "oracleSHA256": "32123f78b422e45c47c7485912ca3b96856879d2f87ae3a291278bddb8ee52a9",
+      "inputHashes": {
+        "schema": "a7904f68e3940f0eb35b5c8d299d911dd9418b75de0e3bf1c653e74a1c390628",
+        "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+        "sourcePerOwnerAndNames": "dd9d1c686143c037dd803a2fb2e0285a202f0858feab2c3852113a0c9a1e10e7",
+        "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+        "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+        "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+      },
+      "clippingPerVersion": [
+        {
+          "version": 1,
+          "legacyTorch": 81.15926423936456,
+          "independentPerTensorFP32": 81.15926423936456,
+          "idealFP64": 85.37997537982564,
+          "legacyRelativeToIdeal": -0.04943443848144269,
+          "clipScale": 0.012321452110867208
+        },
+        {
+          "version": 2,
+          "legacyTorch": 80.75735562957253,
+          "independentPerTensorFP32": 80.75735562957253,
+          "idealFP64": 83.78083607731685,
+          "legacyRelativeToIdeal": -0.03608797177619605,
+          "clipScale": 0.012382772811484151
+        },
+        {
+          "version": 3,
+          "legacyTorch": 79.17104394422718,
+          "independentPerTensorFP32": 79.17104394422718,
+          "idealFP64": 81.52230830007092,
+          "legacyRelativeToIdeal": -0.028841974729041042,
+          "clipScale": 0.012630880402102307
+        }
+      ]
+    }
+  ],
+  "withinCohort": {
+    "baseline-2worker": [
+      {
+        "first": "baseline-b1",
+        "second": "baseline-b2",
+        "sameInputHashes": {
+          "schema": "b85b7aafdfe04b3914f2a0c9df359707352644ab40f33ac133b6aac1ce04003c",
+          "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+          "sourcePerOwnerAndNames": "0a52db5d34470101ed6b168d3e94280afb95efcd74932b123ac02af20e90c13c",
+          "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+          "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+          "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+        },
+        "versions": [
+          {
+            "version": 0,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": null,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            }
+          },
+          {
+            "version": 1,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 91.32917958116535,
+              "normB": 91.32917958116535,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.010949402957921952,
+              "scaleB": 0.010949402957921952,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6586.826171875,
+                26777.25
+              ],
+              "candidateSquaredNormB": [
+                6586.826171875,
+                26777.25
+              ],
+              "idealFloat64NormA": 95.5984427356314,
+              "idealFloat64NormB": 95.5984427356314
+            }
+          },
+          {
+            "version": 2,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 91.0158811691674,
+              "normB": 91.0158811691674,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.010987093418941345,
+              "scaleB": 0.010987093418941345,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6482.822265625,
+                26652.740234375
+              ],
+              "candidateSquaredNormB": [
+                6482.822265625,
+                26652.740234375
+              ],
+              "idealFloat64NormA": 94.16847972765643,
+              "idealFloat64NormB": 94.16847972765643
+            }
+          },
+          {
+            "version": 3,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 90.03788536378033,
+              "normB": 90.03788536378033,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.011106435750387311,
+              "scaleB": 0.011106435750387311,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6205.580078125,
+                26221.703125
+              ],
+              "candidateSquaredNormB": [
+                6205.580078125,
+                26221.703125
+              ],
+              "idealFloat64NormA": 92.15200764135376,
+              "idealFloat64NormB": 92.15200764135376
+            }
+          }
+        ],
+        "identicalAllFourVersions": true
+      },
+      {
+        "first": "baseline-b1",
+        "second": "baseline-b3",
+        "sameInputHashes": {
+          "schema": "b85b7aafdfe04b3914f2a0c9df359707352644ab40f33ac133b6aac1ce04003c",
+          "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+          "sourcePerOwnerAndNames": "0a52db5d34470101ed6b168d3e94280afb95efcd74932b123ac02af20e90c13c",
+          "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+          "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+          "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+        },
+        "versions": [
+          {
+            "version": 0,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": null,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            }
+          },
+          {
+            "version": 1,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 91.32917958116535,
+              "normB": 91.32917958116535,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.010949402957921952,
+              "scaleB": 0.010949402957921952,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6586.826171875,
+                26777.25
+              ],
+              "candidateSquaredNormB": [
+                6586.826171875,
+                26777.25
+              ],
+              "idealFloat64NormA": 95.5984427356314,
+              "idealFloat64NormB": 95.5984427356314
+            }
+          },
+          {
+            "version": 2,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 91.0158811691674,
+              "normB": 91.0158811691674,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.010987093418941345,
+              "scaleB": 0.010987093418941345,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6482.822265625,
+                26652.740234375
+              ],
+              "candidateSquaredNormB": [
+                6482.822265625,
+                26652.740234375
+              ],
+              "idealFloat64NormA": 94.16847972765643,
+              "idealFloat64NormB": 94.16847972765643
+            }
+          },
+          {
+            "version": 3,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 90.03788536378033,
+              "normB": 90.03788536378033,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.011106435750387311,
+              "scaleB": 0.011106435750387311,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6205.580078125,
+                26221.703125
+              ],
+              "candidateSquaredNormB": [
+                6205.580078125,
+                26221.703125
+              ],
+              "idealFloat64NormA": 92.15200764135376,
+              "idealFloat64NormB": 92.15200764135376
+            }
+          }
+        ],
+        "identicalAllFourVersions": true
+      },
+      {
+        "first": "baseline-b2",
+        "second": "baseline-b3",
+        "sameInputHashes": {
+          "schema": "b85b7aafdfe04b3914f2a0c9df359707352644ab40f33ac133b6aac1ce04003c",
+          "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+          "sourcePerOwnerAndNames": "0a52db5d34470101ed6b168d3e94280afb95efcd74932b123ac02af20e90c13c",
+          "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+          "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+          "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+        },
+        "versions": [
+          {
+            "version": 0,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": null,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            }
+          },
+          {
+            "version": 1,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 91.32917958116535,
+              "normB": 91.32917958116535,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.010949402957921952,
+              "scaleB": 0.010949402957921952,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6586.826171875,
+                26777.25
+              ],
+              "candidateSquaredNormB": [
+                6586.826171875,
+                26777.25
+              ],
+              "idealFloat64NormA": 95.5984427356314,
+              "idealFloat64NormB": 95.5984427356314
+            }
+          },
+          {
+            "version": 2,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 91.0158811691674,
+              "normB": 91.0158811691674,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.010987093418941345,
+              "scaleB": 0.010987093418941345,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6482.822265625,
+                26652.740234375
+              ],
+              "candidateSquaredNormB": [
+                6482.822265625,
+                26652.740234375
+              ],
+              "idealFloat64NormA": 94.16847972765643,
+              "idealFloat64NormB": 94.16847972765643
+            }
+          },
+          {
+            "version": 3,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 90.03788536378033,
+              "normB": 90.03788536378033,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.011106435750387311,
+              "scaleB": 0.011106435750387311,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6205.580078125,
+                26221.703125
+              ],
+              "candidateSquaredNormB": [
+                6205.580078125,
+                26221.703125
+              ],
+              "idealFloat64NormA": 92.15200764135376,
+              "idealFloat64NormB": 92.15200764135376
+            }
+          }
+        ],
+        "identicalAllFourVersions": true
+      }
+    ],
+    "runtime-2worker": [
+      {
+        "first": "runtime-b1",
+        "second": "runtime-b2",
+        "sameInputHashes": {
+          "schema": "b85b7aafdfe04b3914f2a0c9df359707352644ab40f33ac133b6aac1ce04003c",
+          "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+          "sourcePerOwnerAndNames": "0a52db5d34470101ed6b168d3e94280afb95efcd74932b123ac02af20e90c13c",
+          "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+          "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+          "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+        },
+        "versions": [
+          {
+            "version": 0,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": null,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            }
+          },
+          {
+            "version": 1,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 91.32917958116535,
+              "normB": 91.32917958116535,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.010949402957921952,
+              "scaleB": 0.010949402957921952,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6586.826171875,
+                26777.25
+              ],
+              "candidateSquaredNormB": [
+                6586.826171875,
+                26777.25
+              ],
+              "idealFloat64NormA": 95.5984427356314,
+              "idealFloat64NormB": 95.5984427356314
+            }
+          },
+          {
+            "version": 2,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 91.0158811691674,
+              "normB": 91.0158811691674,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.010987093418941345,
+              "scaleB": 0.010987093418941345,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6482.822265625,
+                26652.740234375
+              ],
+              "candidateSquaredNormB": [
+                6482.822265625,
+                26652.740234375
+              ],
+              "idealFloat64NormA": 94.16847972765643,
+              "idealFloat64NormB": 94.16847972765643
+            }
+          },
+          {
+            "version": 3,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 90.03788536378033,
+              "normB": 90.03788536378033,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.011106435750387311,
+              "scaleB": 0.011106435750387311,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6205.580078125,
+                26221.703125
+              ],
+              "candidateSquaredNormB": [
+                6205.580078125,
+                26221.703125
+              ],
+              "idealFloat64NormA": 92.15200764135376,
+              "idealFloat64NormB": 92.15200764135376
+            }
+          }
+        ],
+        "identicalAllFourVersions": true
+      },
+      {
+        "first": "runtime-b1",
+        "second": "runtime-b3",
+        "sameInputHashes": {
+          "schema": "b85b7aafdfe04b3914f2a0c9df359707352644ab40f33ac133b6aac1ce04003c",
+          "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+          "sourcePerOwnerAndNames": "0a52db5d34470101ed6b168d3e94280afb95efcd74932b123ac02af20e90c13c",
+          "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+          "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+          "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+        },
+        "versions": [
+          {
+            "version": 0,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": null,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            }
+          },
+          {
+            "version": 1,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 91.32917958116535,
+              "normB": 91.32917958116535,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.010949402957921952,
+              "scaleB": 0.010949402957921952,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6586.826171875,
+                26777.25
+              ],
+              "candidateSquaredNormB": [
+                6586.826171875,
+                26777.25
+              ],
+              "idealFloat64NormA": 95.5984427356314,
+              "idealFloat64NormB": 95.5984427356314
+            }
+          },
+          {
+            "version": 2,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 91.0158811691674,
+              "normB": 91.0158811691674,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.010987093418941345,
+              "scaleB": 0.010987093418941345,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6482.822265625,
+                26652.740234375
+              ],
+              "candidateSquaredNormB": [
+                6482.822265625,
+                26652.740234375
+              ],
+              "idealFloat64NormA": 94.16847972765643,
+              "idealFloat64NormB": 94.16847972765643
+            }
+          },
+          {
+            "version": 3,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 90.03788536378033,
+              "normB": 90.03788536378033,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.011106435750387311,
+              "scaleB": 0.011106435750387311,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6205.580078125,
+                26221.703125
+              ],
+              "candidateSquaredNormB": [
+                6205.580078125,
+                26221.703125
+              ],
+              "idealFloat64NormA": 92.15200764135376,
+              "idealFloat64NormB": 92.15200764135376
+            }
+          }
+        ],
+        "identicalAllFourVersions": true
+      },
+      {
+        "first": "runtime-b2",
+        "second": "runtime-b3",
+        "sameInputHashes": {
+          "schema": "b85b7aafdfe04b3914f2a0c9df359707352644ab40f33ac133b6aac1ce04003c",
+          "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+          "sourcePerOwnerAndNames": "0a52db5d34470101ed6b168d3e94280afb95efcd74932b123ac02af20e90c13c",
+          "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+          "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+          "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+        },
+        "versions": [
+          {
+            "version": 0,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": null,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            }
+          },
+          {
+            "version": 1,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 91.32917958116535,
+              "normB": 91.32917958116535,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.010949402957921952,
+              "scaleB": 0.010949402957921952,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6586.826171875,
+                26777.25
+              ],
+              "candidateSquaredNormB": [
+                6586.826171875,
+                26777.25
+              ],
+              "idealFloat64NormA": 95.5984427356314,
+              "idealFloat64NormB": 95.5984427356314
+            }
+          },
+          {
+            "version": 2,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 91.0158811691674,
+              "normB": 91.0158811691674,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.010987093418941345,
+              "scaleB": 0.010987093418941345,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6482.822265625,
+                26652.740234375
+              ],
+              "candidateSquaredNormB": [
+                6482.822265625,
+                26652.740234375
+              ],
+              "idealFloat64NormA": 94.16847972765643,
+              "idealFloat64NormB": 94.16847972765643
+            }
+          },
+          {
+            "version": 3,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 90.03788536378033,
+              "normB": 90.03788536378033,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.011106435750387311,
+              "scaleB": 0.011106435750387311,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6205.580078125,
+                26221.703125
+              ],
+              "candidateSquaredNormB": [
+                6205.580078125,
+                26221.703125
+              ],
+              "idealFloat64NormA": 92.15200764135376,
+              "idealFloat64NormB": 92.15200764135376
+            }
+          }
+        ],
+        "identicalAllFourVersions": true
+      }
+    ],
+    "baseline-1worker": [
+      {
+        "first": "baseline-a1",
+        "second": "baseline-a2",
+        "sameInputHashes": {
+          "schema": "a7904f68e3940f0eb35b5c8d299d911dd9418b75de0e3bf1c653e74a1c390628",
+          "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+          "sourcePerOwnerAndNames": "dd9d1c686143c037dd803a2fb2e0285a202f0858feab2c3852113a0c9a1e10e7",
+          "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+          "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+          "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+        },
+        "versions": [
+          {
+            "version": 0,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": null,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            }
+          },
+          {
+            "version": 1,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 81.15926423936456,
+              "normB": 81.15926423936456,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.012321452110867208,
+              "scaleB": 0.012321452110867208,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6586.826171875
+              ],
+              "candidateSquaredNormB": [
+                6586.826171875
+              ],
+              "idealFloat64NormA": 85.37997537982564,
+              "idealFloat64NormB": 85.37997537982564
+            }
+          },
+          {
+            "version": 2,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 80.75735562957253,
+              "normB": 80.75735562957253,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.012382772811484151,
+              "scaleB": 0.012382772811484151,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6521.75048828125
+              ],
+              "candidateSquaredNormB": [
+                6521.75048828125
+              ],
+              "idealFloat64NormA": 83.78083607731685,
+              "idealFloat64NormB": 83.78083607731685
+            }
+          },
+          {
+            "version": 3,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 79.17104394422718,
+              "normB": 79.17104394422718,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.012630880402102307,
+              "scaleB": 0.012630880402102307,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6268.05419921875
+              ],
+              "candidateSquaredNormB": [
+                6268.05419921875
+              ],
+              "idealFloat64NormA": 81.52230830007092,
+              "idealFloat64NormB": 81.52230830007092
+            }
+          }
+        ],
+        "identicalAllFourVersions": true
+      },
+      {
+        "first": "baseline-a1",
+        "second": "baseline-a3",
+        "sameInputHashes": {
+          "schema": "a7904f68e3940f0eb35b5c8d299d911dd9418b75de0e3bf1c653e74a1c390628",
+          "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+          "sourcePerOwnerAndNames": "dd9d1c686143c037dd803a2fb2e0285a202f0858feab2c3852113a0c9a1e10e7",
+          "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+          "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+          "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+        },
+        "versions": [
+          {
+            "version": 0,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": null,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            }
+          },
+          {
+            "version": 1,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 81.15926423936456,
+              "normB": 81.15926423936456,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.012321452110867208,
+              "scaleB": 0.012321452110867208,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6586.826171875
+              ],
+              "candidateSquaredNormB": [
+                6586.826171875
+              ],
+              "idealFloat64NormA": 85.37997537982564,
+              "idealFloat64NormB": 85.37997537982564
+            }
+          },
+          {
+            "version": 2,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 80.75735562957253,
+              "normB": 80.75735562957253,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.012382772811484151,
+              "scaleB": 0.012382772811484151,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6521.75048828125
+              ],
+              "candidateSquaredNormB": [
+                6521.75048828125
+              ],
+              "idealFloat64NormA": 83.78083607731685,
+              "idealFloat64NormB": 83.78083607731685
+            }
+          },
+          {
+            "version": 3,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 79.17104394422718,
+              "normB": 79.17104394422718,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.012630880402102307,
+              "scaleB": 0.012630880402102307,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6268.05419921875
+              ],
+              "candidateSquaredNormB": [
+                6268.05419921875
+              ],
+              "idealFloat64NormA": 81.52230830007092,
+              "idealFloat64NormB": 81.52230830007092
+            }
+          }
+        ],
+        "identicalAllFourVersions": true
+      },
+      {
+        "first": "baseline-a2",
+        "second": "baseline-a3",
+        "sameInputHashes": {
+          "schema": "a7904f68e3940f0eb35b5c8d299d911dd9418b75de0e3bf1c653e74a1c390628",
+          "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+          "sourcePerOwnerAndNames": "dd9d1c686143c037dd803a2fb2e0285a202f0858feab2c3852113a0c9a1e10e7",
+          "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+          "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+          "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+        },
+        "versions": [
+          {
+            "version": 0,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": null,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            }
+          },
+          {
+            "version": 1,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 81.15926423936456,
+              "normB": 81.15926423936456,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.012321452110867208,
+              "scaleB": 0.012321452110867208,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6586.826171875
+              ],
+              "candidateSquaredNormB": [
+                6586.826171875
+              ],
+              "idealFloat64NormA": 85.37997537982564,
+              "idealFloat64NormB": 85.37997537982564
+            }
+          },
+          {
+            "version": 2,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 80.75735562957253,
+              "normB": 80.75735562957253,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.012382772811484151,
+              "scaleB": 0.012382772811484151,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6521.75048828125
+              ],
+              "candidateSquaredNormB": [
+                6521.75048828125
+              ],
+              "idealFloat64NormA": 83.78083607731685,
+              "idealFloat64NormB": 83.78083607731685
+            }
+          },
+          {
+            "version": 3,
+            "allSHAIdentical": true,
+            "sameMasterVelocityBF16SHA": [
+              true,
+              true,
+              true
+            ],
+            "masterFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "velocityFP32": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "readbackBF16": {
+              "bitChangedElements": 0,
+              "numericChangedElements": 0,
+              "fractionBitChanged": 0.0,
+              "maxAbs": 0.0,
+              "rmse": 0.0,
+              "meanAbs": 0.0,
+              "differenceL2": 0.0,
+              "relativeL2ToBaseline": 0.0,
+              "maxULP": 0
+            },
+            "clipping": {
+              "sameInputMasterSHA": true,
+              "normA": 79.17104394422718,
+              "normB": 79.17104394422718,
+              "normAbsDifference": 0.0,
+              "exactNorm": true,
+              "exactScale": true,
+              "allCandidateSquaredExact": true,
+              "scaleA": 0.012630880402102307,
+              "scaleB": 0.012630880402102307,
+              "scaleDifference": 0.0,
+              "candidateSquaredNormA": [
+                6268.05419921875
+              ],
+              "candidateSquaredNormB": [
+                6268.05419921875
+              ],
+              "idealFloat64NormA": 81.52230830007092,
+              "idealFloat64NormB": 81.52230830007092
+            }
+          }
+        ],
+        "identicalAllFourVersions": true
+      }
+    ]
+  },
+  "matchedRuntimePairs": [
+    {
+      "first": "baseline-b1",
+      "second": "runtime-b1",
+      "sameInputHashes": {
+        "schema": "b85b7aafdfe04b3914f2a0c9df359707352644ab40f33ac133b6aac1ce04003c",
+        "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+        "sourcePerOwnerAndNames": "0a52db5d34470101ed6b168d3e94280afb95efcd74932b123ac02af20e90c13c",
+        "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+        "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+        "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+      },
+      "versions": [
+        {
+          "version": 0,
+          "allSHAIdentical": true,
+          "sameMasterVelocityBF16SHA": [
+            true,
+            true,
+            true
+          ],
+          "masterFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "velocityFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": null,
+            "maxULP": 0
+          },
+          "readbackBF16": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          }
+        },
+        {
+          "version": 1,
+          "allSHAIdentical": true,
+          "sameMasterVelocityBF16SHA": [
+            true,
+            true,
+            true
+          ],
+          "masterFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "velocityFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "readbackBF16": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "clipping": {
+            "sameInputMasterSHA": true,
+            "normA": 91.32917958116535,
+            "normB": 91.32917958116535,
+            "normAbsDifference": 0.0,
+            "exactNorm": true,
+            "exactScale": true,
+            "allCandidateSquaredExact": true,
+            "scaleA": 0.010949402957921952,
+            "scaleB": 0.010949402957921952,
+            "scaleDifference": 0.0,
+            "candidateSquaredNormA": [
+              6586.826171875,
+              26777.25
+            ],
+            "candidateSquaredNormB": [
+              6586.826171875,
+              26777.25
+            ],
+            "idealFloat64NormA": 95.5984427356314,
+            "idealFloat64NormB": 95.5984427356314
+          }
+        },
+        {
+          "version": 2,
+          "allSHAIdentical": true,
+          "sameMasterVelocityBF16SHA": [
+            true,
+            true,
+            true
+          ],
+          "masterFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "velocityFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "readbackBF16": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "clipping": {
+            "sameInputMasterSHA": true,
+            "normA": 91.0158811691674,
+            "normB": 91.0158811691674,
+            "normAbsDifference": 0.0,
+            "exactNorm": true,
+            "exactScale": true,
+            "allCandidateSquaredExact": true,
+            "scaleA": 0.010987093418941345,
+            "scaleB": 0.010987093418941345,
+            "scaleDifference": 0.0,
+            "candidateSquaredNormA": [
+              6482.822265625,
+              26652.740234375
+            ],
+            "candidateSquaredNormB": [
+              6482.822265625,
+              26652.740234375
+            ],
+            "idealFloat64NormA": 94.16847972765643,
+            "idealFloat64NormB": 94.16847972765643
+          }
+        },
+        {
+          "version": 3,
+          "allSHAIdentical": true,
+          "sameMasterVelocityBF16SHA": [
+            true,
+            true,
+            true
+          ],
+          "masterFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "velocityFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "readbackBF16": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "clipping": {
+            "sameInputMasterSHA": true,
+            "normA": 90.03788536378033,
+            "normB": 90.03788536378033,
+            "normAbsDifference": 0.0,
+            "exactNorm": true,
+            "exactScale": true,
+            "allCandidateSquaredExact": true,
+            "scaleA": 0.011106435750387311,
+            "scaleB": 0.011106435750387311,
+            "scaleDifference": 0.0,
+            "candidateSquaredNormA": [
+              6205.580078125,
+              26221.703125
+            ],
+            "candidateSquaredNormB": [
+              6205.580078125,
+              26221.703125
+            ],
+            "idealFloat64NormA": 92.15200764135376,
+            "idealFloat64NormB": 92.15200764135376
+          }
+        }
+      ],
+      "identicalAllFourVersions": true
+    },
+    {
+      "first": "baseline-b2",
+      "second": "runtime-b2",
+      "sameInputHashes": {
+        "schema": "b85b7aafdfe04b3914f2a0c9df359707352644ab40f33ac133b6aac1ce04003c",
+        "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+        "sourcePerOwnerAndNames": "0a52db5d34470101ed6b168d3e94280afb95efcd74932b123ac02af20e90c13c",
+        "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+        "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+        "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+      },
+      "versions": [
+        {
+          "version": 0,
+          "allSHAIdentical": true,
+          "sameMasterVelocityBF16SHA": [
+            true,
+            true,
+            true
+          ],
+          "masterFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "velocityFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": null,
+            "maxULP": 0
+          },
+          "readbackBF16": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          }
+        },
+        {
+          "version": 1,
+          "allSHAIdentical": true,
+          "sameMasterVelocityBF16SHA": [
+            true,
+            true,
+            true
+          ],
+          "masterFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "velocityFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "readbackBF16": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "clipping": {
+            "sameInputMasterSHA": true,
+            "normA": 91.32917958116535,
+            "normB": 91.32917958116535,
+            "normAbsDifference": 0.0,
+            "exactNorm": true,
+            "exactScale": true,
+            "allCandidateSquaredExact": true,
+            "scaleA": 0.010949402957921952,
+            "scaleB": 0.010949402957921952,
+            "scaleDifference": 0.0,
+            "candidateSquaredNormA": [
+              6586.826171875,
+              26777.25
+            ],
+            "candidateSquaredNormB": [
+              6586.826171875,
+              26777.25
+            ],
+            "idealFloat64NormA": 95.5984427356314,
+            "idealFloat64NormB": 95.5984427356314
+          }
+        },
+        {
+          "version": 2,
+          "allSHAIdentical": true,
+          "sameMasterVelocityBF16SHA": [
+            true,
+            true,
+            true
+          ],
+          "masterFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "velocityFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "readbackBF16": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "clipping": {
+            "sameInputMasterSHA": true,
+            "normA": 91.0158811691674,
+            "normB": 91.0158811691674,
+            "normAbsDifference": 0.0,
+            "exactNorm": true,
+            "exactScale": true,
+            "allCandidateSquaredExact": true,
+            "scaleA": 0.010987093418941345,
+            "scaleB": 0.010987093418941345,
+            "scaleDifference": 0.0,
+            "candidateSquaredNormA": [
+              6482.822265625,
+              26652.740234375
+            ],
+            "candidateSquaredNormB": [
+              6482.822265625,
+              26652.740234375
+            ],
+            "idealFloat64NormA": 94.16847972765643,
+            "idealFloat64NormB": 94.16847972765643
+          }
+        },
+        {
+          "version": 3,
+          "allSHAIdentical": true,
+          "sameMasterVelocityBF16SHA": [
+            true,
+            true,
+            true
+          ],
+          "masterFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "velocityFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "readbackBF16": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "clipping": {
+            "sameInputMasterSHA": true,
+            "normA": 90.03788536378033,
+            "normB": 90.03788536378033,
+            "normAbsDifference": 0.0,
+            "exactNorm": true,
+            "exactScale": true,
+            "allCandidateSquaredExact": true,
+            "scaleA": 0.011106435750387311,
+            "scaleB": 0.011106435750387311,
+            "scaleDifference": 0.0,
+            "candidateSquaredNormA": [
+              6205.580078125,
+              26221.703125
+            ],
+            "candidateSquaredNormB": [
+              6205.580078125,
+              26221.703125
+            ],
+            "idealFloat64NormA": 92.15200764135376,
+            "idealFloat64NormB": 92.15200764135376
+          }
+        }
+      ],
+      "identicalAllFourVersions": true
+    },
+    {
+      "first": "baseline-b3",
+      "second": "runtime-b3",
+      "sameInputHashes": {
+        "schema": "b85b7aafdfe04b3914f2a0c9df359707352644ab40f33ac133b6aac1ce04003c",
+        "shape": "6388958af995ea60dfaed2bbbfbd44e7e014b95add75476800f29e185e58237d",
+        "sourcePerOwnerAndNames": "0a52db5d34470101ed6b168d3e94280afb95efcd74932b123ac02af20e90c13c",
+        "sourceConfig": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+        "canonicalTemplate": "c1d8b7103ebeaf62479cb44e2e3a335744c9a113daa4727c7ee52ec25dc1ad96",
+        "stockTools": "ddfd0c276eb9227b551ad43e942314289a83adb3de9e80336f3de9ac78749541"
+      },
+      "versions": [
+        {
+          "version": 0,
+          "allSHAIdentical": true,
+          "sameMasterVelocityBF16SHA": [
+            true,
+            true,
+            true
+          ],
+          "masterFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "velocityFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": null,
+            "maxULP": 0
+          },
+          "readbackBF16": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          }
+        },
+        {
+          "version": 1,
+          "allSHAIdentical": true,
+          "sameMasterVelocityBF16SHA": [
+            true,
+            true,
+            true
+          ],
+          "masterFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "velocityFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "readbackBF16": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "clipping": {
+            "sameInputMasterSHA": true,
+            "normA": 91.32917958116535,
+            "normB": 91.32917958116535,
+            "normAbsDifference": 0.0,
+            "exactNorm": true,
+            "exactScale": true,
+            "allCandidateSquaredExact": true,
+            "scaleA": 0.010949402957921952,
+            "scaleB": 0.010949402957921952,
+            "scaleDifference": 0.0,
+            "candidateSquaredNormA": [
+              6586.826171875,
+              26777.25
+            ],
+            "candidateSquaredNormB": [
+              6586.826171875,
+              26777.25
+            ],
+            "idealFloat64NormA": 95.5984427356314,
+            "idealFloat64NormB": 95.5984427356314
+          }
+        },
+        {
+          "version": 2,
+          "allSHAIdentical": true,
+          "sameMasterVelocityBF16SHA": [
+            true,
+            true,
+            true
+          ],
+          "masterFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "velocityFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "readbackBF16": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "clipping": {
+            "sameInputMasterSHA": true,
+            "normA": 91.0158811691674,
+            "normB": 91.0158811691674,
+            "normAbsDifference": 0.0,
+            "exactNorm": true,
+            "exactScale": true,
+            "allCandidateSquaredExact": true,
+            "scaleA": 0.010987093418941345,
+            "scaleB": 0.010987093418941345,
+            "scaleDifference": 0.0,
+            "candidateSquaredNormA": [
+              6482.822265625,
+              26652.740234375
+            ],
+            "candidateSquaredNormB": [
+              6482.822265625,
+              26652.740234375
+            ],
+            "idealFloat64NormA": 94.16847972765643,
+            "idealFloat64NormB": 94.16847972765643
+          }
+        },
+        {
+          "version": 3,
+          "allSHAIdentical": true,
+          "sameMasterVelocityBF16SHA": [
+            true,
+            true,
+            true
+          ],
+          "masterFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "velocityFP32": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "readbackBF16": {
+            "bitChangedElements": 0,
+            "numericChangedElements": 0,
+            "fractionBitChanged": 0.0,
+            "maxAbs": 0.0,
+            "rmse": 0.0,
+            "meanAbs": 0.0,
+            "differenceL2": 0.0,
+            "relativeL2ToBaseline": 0.0,
+            "maxULP": 0
+          },
+          "clipping": {
+            "sameInputMasterSHA": true,
+            "normA": 90.03788536378033,
+            "normB": 90.03788536378033,
+            "normAbsDifference": 0.0,
+            "exactNorm": true,
+            "exactScale": true,
+            "allCandidateSquaredExact": true,
+            "scaleA": 0.011106435750387311,
+            "scaleB": 0.011106435750387311,
+            "scaleDifference": 0.0,
+            "candidateSquaredNormA": [
+              6205.580078125,
+              26221.703125
+            ],
+            "candidateSquaredNormB": [
+              6205.580078125,
+              26221.703125
+            ],
+            "idealFloat64NormA": 92.15200764135376,
+            "idealFloat64NormB": 92.15200764135376
+          }
+        }
+      ],
+      "identicalAllFourVersions": true
+    }
+  ],
+  "verifiedIndependentPeriodUpdate": true,
+  "idealNormScope": "Diagnostic only, no oracle acceptance threshold vs mathematical ideal. For absolute synthetic inputs, compute each FP32 current-minus-candidate coordinate, sum squares in FP64 with full multiplicities, then sqrt(sum_i w_i^2 * candidateSquared_i). This differs from a high-precision norm of the weighted sum. Matching legacy per-tensor FP32 contract does not imply matching the FP64 reduction. Magnitudes are specific to this fixed synthetic field.",
+  "interpretation": "FP32 reference updates match each run's actually applied clipScale, independently recomputed using 257 lanes. Cross-run clip comparisons use actual per-candidate and weighted norms; changed prior masters also alter the input to later clipping. BF16 profile is the canonical RNE projection proven by all four actual rank digests. Statistics weight modulo lanes by exact full-model multiplicity; BF16 counts are unique parameters, not duplicated worker deliveries."
+}

@@ -1,0 +1,70 @@
+{
+  "boundary": "Python syntax and stored-source algebra only; no import, tensor or GPU execution",
+  "files": [
+    {
+      "path": "tools/cpu_stage.py",
+      "sha256": "3987f4afaa64428a19655a239f1bdd290ea2c4b99e37c577b84cc1649584bbec",
+      "syntax": "PASS"
+    },
+    {
+      "path": "tools/legacy_check.py",
+      "sha256": "28b2735ee4ae66247a3e936b9aac2e6f26b5d87b3ec712009c5e35f46b713d48",
+      "syntax": "PASS"
+    },
+    {
+      "path": "tools/legacy_convert.py",
+      "sha256": "e3e670eb92b815766a4f616e8f20fe44d775619e9a8820f560045942086a5c91",
+      "syntax": "PASS"
+    },
+    {
+      "path": "tools/legacy_observe.py",
+      "sha256": "d21d52cffba38c9d51c75b57f29da4999fda4628b7dbc7e3bd6e97b1b7e8de73",
+      "syntax": "PASS"
+    },
+    {
+      "path": "tools/legacy_prepare.py",
+      "sha256": "74a3474123128291a6fc9407546a929e11b189a448166130377a2f82699c9b19",
+      "syntax": "PASS"
+    },
+    {
+      "path": "tools/legacy_run.py",
+      "sha256": "460346612f169b275a174439e24a0a3910c00cc1a69afc7652c27ef290e58fe9",
+      "syntax": "PASS"
+    },
+    {
+      "path": "tools/legacy_service_entry.py",
+      "sha256": "ef1ecdedb243416affe6b044345c6a41b5d441e83f1715df2fc9f4e31b3f5655",
+      "syntax": "PASS"
+    },
+    {
+      "path": "tools/legacy_worker_entry.py",
+      "sha256": "29cf0778eef3dd2bb1226a1ece42dd65ba094ffbc99285882984a0f270459fdf",
+      "syntax": "PASS"
+    },
+    {
+      "path": "tools/modern_observer.py",
+      "sha256": "17b3fcede3ff659c2a73e5be4784379a0b9477929eafafbe23474f2d09183303",
+      "syntax": "PASS"
+    },
+    {
+      "path": "tools/observer_site/sitecustomize.py",
+      "sha256": "377f2890eae057a65986c8d7daac2e50acc201950c8dd0a321cd83f820646e70",
+      "syntax": "PASS"
+    },
+    {
+      "path": "tools/review_aux_scaling.py",
+      "sha256": "5581a35785653ddc53d5025d96c44afe329cdf54cb789cb4a14c99d550f7d58f",
+      "syntax": "PASS"
+    },
+    {
+      "path": "tools/verify_converter.py",
+      "sha256": "50d64c72ec01d8a1a40d9f87de7b6e09cb7d970a1310eed0278081791311b3e8",
+      "syntax": "PASS"
+    },
+    {
+      "path": "tools/verify_modern_observer.py",
+      "sha256": "78726a8e7b81a8078d4f7596faa51fdbf80c713da0c6a8a4b4609b3f2b134193",
+      "syntax": "PASS"
+    }
+  ]
+}

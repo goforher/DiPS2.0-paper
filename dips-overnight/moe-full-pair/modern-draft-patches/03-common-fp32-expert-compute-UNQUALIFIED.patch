@@ -1,0 +1,16 @@
+diff --git a/src/di_ps/models/megatron_grouped_experts.py b/src/di_ps/models/megatron_grouped_experts.py
+--- a/src/di_ps/models/megatron_grouped_experts.py
++++ b/src/di_ps/models/megatron_grouped_experts.py
+@@ -14,10 +14,5 @@
+         self.impl = GroupedMLP(num_local_experts, config)
+ 
+     def forward(self, hidden, tokens_per_expert):
+-        parameters = {
+-            name: value.to(torch.bfloat16) for name, value in self.impl.named_parameters()
+-        }
+-        output, bias = torch.func.functional_call(
+-            self.impl, parameters, (hidden.to(torch.bfloat16), tokens_per_expert), strict=True
+-        )
+-        return output.to(hidden.dtype), bias
++        # Paired prerequisite: vendor grouped kernel must pass FP32 forward/backward qualification.
++        return self.impl(hidden, tokens_per_expert)

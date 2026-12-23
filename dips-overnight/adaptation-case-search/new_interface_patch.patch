@@ -1,0 +1,149 @@
+commit 3fe75050247de4c9a40dae32621e2dc99b8ebda5
+Author:     feizaige <411679657@qq.com>
+AuthorDate: Wed Oct 21 02:26:31 2026 +0800
+Commit:     feizaige <411679657@qq.com>
+CommitDate: Wed Oct 21 02:26:31 2026 +0800
+
+    Register model families behind one adapter lookup
+    
+    Model family knowledge now lives in di_ps.models.adapters: an adapter
+    answers architecture, layout, decoder flavor and Megatron backend
+    questions for one model_type. The shared decoder layout and Megatron
+    builder take family facts as explicit arguments instead of reading
+    model_type, and the backend capability set is derived from the registry.
+    
+    Adding a family is one adapter module plus one registration, not edits
+    to five core files.
+
+diff --git a/src/di_ps/models/adapters/qwen3.py b/src/di_ps/models/adapters/qwen3.py
+new file mode 100644
+index 0000000..f00bd9a
+--- /dev/null
++++ b/src/di_ps/models/adapters/qwen3.py
+@@ -0,0 +1,39 @@
++"""Qwen3 Dense and MoE: one implementation, two registered model types."""
++
++from typing import Any
++
++from di_ps.models.adapters.api import DecoderSpec, ModelAdapter
++from di_ps.models.qwen_layout import QwenLayout
++from di_ps.models.qwen_runtime import QwenArchitecture
++
++
++def _megatron_backend() -> Any:
++    from di_ps.models.megatron_qwen import MegatronQwenBackend
++
++    return MegatronQwenBackend()
++
++
++def _adapter(kind: str) -> ModelAdapter:
++    """Bind the family type once; nothing below re-reads ``config["model_type"]``."""
++
++    def architecture(config: dict[str, Any]) -> QwenArchitecture:
++        return QwenArchitecture(kind)
++
++    def layout(config: dict[str, Any]) -> QwenLayout:
++        return QwenLayout()
++
++    def decoder(config: dict[str, Any]) -> DecoderSpec:
++        # Qwen3 Dense and MoE share Q/K normalization; only the MLP is sparse.
++        return DecoderSpec(moe=kind == "qwen3_moe", qkNorm=True)
++
++    return ModelAdapter(
++        modelType=kind,
++        architecture=architecture,
++        layout=layout,
++        decoder=decoder,
++        megatronBackend=_megatron_backend,
++    )
++
++
++QWEN3 = _adapter("qwen3")
++QWEN3_MOE = _adapter("qwen3_moe")
+diff --git a/src/di_ps/models/megatron_qwen.py b/src/di_ps/models/megatron_qwen.py
+index e10078b..42e4836 100644
+--- a/src/di_ps/models/megatron_qwen.py
++++ b/src/di_ps/models/megatron_qwen.py
+@@ -7,6 +7,7 @@ from megatron.core.models.gpt.gpt_layer_specs import get_gpt_layer_local_spec
+ from megatron.core.models.gpt.gpt_model import GPTModel
+ from megatron.core.transformer.transformer_config import TransformerConfig
+ 
++from di_ps.models.adapters.api import DecoderSpec
+ from di_ps.models.attention import attention_policy
+ from di_ps.models.runtime import architecture
+ 
+@@ -29,6 +30,7 @@ def build_model(
+     sequence_parallel: bool | None = None,
+     virtual_pipeline_size: int = 1,
+     overlap_p2p: bool = False,
++    decoder: DecoderSpec | None = None,
+ ) -> torch.nn.Module:
+     attention_policy(attention_backend, cp)
+     if (
+@@ -50,8 +52,12 @@ def build_model(
+         if recompute_layers
+         else {}
+     )
+-    moe = config.get("model_type") == "qwen3_moe"
+-    qk_norm = config.get("model_type", "qwen3") in ("qwen3", "qwen3_moe")
++    if decoder is None:
++        from di_ps.models.adapters.registry import model_adapter
++
++        decoder = model_adapter(config).decoder(config)
++    moe = decoder.moe
++    qk_norm = decoder.qkNorm
+     etp = tp if etp is None else etp
+     from di_ps.models.moe import moe_policy
+ 
+@@ -155,13 +161,9 @@ def build_model(
+     )
+     from megatron.core import parallel_state
+ 
+-    rotary_options = {}
+-    if config.get("model_type") == "llama":
+-        from di_ps.models.llama import llama_rope_options
+-
+-        rotary_options = llama_rope_options(config)
++    rotary_options = dict(decoder.rotaryOptions)
+     model_class = GPTModel
+-    if config.get("model_type") == "llama" and config.get("tie_word_embeddings", False):
++    if decoder.tiedEmbeddings:
+         from di_ps.models.megatron_tied import PSTiedGPTModel
+ 
+         model_class = PSTiedGPTModel
+diff --git a/src/di_ps/models/qwen_layout.py b/src/di_ps/models/qwen_layout.py
+index 90675c0..21f3020 100644
+--- a/src/di_ps/models/qwen_layout.py
++++ b/src/di_ps/models/qwen_layout.py
+@@ -1,9 +1,30 @@
+ """Qwen layout; legacy imports remain available for existing callers."""
+ 
++from typing import Any
++
+ from di_ps.models.decoder_layout import geometry, native_bindings, parameter_stage
+ 
+ 
+ class QwenLayout:
+     geometry = staticmethod(geometry)
+     stage = staticmethod(parameter_stage)
+-    bindings = staticmethod(native_bindings)
++
++    def bindings(
++        self,
++        model: Any,
++        config: dict[str, Any],
++        tp: int,
++        pp: int = 1,
++        pp_rank: int = 0,
++        **kwargs: Any,
++    ) -> dict[str, Any]:
++        return native_bindings(
++            model,
++            config,
++            tp,
++            pp,
++            pp_rank,
++            moe=config.get("model_type") == "qwen3_moe",
++            qk_norm=True,
++            **kwargs,
++        )

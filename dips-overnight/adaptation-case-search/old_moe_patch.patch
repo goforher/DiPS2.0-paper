@@ -1,0 +1,367 @@
+commit b2406ee773c3758ea6e052b83aaf125e64ed5102
+Author:     蔡坤 <caikun@pjlab.org.cn>
+AuthorDate: Mon Oct 13 15:20:10 2025 +0800
+Commit:     蔡坤 <caikun@pjlab.org.cn>
+CommitDate: Mon Oct 13 15:20:10 2025 +0800
+
+    support QWEN_3_30B_A3B and QWEN_3_235B_A22B
+
+diff --git a/3dps/param_server/__init__.py b/3dps/param_server/__init__.py
+index 03b0794..69f452a 100644
+--- a/3dps/param_server/__init__.py
++++ b/3dps/param_server/__init__.py
+@@ -1,7 +1,23 @@
++import functools
+ import os
+ 
+ SUPPORTED_FRAMEWORKS = ["megatron"]
+ 
++
++def run_once(func):
++    executed = False
++    result = None
++
++    @functools.wraps(func)
++    def wrapper(*args, **kwargs):
++        nonlocal executed, result
++        if not executed:
++            result = func(*args, **kwargs)
++            executed = True
++        return result
++    return wrapper
++
++@run_once
+ def apply_patches():
+     FRAMEWORK = os.environ.get("PS_FRAMEWORK", "megatron")
+     
+@@ -23,5 +39,3 @@ def apply_patches():
+     if FRAMEWORK == 'megatron':
+         from .integration.megatron_patch import apply_megatron_patch
+         apply_megatron_patch()
+-
+-apply_patches()
+\ No newline at end of file
+diff --git a/3dps/param_server/client/megatron_send_recv.py b/3dps/param_server/client/megatron_send_recv.py
+index 01d96bb..1a9622b 100644
+--- a/3dps/param_server/client/megatron_send_recv.py
++++ b/3dps/param_server/client/megatron_send_recv.py
+@@ -13,6 +13,7 @@ import torch.distributed as dist
+ 
+ from megatron.core import parallel_state
+ from megatron.core import parallel_state
++from megatron.training import get_args
+ 
+ from param_server.common import config as ps_config
+ from param_server.common.config import param_shapes
+@@ -403,7 +404,61 @@ def get_send_state_dict(model):
+ 
+ def get_send_state_dict_ep(model):
+     assert parallel_state.get_expert_tensor_parallel_world_size() == 1, "3dps not support expert tensor parallel mode"
++    args = get_args()
++    if args.moe_grouped_gemm:
++        return get_send_state_dict_ep_using_grouped_mlp(model)
++    return get_send_state_dict_ep_using_sequential_mlp(model)
+ 
++
++def get_send_state_dict_ep_using_grouped_mlp(model):
++    ep_dst = torch.distributed.get_process_group_ranks(parallel_state.get_expert_model_parallel_group())[0]
++    ep_world_size = parallel_state.get_expert_model_parallel_world_size()
++    num_expert_per_rank = model.config.num_moe_experts // ep_world_size
++    hidden_size = config.HIDDEN_SIZE
++
++    if parallel_state.get_expert_data_parallel_rank() == 0:
++        if is_rank_for_log():
++            start_ts = time.time()
++
++        state_dict = model.state_dict()
++        # The state dict to be sent to PS
++        send_state_dict = {}
++        for fqn, tensor in state_dict.items():
++            if fqn.endswith("_extra_state") or MOE_LAYER_KEY not in fqn:
++                continue
++
++            if torch.distributed.get_rank() == ep_dst:
++                gather_list = [torch.empty_like(tensor) for _ in range(ep_world_size)]
++            else:
++                gather_list = None
++            dist.gather(tensor, gather_list, dst=ep_dst, group=parallel_state.get_expert_model_parallel_group())
++
++            if torch.distributed.get_rank() == ep_dst:
++                if 'mlp.experts.weight2' in fqn:
++                    complete_tensor = torch.cat(gather_list, dim=0).contiguous().cpu()
++                else:
++                    for i in range(len(gather_list)):
++                        gather_list[i] = gather_list[i].view(num_expert_per_rank, hidden_size, -1).contiguous()
++                    complete_tensor = torch.cat(gather_list, dim=0).contiguous()
++                    complete_tensor = complete_tensor.view(hidden_size, -1).contiguous().cpu()
++
++                # moe layer key: decoder.layers.5.mlp.experts.weight1
++                key_info = fqn.split(".")
++                layer_idx = int(key_info[2]) + model.first_layer
++                key_info[2] = str(layer_idx)
++                layer_key = '.'.join(key_info)
++                if layer_idx not in send_state_dict:
++                    send_state_dict[layer_idx] = dict()
++                send_state_dict[layer_idx][layer_key] = complete_tensor
++
++        if is_rank_for_log():
++            end_ts = time.time()
++            logger.info(f"get_send_state_dict_ep cost: {end_ts-start_ts:.3f}")
++        return send_state_dict
++    return {}
++
++
++def get_send_state_dict_ep_using_sequential_mlp(model):
+     ep_dst = torch.distributed.get_process_group_ranks(parallel_state.get_expert_model_parallel_group())[0]
+     ep_world_size = parallel_state.get_expert_model_parallel_world_size()
+     num_expert_per_rank = model.config.num_moe_experts // ep_world_size
+@@ -548,7 +603,7 @@ def recover_local_state(models, optimizer, recv_state_dict):
+         logger.info(f"Finish recover local state dict, cost: {end_ts-start_ts:.3f}")
+ 
+ 
+-def _filter_moe_state_dict(state_dict, num_expert_per_rank):
++def _filter_moe_state_dict_using_sequential_mlp(state_dict, num_expert_per_rank):
+     layer2tensor = dict()
+     for key, tensor in state_dict.items():
+         if MOE_LAYER_KEY not in key:
+@@ -580,13 +635,89 @@ def _filter_moe_state_dict(state_dict, num_expert_per_rank):
+ 
+ def recover_local_state_ep(models, recv_state_dict):
+     assert parallel_state.get_expert_tensor_parallel_world_size() == 1, "3dps not support expert tensor parallel mode"
++    args = get_args()
++    if args.moe_grouped_gemm:
++        return recover_local_state_ep_using_grouped_mlp(models, recv_state_dict)
++    return recover_local_state_ep_using_sequential_mlp(models, recv_state_dict)
++
++
++def get_dim(complete_tensor, split_tensor):
++    assert complete_tensor.dim() == split_tensor.dim(), f"{complete_tensor.dim()=} must equal {split_tensor.dim()=}"
++    for dim in range(complete_tensor.dim()):
++        if complete_tensor.shape[dim] != split_tensor.shape[dim]:
++            return dim
++    assert False, f"{complete_tensor.shape=} should not equal to {split_tensor.shape=}"
++
++
++def recover_local_state_ep_using_grouped_mlp(models, recv_state_dict):
++    ep_rank = parallel_state.get_expert_model_parallel_rank()
++    ep_src = torch.distributed.get_process_group_ranks(parallel_state.get_expert_model_parallel_group())[0]
++    epdp_src = torch.distributed.get_process_group_ranks(get_expert_data_parallel_group())[0]
++    ep_world_size = parallel_state.get_expert_model_parallel_world_size()
++    num_experts = config.NUM_EXPERTS
++    hidden_size = config.HIDDEN_SIZE
++    recv_moe_state_dict = _filter_moe_state_dict_using_grouped_mlp(recv_state_dict)
++
++    for model in models:
++        local_state_dict = model.state_dict()
++        for fqn, tensor in local_state_dict.items():
++            if fqn.endswith("_extra_state") or MOE_LAYER_KEY not in fqn:
++                continue
++
++            recv_tensor = torch.empty_like(tensor)
++            if get_expert_data_parallel_rank() == 0:
++                if torch.distributed.get_rank() == ep_src:
++                    key_info = fqn.split(".")
++                    layer_idx = int(key_info[2]) + model.first_layer
++                    tensor_name = '.'.join(key_info[3:])
++
++                    expert_tensor = recv_moe_state_dict[layer_idx][tensor_name]
++                    if "mlp.experts.weight1" in fqn:
++                        expert_tensor = expert_tensor.view(num_experts, hidden_size, -1)
++                        scatter_list = list(torch.chunk(expert_tensor, ep_world_size, dim=0))
++                        for i in range(len(scatter_list)):
++                            scatter_list[i] = scatter_list[i].view(hidden_size, -1).contiguous()
++                            scatter_list[i] = scatter_list[i].to(tensor.device).to(tensor.dtype)
++                    else:
++                        expert_tensor = expert_tensor.view(num_experts, -1, hidden_size)
++                        scatter_list = list(torch.chunk(expert_tensor, ep_world_size, dim=0))
++                        for i in range(len(scatter_list)):
++                            scatter_list[i] = scatter_list[i].view(-1, hidden_size).contiguous()
++                            scatter_list[i] = scatter_list[i].to(tensor.device).to(tensor.dtype)
++                else:
++                    scatter_list = None
++
++                dist.scatter(recv_tensor, scatter_list, src=ep_src, group=parallel_state.get_expert_model_parallel_group())
++
++            # epdp0 broadcast to other dp ranks
++            dist.broadcast(recv_tensor, src=epdp_src, group=get_expert_data_parallel_group())
++            tensor.data.copy_(recv_tensor.data)
++
++
++def _filter_moe_state_dict_using_grouped_mlp(state_dict):
++    layer2tensor = dict()
++    for key, tensor in state_dict.items():
++        if MOE_LAYER_KEY not in key:
++            continue
++
++        # moe layer key: decoder.layers.5.mlp.experts.weight1
++        key_info = key.split(".")
++        layer_idx = int(key_info[2])
++        tensor_name = '.'.join(key_info[3:])   # mlp.experts.weight1
++        if layer_idx not in layer2tensor:
++            layer2tensor[layer_idx] = dict()
++        layer2tensor[layer_idx][tensor_name] = tensor
++    return layer2tensor
++
++
++def recover_local_state_ep_using_sequential_mlp(models, recv_state_dict):
+     for model in models:
+         ep_rank = parallel_state.get_expert_model_parallel_rank()
+         ep_src = torch.distributed.get_process_group_ranks(parallel_state.get_expert_model_parallel_group())[0]
+         epdp_src = torch.distributed.get_process_group_ranks(get_expert_data_parallel_group())[0]
+         ep_world_size = parallel_state.get_expert_model_parallel_world_size()
+ 
+-        recv_moe_state_dict = _filter_moe_state_dict(recv_state_dict, model.config.num_moe_experts // ep_world_size)
++        recv_moe_state_dict = _filter_moe_state_dict_using_sequential_mlp(recv_state_dict, model.config.num_moe_experts // ep_world_size)
+         local_state_dict = model.state_dict()
+     
+         for fqn, tensor in local_state_dict.items():
+diff --git a/3dps/param_server/common/config.py b/3dps/param_server/common/config.py
+index 12b6fcc..7dd3d5c 100644
+--- a/3dps/param_server/common/config.py
++++ b/3dps/param_server/common/config.py
+@@ -18,7 +18,7 @@ GRPC_TIMEOUT = 10.0  # second
+ UPDATE_METHOD = "partial_sync"  # sync or partial_sync or async_buffer
+ 
+ GRACE_TIME_IN_SECOND = 60
+-PARTIAL_SYNC_RATE_THRESHOLD = 0.8
++PARTIAL_SYNC_RATE_THRESHOLD = 1.0
+ PARTIAL_SYNC_WAIT_TIME = 300  # second
+ SOCKET_TIME_IN_SECOND = 300
+ 
+@@ -30,13 +30,13 @@ ALIVE_CHECK_INTERVAL = 25  # second
+ DUMP_STATE_INTERVAL = 60  # second
+ HEARTBEAT_INTERVAL = 25  # second
+ 
+-CONSUME_TOKEN_WHEN_PS_SAVE_CKPT = 1024 * 1024 * 1024 * 1024  # 1B
++CONSUME_TOKEN_WHEN_PS_SAVE_CKPT = 64*8*6 * 1024 * 1024  # 3B
+ 
+ master_server = f"{MASTER_ADDR}:{MASTER_PORT}"
+ grpc_servers = {ps_id: f"{server}:{GRPC_PORT}" for ps_id, server in ps_servers.items()}
+ zmq_servers = {ps_id: f"tcp://{server}:{ZMQ_PORT}" for ps_id, server in ps_servers.items()}
+ 
+-MODEL_TYPE_LIST = ["LLAMA_3_8B", "MOE_TEST", "QWEN_3_8B"]
++MODEL_TYPE_LIST = ["LLAMA_3_8B", "MOE_TEST", "QWEN_3_8B", "QWEN_3_30B_A3B", "QWEN_3_235B_A22B"]
+ MODEL_PARAM_DICT = dict()
+ MODEL_PARAM_DICT["LLAMA_3_8B"] = dict()
+ MODEL_PARAM_DICT["LLAMA_3_8B"]["NUM_LAYERS"] = 32
+@@ -60,8 +60,58 @@ MODEL_PARAM_DICT["QWEN_3_8B"]["HEAD_DIM"] = 128
+ MODEL_PARAM_DICT["QWEN_3_8B"]["NUM_EXPERTS"] = -1
+ 
+ 
++# QWEN_3_30B_A3B PP=4 EP=8
++# embedding.word_embeddings.weight torch.Size([151936, 2048]) torch.bfloat16
++# decoder.layers.11.input_layernorm.weight torch.Size([2048]) torch.bfloat16
++# decoder.layers.11.self_attention.linear_proj.weight torch.Size([2048, 4096]) torch.bfloat16
++# decoder.layers.11.self_attention.linear_qkv.weight torch.Size([5120, 2048]) torch.bfloat16
++# decoder.layers.11.self_attention.q_layernorm.weight torch.Size([128]) torch.bfloat16
++# decoder.layers.11.self_attention.k_layernorm.weight torch.Size([128]) torch.bfloat16
++# decoder.layers.11.pre_mlp_layernorm.weight torch.Size([2048]) torch.bfloat16
++# decoder.layers.11.mlp.router.weight torch.Size([128, 2048]) torch.bfloat16
++# decoder.layers.11.mlp.experts.weight1 torch.Size([2048, 24576]) torch.bfloat16
++# decoder.layers.11.mlp.experts.weight2 torch.Size([12288, 2048]) torch.bfloat16
++
++# QWEN_3_30B_A3B PP=8 EP=4
++# embedding.word_embeddings.weight torch.Size([151936, 2048]) torch.bfloat16
++# decoder.layers.5.input_layernorm.weight torch.Size([2048]) torch.bfloat16
++# decoder.layers.5.self_attention.linear_proj.weight torch.Size([2048, 4096]) torch.bfloat16
++# decoder.layers.5.self_attention.linear_qkv.weight torch.Size([5120, 2048]) torch.bfloat16
++# decoder.layers.5.self_attention.q_layernorm.weight torch.Size([128]) torch.bfloat16
++# decoder.layers.5.self_attention.k_layernorm.weight torch.Size([128]) torch.bfloat16
++# decoder.layers.5.pre_mlp_layernorm.weight torch.Size([2048]) torch.bfloat16
++# decoder.layers.5.mlp.router.weight torch.Size([128, 2048]) torch.bfloat16
++# decoder.layers.5.mlp.experts.weight1 torch.Size([2048, 49152]) torch.bfloat16
++# decoder.layers.5.mlp.experts.weight2 torch.Size([24576, 2048]) torch.bfloat16
++
++MODEL_PARAM_DICT["QWEN_3_30B_A3B"] = dict()
++MODEL_PARAM_DICT["QWEN_3_30B_A3B"]["NUM_LAYERS"] = 48
++MODEL_PARAM_DICT["QWEN_3_30B_A3B"]["MLP_RATIO"] = 3
++MODEL_PARAM_DICT["QWEN_3_30B_A3B"]["HIDDEN_SIZE"] = 2048
++MODEL_PARAM_DICT["QWEN_3_30B_A3B"]["NUM_ATTENTION_HEAD"] = 32
++MODEL_PARAM_DICT["QWEN_3_30B_A3B"]["NUM_KV_ATTENTION_HEAD"] = 4
++MODEL_PARAM_DICT["QWEN_3_30B_A3B"]["VOCAB_SIZE"] = 151936
++MODEL_PARAM_DICT["QWEN_3_30B_A3B"]["HEAD_DIM"] = 128
++MODEL_PARAM_DICT["QWEN_3_30B_A3B"]["NUM_EXPERTS"] = 128
++MODEL_PARAM_DICT["QWEN_3_30B_A3B"]["MOE_INTERMEDIATE_SIZE"] = 768
++
++
++MODEL_PARAM_DICT["QWEN_3_235B_A22B"] = dict()
++MODEL_PARAM_DICT["QWEN_3_235B_A22B"]["NUM_LAYERS"] = 94
++MODEL_PARAM_DICT["QWEN_3_235B_A22B"]["MLP_RATIO"] = 3
++MODEL_PARAM_DICT["QWEN_3_235B_A22B"]["HIDDEN_SIZE"] = 4096
++MODEL_PARAM_DICT["QWEN_3_235B_A22B"]["NUM_ATTENTION_HEAD"] = 64
++MODEL_PARAM_DICT["QWEN_3_235B_A22B"]["NUM_KV_ATTENTION_HEAD"] = 4
++MODEL_PARAM_DICT["QWEN_3_235B_A22B"]["VOCAB_SIZE"] = 151936
++MODEL_PARAM_DICT["QWEN_3_235B_A22B"]["HEAD_DIM"] = 128
++MODEL_PARAM_DICT["QWEN_3_235B_A22B"]["NUM_EXPERTS"] = 128
++MODEL_PARAM_DICT["QWEN_3_235B_A22B"]["MOE_INTERMEDIATE_SIZE"] = 1536
++
++
+ if model_type not in MODEL_TYPE_LIST:
+     model_type = "QWEN_3_8B"
++
++
+ NUM_LAYERS = MODEL_PARAM_DICT[model_type]["NUM_LAYERS"]
+ MLP_RATIO = MODEL_PARAM_DICT[model_type]["MLP_RATIO"]
+ HIDDEN_SIZE = MODEL_PARAM_DICT[model_type]["HIDDEN_SIZE"]
+@@ -70,6 +120,7 @@ NUM_KV_ATTENTION_HEAD = MODEL_PARAM_DICT[model_type]["NUM_KV_ATTENTION_HEAD"]
+ VOCAB_SIZE = MODEL_PARAM_DICT[model_type]["VOCAB_SIZE"]
+ HEAD_DIM = MODEL_PARAM_DICT[model_type]["HEAD_DIM"]
+ NUM_EXPERTS = MODEL_PARAM_DICT[model_type]["NUM_EXPERTS"]
++MOE_INTERMEDIATE_SIZE = MODEL_PARAM_DICT[model_type].get("MOE_INTERMEDIATE_SIZE", 0)
+ 
+ model = dict(
+     dtype=torch.bfloat16,
+@@ -81,6 +132,7 @@ model = dict(
+     mlp_ratio=MLP_RATIO,
+     head_dim=HEAD_DIM,
+     num_experts=NUM_EXPERTS,
++    moe_intermediate_size=MOE_INTERMEDIATE_SIZE,
+ )
+ 
+ 
+@@ -135,6 +187,7 @@ def get_param_shapes(config):
+     attn_head_dim = config.get("head_dim")
+     q_dim = attn_head_dim * num_attention_heads
+     kv_dim = attn_head_dim * num_kv_attention_heads
++    moe_intermediate_size = config.get('moe_intermediate_size')
+ 
+     # Define parameter shapes and dtypes
+     param_shapes = {
+@@ -142,7 +195,7 @@ def get_param_shapes(config):
+         "self_attention.k_layernorm.weight": {"shape": (attn_head_dim, ), "dtype": torch.bfloat16},
+         "embedding.word_embeddings.weight": {"shape": (vocab_size, hidden_size), "dtype": torch.bfloat16},
+         "input_layernorm.weight": {"shape": (hidden_size,), "dtype": torch.bfloat16},
+-        "self_attention.linear_proj.weight": {"shape": (hidden_size, hidden_size), "dtype": torch.bfloat16},
++        "self_attention.linear_proj.weight": {"shape": (hidden_size, attn_head_dim*num_attention_heads), "dtype": torch.bfloat16},
+         "self_attention.linear_proj.bias": {"shape": (hidden_size,), "dtype": torch.bfloat16},
+         "self_attention.linear_qkv.layer_norm_weight": {"shape": (hidden_size,), "dtype": torch.bfloat16},
+         "self_attention.linear_qkv.layer_norm_bias": {"shape": (hidden_size,), "dtype": torch.bfloat16},
+@@ -161,6 +214,8 @@ def get_param_shapes(config):
+         "output_layer.weight": {"shape": (vocab_size, hidden_size), "dtype": torch.bfloat16},
+         "pre_mlp_layernorm.bias": {"shape": (hidden_size, ), "dtype": torch.bfloat16},
+         "input_layernorm.bias": {"shape": (hidden_size, ), "dtype": torch.bfloat16},
++        "mlp.experts.weight1": {"shape": (hidden_size, moe_intermediate_size*num_experts*2), "dtype": torch.bfloat16},
++        "mlp.experts.weight2": {"shape": (moe_intermediate_size*num_experts, hidden_size), "dtype": torch.bfloat16},
+     }
+ 
+     return param_shapes
+@@ -168,7 +223,7 @@ def get_param_shapes(config):
+ 
+ ckpt = dict(
+     auto_resume=False,
+-    load_ckpt_path="/datapool/wangqing/ckpt/megatron_llama3_8B_ckpt_converted/model_optim_rng.pt",
++    load_ckpt_path="/mnt/cwai/pjlab_data_new_hpfs/caikun/129/models/Qwen3-30B-A3B-Base_for_ps_no_extra_state/model_optim_rng.pt",
+     save_ckpt_path="./ps_ckpt",
+ )
+ layer_chunks = get_chunks(NUM_LAYERS, NUM_PS)
+@@ -176,8 +231,8 @@ param_shapes = get_param_shapes(model)
+ 
+ optimizer = dict(
+     name="nesterov",
+-    lr=0.9,
+-    momentum=0.8,
++    lr=0.8,
++    momentum=0.9,
+ )
+ 
+ ENABLE_LOSS_CHECK_MODE = False

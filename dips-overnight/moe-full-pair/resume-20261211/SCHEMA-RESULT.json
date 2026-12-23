@@ -1,0 +1,36 @@
+{
+  "scope": "real full checkpoint with original load_model/check_state_dict; CPU only, no service/network/training",
+  "baseline": "251747b",
+  "geometry": {
+    "dtype": "torch.float32",
+    "num_layers": 48,
+    "hidden_size": 2048,
+    "vocab_size": 151936,
+    "num_attention_heads": 32,
+    "num_kv_attention_heads": 4,
+    "mlp_ratio": 0.375,
+    "head_dim": 128,
+    "num_experts": 128
+  },
+  "attempts": [
+    {
+      "shape_fix": false,
+      "schema_fp32_configuration": true,
+      "status": "FAIL",
+      "error": "AssertionError('Shape mismatch for parameter decoder.layers.0.self_attention.linear_proj.weight, expected (2048, 2048), got torch.Size([2048, 4096])')",
+      "traceback": "Traceback (most recent call last):\n  File \"/task/tools/check_legacy_schema.py\", line 27, in <module>\n    state=init['load_model'](str(checkpoint),48,list(range(48)),shapes)\n  File \"/task/sources/legacy-251747b/3dps/param_server/common/initialize.py\", line 23, in load_model\n    check_state_dict(state_dict, param_shapes)\n  File \"/task/sources/legacy-251747b/3dps/param_server/common/initialize.py\", line 63, in check_state_dict\n    value.shape == expected_shape\nAssertionError: Shape mismatch for parameter decoder.layers.0.self_attention.linear_proj.weight, expected (2048, 2048), got torch.Size([2048, 4096])\n",
+      "wall_seconds": 82.66206442285329
+    },
+    {
+      "shape_fix": true,
+      "schema_fp32_configuration": true,
+      "status": "PASS",
+      "native_tensors": 12627,
+      "numel": 30532122624,
+      "dtypes": [
+        "torch.float32"
+      ],
+      "wall_seconds": 65.51288486318663
+    }
+  ]
+}

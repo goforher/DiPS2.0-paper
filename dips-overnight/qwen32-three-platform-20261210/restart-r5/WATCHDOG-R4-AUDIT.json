@@ -1,0 +1,88 @@
+{
+  "checkedUnix": 1796886086.420399,
+  "budget": {
+    "firstWorkerLaunchUnix": 1796880796.1026607,
+    "deadlineUnix": 1796891596.1026607,
+    "seconds": 10800,
+    "includes": [
+      "loading",
+      "first H16 qualification",
+      "training",
+      "cleanup"
+    ]
+  },
+  "coordinatorCancelUnix": 1796891476.1026607,
+  "watchdogDockerStopUnix": 1796891536.1026607,
+  "snapshotRequestUnix": 1796890996.1026607,
+  "hosts": [
+    {
+      "node": "metax",
+      "localBefore": 1796886086.1365604,
+      "localAfter": 1796886086.234664,
+      "roundTrip": 0.09810352325439453,
+      "remote": {
+        "unix": 1796886086.2301726,
+        "deadlineLog": "",
+        "watchdogs": [
+          " 103547 python3 -c import time,subprocess; time.sleep(max(0,1796891536.1026607-time.time())); subprocess.run(['sudo', '-n', 'docker', 'stop', '--time', '30', '5df899c010462cc32c55651c0763f5a8c259db0ac7335fdbe587e2a9b7097258'],timeout=50)",
+          " 135565 python3 -c import time,subprocess; time.sleep(max(0,1796891536.1026607-time.time())); subprocess.run(['sudo', '-n', 'docker', 'stop', '--time', '30', 'b085bdce3be7258b835dd06c14c450b407604f08fa40cb528208ef8773b8c92b'],timeout=50)",
+          " 189533 python3 -c import time,subprocess; time.sleep(max(0,1796891536.1026607-time.time())); subprocess.run(['sudo', '-n', 'docker', 'stop', '--time', '30', 'afa063382e5eef4b295a51468fd7f548d3830bf25cec79f92fe691aea8cd4e69'],timeout=50)",
+          " 264415 python3 -c import time,subprocess; time.sleep(max(0,1796891536.1026607-time.time())); subprocess.run(['sudo', '-n', 'docker', 'stop', '--time', '30', '9bcafea14f606e8ec456e82d1770d8d7293bfcd5071f3eeb725b6df73132969a'],timeout=50)"
+        ]
+      },
+      "clockOffsetMidpoint": 0.04456043243408203
+    },
+    {
+      "node": "huawei",
+      "localBefore": 1796886086.1371891,
+      "localAfter": 1796886086.405649,
+      "roundTrip": 0.2684597969055176,
+      "remote": {
+        "unix": 1796886086.3994744,
+        "deadlineLog": "",
+        "watchdogs": [
+          "3033459 python3 -c import time,subprocess; time.sleep(max(0,1796891536.1026607-time.time())); subprocess.run(['docker', 'stop', '--time', '30', 'ed9584803aa0ce2826bf4017a6a0020099443be7e522230386288ba54139fb13'],timeout=50)",
+          "3037487 python3 -c import time,subprocess; time.sleep(max(0,1796891536.1026607-time.time())); subprocess.run(['docker', 'stop', '--time', '30', '8c67ff8d4a4a5d47593d09a5b7811452ac983d440aacc9c88d6a164c418bd716'],timeout=50)",
+          "3048373 python3 -c import time,subprocess; time.sleep(max(0,1796891536.1026607-time.time())); subprocess.run(['docker', 'stop', '--time', '30', 'd3f6d085b5d360cfdc10dc6e71ea1856044f1aad9f95b452c844ebd639c07112'],timeout=50)",
+          "3067142 python3 -c import time,subprocess; time.sleep(max(0,1796891536.1026607-time.time())); subprocess.run(['docker', 'stop', '--time', '30', 'a97ab688c55729bcc7c5009c0f903ddfce7d2f38ba1c8c866981a16de2f54dbb'],timeout=50)"
+        ]
+      },
+      "clockOffsetMidpoint": 0.12805533409118652
+    },
+    {
+      "node": "biren",
+      "localBefore": 1796886086.13786,
+      "localAfter": 1796886086.3987825,
+      "roundTrip": 0.2609224319458008,
+      "remote": {
+        "unix": 1796886086.3953776,
+        "deadlineLog": "",
+        "watchdogs": [
+          "2262461 python3 -c import time,subprocess; time.sleep(max(0,1796891536.1026607-time.time())); subprocess.run(['docker', 'stop', '--time', '30', '260f798ca36b30ba7d53b27ae02a251f7fbb383e85e41aee1f9047cf2ec0c72c'],timeout=50)",
+          "2297750 python3 -c import time,subprocess; time.sleep(max(0,1796891536.1026607-time.time())); subprocess.run(['docker', 'stop', '--time', '30', '4c41b95368a5231ab9a943eed6a5cc8bc8ce4ce6d8b75040e4bce15f90c1fb09'],timeout=50)",
+          "2359964 python3 -c import time,subprocess; time.sleep(max(0,1796891536.1026607-time.time())); subprocess.run(['docker', 'stop', '--time', '30', 'ffc360661f5e4e1a64798fb696127d0ddc272cf31e7fe8396bb5dd5530e1c416'],timeout=50)",
+          "2448778 python3 -c import time,subprocess; time.sleep(max(0,1796891536.1026607-time.time())); subprocess.run(['docker', 'stop', '--time', '30', '5cc865dc7e7a65bb898bf795ad55d90a2e542bcef297afbd67899e68db38283b'],timeout=50)"
+        ]
+      },
+      "clockOffsetMidpoint": 0.12705636024475098
+    },
+    {
+      "node": "kunlun",
+      "localBefore": 1796886086.1381347,
+      "localAfter": 1796886086.4202175,
+      "roundTrip": 0.28208279609680176,
+      "remote": {
+        "unix": 1796886086.3695161,
+        "deadlineLog": "",
+        "watchdogs": [
+          " 442186 python3 -c import time,subprocess; time.sleep(max(0,1796891536.1026607-time.time())); subprocess.run(['sudo', '-n', 'docker', 'stop', '--time', '30', '6134177fb1d505bf007d9e2af11bcbb839b9a52a5815d1cc99263e4796b4f915'],timeout=50)",
+          " 457927 python3 -c import time,subprocess; time.sleep(max(0,1796891536.1026607-time.time())); subprocess.run(['sudo', '-n', 'docker', 'stop', '--time', '30', 'cb80f2345bec2fd35b453839f145e1e14cd75de8406ee0bd351da64a02488703'],timeout=50)",
+          " 487767 python3 -c import time,subprocess; time.sleep(max(0,1796891536.1026607-time.time())); subprocess.run(['sudo', '-n', 'docker', 'stop', '--time', '30', '7c304c7469d8a80451d586a39e993420673c78aa050a0bf637f8346840707b17'],timeout=50)",
+          " 536570 python3 -c import time,subprocess; time.sleep(max(0,1796891536.1026607-time.time())); subprocess.run(['sudo', '-n', 'docker', 'stop', '--time', '30', '5e8e3bb98c2619c94ba21bf34b061b8213e4b6a881b8d4c156173533cda1ec9c'],timeout=50)"
+        ]
+      },
+      "clockOffsetMidpoint": 0.09033989906311035
+    }
+  ],
+  "conclusion": "All watchdog code uses inherited absolute Unix deadline minus60s; coordinator cancels minus120s; snapshot request minus600s does not stop processes. These programmed boundaries do not schedule a 14:42 Beijing exit. A prior clock jump or external/manual/role failure cancellation cannot be excluded by present clock samples alone."
+}

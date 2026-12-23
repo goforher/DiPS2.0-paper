@@ -1,0 +1,8 @@
+{
+  "pid": 570722,
+  "startedUnix": 1796886193.9941282,
+  "launcher": "/data/di-ps/overnight-20261202/qwen32-three-platform-20261210/source-r5/example/qwen32-three-platform-3h/run.py",
+  "log": "/data/di-ps/overnight-20261202/qwen32-three-platform-20261210/train-r5.log",
+  "inheritedDeadlineUnix": 1796891596.1026607,
+  "checkpointRestart": true
+}

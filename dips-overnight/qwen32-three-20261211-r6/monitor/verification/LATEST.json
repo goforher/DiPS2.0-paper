@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "evidenceDirectory": "/data/di-ps/overnight-20261202/qwen32-three-platform-20261210/artifacts/verification/q32-three-20261211-r6/monitor/verification/20261211T005820-1796950700265229565",
+  "checkedUnix": 1796950700.277807,
+  "verificationSha256": "1b42a5f3a41593ac10469e6860788658e926d2daf287441a24ac02a5d6b497a9"
+}

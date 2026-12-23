@@ -1,0 +1,19 @@
+{
+  "PLAN-R5.json": "b7ea5ece5b23a4ab58fc882cd4b23614b03d295580d7675630f71523a70ab1da",
+  "R4-OWN-CONTAINERS-STOPPED.json": "680f2bfc6e53b865d513cdd1cbad7f7f864e9354ac569da450a1591049c712a3",
+  "R5-AFTER-CLEANUP-RESOURCES.json": "2ab3fd329088aaeeb436a292bae20a46e02d16be978f20e58721839e2df98c98",
+  "R5-FAILURE-RESOURCES.json": "ad54f9853355cc3d9d90feb16e3318a976ee094dbf1ed450b3ba54eb75053ed3",
+  "R5-LAUNCH.json": "a9a851d295718736e6689f575c96fd72500dc4fc5c88756e6a2e26ed2f0d3d5b",
+  "R5-OWN-CONTAINERS-STOPPED.json": "210eb407c4e9c98b6376444ff1ec72a9ba879a528591a043efa7ef5c8a3dddfe",
+  "R5-PREPARED.json": "458c51109af830a2e5e7405317444d649a9e1b5a84d557d5e3b0f17a3b6ad9ad",
+  "RESTART-R5-IDLE.json": "e7ceed5ae33e507901fd5b03df0a8e627a4845ef53cc00ae3cc6294992d70041",
+  "WATCHDOG-R4-AUDIT.json": "8ca4b4652ae51e5097311d79d1df5acb9ea04e6c701aa76184d278449100c5ab",
+  "artifacts/verification/q32-three-20261210-r5/BUDGET.json": "260fc3b70b4df28d65c5361244eb3014397cb58379c1c96f82a8820819926739",
+  "artifacts/verification/q32-three-20261210-r5/plan.json": "b7ea5ece5b23a4ab58fc882cd4b23614b03d295580d7675630f71523a70ab1da",
+  "artifacts/verification/q32-three-20261210-r5/source-provenance.json": "e10bc90d0036f751291fb2027fefde8169bcade7f3ed9634ef2b138939fe464e",
+  "artifacts/verification/q32-three-20261210-r5/training/summary.json": "33495fde4948763b16bc1db7d8521e42a6c2f6eb94fa06a44818fd877037bb21",
+  "diagnostics/capture-r5.log": "6f105cda57596de86e456f88f27c2c2458ce52c484568e3c28cb08a8ea97db76",
+  "diagnostics/capture-r5.py": "16e2b92c82541fbeea2bf465bb4b2479c080da9381b9fb46292774ac730e4c4b",
+  "diagnostics/status-r5.py": "680ed83bfa65d4e53ac5147101fcf7112a0a7109be653ef5c76fea33fdeac9d3",
+  "source-r5/example/qwen32-three-platform-3h/run.py": "d2ef8ae57cdcc0a22108bc944449be76407b2edab37755ca6053ecccf9816d90"
+}

@@ -1,0 +1,166 @@
+{
+  "status": "PASS",
+  "scope": "synthetic CPU parameter-exchange component regression; no complete Qwen training or PS RPC",
+  "torch_version": "2.4.0+metax3.0.0.3",
+  "config": {
+    "model_type": "qwen3_moe",
+    "num_hidden_layers": 48,
+    "hidden_size": 32,
+    "num_experts": 128,
+    "moe_intermediate_size": 16,
+    "num_attention_heads": 8,
+    "num_key_value_heads": 2,
+    "head_dim": 8
+  },
+  "world_size": 4,
+  "pp": 1,
+  "ep": 2,
+  "edp": 2,
+  "tp": 1,
+  "etp": 1,
+  "rounds": [
+    {
+      "step": 1,
+      "base_version": 0,
+      "published_version": 1,
+      "expert_keys": 18432,
+      "elements": 9437184,
+      "bf16_changed_elements_from_previous": 4227951,
+      "candidate_sha256": "ff5ccf4be1d60cee0f38504820acd3ba0142d3c0c1cf3a6dc16a98319d1998d0",
+      "ps_fp32_sha256": "d81f5af1e6bd66cb205505d80f7d6174b74cffb289368c8e6f010e1c7c51c45e",
+      "readback_bf16_projection_sha256": "1f078741a610ddf6ef1a8f12d710d987a4471efa896325a2f422d95444fadc1f",
+      "candidate_equal": true,
+      "ps_equal": true,
+      "ps_oracle_equal": true
+    },
+    {
+      "step": 2,
+      "base_version": 1,
+      "published_version": 2,
+      "expert_keys": 18432,
+      "elements": 9437184,
+      "bf16_changed_elements_from_previous": 4242779,
+      "candidate_sha256": "a7a1a30d3bfd246a0eba3f84b1ba804a5d59a7b4212cabb8543feff1502fcef7",
+      "ps_fp32_sha256": "0a94d00e4faa58c7da043c75461a533a25871448fd01ff5d16295dc9dd5ead5c",
+      "readback_bf16_projection_sha256": "9c640b8ac358c03897b5a288c648e18eeadd011093c11f6c3333c7f5bcb2d858",
+      "candidate_equal": true,
+      "ps_equal": true,
+      "ps_oracle_equal": true
+    },
+    {
+      "step": 3,
+      "base_version": 2,
+      "published_version": 3,
+      "expert_keys": 18432,
+      "elements": 9437184,
+      "bf16_changed_elements_from_previous": 4255206,
+      "candidate_sha256": "6610dd931f4bc2e2aecc5760646876c6ec803a4887ff775288843c7cad1dd2e2",
+      "ps_fp32_sha256": "8f6fffeb75bcd1cbb9a4e4887360352f085c66b985f3f8590a01a09f82905674",
+      "readback_bf16_projection_sha256": "f7eeec32066dd3cb999d9b8bf8c55f6b8da4827d902c2ab0074dfacd4c3a21c6",
+      "candidate_equal": true,
+      "ps_equal": true,
+      "ps_oracle_equal": true
+    }
+  ],
+  "negative_controls": [
+    {
+      "legacy_parent_expert_schema_missing": true,
+      "legacy_parent_and_patch_withdrawal": [
+        "IndexError: list index out of range",
+        null,
+        null,
+        null
+      ],
+      "modern_parent_and_patch_withdrawal": "'decoder.layers.0.mlp.experts.local_experts.0.linear_fc1.weight'",
+      "replica_group_215c5c6": {
+        "marker": 0,
+        "rank": 0,
+        "group_size": 4
+      },
+      "replica_group_af940b0": {
+        "marker": 0,
+        "rank": 0,
+        "group_size": 2
+      },
+      "gate_up_swap_detected": true,
+      "wrong_ep_detected": true,
+      "wrong_pp_detected": true
+    },
+    {
+      "legacy_parent_expert_schema_missing": true,
+      "legacy_parent_and_patch_withdrawal": [
+        "IndexError: list index out of range",
+        null,
+        null,
+        null
+      ],
+      "modern_parent_and_patch_withdrawal": "'decoder.layers.0.mlp.experts.local_experts.0.linear_fc1.weight'",
+      "replica_group_215c5c6": {
+        "marker": 0,
+        "rank": 1,
+        "group_size": 4
+      },
+      "replica_group_af940b0": {
+        "marker": 1,
+        "rank": 1,
+        "group_size": 2
+      },
+      "gate_up_swap_detected": true,
+      "wrong_ep_detected": true,
+      "wrong_pp_detected": true
+    },
+    {
+      "legacy_parent_expert_schema_missing": true,
+      "legacy_parent_and_patch_withdrawal": [
+        "IndexError: list index out of range",
+        null,
+        null,
+        null
+      ],
+      "modern_parent_and_patch_withdrawal": "'decoder.layers.0.mlp.experts.local_experts.0.linear_fc1.weight'",
+      "replica_group_215c5c6": {
+        "marker": 0,
+        "rank": 2,
+        "group_size": 4
+      },
+      "replica_group_af940b0": {
+        "marker": 0,
+        "rank": 2,
+        "group_size": 2
+      },
+      "gate_up_swap_detected": true,
+      "wrong_ep_detected": true,
+      "wrong_pp_detected": true
+    },
+    {
+      "legacy_parent_expert_schema_missing": true,
+      "legacy_parent_and_patch_withdrawal": [
+        "IndexError: list index out of range",
+        null,
+        null,
+        null
+      ],
+      "modern_parent_and_patch_withdrawal": "'decoder.layers.0.mlp.experts.local_experts.0.linear_fc1.weight'",
+      "replica_group_215c5c6": {
+        "marker": 0,
+        "rank": 3,
+        "group_size": 4
+      },
+      "replica_group_af940b0": {
+        "marker": 1,
+        "rank": 3,
+        "group_size": 2
+      },
+      "gate_up_swap_detected": true,
+      "wrong_ep_detected": true,
+      "wrong_pp_detected": true
+    }
+  ],
+  "elapsed_wall_seconds": 34.98873132187873,
+  "production_functions_executed": [
+    "legacy get_send_state_dict_ep / recover_local_state_ep and grouped helpers",
+    "new native_bindings",
+    "old and new replica_group",
+    "legacy _single_tensor_sgd"
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "node": "kunlun",
+  "host": "ailab@10.201.6.48",
+  "devices": {
+    "argv": [
+      "ssh",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=15",
+      "ailab@10.201.6.48",
+      "xpu-smi"
+    ],
+    "unixTime": 1796880054.310099,
+    "returncode": 0,
+    "stdout": "Thu Dec 10 13:20:54 2026       \n+-----------------------------------------------------------------------------+\n| XPU-SMI               Driver Version: 5.0.21.26    XPU-RT Version: 5.0.21   |\n|-------------------------------+----------------------+----------------------+\n| XPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | XPU-Util  Compute M. |\n|                               |             L3-Usage |            SR-IOV M. |\n|===============================+======================+======================|\n|   0  P800 OAM           N/A   | 00000000:52:00.0 N/A |                    0 |\n| N/A   41C  N/A     88W / 400W |      0MiB / 98304MiB |      0%      Default |\n|                               |      0MiB /    96MiB |             Disabled |\n+-------------------------------+----------------------+----------------------+\n|   1  P800 OAM           N/A   | 00000000:55:00.0 N/A |                    0 |\n| N/A   37C  N/A     87W / 400W |      0MiB / 98304MiB |      0%      Default |\n|                               |      0MiB /    96MiB |             Disabled |\n+-------------------------------+----------------------+----------------------+\n|   2  P800 OAM           N/A   | 00000000:63:00.0 N/A |                    0 |\n| N/A   33C  N/A     83W / 400W |      0MiB / 98304MiB |      0%      Default |\n|                               |      0MiB /    96MiB |             Disabled |\n+-------------------------------+----------------------+----------------------+\n|   3  P800 OAM           N/A   | 00000000:66:00.0 N/A |                    0 |\n| N/A   43C  N/A     86W / 400W |      0MiB / 98304MiB |      0%      Default |\n|                               |      0MiB /    96MiB |             Disabled |\n+-------------------------------+----------------------+----------------------+\n|   4  P800 OAM           N/A   | 00000000:9A:00.0 N/A |                    0 |\n| N/A   42C  N/A     87W / 400W |      0MiB / 98304MiB |      0%      Default |\n|                               |      0MiB /    96MiB |             Disabled |\n+-------------------------------+----------------------+----------------------+\n|   5  P800 OAM           N/A   | 00000000:9B:00.0 N/A |                    0 |\n| N/A   35C  N/A     84W / 400W |      0MiB / 98304MiB |      0%      Default |\n|                               |      0MiB /    96MiB |             Disabled |\n+-------------------------------+----------------------+----------------------+\n|   6  P800 OAM           N/A   | 00000000:AA:00.0 N/A |                    0 |\n| N/A   36C  N/A     86W / 400W |      0MiB / 98304MiB |      0%      Default |\n|                               |      0MiB /    96MiB |             Disabled |\n+-------------------------------+----------------------+----------------------+\n|   7  P800 OAM           N/A   | 00000000:AB:00.0 N/A |                    0 |\n| N/A   39C  N/A     85W / 400W |      0MiB / 98304MiB |      0%      Default |\n|                               |      0MiB /    96MiB |             Disabled |\n+-------------------------------+----------------------+----------------------+\n                                                                               \n+-----------------------------------------------------------------------------+\n| Processes:                                                                  |\n|  XPU   XI   CI        PID   Type   Process name                  XPU Memory |\n|        ID   ID                                                   Usage      |\n|=============================================================================|\n|  No running processes found                                                 |\n+-----------------------------------------------------------------------------+\n",
+    "stderr": ""
+  },
+  "memory": {
+    "argv": [
+      "ssh",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=15",
+      "ailab@10.201.6.48",
+      "free -b"
+    ],
+    "unixTime": 1796880054.5259955,
+    "returncode": 0,
+    "stdout": "               total        used        free      shared  buff/cache   available\nMem:     2164151603200 39157653504 393441755136   414973952 1731552194560 2111093030912\nSwap:              0           0           0\n",
+    "stderr": ""
+  },
+  "template": {
+    "argv": [
+      "ssh",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=15",
+      "ailab@10.201.6.48",
+      "sudo -n docker inspect dips-kunlun-megatron-20261118"
+    ],
+    "unixTime": 1796880054.7520885,
+    "returncode": 0,
+    "stderr": "",
+    "selected": {
+      "name": "/dips-kunlun-megatron-20261118",
+      "id": "f01d8785fa3358d260cb140a64af12938bc5ae3e5ff03ae3708506ca002a6eed",
+      "image": "sha256:8457d7a7e022fe3b31ca39af407fb98fb4394f35390cc09cb2eac92af18fd7aa",
+      "running": false,
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/ailab/dips-kunlun-megatron/assets",
+          "Destination": "/assets",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/ailab/dips-kunlun-megatron",
+          "Destination": "/workspace",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "devices": [
+        {
+          "PathOnHost": "/dev/xpu0",
+          "PathInContainer": "/dev/xpu0",
+          "CgroupPermissions": "rwm"
+        },
+        {
+          "PathOnHost": "/dev/xpu1",
+          "PathInContainer": "/dev/xpu1",
+          "CgroupPermissions": "rwm"
+        },
+        {
+          "PathOnHost": "/dev/xpu2",
+          "PathInContainer": "/dev/xpu2",
+          "CgroupPermissions": "rwm"
+        },
+        {
+          "PathOnHost": "/dev/xpu3",
+          "PathInContainer": "/dev/xpu3",
+          "CgroupPermissions": "rwm"
+        },
+        {
+          "PathOnHost": "/dev/xpu4",
+          "PathInContainer": "/dev/xpu4",
+          "CgroupPermissions": "rwm"
+        },
+        {
+          "PathOnHost": "/dev/xpu5",
+          "PathInContainer": "/dev/xpu5",
+          "CgroupPermissions": "rwm"
+        },
+        {
+          "PathOnHost": "/dev/xpu6",
+          "PathInContainer": "/dev/xpu6",
+          "CgroupPermissions": "rwm"
+        },
+        {
+          "PathOnHost": "/dev/xpu7",
+          "PathInContainer": "/dev/xpu7",
+          "CgroupPermissions": "rwm"
+        },
+        {
+          "PathOnHost": "/dev/xpuctrl",
+          "PathInContainer": "/dev/xpuctrl",
+          "CgroupPermissions": "rwm"
+        }
+      ],
+      "privileged": false,
+      "network": "host",
+      "user": "0",
+      "entrypoint": [
+        "bash"
+      ],
+      "cmd": [
+        "-c",
+        "sleep infinity"
+      ],
+      "runtimeEnv": [
+        "LD_LIBRARY_PATH=/opt/luo290/xcudart/lib",
+        "CUDA_DEVICE_MAX_CONNECTIONS=8",
+        "PATH=/opt/vllm_kunlun/bin:/root/.local/bin/:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PYTHONPATH=/home/bml/easyedge/llm"
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "hosts": {
+    "metax": {
+      "container": "q32-three-20261210-r2-metax",
+      "files": 695,
+      "differences": [],
+      "extraSourceFiles": [],
+      "importedModule": "/workspace/src/di_ps/__init__.py",
+      "passed": true
+    },
+    "huawei": {
+      "container": "q32-three-20261210-r2-huawei",
+      "files": 695,
+      "differences": [],
+      "extraSourceFiles": [],
+      "importedModule": "/workspace/src/di_ps/__init__.py",
+      "passed": true
+    },
+    "biren": {
+      "container": "q32-three-20261210-r2-biren",
+      "files": 695,
+      "differences": [],
+      "extraSourceFiles": [],
+      "importedModule": "/workspace/src/di_ps/__init__.py",
+      "passed": true
+    },
+    "kunlun": {
+      "container": "q32-three-20261210-r2-kunlun",
+      "files": 695,
+      "differences": [],
+      "extraSourceFiles": [],
+      "importedModule": "/workspace/source/src/di_ps/__init__.py",
+      "passed": true
+    }
+  }
+}

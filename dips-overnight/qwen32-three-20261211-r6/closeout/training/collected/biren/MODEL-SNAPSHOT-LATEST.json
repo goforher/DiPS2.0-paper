@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "root": "/assets/jobs/q32-three-20261211-r6/model-snapshots/v1",
+  "file": {
+    "name": "ps.npy",
+    "sha256": "2d54ddbf1d43bcae7d0ce4a7679061ac52d18e5e6b570f4055c91a101830c45d",
+    "size": 131048493184
+  },
+  "seconds": 171.57789571210742
+}

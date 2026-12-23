@@ -1,0 +1,126 @@
+{
+  "controlRevision": 43709,
+  "jobId": "836418245f9e467985049c305f9d950e",
+  "runId": "938d6f21ed14442d94b7bf996a7ce3c3",
+  "status": "RUNNING",
+  "reason": "",
+  "targetStatus": null,
+  "version": 2,
+  "psIds": [
+    "ps0"
+  ],
+  "partitionDigest": "3b2f28fa99189f81c9d5ee55d0adc45d542ec1217e345908b87692971e53a398",
+  "preparedPSs": [],
+  "formalMetadataCommit": false,
+  "durableStep": null,
+  "checkpointState": null,
+  "snapshotUnixTime": 1796950689.0076869,
+  "nodes": {
+    "ps:ps0": {
+      "instanceId": "25a5a83478954a6f853fc57c5d7dbbc8",
+      "lastHeartbeat": 12176296.095336383,
+      "progressAt": 12174007.833222952,
+      "exited": false,
+      "phase": "SERVING"
+    },
+    "worker:worker1": {
+      "instanceId": "ad51235726d24d9d9107b65dfe47a60e",
+      "lastHeartbeat": 12176295.764360934,
+      "progressAt": 12176293.682063224,
+      "exited": false,
+      "phase": "TRAINING",
+      "localStep": 47,
+      "trainingPhase": "TRAINING"
+    },
+    "worker:worker2": {
+      "instanceId": "ef575c4da4074f01bbf0612bb008911e",
+      "lastHeartbeat": 12176295.465031749,
+      "progressAt": 12176295.465036023,
+      "exited": false,
+      "phase": "TRAINING",
+      "localStep": 47,
+      "trainingPhase": "TRAINING"
+    },
+    "worker:worker3": {
+      "instanceId": "4ec5dce8ec05419d8dd89213cc51fc4c",
+      "lastHeartbeat": 12176295.828216067,
+      "progressAt": 12176294.755851949,
+      "exited": false,
+      "phase": "TRAINING",
+      "localStep": 43,
+      "trainingPhase": "TRAINING"
+    }
+  },
+  "finishedWorkers": [],
+  "unconfirmedCleanup": [
+    "ps:ps0",
+    "worker:worker1",
+    "worker:worker2",
+    "worker:worker3"
+  ],
+  "events": [
+    {
+      "event": "registered",
+      "node": "ps:ps0"
+    },
+    {
+      "event": "registered",
+      "node": "worker:worker1"
+    },
+    {
+      "event": "registered",
+      "node": "worker:worker2"
+    },
+    {
+      "event": "registered",
+      "node": "worker:worker3"
+    },
+    {
+      "event": "running",
+      "workers": 3
+    }
+  ],
+  "eventHistory": {
+    "total": 5,
+    "retained": 5,
+    "journal": "/assets/jobs/q32-three-20261211-r6/state/master.events.jsonl"
+  },
+  "failureEvents": [],
+  "pendingWorkerFailures": {},
+  "roleFailureObservationSeconds": 0,
+  "asyncAlignment": null,
+  "drainRequest": null,
+  "drainRejection": null,
+  "workerRecoveryEnabled": false,
+  "workerRecovery": null,
+  "psReplicationRequest": null,
+  "workerHealth": {
+    "elapsedSeconds": 2289.091133955866,
+    "workers": {
+      "worker1": {
+        "registered": true,
+        "exited": false,
+        "localStep": 47,
+        "phase": "TRAINING",
+        "heartbeatAgeSeconds": 0.36139106564223766,
+        "progressAgeSeconds": 2.443688776344061
+      },
+      "worker2": {
+        "registered": true,
+        "exited": false,
+        "localStep": 47,
+        "phase": "TRAINING",
+        "heartbeatAgeSeconds": 0.6607202515006065,
+        "progressAgeSeconds": 0.660715976729989
+      },
+      "worker3": {
+        "registered": true,
+        "exited": false,
+        "localStep": 43,
+        "phase": "TRAINING",
+        "heartbeatAgeSeconds": 0.2975359335541725,
+        "progressAgeSeconds": 1.3699000515043736
+      }
+    }
+  }
+}

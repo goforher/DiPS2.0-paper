@@ -1,0 +1,133 @@
+{
+  "scope": "isolated legacy grouped-expert export/install dispatch and PS expert shape schema",
+  "diff_method": "git diff --no-index default hunk alignment; git apply --numstat",
+  "parent_commit": "251747b9bd3b2ac34c9cb8626dafac5815265cf4",
+  "child_commit": "b2406ee773c3758ea6e052b83aaf125e64ed5102",
+  "fixed_condition": {
+    "etp": 1
+  },
+  "legacy_grouped_only_send": {
+    "files": [
+      {
+        "path": "3dps/param_server/client/megatron_send_recv.py",
+        "added": 120,
+        "deleted": 2
+      }
+    ],
+    "file_count": 1,
+    "added": 120,
+    "deleted": 2,
+    "line_edits": 122
+  },
+  "legacy_grouped_only_config": {
+    "files": [
+      {
+        "path": "3dps/param_server/common/config.py",
+        "added": 5,
+        "deleted": 0
+      }
+    ],
+    "file_count": 1,
+    "added": 5,
+    "deleted": 0,
+    "line_edits": 5
+  },
+  "legacy_grouped_only_combined": {
+    "files": [
+      {
+        "path": "3dps/param_server/client/megatron_send_recv.py",
+        "added": 120,
+        "deleted": 2
+      },
+      {
+        "path": "3dps/param_server/common/config.py",
+        "added": 5,
+        "deleted": 0
+      }
+    ],
+    "file_count": 2,
+    "added": 125,
+    "deleted": 2,
+    "line_edits": 127
+  },
+  "historical_send_delta": {
+    "files": [
+      {
+        "path": "3dps/param_server/client/megatron_send_recv.py",
+        "added": 133,
+        "deleted": 2
+      }
+    ],
+    "file_count": 1,
+    "added": 133,
+    "deleted": 2,
+    "line_edits": 135
+  },
+  "historical_config_delta": {
+    "files": [
+      {
+        "path": "3dps/param_server/common/config.py",
+        "added": 62,
+        "deleted": 7
+      }
+    ],
+    "file_count": 1,
+    "added": 62,
+    "deleted": 7,
+    "line_edits": 69
+  },
+  "config_additions": [
+    "MOE_INTERMEDIATE_SIZE = MODEL_PARAM_DICT[model_type].get(\"MOE_INTERMEDIATE_SIZE\", 0)\n",
+    "    moe_intermediate_size=MOE_INTERMEDIATE_SIZE,\n",
+    "    moe_intermediate_size = config.get('moe_intermediate_size')\n",
+    "        \"mlp.experts.weight1\": {\"shape\": (hidden_size, moe_intermediate_size*num_experts*2), \"dtype\": torch.bfloat16},\n        \"mlp.experts.weight2\": {\"shape\": (moe_intermediate_size*num_experts, hidden_size), \"dtype\": torch.bfloat16},\n"
+  ],
+  "removed_from_historical_send_child": {
+    "get_dim_function_and_two_following_blank_lines": 8,
+    "new_export_timing_statements": 5
+  },
+  "extracted_unchanged_helpers": {
+    "get_expert_data_parallel_rank": {
+      "parent_line": 39,
+      "parent_end_line": 46,
+      "sha256": "bf9c274590f01a4e3ddcac78abef9c8d9dbfd9dca48f48fbaab80457a4e16d76"
+    },
+    "get_expert_data_parallel_group": {
+      "parent_line": 49,
+      "parent_end_line": 56,
+      "sha256": "cf785fa7da95b1ec7b6be042b05cda9de5c52c3d7d2cbfe8256103e0bf78bf3f"
+    }
+  },
+  "boundaries": [
+    "127 line edits is the isolated grouped-layout exchange/schema delta, not a complete Qwen3-30B-A3B-Base deployment cost.",
+    "No real-target geometry, checkpoint path, attention output shape change, PS optimizer/threshold change, or patch-initialization change is included.",
+    "The five schema lines preserve the historical configuration propagation; their individual necessity has not been established by execution.",
+    "The old default model geometry is retained. A harness or deployment must separately supply the target dimensions and moe_intermediate_size.",
+    "get_expert_data_parallel_rank/group are unchanged compatibility functions from the parent, not newly written cost.",
+    "Compile/apply checks do not establish forward, optimizer, PS transport or numerical correctness.",
+    "This is a controlled extraction from historical code, not a historical standalone commit or a proven minimal patch."
+  ],
+  "checks": {
+    "git_apply_check": true,
+    "git_apply_matches_saved_variants": true,
+    "python_compile_parent_child_variants_helpers": true,
+    "unrelated_send_functions_unchanged": true,
+    "expert_dp_compat_helpers_unchanged_and_extractable": true,
+    "get_args_import_retained": true,
+    "attention_output_shape_and_model_selection_unchanged": true,
+    "runtime_numerical_test_performed_by_this_script": false
+  },
+  "sha256": {
+    "legacy_functions_json": "5ebae6d9e9cb29858b1dca21b9a3d1357b90a9cfc4ead0da3766936e201e4fad",
+    "parent_send": "019bbe517812ac5962373c130c44d7c610ec3fa70e9ce393356d2c6c5b67c7a8",
+    "child_send": "51911126a3319b05c2a3d758aa2e0996efdb62fe865673a1667c39b66f71d487",
+    "variant_send": "ff60a3091a72b399635cb54c0bf1ef2913325f8740c2963b02e6e87705e69be7",
+    "send_patch": "fbb39e4e9f28491509befe2189a70268a62dd3a686c64090d05d59a13cab19e7",
+    "parent_config": "a3a0de586514f97b4a8f6d9dc2399e7f85a91c74c0e6c089439593d9315ae984",
+    "child_config": "844d77070115a06e1d4e7b3f3123ea9b3be31217f37c4dcf7226456c2ed15180",
+    "variant_config": "fd552ad15f9ce9f59e29f4549e253ee6b6cf69acc9c297108f779fa6837221a2",
+    "config_patch": "82cd03ac03adc3125ca7fdd60979fb189f4c3b0ee05305a4fb0ed4bb6b0231a4",
+    "combined_patch": "9c42e4006d3ce4ca1f187fc01dd51abc75d8242e74db68e7aca4691de131a3ff",
+    "helper_source": "78675ff62ddba152009b4387f7be37dfb46324522e26f8394a293941b428c842"
+  }
+}

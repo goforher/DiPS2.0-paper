@@ -1,0 +1,79 @@
+{
+  "time_utc": "2026-12-10T05:37:01.842672+00:00",
+  "gpu": {
+    "command": [
+      "mx-smi"
+    ],
+    "returncode": 0,
+    "stdout": "mx-smi  version: 2.2.6\n\n=================== MetaX System Management Interface Log ===================\nTimestamp                                         : Thu Dec 10 14:37:01 2026\n\nAttached GPUs                                     : 8\n+---------------------------------------------------------------------------------+\n| MX-SMI 2.2.6                        Kernel Mode Driver Version: 2.16.0          |\n| MACA Version: 3.0.0.8               BIOS Version: 1.25.1.0                      |\n|------------------------------------+---------------------+----------------------+\n| GPU     NAME         Persistence-M | Bus-id              | GPU-Util      sGPU-M |\n| Temp    Pwr:Usage/Cap         Perf | Memory-Usage        | GPU-State            |\n|====================================+=====================+======================|\n| 0       MetaX C500             Off | 0000:08:00.0        | 0%            Native |\n| 34C     61W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 1       MetaX C500             Off | 0000:09:00.0        | 0%            Native |\n| 33C     57W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 2       MetaX C500             Off | 0000:0e:00.0        | 0%            Native |\n| 32C     56W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 3       MetaX C500             Off | 0000:11:00.0        | 0%            Native |\n| 33C     57W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 4       MetaX C500             Off | 0000:32:00.0        | 0%            Native |\n| 34C     59W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 5       MetaX C500             Off | 0000:38:00.0        | 0%            Native |\n| 34C     59W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 6       MetaX C500             Off | 0000:3b:00.0        | 0%            Native |\n| 33C     56W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 7       MetaX C500             Off | 0000:3c:00.0        | 0%            Native |\n| 34C     56W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n\n+---------------------------------------------------------------------------------+\n| Process:                                                                        |\n|  GPU                    PID         Process Name                 GPU Memory     |\n|                                                                  Usage(MiB)     |\n|=================================================================================|\n|  no process found                                                               |\n+---------------------------------------------------------------------------------+\n\nEnd of Log\n",
+    "stderr": ""
+  },
+  "memory": {
+    "command": [
+      "free",
+      "-b"
+    ],
+    "returncode": 0,
+    "stdout": "               total        used        free      shared  buff/cache   available\nMem:     2164234915840 17607700480 118086868992    45187072 2028540346368 2136139681792\nSwap:              0           0           0\n",
+    "stderr": ""
+  },
+  "disk": {
+    "command": [
+      "df",
+      "-h",
+      "/data/di-ps"
+    ],
+    "returncode": 0,
+    "stdout": "Filesystem                 Size  Used Avail Use% Mounted on\n/dev/mapper/datavg-datalv   28T   16T   13T  56% /data\n",
+    "stderr": ""
+  },
+  "assets": {
+    "command": [
+      "find",
+      "/data/di-ps/models",
+      "/data/di-ps-assets",
+      "/home/ailab/models",
+      "-maxdepth",
+      "4",
+      "-iname",
+      "*30b*"
+    ],
+    "returncode": 0,
+    "stdout": "/data/di-ps-assets/qwen3-next-80b/9c7f2fbe84465e40164a94cc16cd30b6999b0cc7\n",
+    "stderr": ""
+  },
+  "containers": {
+    "command": [
+      "docker",
+      "ps",
+      "--format",
+      "{{.Names}}\t{{.Image}}\t{{.Status}}"
+    ],
+    "returncode": 0,
+    "stdout": "q32-three-20261210-r2-metax\tcb8b84e71b2d\tUp 13 seconds\nlitegen-maca\tcr.metax-tech.com/library/maca-pytorch:3.10.2.2-torch2.10-py312-ubuntu24.04-amd64\tUp 24 hours\nr1mix-mx-1207\tdi-ps-worker:metax-r1-local\tUp 2 days\nqwen38-full-mm-20261130-r1\t2e3bdad388e0\tUp 9 days\nqwen3-multitask-eval-20261113-r1\t2e3bdad388e0\tUp 3 weeks\nqwen3-sst2-sft-20261113-r1-inference\t2e3bdad388e0\tUp 3 weeks\nqwen3-sst2-sft-20261113-r1-metax\t2e3bdad388e0\tUp 3 weeks\ndips-packages-metax-full-v2\tdi-ps-packages:metax-full-v2\tUp 3 weeks\ndaimeng-3dps-mx\tdeeplink_3dps:20260907\tUp 4 weeks\nbuildx_buildkit_arm-builder0\tmoby/buildkit:buildx-stable-1\tUp 4 weeks\nkubeasz\tharbor.topvdn.com/common/easzlab/kubeasz:3.6.2\tUp 4 weeks\nlocal_registry\tharbor.topvdn.com/common/easzlab/registry:2\tUp 4 weeks\nmx-exporter\tcr.metax-tech.com/cloud/mx-exporter:0.14.0\tUp 4 weeks\n",
+    "stderr": ""
+  },
+  "processes": {
+    "command": [
+      "ps",
+      "-eo",
+      "pid,stat,etimes,pcpu,pmem,args"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "our_root": {
+    "command": [
+      "find",
+      "/data/di-ps/overnight-20261202",
+      "-maxdepth",
+      "1",
+      "-iname",
+      "*moe*"
+    ],
+    "returncode": 0,
+    "stdout": "/data/di-ps/overnight-20261202/moe-pair-proof-20261210\n",
+    "stderr": ""
+  }
+}

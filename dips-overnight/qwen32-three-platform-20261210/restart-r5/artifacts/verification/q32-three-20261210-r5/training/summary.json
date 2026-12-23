@@ -1,0 +1,20 @@
+{
+  "status": "FAIL",
+  "failure": "RuntimeError('Roles failed: {\"worker3\": 137}'); verification/collection: RuntimeError('collect-kunlun exited 1; see /data/di-ps/overnight-20261202/qwen32-three-platform-20261210/artifacts/verification/q32-three-20261210-r5/training')",
+  "returncodes": {
+    "master": 137,
+    "ps0": 0,
+    "worker1": 0,
+    "worker2": 0,
+    "worker3": 137
+  },
+  "job": "/assets/jobs/q32-three-20261210-r5",
+  "runId": "f910bd954350403fb60331aa13ff77b5",
+  "topology": {
+    "master": "biren",
+    "ps0": "biren",
+    "worker1": "metax",
+    "worker2": "huawei",
+    "worker3": "kunlun"
+  }
+}

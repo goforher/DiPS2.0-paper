@@ -1,0 +1,29 @@
+[
+  {
+    "argv": [
+      "python3",
+      "dips-overnight/moe-full-pair/tools/legacy_check.py",
+      "--run",
+      "dips-overnight/moe-full-pair/resume-20261211/empty-observations",
+      "--output",
+      "dips-overnight/moe-full-pair/resume-20261211/empty-legacy.json"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/Users/xile/Documents/iSING/operational paper/dips-overnight/moe-full-pair/tools/legacy_check.py\", line 95, in <module>\n    if __name__ == '__main__': main()\n  File \"/Users/xile/Documents/iSING/operational paper/dips-overnight/moe-full-pair/tools/legacy_check.py\", line 19, in main\n    assert rows, 'No observation files'\nAssertionError: No observation files\n",
+    "rejects_missing_evidence": true
+  },
+  {
+    "argv": [
+      "python3",
+      "dips-overnight/moe-full-pair/tools/verify_modern_observer.py",
+      "dips-overnight/moe-full-pair/resume-20261211/empty-observations",
+      "--output",
+      "dips-overnight/moe-full-pair/resume-20261211/empty-modern.json"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/Users/xile/Documents/iSING/operational paper/dips-overnight/moe-full-pair/tools/verify_modern_observer.py\", line 8, in <module>\n    assert rows,'No observer evidence: training has not been validated'\nAssertionError: No observer evidence: training has not been validated\n",
+    "rejects_missing_evidence": true
+  }
+]

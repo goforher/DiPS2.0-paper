@@ -1,0 +1,82 @@
+Thu Dec 10 07:19:02 UTC 2026
+PID=795249
+    PID    PPID                  STARTED COMMAND
+ 795249  794065 Thu Dec 10 15:15:58 2026 VLLM::Worker_TP
+13:hugetlb:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+12:freezer:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+11:blkio:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+10:memory:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+9:misc:/
+8:rdma:/
+7:pids:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+6:devices:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+5:net_cls,net_prio:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+4:perf_event:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+3:cpu,cpuacct:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+2:cpuset:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+1:name=systemd:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+0::/system.slice/containerd.service
+PID=795250
+    PID    PPID                  STARTED COMMAND
+ 795250  794065 Thu Dec 10 15:15:58 2026 VLLM::Worker_TP
+13:hugetlb:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+12:freezer:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+11:blkio:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+10:memory:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+9:misc:/
+8:rdma:/
+7:pids:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+6:devices:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+5:net_cls,net_prio:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+4:perf_event:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+3:cpu,cpuacct:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+2:cpuset:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+1:name=systemd:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+0::/system.slice/containerd.service
+PID=795251
+    PID    PPID                  STARTED COMMAND
+ 795251  794065 Thu Dec 10 15:15:58 2026 VLLM::Worker_TP
+13:hugetlb:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+12:freezer:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+11:blkio:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+10:memory:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+9:misc:/
+8:rdma:/
+7:pids:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+6:devices:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+5:net_cls,net_prio:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+4:perf_event:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+3:cpu,cpuacct:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+2:cpuset:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+1:name=systemd:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+0::/system.slice/containerd.service
+PID=795252
+    PID    PPID                  STARTED COMMAND
+ 795252  794065 Thu Dec 10 15:15:58 2026 VLLM::Worker_TP
+13:hugetlb:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+12:freezer:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+11:blkio:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+10:memory:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+9:misc:/
+8:rdma:/
+7:pids:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+6:devices:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+5:net_cls,net_prio:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+4:perf_event:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+3:cpu,cpuacct:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+2:cpuset:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+1:name=systemd:/docker/9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c
+0::/system.slice/containerd.service
+Id=9c7d636e403530935f25b6793bbf088e4eff32192d6bdd0b06d67021eb8a671c Name=/GuoWang-Qwen-Deploy-Matrix-20261210 Image=vllm-kunlun:0.25.1-dev-2d0d2620 Pid=672929 Status=running Labels={"org.heterogeneous-pd.project":"guowang-qwen-matrix","org.opencontainers.image.description":"vLLM 0.25.1 with the Kunlun P800 runtime and Transformers optional FLA fallback","org.opencontainers.image.ref.name":"ubuntu","org.opencontainers.image.revision":"2d0d2620ff51347cf06e1acdaccf73607d98b485","org.opencontainers.image.source":"https://github.com/baidu/vLLM-Kunlun","org.opencontainers.image.version":"0.25.1.dev0","version":"v0.37_base"}
+PID                 PPID                STARTED             COMMAND
+672929              672873              Thu                 Dec 10 14:38:48 2026 sleep
+792632              672873              Thu                 Dec 10 15:15:10 2026 python3
+792704              792632              Thu                 Dec 10 15:15:10 2026 python3
+794064              792704              Thu                 Dec 10 15:15:44 2026 python3
+794065              792704              Thu                 Dec 10 15:15:44 2026 VLLM::EngineCor
+795249              794065              Thu                 Dec 10 15:15:58 2026 VLLM::Worker_TP
+795250              794065              Thu                 Dec 10 15:15:58 2026 VLLM::Worker_TP
+795251              794065              Thu                 Dec 10 15:15:58 2026 VLLM::Worker_TP
+795252              794065              Thu                 Dec 10 15:15:58 2026 VLLM::Worker_TP
+799943              792632              Thu                 Dec 10 15:17:58 2026 vllm::router
+799944              792632              Thu                 Dec 10 15:17:58 2026 python3

@@ -1,0 +1,68 @@
+{
+  "start": {
+    "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+    "runId": "bfb5ceae224644318cd84c1f56e38df6",
+    "snapshotUnixTime": 1796888660.033697,
+    "timestampUncertaintySeconds": 0.0017331489361822605,
+    "version": 0,
+    "asyncState": {
+      "eventIndex": 0,
+      "workerSequences": {
+        "worker1": 0
+      }
+    }
+  },
+  "end": {
+    "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+    "runId": "bfb5ceae224644318cd84c1f56e38df6",
+    "snapshotUnixTime": 1796888900.130822,
+    "timestampUncertaintySeconds": 0.0010591698810458183,
+    "version": 1,
+    "asyncState": {
+      "eventIndex": 1,
+      "workerSequences": {
+        "worker1": 1
+      }
+    }
+  },
+  "asyncLedger": [
+    {
+      "lag": 0,
+      "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+      "runId": "bfb5ceae224644318cd84c1f56e38df6",
+      "scale": 0.5,
+      "action": "APPLIED",
+      "format": "async-update-decision-v1",
+      "tokens": 128,
+      "version": 1,
+      "workerId": "worker1",
+      "localStep": 1,
+      "psDigests": {
+        "ps0": "a762b1a3c597c3b46e9b80c7b99cf6f62aab118a77ac27d9fe131a497ee962f3"
+      },
+      "eventIndex": 1,
+      "instanceId": "d562ba904d6c430b961c06f70685aefa",
+      "baseDigests": {
+        "ps0": "2fe9ce65ce972d03f0f73a9cbaca56e21503272c8f9f355c1e157730d18a7c50"
+      },
+      "baseVersion": 0,
+      "priorVersion": 0,
+      "contributionId": "35412b6a910cdbd144e84a6e88819c3995c2478a8b611acde35bc0f57f19ab96",
+      "decisionDigest": "40a5d2253f3ece2ab281be7ed030460df9e4687fe49f33676f718c7aecf1e206",
+      "updateSequence": 1,
+      "configurationEpoch": 0
+    }
+  ],
+  "requestedDurationSeconds": 240.0,
+  "stepsPerSync": 1,
+  "outerAggregation": {
+    "format": "bounded-stale-async-v1",
+    "maxStaleness": 0,
+    "serverLearningRate": 0.5,
+    "stalenessDecay": 1.0,
+    "timeoutMs": 300000
+  },
+  "trigger": "first observed RUNNING Master snapshot with durableStep=0",
+  "triggerSnapshotUnixTime": 1796888660.0119948,
+  "startsBeforeAnyDecision": true
+}

@@ -1,0 +1,7 @@
+{
+  "file": "ps-kernel-diag-evidence.tar.gz",
+  "bytes": 5913004,
+  "sha256": "f6e137faf908e3ed95728544a97dd8ac5e1c82e76c7d520622311bc569615ec5",
+  "listedFiles": 890,
+  "redactedFixtures": 6
+}

@@ -1,0 +1,198 @@
+diff --git a/3dps/param_server/client/megatron_send_recv.py b/3dps/param_server/client/megatron_send_recv.py
+index 01d96bb..c4d020f 100644
+--- a/3dps/param_server/client/megatron_send_recv.py
++++ b/3dps/param_server/client/megatron_send_recv.py
+@@ -13,6 +13,7 @@ import torch.distributed as dist
+ 
+ from megatron.core import parallel_state
+ from megatron.core import parallel_state
++from megatron.training import get_args
+ 
+ from param_server.common import config as ps_config
+ from param_server.common.config import param_shapes
+@@ -403,7 +404,56 @@ def get_send_state_dict(model):
+ 
+ def get_send_state_dict_ep(model):
+     assert parallel_state.get_expert_tensor_parallel_world_size() == 1, "3dps not support expert tensor parallel mode"
++    args = get_args()
++    if args.moe_grouped_gemm:
++        return get_send_state_dict_ep_using_grouped_mlp(model)
++    return get_send_state_dict_ep_using_sequential_mlp(model)
+ 
++
++def get_send_state_dict_ep_using_grouped_mlp(model):
++    ep_dst = torch.distributed.get_process_group_ranks(parallel_state.get_expert_model_parallel_group())[0]
++    ep_world_size = parallel_state.get_expert_model_parallel_world_size()
++    num_expert_per_rank = model.config.num_moe_experts // ep_world_size
++    hidden_size = config.HIDDEN_SIZE
++
++    if parallel_state.get_expert_data_parallel_rank() == 0:
++
++        state_dict = model.state_dict()
++        # The state dict to be sent to PS
++        send_state_dict = {}
++        for fqn, tensor in state_dict.items():
++            if fqn.endswith("_extra_state") or MOE_LAYER_KEY not in fqn:
++                continue
++
++            if torch.distributed.get_rank() == ep_dst:
++                gather_list = [torch.empty_like(tensor) for _ in range(ep_world_size)]
++            else:
++                gather_list = None
++            dist.gather(tensor, gather_list, dst=ep_dst, group=parallel_state.get_expert_model_parallel_group())
++
++            if torch.distributed.get_rank() == ep_dst:
++                if 'mlp.experts.weight2' in fqn:
++                    complete_tensor = torch.cat(gather_list, dim=0).contiguous().cpu()
++                else:
++                    for i in range(len(gather_list)):
++                        gather_list[i] = gather_list[i].view(num_expert_per_rank, hidden_size, -1).contiguous()
++                    complete_tensor = torch.cat(gather_list, dim=0).contiguous()
++                    complete_tensor = complete_tensor.view(hidden_size, -1).contiguous().cpu()
++
++                # moe layer key: decoder.layers.5.mlp.experts.weight1
++                key_info = fqn.split(".")
++                layer_idx = int(key_info[2]) + model.first_layer
++                key_info[2] = str(layer_idx)
++                layer_key = '.'.join(key_info)
++                if layer_idx not in send_state_dict:
++                    send_state_dict[layer_idx] = dict()
++                send_state_dict[layer_idx][layer_key] = complete_tensor
++
++        return send_state_dict
++    return {}
++
++
++def get_send_state_dict_ep_using_sequential_mlp(model):
+     ep_dst = torch.distributed.get_process_group_ranks(parallel_state.get_expert_model_parallel_group())[0]
+     ep_world_size = parallel_state.get_expert_model_parallel_world_size()
+     num_expert_per_rank = model.config.num_moe_experts // ep_world_size
+@@ -548,7 +598,7 @@ def recover_local_state(models, optimizer, recv_state_dict):
+         logger.info(f"Finish recover local state dict, cost: {end_ts-start_ts:.3f}")
+ 
+ 
+-def _filter_moe_state_dict(state_dict, num_expert_per_rank):
++def _filter_moe_state_dict_using_sequential_mlp(state_dict, num_expert_per_rank):
+     layer2tensor = dict()
+     for key, tensor in state_dict.items():
+         if MOE_LAYER_KEY not in key:
+@@ -580,13 +630,81 @@ def _filter_moe_state_dict(state_dict, num_expert_per_rank):
+ 
+ def recover_local_state_ep(models, recv_state_dict):
+     assert parallel_state.get_expert_tensor_parallel_world_size() == 1, "3dps not support expert tensor parallel mode"
++    args = get_args()
++    if args.moe_grouped_gemm:
++        return recover_local_state_ep_using_grouped_mlp(models, recv_state_dict)
++    return recover_local_state_ep_using_sequential_mlp(models, recv_state_dict)
++
++
++def recover_local_state_ep_using_grouped_mlp(models, recv_state_dict):
++    ep_rank = parallel_state.get_expert_model_parallel_rank()
++    ep_src = torch.distributed.get_process_group_ranks(parallel_state.get_expert_model_parallel_group())[0]
++    epdp_src = torch.distributed.get_process_group_ranks(get_expert_data_parallel_group())[0]
++    ep_world_size = parallel_state.get_expert_model_parallel_world_size()
++    num_experts = config.NUM_EXPERTS
++    hidden_size = config.HIDDEN_SIZE
++    recv_moe_state_dict = _filter_moe_state_dict_using_grouped_mlp(recv_state_dict)
++
++    for model in models:
++        local_state_dict = model.state_dict()
++        for fqn, tensor in local_state_dict.items():
++            if fqn.endswith("_extra_state") or MOE_LAYER_KEY not in fqn:
++                continue
++
++            recv_tensor = torch.empty_like(tensor)
++            if get_expert_data_parallel_rank() == 0:
++                if torch.distributed.get_rank() == ep_src:
++                    key_info = fqn.split(".")
++                    layer_idx = int(key_info[2]) + model.first_layer
++                    tensor_name = '.'.join(key_info[3:])
++
++                    expert_tensor = recv_moe_state_dict[layer_idx][tensor_name]
++                    if "mlp.experts.weight1" in fqn:
++                        expert_tensor = expert_tensor.view(num_experts, hidden_size, -1)
++                        scatter_list = list(torch.chunk(expert_tensor, ep_world_size, dim=0))
++                        for i in range(len(scatter_list)):
++                            scatter_list[i] = scatter_list[i].view(hidden_size, -1).contiguous()
++                            scatter_list[i] = scatter_list[i].to(tensor.device).to(tensor.dtype)
++                    else:
++                        expert_tensor = expert_tensor.view(num_experts, -1, hidden_size)
++                        scatter_list = list(torch.chunk(expert_tensor, ep_world_size, dim=0))
++                        for i in range(len(scatter_list)):
++                            scatter_list[i] = scatter_list[i].view(-1, hidden_size).contiguous()
++                            scatter_list[i] = scatter_list[i].to(tensor.device).to(tensor.dtype)
++                else:
++                    scatter_list = None
++
++                dist.scatter(recv_tensor, scatter_list, src=ep_src, group=parallel_state.get_expert_model_parallel_group())
++
++            # epdp0 broadcast to other dp ranks
++            dist.broadcast(recv_tensor, src=epdp_src, group=get_expert_data_parallel_group())
++            tensor.data.copy_(recv_tensor.data)
++
++
++def _filter_moe_state_dict_using_grouped_mlp(state_dict):
++    layer2tensor = dict()
++    for key, tensor in state_dict.items():
++        if MOE_LAYER_KEY not in key:
++            continue
++
++        # moe layer key: decoder.layers.5.mlp.experts.weight1
++        key_info = key.split(".")
++        layer_idx = int(key_info[2])
++        tensor_name = '.'.join(key_info[3:])   # mlp.experts.weight1
++        if layer_idx not in layer2tensor:
++            layer2tensor[layer_idx] = dict()
++        layer2tensor[layer_idx][tensor_name] = tensor
++    return layer2tensor
++
++
++def recover_local_state_ep_using_sequential_mlp(models, recv_state_dict):
+     for model in models:
+         ep_rank = parallel_state.get_expert_model_parallel_rank()
+         ep_src = torch.distributed.get_process_group_ranks(parallel_state.get_expert_model_parallel_group())[0]
+         epdp_src = torch.distributed.get_process_group_ranks(get_expert_data_parallel_group())[0]
+         ep_world_size = parallel_state.get_expert_model_parallel_world_size()
+ 
+-        recv_moe_state_dict = _filter_moe_state_dict(recv_state_dict, model.config.num_moe_experts // ep_world_size)
++        recv_moe_state_dict = _filter_moe_state_dict_using_sequential_mlp(recv_state_dict, model.config.num_moe_experts // ep_world_size)
+         local_state_dict = model.state_dict()
+     
+         for fqn, tensor in local_state_dict.items():
+diff --git a/3dps/param_server/common/config.py b/3dps/param_server/common/config.py
+index 12b6fcc..6c7a361 100644
+--- a/3dps/param_server/common/config.py
++++ b/3dps/param_server/common/config.py
+@@ -70,6 +70,7 @@ NUM_KV_ATTENTION_HEAD = MODEL_PARAM_DICT[model_type]["NUM_KV_ATTENTION_HEAD"]
+ VOCAB_SIZE = MODEL_PARAM_DICT[model_type]["VOCAB_SIZE"]
+ HEAD_DIM = MODEL_PARAM_DICT[model_type]["HEAD_DIM"]
+ NUM_EXPERTS = MODEL_PARAM_DICT[model_type]["NUM_EXPERTS"]
++MOE_INTERMEDIATE_SIZE = MODEL_PARAM_DICT[model_type].get("MOE_INTERMEDIATE_SIZE", 0)
+ 
+ model = dict(
+     dtype=torch.bfloat16,
+@@ -81,6 +82,7 @@ model = dict(
+     mlp_ratio=MLP_RATIO,
+     head_dim=HEAD_DIM,
+     num_experts=NUM_EXPERTS,
++    moe_intermediate_size=MOE_INTERMEDIATE_SIZE,
+ )
+ 
+ 
+@@ -135,6 +137,7 @@ def get_param_shapes(config):
+     attn_head_dim = config.get("head_dim")
+     q_dim = attn_head_dim * num_attention_heads
+     kv_dim = attn_head_dim * num_kv_attention_heads
++    moe_intermediate_size = config.get('moe_intermediate_size')
+ 
+     # Define parameter shapes and dtypes
+     param_shapes = {
+@@ -161,6 +164,8 @@ def get_param_shapes(config):
+         "output_layer.weight": {"shape": (vocab_size, hidden_size), "dtype": torch.bfloat16},
+         "pre_mlp_layernorm.bias": {"shape": (hidden_size, ), "dtype": torch.bfloat16},
+         "input_layernorm.bias": {"shape": (hidden_size, ), "dtype": torch.bfloat16},
++        "mlp.experts.weight1": {"shape": (hidden_size, moe_intermediate_size*num_experts*2), "dtype": torch.bfloat16},
++        "mlp.experts.weight2": {"shape": (moe_intermediate_size*num_experts, hidden_size), "dtype": torch.bfloat16},
+     }
+ 
+     return param_shapes

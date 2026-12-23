@@ -1,0 +1,63 @@
+{
+  "head": {
+    "command": [
+      "git",
+      "-C",
+      "/home/ailab/fzg/git/Di-PS-Distribute",
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout": "61131d6f12f6fe94fe87e37527a3a343a697e577\n",
+    "stderr": ""
+  },
+  "branches": {
+    "command": [
+      "git",
+      "-C",
+      "/home/ailab/fzg/git/Di-PS-Distribute",
+      "branch",
+      "--all"
+    ],
+    "returncode": 0,
+    "stdout": "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n",
+    "stderr": ""
+  },
+  "history": {
+    "command": [
+      "git",
+      "-C",
+      "/home/ailab/fzg/git/Di-PS-Distribute",
+      "log",
+      "--all",
+      "--regexp-ignore-case",
+      "--grep=moe\\|qwen\\|adapter\\|model family",
+      "--format=%H %P %s",
+      "--numstat",
+      "--",
+      "src"
+    ],
+    "returncode": 0,
+    "stdout": "dca6e4c686429337c65a0be5647a574d42f17c64 b332be41a501fbd8596b3c0bdb2a9ef9ef3aa89f Add adaptive worker recovery, quorum aggregation and PS recovery\n\n250\t0\tsrc/di_ps/distributed/adaptive_ps.py\n478\t0\tsrc/di_ps/distributed/aggregation_policy.py\n19\t1\tsrc/di_ps/distributed/cli.py\n97\t11\tsrc/di_ps/distributed/durability.py\n113\t0\tsrc/di_ps/distributed/health_recovery.py\n17\t1\tsrc/di_ps/distributed/launch.py\n154\t9\tsrc/di_ps/distributed/master.py\n5\t1\tsrc/di_ps/distributed/node.py\n66\t16\tsrc/di_ps/distributed/ps.py\n376\t0\tsrc/di_ps/distributed/ps_reconfigure.py\n604\t0\tsrc/di_ps/distributed/ps_replication.py\n178\t0\tsrc/di_ps/distributed/ps_supervision.py\n257\t0\tsrc/di_ps/distributed/quorum_rounds.py\n131\t13\tsrc/di_ps/distributed/reconfigure.py\n2\t0\tsrc/di_ps/distributed/shards.py\n151\t11\tsrc/di_ps/distributed/supervisor.py\n31\t18\tsrc/di_ps/distributed/worker.py\n157\t0\tsrc/di_ps/distributed/worker_health.py\n112\t1\tsrc/di_ps/metadata/distributed_supervision.py\n245\t0\tsrc/di_ps/metadata/distributed_transitions.py\nb332be41a501fbd8596b3c0bdb2a9ef9ef3aa89f cdfe3b589186306d8f08daf91e43adff253155be Add supervised recovery and elastic training reconfiguration\n\n175\t0\tsrc/di_ps/distributed/attempts.py\n16\t1\tsrc/di_ps/distributed/checkpoint_files.py\n92\t0\tsrc/di_ps/distributed/cli.py\n74\t4\tsrc/di_ps/distributed/durability.py\n266\t0\tsrc/di_ps/distributed/elastic.py\n37\t5\tsrc/di_ps/distributed/launch.py\n90\t2\tsrc/di_ps/distributed/master.py\n56\t14\tsrc/di_ps/distributed/portable_checkpoint.py\n91\t15\tsrc/di_ps/distributed/portable_worker.py\n77\t10\tsrc/di_ps/distributed/probe_worker.py\n6\t1\tsrc/di_ps/distributed/ps.py\n385\t0\tsrc/di_ps/distributed/reconfigure.py\n322\t0\tsrc/di_ps/distributed/supervisor.py\n354\t0\tsrc/di_ps/distributed/topology_change.py\n8\t0\tsrc/di_ps/distributed/worker.py\n159\t20\tsrc/di_ps/metadata/distributed_checkpoints.py\n515\t0\tsrc/di_ps/metadata/distributed_supervision.py\n201\t0\tsrc/di_ps/metadata/distributed_transitions.py\n707\t0\tsrc/di_ps/training/canonical_checkpoint.py\n243\t0\tsrc/di_ps/training/checkpoint_reshard.py\n307\t0\tsrc/di_ps/training/elastic_data.py\n87\t11\tsrc/di_ps/training/torch_run_checkpoint.py\n124\t7\tsrc/di_ps/training/tp_run_worker.py\n241b0af2b8663437ad82fd9550d0b332d84eaaa7 8bfda7115e41fe5426745c078776450446141f4c Add multi-platform training and Megatron support for Ascend and MetaX\n\n7\t1\tsrc/di_ps/communication/dlslime_stream.py\n14\t13\tsrc/di_ps/communication/tcp_chunks.py\n4\t3\tsrc/di_ps/communication/zmq_chunks.py\n7\t1\tsrc/di_ps/communication/zmq_stream.py\n59\t0\tsrc/di_ps/compat.py\n2\t1\tsrc/di_ps/distributed/checkpoint_files.py\n34\t0\tsrc/di_ps/distributed/cli.py\n43\t2\tsrc/di_ps/distributed/master.py\n341\t0\tsrc/di_ps/distributed/portable_checkpoint.py\n169\t0\tsrc/di_ps/distributed/portable_wire.py\n577\t0\tsrc/di_ps/distributed/portable_worker.py\n31\t6\tsrc/di_ps/distributed/ps.py\n45\t8\tsrc/di_ps/distributed/worker.py\n2\t2\tsrc/di_ps/distributed/worker_nodes.py\n2\t1\tsrc/di_ps/identity/membership.py\n2\t2\tsrc/di_ps/metadata/group_lease_reader.py\n3\t2\tsrc/di_ps/metadata/round_material.py\n8\t4\tsrc/di_ps/metadata/service.py\n5\t3\tsrc/di_ps/metadata/transactions.py\n213\t0\tsrc/di_ps/platform/accelerator.py\n3\t2\tsrc/di_ps/platform/command_adapter.py\n27\t0\tsrc/di_ps/platform/megatron.py\n194\t0\tsrc/di_ps/platform/megatron_ascend.py\n2\t2\tsrc/di_ps/rpc/dispatch.py\n5\t3\tsrc/di_ps/rpc/http_client.py\n5\t3\tsrc/di_ps/rpc/http_server.py\n2\t1\tsrc/di_ps/runtime/shard_process.py\n2\t2\tsrc/di_ps/sessions/stream_snapshot.py\n3\t3\tsrc/di_ps/sessions/zmq_snapshot.py\n2\t1\tsrc/di_ps/storage/shard_state.py\n8\t4\tsrc/di_ps/training/host_control.py\n32\t0\tsrc/di_ps/training/loss_reporting.py\n21\t0\tsrc/di_ps/training/megatron_entry.py\n4\t1\tsrc/di_ps/training/megatron_group.py\n107\t0\tsrc/di_ps/training/megatron_runtime.py\n222\t0\tsrc/di_ps/training/portable_model.py\n175\t0\tsrc/di_ps/training/portable_moe.py\n123\t0\tsrc/di_ps/training/portable_parallel.py\n243\t0\tsrc/di_ps/training/portable_parallel_model.py\n2\t2\tsrc/di_ps/training/torch_packed_data.py\n93\t34\tsrc/di_ps/training/torch_run_checkpoint.py\n67\t16\tsrc/di_ps/training/tp_run_worker.py\n2\t1\tsrc/di_ps/training/train_config.py\n1\t1\tsrc/di_ps/weights/legacy_torch.py\n2\t1\tsrc/di_ps/weights/local_hf.py\n2\t1\tsrc/di_ps/weights/safetensors.py\n740f9db9f890df4a7a93a2c0bd52181b66011c55 9e54b1f0997a3d40a263a6cdd3bc5cadb1f7831d Add Llama 3.3 70B adapter and small-model validation\n\n38\t3\tsrc/di_ps/models/llama.py\n6\t0\tsrc/di_ps/models/megatron_qwen.py\n20\t0\tsrc/di_ps/training/document_tokens.py\n9e54b1f0997a3d40a263a6cdd3bc5cadb1f7831d 974367bfa8dd5aeb557c815201ecb07d6a891043 Add Llama 3 8B training with full-model acceptance coverage\n\n1\t1\tsrc/di_ps/cli/__init__.py\n146\t0\tsrc/di_ps/models/decoder_layout.py\n71\t0\tsrc/di_ps/models/decoder_parallel.py\n132\t0\tsrc/di_ps/models/llama.py\n15\t0\tsrc/di_ps/models/megatron_llama.py\n7\t5\tsrc/di_ps/models/megatron_qwen.py\n2\t141\tsrc/di_ps/models/qwen_layout.py\n3\t65\tsrc/di_ps/models/qwen_runtime.py\n15\t1\tsrc/di_ps/models/runtime.py\n1\t1\tsrc/di_ps/training/tp_run_worker.py\n2d0ca013f62042c36bdc463b8a8fd39105e4551f b37b16fd15ce40c653333dfe5a3630a6fda2b229 Add dlslime RDMA transport and reproducible performance diagnostics\n\n494\t0\tsrc/di_ps/communication/dlslime_stream.py\n2\t0\tsrc/di_ps/communication/zmq_stream.py\n3\t3\tsrc/di_ps/distributed/cli.py\n15\t6\tsrc/di_ps/distributed/ps.py\n1\t0\tsrc/di_ps/distributed/worker.py\n46\t2\tsrc/di_ps/training/native_ps_norm.py\n118\t12\tsrc/di_ps/training/tp_run_pipeline.py\n148\t47\tsrc/di_ps/training/tp_run_wire.py\n71deb79fbf2d17427975d4441c75753298db4640 2ce81de425d6c99e0c14bcf89e2cd6110a3da79a Reduce PS first-sync latency with upload buffer reuse and workspace tuning\n\n1\t0\tsrc/di_ps/distributed/cli.py\n32\t4\tsrc/di_ps/distributed/ps.py\n77\t3\tsrc/di_ps/training/numpy_shard_numerics.py\n75\t4\tsrc/di_ps/training/tp_run_ps.py\n1\t0\tsrc/di_ps/training/tp_run_worker.py\naf940b016aba3a80f7b881caafcac253e3f55b7c 215c5c6f14968a7f2a6a35a97b77d4bc3e72ccea Support independent expert TP and grouped GEMM with MoE validation\n\n15\t1\tsrc/di_ps/distributed/cli.py\n12\t8\tsrc/di_ps/distributed/master.py\n6\t3\tsrc/di_ps/distributed/ps.py\n9\t11\tsrc/di_ps/distributed/worker.py\n23\t0\tsrc/di_ps/models/megatron_grouped_experts.py\n33\t4\tsrc/di_ps/models/megatron_qwen.py\n13\t0\tsrc/di_ps/models/moe.py\n12\t2\tsrc/di_ps/models/qwen_layout.py\n14\t3\tsrc/di_ps/models/qwen_runtime.py\n5\t0\tsrc/di_ps/models/runtime.py\n29\t8\tsrc/di_ps/training/parallel_layout.py\n47\t5\tsrc/di_ps/training/torch_run_checkpoint.py\n53\t6\tsrc/di_ps/training/tp_run_worker.py\n215c5c6f14968a7f2a6a35a97b77d4bc3e72ccea 9f242837a6e9e8b85fe648f2d1bc5e2ac21bc478 Support Qwen3 MoE parallelism and explicit attention backends\n\n7\t2\tsrc/di_ps/cli/__init__.py\n26\t8\tsrc/di_ps/distributed/cli.py\n16\t20\tsrc/di_ps/distributed/master.py\n11\t8\tsrc/di_ps/distributed/ps.py\n21\t8\tsrc/di_ps/distributed/worker.py\n21\t0\tsrc/di_ps/models/attention.py\n102\t0\tsrc/di_ps/models/megatron_parallel.py\n185\t0\tsrc/di_ps/models/megatron_qwen.py\n42\t0\tsrc/di_ps/models/megatron_te_attention.py\n113\t0\tsrc/di_ps/models/qwen_layout.py\n173\t0\tsrc/di_ps/models/qwen_runtime.py\n77\t0\tsrc/di_ps/models/runtime.py\n30\t0\tsrc/di_ps/training/host_control.py\n81\t32\tsrc/di_ps/training/parallel_layout.py\n28\t10\tsrc/di_ps/training/torch_run_checkpoint.py\n3\t23\tsrc/di_ps/training/tp_run_wire.py\n147\t165\tsrc/di_ps/training/tp_run_worker.py\n49\t12\tsrc/di_ps/weights/local_hf.py\n",
+    "stderr": ""
+  },
+  "first_mentions": {
+    "command": [
+      "git",
+      "-C",
+      "/home/ailab/fzg/git/Di-PS-Distribute",
+      "log",
+      "--all",
+      "--reverse",
+      "--format=%H %P %s",
+      "--name-status",
+      "-S",
+      "qwen3_moe",
+      "--",
+      "src"
+    ],
+    "returncode": 0,
+    "stdout": "215c5c6f14968a7f2a6a35a97b77d4bc3e72ccea 9f242837a6e9e8b85fe648f2d1bc5e2ac21bc478 Support Qwen3 MoE parallelism and explicit attention backends\n\nM\tsrc/di_ps/cli/__init__.py\nA\tsrc/di_ps/models/megatron_qwen.py\nA\tsrc/di_ps/models/qwen_layout.py\nA\tsrc/di_ps/models/qwen_runtime.py\nA\tsrc/di_ps/models/runtime.py\naf940b016aba3a80f7b881caafcac253e3f55b7c 215c5c6f14968a7f2a6a35a97b77d4bc3e72ccea Support independent expert TP and grouped GEMM with MoE validation\n\nM\tsrc/di_ps/models/qwen_runtime.py\n2ce81de425d6c99e0c14bcf89e2cd6110a3da79a af940b016aba3a80f7b881caafcac253e3f55b7c Add sharded optimizer and expanded parallel training with full-model validation\n\nM\tsrc/di_ps/models/qwen_runtime.py\n9e54b1f0997a3d40a263a6cdd3bc5cadb1f7831d 974367bfa8dd5aeb557c815201ecb07d6a891043 Add Llama 3 8B training with full-model acceptance coverage\n\nA\tsrc/di_ps/models/decoder_layout.py\nA\tsrc/di_ps/models/decoder_parallel.py\nM\tsrc/di_ps/models/megatron_qwen.py\nM\tsrc/di_ps/models/qwen_layout.py\nM\tsrc/di_ps/models/qwen_runtime.py\n241b0af2b8663437ad82fd9550d0b332d84eaaa7 8bfda7115e41fe5426745c078776450446141f4c Add multi-platform training and Megatron support for Ascend and MetaX\n\nM\tsrc/di_ps/distributed/master.py\nA\tsrc/di_ps/distributed/portable_worker.py\nA\tsrc/di_ps/training/portable_moe.py\nA\tsrc/di_ps/training/portable_parallel_model.py\n",
+    "stderr": ""
+  }
+}

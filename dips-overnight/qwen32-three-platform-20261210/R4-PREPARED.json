@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "source": "/data/di-ps/overnight-20261202/qwen32-three-platform-20261210/source-r4",
+  "trainingCoreChanges": [],
+  "onlyExecutionSettingChanged": "MACA_SMALL_PAGESIZE_ENABLE=1 for MetaX; container and Worker role explicitly both set",
+  "r3Assignment": {
+    "executionProfile": null,
+    "trainingImplementation": "megatron-current",
+    "tp": 8,
+    "pp": 1,
+    "dp": 1,
+    "optimizerMode": "replicated",
+    "platform": "metax"
+  },
+  "r3ContainerImage": "sha256:cb8b84e71b2df204f9513f57eb52f8d9651f64a054013a52c4bb1cf0a9d4334b",
+  "r3FlagAbsentInContainer": true,
+  "profileNote": "Only qwen3-native-pp4-v1 sets the flag by profile; requires TP1/PP4/DP2 and is not selected here. Current TP8 matched optimizer uses executionProfile=None.",
+  "originalSuccessfulImage": "sha256:912c1213ff84d82807907cf82690e6eef9ffdee1e2303c15bfeb3b6081d3f53d",
+  "r3ActualRuntime": {
+    "torchVersion": "2.4.0+metax3.0.0.3",
+    "megatronVersion": "0.12.0",
+    "megatronCommit": "d580efc68a9f0dbf1945f834f6f6200cd01d3343",
+    "sourceTreeSha256": "10527bf844754a643de010e64e15b5216b61d2bc8ced64aa37a2b21f004996f2"
+  },
+  "budgetInheritedFrom": "q32-three-20261210-r1",
+  "deadlineUnix": 1796891596.1026607,
+  "scriptSha256": "9085ab2ad708725c0e2e816f0e7350fa5dcd6ddc43905ff7c54bae29a342f512",
+  "notes": "No training/setup executed. Restores a verified original-success configuration difference; OOM causal mechanism still requires intervention observation, not yet established."
+}

@@ -1,0 +1,41 @@
+{
+  "scope": "CPU synthetic input fixtures only; not training verification",
+  "cases": [
+    {
+      "syntheticFixture": "positive_fixture",
+      "expected": "PASS",
+      "actual": "PASS",
+      "passed": true
+    },
+    {
+      "syntheticFixture": "missing_rank",
+      "expected": "PENDING",
+      "actual": "PENDING",
+      "passed": true
+    },
+    {
+      "syntheticFixture": "bad_tokens",
+      "expected": "PENDING",
+      "actual": "PENDING",
+      "passed": true
+    },
+    {
+      "syntheticFixture": "wrong_base",
+      "expected": "PENDING",
+      "actual": "PENDING",
+      "passed": true
+    },
+    {
+      "syntheticFixture": "stopped_master",
+      "expected": "PENDING",
+      "actual": "PENDING",
+      "passed": true
+    },
+    {
+      "syntheticFixture": "stale_sample",
+      "expected": "PENDING",
+      "actual": "PENDING",
+      "passed": true
+    }
+  ]
+}

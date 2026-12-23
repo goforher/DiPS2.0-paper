@@ -1,0 +1,16 @@
+{
+  "master": "127.0.0.1:53641",
+  "tokenFile": "ps0.token",
+  "sessionFile": "runtime-session.json",
+  "listen": "127.0.0.1:53642",
+  "advertise": "127.0.0.1:53642",
+  "modelDirectory": "/run-local/model",
+  "output": "runs/ps0",
+  "memoryBudgetBytes": 549755813888,
+  "aggregationBuffer": "reuse",
+  "weightTransport": "tcp",
+  "tensorPacking": "tensor-v1",
+  "ioTimeoutSeconds": 7200,
+  "sourceLoadWorkers": 4,
+  "normWorkers": 12
+}

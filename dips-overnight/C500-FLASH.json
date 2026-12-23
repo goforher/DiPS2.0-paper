@@ -1,0 +1,54 @@
+{
+  "out": {
+    "old": {
+      "maxAbsAgainstIndependentNumpy": 0.0025343894958496094,
+      "RMSE": 0.000150356485391967
+    },
+    "new": {
+      "maxAbsAgainstIndependentNumpy": 0.0025343894958496094,
+      "RMSE": 0.000150356485391967
+    },
+    "elements": 229376,
+    "crossDifferentBits": 0,
+    "crossMaxAbs": 0.0
+  },
+  "dq": {
+    "old": {
+      "maxAbsAgainstIndependentNumpy": 0.0002674013376235962,
+      "RMSE": 1.4617003216699231e-05
+    },
+    "new": {
+      "maxAbsAgainstIndependentNumpy": 0.0002674013376235962,
+      "RMSE": 1.4617003216699231e-05
+    },
+    "elements": 229376,
+    "crossDifferentBits": 0,
+    "crossMaxAbs": 0.0
+  },
+  "dk": {
+    "old": {
+      "maxAbsAgainstIndependentNumpy": 0.0004934221506118774,
+      "RMSE": 4.551154779619537e-05
+    },
+    "new": {
+      "maxAbsAgainstIndependentNumpy": 0.0004934221506118774,
+      "RMSE": 4.551154779619537e-05
+    },
+    "elements": 32768,
+    "crossDifferentBits": 0,
+    "crossMaxAbs": 0.0
+  },
+  "dv": {
+    "old": {
+      "maxAbsAgainstIndependentNumpy": 0.011528968811035156,
+      "RMSE": 0.0006140776094980538
+    },
+    "new": {
+      "maxAbsAgainstIndependentNumpy": 0.011528968811035156,
+      "RMSE": 0.0006140776094980538
+    },
+    "elements": 32768,
+    "crossDifferentBits": 0,
+    "crossMaxAbs": 0.0
+  }
+}

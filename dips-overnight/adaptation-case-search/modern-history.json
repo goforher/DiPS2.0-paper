@@ -1,0 +1,73 @@
+{
+  "head": {
+    "command": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout": "bd4c787c18240215ad84a7c34615bc1ec734442f\n",
+    "stderr": ""
+  },
+  "qwen_paths": {
+    "command": [
+      "ls-tree",
+      "-r",
+      "--name-only",
+      "bd4c787",
+      "src/di_ps/models",
+      "src/di_ps/backends"
+    ],
+    "returncode": 0,
+    "stdout": "src/di_ps/backends/__init__.py\nsrc/di_ps/backends/api.py\nsrc/di_ps/backends/capabilities.py\nsrc/di_ps/backends/cpu_master.py\nsrc/di_ps/backends/hf_models.py\nsrc/di_ps/backends/implementation.py\nsrc/di_ps/backends/kunlun.py\nsrc/di_ps/backends/kunlun_execution.py\nsrc/di_ps/backends/legacy_platform.py\nsrc/di_ps/backends/megatron/__init__.py\nsrc/di_ps/backends/megatron/admission.py\nsrc/di_ps/backends/megatron/bindings/__init__.py\nsrc/di_ps/backends/megatron/bindings/decoder.py\nsrc/di_ps/backends/megatron/bindings/qwen36.py\nsrc/di_ps/backends/megatron/bindings/qwen3_next.py\nsrc/di_ps/backends/megatron/builders.py\nsrc/di_ps/backends/megatron/decoder.py\nsrc/di_ps/backends/megatron/grouped_experts.py\nsrc/di_ps/backends/megatron/hot_path.py\nsrc/di_ps/backends/megatron/integration.py\nsrc/di_ps/backends/megatron/llama.py\nsrc/di_ps/backends/megatron/mla_attention.py\nsrc/di_ps/backends/megatron/model_services.py\nsrc/di_ps/backends/megatron/native_runtime.py\nsrc/di_ps/backends/megatron/next_admission.py\nsrc/di_ps/backends/megatron/next_capacity.py\nsrc/di_ps/backends/megatron/next_layers.py\nsrc/di_ps/backends/megatron/next_model.py\nsrc/di_ps/backends/megatron/next_mtp.py\nsrc/di_ps/backends/megatron/next_parallel.py\nsrc/di_ps/backends/megatron/next_routing.py\nsrc/di_ps/backends/megatron/next_shards.py\nsrc/di_ps/backends/megatron/next_training_session.py\nsrc/di_ps/backends/megatron/next_weights.py\nsrc/di_ps/backends/megatron/norms.py\nsrc/di_ps/backends/megatron/parallel.py\nsrc/di_ps/backends/megatron/parameter_io.py\nsrc/di_ps/backends/megatron/platform_flash.py\nsrc/di_ps/backends/megatron/plugin.py\nsrc/di_ps/backends/megatron/probe.py\nsrc/di_ps/backends/megatron/qwen36.py\nsrc/di_ps/backends/megatron/qwen36_admission.py\nsrc/di_ps/backends/megatron/qwen36_vision.py\nsrc/di_ps/backends/megatron/qwen_services.py\nsrc/di_ps/backends/megatron/recipe_bridge.py\nsrc/di_ps/backends/megatron/rope.py\nsrc/di_ps/backends/megatron/runtime.py\nsrc/di_ps/backends/megatron/sandwich.py\nsrc/di_ps/backends/megatron/te_attention.py\nsrc/di_ps/backends/megatron/tied.py\nsrc/di_ps/backends/megatron/topology_conversion.py\nsrc/di_ps/backends/native_tracing.py\nsrc/di_ps/backends/optimizer_build.py\nsrc/di_ps/backends/optimizer_execution.py\nsrc/di_ps/backends/platform_runtime.py\nsrc/di_ps/backends/plugin_contract.py\nsrc/di_ps/backends/portable_models.py\nsrc/di_ps/backends/registry.py\nsrc/di_ps/backends/runtime.py\nsrc/di_ps/backends/runtime_registry.py\nsrc/di_ps/backends/runtime_services.py\nsrc/di_ps/backends/scheduling.py\nsrc/di_ps/backends/tiny_reference.py\nsrc/di_ps/backends/torch_execution.py\nsrc/di_ps/backends/torch_reference.py\nsrc/di_ps/backends/training_runtime.py\nsrc/di_ps/backends/worker_backend.py\nsrc/di_ps/backends/worker_services.py\nsrc/di_ps/models/__init__.py\nsrc/di_ps/models/adapters/__init__.py\nsrc/di_ps/models/adapters/api.py\nsrc/di_ps/models/adapters/chatglm.py\nsrc/di_ps/models/adapters/deepseek_v3.py\nsrc/di_ps/models/adapters/glm4.py\nsrc/di_ps/models/adapters/glm4_moe.py\nsrc/di_ps/models/adapters/llama.py\nsrc/di_ps/models/adapters/qwen2.py\nsrc/di_ps/models/adapters/qwen3.py\nsrc/di_ps/models/adapters/qwen36.py\nsrc/di_ps/models/adapters/qwen36_vision.py\nsrc/di_ps/models/adapters/qwen3_next.py\nsrc/di_ps/models/adapters/reference.py\nsrc/di_ps/models/adapters/registry.py\nsrc/di_ps/models/attention.py\nsrc/di_ps/models/decoder_layout.py\nsrc/di_ps/models/decoder_parallel.py\nsrc/di_ps/models/facts.py\nsrc/di_ps/models/inspect.py\nsrc/di_ps/models/layout_conformance.py\nsrc/di_ps/models/layout_contract.py\nsrc/di_ps/models/llama.py\nsrc/di_ps/models/megatron_grouped_experts.py\nsrc/di_ps/models/megatron_llama.py\nsrc/di_ps/models/megatron_parallel.py\nsrc/di_ps/models/megatron_qwen.py\nsrc/di_ps/models/megatron_te_attention.py\nsrc/di_ps/models/megatron_tied.py\nsrc/di_ps/models/moe.py\nsrc/di_ps/models/onboard.py\nsrc/di_ps/models/parameter_rules.py\nsrc/di_ps/models/portable_moe_training.py\nsrc/di_ps/models/preflight.py\nsrc/di_ps/models/qwen3.py\nsrc/di_ps/models/qwen36_media.py\nsrc/di_ps/models/qwen_layout.py\nsrc/di_ps/models/qwen_runtime.py\nsrc/di_ps/models/qwen_training_contract.py\nsrc/di_ps/models/reference.py\nsrc/di_ps/models/runtime.py\nsrc/di_ps/models/signature.py\nsrc/di_ps/models/training_contract.py\nsrc/di_ps/models/validate.py\nsrc/di_ps/models/variants.py\n",
+    "stderr": ""
+  },
+  "qwen3_history": {
+    "command": [
+      "log",
+      "--all",
+      "--format=%H %P %s",
+      "--name-status",
+      "--",
+      "src/di_ps/models/adapters/qwen3.py"
+    ],
+    "returncode": 0,
+    "stdout": "c96a743dd28b8301208598e6732f5f1eeebd1a90 84e043830f9fa39b686d1cc671c92f971115e11f release: prepare v3.4.0 developer workflows and verified distributions\n\nM\tsrc/di_ps/models/adapters/qwen3.py\n861171d1fc320aabea8cbf5ad8e23f18ce0e86f5 5410a885ca137af5113fdbde0fe8cdc04f2e2885 Version model facts and gate them with validate\n\nM\tsrc/di_ps/models/adapters/qwen3.py\n5dae97c49cafe7520a35c7db2233302388296002 1987231f157721771738d4580c0108c87a5e664f Report checkpoint admission before scheduling a job\n\nM\tsrc/di_ps/models/adapters/qwen3.py\n1987231f157721771738d4580c0108c87a5e664f 75c22b45da941db9deb0a3e89c760e0cbe99a223 Register model adapter variants by declared architecture\n\nM\tsrc/di_ps/models/adapters/qwen3.py\n4a3661e91c58386181bdc953e458bc3e215936b2 b25056ccddf7a2b5eca71283ad1f094a85113055 Add GLM-4.5 MoE with a dense prefix and shared experts\n\nM\tsrc/di_ps/models/adapters/qwen3.py\nb04dcf233afca7b8dc2462386584b144d138d044 6a2eb64888f12512e931f8d426975e46fb674188 Move native parameter bindings into the Megatron backend\n\nM\tsrc/di_ps/models/adapters/qwen3.py\n879bd645fab5a153a4bd98acc19d3a4cd400a2ff 161a9846bb7bb83211ccb91d9a33742c9c95648a Introduce per-layer model facts (phase A)\n\nM\tsrc/di_ps/models/adapters/qwen3.py\n6ba8497a03a253b52012cc75eeaf2e33a3356de4 071e13ac158346217ec6e538674ed849089c724d Let adapters state facts and backends translate them\n\nM\tsrc/di_ps/models/adapters/qwen3.py\n071e13ac158346217ec6e538674ed849089c724d 9687092e79670190fffcb3645bcc969089c5ad2d Move the Megatron decoder backend out of the model layer\n\nM\tsrc/di_ps/models/adapters/qwen3.py\n999097faa6db4944044463261107610158f27632 3fe75050247de4c9a40dae32621e2dc99b8ebda5 Bind family facts at adapter construction and admit models live\n\nM\tsrc/di_ps/models/adapters/qwen3.py\n3fe75050247de4c9a40dae32621e2dc99b8ebda5 ee3f1ee12e6b753f9169e0e565c237c12bc6e4dc Register model families behind one adapter lookup\n\nA\tsrc/di_ps/models/adapters/qwen3.py\n",
+    "stderr": ""
+  },
+  "moe_search": {
+    "command": [
+      "log",
+      "--all",
+      "--format=%H %P %s",
+      "--regexp-ignore-case",
+      "--grep=moe\\|qwen3\\|expert",
+      "-n",
+      "100"
+    ],
+    "returncode": 0,
+    "stdout": "b87ea2028ec7ace8860d8b4c4fccd298ca7586e1 6df40a3ed6ee6140dce06c519e0ad1b5a7136db8 feat: add Qwen3-Next and Qwen3.6 Megatron training support\n6df40a3ed6ee6140dce06c519e0ad1b5a7136db8 3b57e3cfa4f346b0e571011152f96f6aba83ee7c docs: add Qwen3-Next Megatron adaptation tutorial and reference recipe\n3b57e3cfa4f346b0e571011152f96f6aba83ee7c e2d3e531bc94a76af7c33193ead148eb54039a4a feat: add vendor hardware contracts and qualify worker images\nc96a743dd28b8301208598e6732f5f1eeebd1a90 84e043830f9fa39b686d1cc671c92f971115e11f release: prepare v3.4.0 developer workflows and verified distributions\n84e043830f9fa39b686d1cc671c92f971115e11f cbfe31e65e447aa341fafaeeddf76caab8ad248c refactor: isolate training runtime and parameter transport boundaries\ncbfe31e65e447aa341fafaeeddf76caab8ad248c affaccdfa180c9e52c091b71f18c94a0895e7cab Restore MetaX P2P and small-page launch settings\naae4a66c6b3088a16e5771155f064306f7143339 ba4bd929091aa37173c3934a11770eb7438b88e6 Optimize PS clipping aggregation by reusing tensor differences\n9c84e2f27f25c638ebca3472626ec4d46ac5651f 574b847647b095e534cf9a6bbd844b353573b09a Restore BF16 Megatron training and optimize PS updates\n54176034c981c96b81230901a69f1e22f7dbf0fd 34cecdc165c9faf3d0d8abc879670253b3b257b1 Onboard Qwen2-7B and DeepSeek-R1 distill\n2a8bcc4e60f71febd5ec40f530b27cc712b29a00 0ef4fcc3f36984d717e48607081041e7eed887cb Add the 512-step old-init long-run recipes\n785f47d4172533bbe1c44835efe9b1e30cf8e148 ee1c76bc3d2a59aa762faa5a37e66109705b996b Record the 2026-11-01 GPU acceptance round\n4d962b5760a9630841c124b91d789b97408af614 a10639aa6c873db853dde04a2f2e8dab6ff6fe39 Add a vendor-independent runtime performance profiler\na10639aa6c873db853dde04a2f2e8dab6ff6fe39 f510143935bfa0cd3adea38bf27ebb9e22da4b07 Document the three-node launch path\nf510143935bfa0cd3adea38bf27ebb9e22da4b07 440e89efff8dcad3e0510bd5fa838d9c59b1e5da Accept the three-node feature set end to end\n4888faacf552e8a784bfe8997afa6a1a5a91a6ff bc67beb0cd9e2cb329258e2e70a2c6b3b996ca70 Fix MoE probe import after the runtime seam\n7ebb7040b1a1892b7ff0eac62963394a9f48abb5 be84f251384a2210bbf81228f62e5ad0766bc8d0 Add the DeepSeek-V2-Lite variant\n52508d0025084623fadccbb4db3fde9f585d1740 c0f3992188720b9d398654521f5d6de0cbf86f1e Verify Qwen3-8B full-scale at TP4/PP2\n037db27d572afd477eb9bcddfd3925d03b40ac63 e0526ae58d9d10a0cb264f697c8c7d34106a9447 Record onboarding status and the limits of the current assets\n5dae97c49cafe7520a35c7db2233302388296002 1987231f157721771738d4580c0108c87a5e664f Report checkpoint admission before scheduling a job\n1987231f157721771738d4580c0108c87a5e664f 75c22b45da941db9deb0a3e89c760e0cbe99a223 Register model adapter variants by declared architecture\nde2dbe464b95ce3e9bbe3033f0cf0331bba0f084 fe17d5688ff910df88af9a6eac8bcc43a2b3d646 Support DeepSeek group routing, expert bias and routed scaling\nfe17d5688ff910df88af9a6eac8bcc43a2b3d646 0f7d00bc5aa326b66c7a81e9e7bf2d9d46e4ad6c Add the DeepSeek-V3 MLA attention path\n0f7d00bc5aa326b66c7a81e9e7bf2d9d46e4ad6c 4a3661e91c58386181bdc953e458bc3e215936b2 Drive topology checks from model facts\n4a3661e91c58386181bdc953e458bc3e215936b2 b25056ccddf7a2b5eca71283ad1f094a85113055 Add GLM-4.5 MoE with a dense prefix and shared experts\nb04dcf233afca7b8dc2462386584b144d138d044 6a2eb64888f12512e931f8d426975e46fb674188 Move native parameter bindings into the Megatron backend\n879bd645fab5a153a4bd98acc19d3a4cd400a2ff 161a9846bb7bb83211ccb91d9a33742c9c95648a Introduce per-layer model facts (phase A)\n161a9846bb7bb83211ccb91d9a33742c9c95648a 59ec2375a1c319e518a9cedd1b365d7cbd1fe4c8 Design per-layer model facts for heterogeneous architectures\n",
+    "stderr": ""
+  },
+  "glm_fix": {
+    "command": [
+      "show",
+      "--format=fuller",
+      "--numstat",
+      "5410a88"
+    ],
+    "returncode": 0,
+    "stdout": "commit 5410a885ca137af5113fdbde0fe8cdc04f2e2885\nAuthor:     feizaige <411679657@qq.com>\nAuthorDate: Wed Oct 21 17:08:45 2026 +0800\nCommit:     feizaige <411679657@qq.com>\nCommitDate: Wed Oct 21 17:08:45 2026 +0800\n\n    Train GLM-4-0414 checkpoints with sandwich norm\n    \n    Glm4ForCausalLM is not a pre-norm Llama with QKV bias: it normalizes each\n    sublayer output before the residual add, fuses gate and up into one\n    gate_up_proj tensor, and pairs adjacent RoPE channels. The old glm4 adapter\n    described a layout no released checkpoint uses, which inspect-model exposed\n    as 80 missing and 120 unexpected tensors.\n    \n    Facts now carry normPlacement, fusedGateUp and rope.interleaved. The\n    Megatron backend installs a SandwichTransformerLayer only for layers that\n    ask for it, keeps every pinned submodule underneath, and binds the fused\n    projection straight to linear_fc1. A CPU test recomputes the block from the\n    same native weights with Hugging Face semantics; flipping the interleaved\n    flag makes it fail, so it constrains the convention rather than merely\n    running.\n    \n    Verified with GLM-4-9B-0414 real weights on three hosts: 9,400,279,040\n    parameters, TP2/PP4, 4 steps, 398.8 s, loss 14.62 -> 11.65 on MetaX and\n    13.56 -> 11.91 on Ascend, resources released.\n\n15\t2\tdocs/model-facts-v2.md\n118\t0\texample/glm4-0414/README.md\n12\t8\texample/model-inspect/README.md\n2\t0\tsrc/di_ps/backends/megatron/bindings/__init__.py\n16\t3\tsrc/di_ps/backends/megatron/bindings/decoder.py\n3\t0\tsrc/di_ps/backends/megatron/builders.py\n17\t2\tsrc/di_ps/backends/megatron/decoder.py\n104\t0\tsrc/di_ps/backends/megatron/sandwich.py\n8\t0\tsrc/di_ps/models/adapters/api.py\n17\t9\tsrc/di_ps/models/adapters/glm4.py\n1\t0\tsrc/di_ps/models/decoder_layout.py\n9\t1\tsrc/di_ps/models/inspect.py\n17\t3\ttests/test_glm4_adapter.py\n165\t0\ttests/test_megatron_sandwich.py\n",
+    "stderr": ""
+  },
+  "mistral": {
+    "command": [
+      "show",
+      "--format=fuller",
+      "--numstat",
+      "4c56836"
+    ],
+    "returncode": 0,
+    "stdout": "commit 4c568361da1073f20f58f51762bc5860cfcf1217\nAuthor:     feizaige <411679657@qq.com>\nAuthorDate: Mon Nov 2 11:56:58 2026 +0800\nCommit:     feizaige <411679657@qq.com>\nCommitDate: Mon Nov 2 11:56:58 2026 +0800\n\n    Use Mistral-7B as the new-family walkthrough\n    \n    Show the real adapter-missing output, the config fields, the llama.py-based\n    adapter steps and the sliding_window gap: the adapter can reach config-only,\n    but declaring the sliding window makes the Megatron backend report\n    backend-unsupported until it is implemented or explicitly bounded.\n\n71\t0\tdocs/guide/adding-new-models.md\n2\t1\tdocs/guide/tier-examples.md\n60\t1\tdocs/web/index.html\n",
+    "stderr": ""
+  }
+}

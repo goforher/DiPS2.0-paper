@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-10",
+  "publication_gate": "NOT_MET_FOR_TOTAL_MODEL_ADAPTATION_COST",
+  "manuscript_modified": false,
+  "component_result": "PASS",
+  "candidate": "Qwen3 MoE grouped-expert exchange capability",
+  "paired_history": {
+    "legacy": "251747b -> b2406ee",
+    "modern": "215c5c6 -> af940b0"
+  },
+  "scope": "Synthetic native-state component replay on MuXi CPU; 48 layers, 128 experts, hidden 32, intermediate 16. Not complete Qwen3-30B-A3B-Base or production PS RPC.",
+  "topologies": [
+    "PP2/EP2/EDP1, 4 Gloo processes",
+    "PP1/EP2/EDP2, 4 Gloo processes"
+  ],
+  "verified": [
+    "Both parent layout paths fail with expected naming/schema errors",
+    "Each expert projection has nonzero gradients and representable local updates",
+    "Three rounds of exact candidate, PS numerical-result and BF16-projected readback comparisons",
+    "Third FFN step consumes independently checked v2 native storage",
+    "PP/EP offset and gate/up negative controls",
+    "Real broadcast of rank markers demonstrates grouped expert replica classification must change",
+    "Old expert gather/scatter/broadcast functions work in both tested CPU process topologies"
+  ],
+  "isolated_patch_counts": {
+    "legacy_exchange": 122,
+    "legacy_ps_expert_schema": 5,
+    "modern_layout": 13,
+    "modern_worker_replica_predicate": 2
+  },
+  "cost_interpretation": "These are controlled component patches, not complete end-to-end adaptation patches or proven line-minimal implementations. Do not calculate a total-model effort ratio from them.",
+  "missing_for_original_acceptance": [
+    "Full matching checkpoint and conversion identity",
+    "Actual complete Qwen decoder/router/attention training",
+    "Vendor GroupedMLP/grouped-GEMM execution; package discovery is insufficient",
+    "Production Worker/Master/PS startup, real wire payloads, full exchange and checkpoint lifecycle",
+    "Closed accounting of selectors, public protocol changes, backend wrapper and activation, validation and all prerequisites"
+  ],
+  "backend_discovery": "Both tested images expose grouped_gemm and report torch 2.4.0+metax3.0.0.3. No kernel execution or binary equivalence was tested.",
+  "resource_notes": "GPU 0 occupied at preflight; CPU-only checks exposed no GPU. No production worktree changed.",
+  "replay_commands": [
+    "cd /data/di-ps/overnight-20261202/moe-pair-proof-20261210",
+    "python3 run_cpu.py --pp 2 --tag replay-pp2-001",
+    "python3 run_cpu.py --pp 1 --tag replay-edp2-001",
+    "python3 dips-overnight/moe-pair-proof/recheck_results.py  # local Mac offline evidence only"
+  ],
+  "attempts": [
+    {
+      "tag": "run1",
+      "outcome": "stopped before numerical execution because --standalone hostname resolution failed in network=none container"
+    },
+    {
+      "tag": "v2-pp2-r1",
+      "outcome": "PASS"
+    },
+    {
+      "tag": "v2-edp2-r1",
+      "outcome": "PASS"
+    }
+  ]
+}

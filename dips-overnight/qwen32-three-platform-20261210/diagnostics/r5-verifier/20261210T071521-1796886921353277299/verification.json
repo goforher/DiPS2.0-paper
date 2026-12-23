@@ -1,0 +1,145 @@
+{
+  "status": "PENDING",
+  "job": "q32-three-20261210-r5",
+  "readStartedUnix": 1796886921.3532453,
+  "checkedUnix": 1796886921.3569596,
+  "inputManifest": {
+    "ps-events.jsonl": {
+      "source": "/data/di-ps/overnight-20261202/qwen32-three-platform-20261210/diagnostics/r5-live-inputs/ps-events.jsonl",
+      "bytes": 29159,
+      "sha256": "852c8fa8aec35d7ba5c8b9be66944e2154f8ce7bb76be596c9e53302fcd32f80",
+      "sourceMtimeUnix": 1796886903.9712765,
+      "readCompletedUnix": 1796886921.3535037
+    },
+    "master.json": {
+      "source": "/data/di-ps/overnight-20261202/qwen32-three-platform-20261210/diagnostics/r5-live-inputs/master.json",
+      "bytes": 3461,
+      "sha256": "9382dde6d51385af3caab8cd6ee01768e6edb051b82e7dfade81e9e16afe42de",
+      "sourceMtimeUnix": 1796886904.1872683,
+      "readCompletedUnix": 1796886921.3535662
+    },
+    "resources.jsonl": {
+      "source": "/data/di-ps/overnight-20261202/qwen32-three-platform-20261210/artifacts/verification/q32-three-20261210-r5/resources.jsonl",
+      "bytes": 374082,
+      "sha256": "e41a5eac437437dfdd28db4e68202a38e2ed272309a9b3a45c0f6f42f51a3544",
+      "sourceMtimeUnix": 1796886887.2799194,
+      "readCompletedUnix": 1796886921.3550618
+    }
+  },
+  "inputIssues": [],
+  "rounds": {
+    "1": {
+      "passed": false,
+      "publicationPassed": false,
+      "publications": [],
+      "downloads": {
+        "worker1": {
+          "passed": false,
+          "ranks": [],
+          "eventCount": 0,
+          "lastUnixNs": null
+        },
+        "worker2": {
+          "passed": false,
+          "ranks": [],
+          "eventCount": 0,
+          "lastUnixNs": null
+        },
+        "worker3": {
+          "passed": false,
+          "ranks": [],
+          "eventCount": 0,
+          "lastUnixNs": null
+        }
+      }
+    },
+    "2": {
+      "passed": false,
+      "publicationPassed": false,
+      "publications": [],
+      "downloads": {
+        "worker1": {
+          "passed": false,
+          "ranks": [],
+          "eventCount": 0,
+          "lastUnixNs": null
+        },
+        "worker2": {
+          "passed": false,
+          "ranks": [],
+          "eventCount": 0,
+          "lastUnixNs": null
+        },
+        "worker3": {
+          "passed": false,
+          "ranks": [],
+          "eventCount": 0,
+          "lastUnixNs": null
+        }
+      }
+    }
+  },
+  "master": {
+    "passed": false,
+    "version": 0,
+    "status": "STOPPING",
+    "reason": "cluster orchestration failure",
+    "failureEvents": []
+  },
+  "workers": {
+    "worker1": {
+      "node": "metax",
+      "passed": false,
+      "localStep": 16,
+      "version": 0,
+      "phase": "UPLOADING",
+      "latest": {
+        "step": 15,
+        "baseVersion": 0,
+        "loss": 3.3565213680267334,
+        "seconds": 3.276603773701936,
+        "completedUnixTime": 1796886823.5196514
+      },
+      "notReady": null
+    },
+    "worker2": {
+      "node": "huawei",
+      "passed": false,
+      "localStep": 16,
+      "version": 0,
+      "phase": "UPLOADING",
+      "latest": {
+        "step": 15,
+        "baseVersion": 0,
+        "loss": 2.3909881114959717,
+        "seconds": 3.11854634527117,
+        "completedUnixTime": 1796886830.951509
+      },
+      "notReady": null
+    },
+    "worker3": {
+      "node": "kunlun",
+      "passed": false,
+      "localStep": null,
+      "version": null,
+      "phase": null,
+      "latest": {
+        "step": null,
+        "baseVersion": null,
+        "loss": null,
+        "seconds": null,
+        "completedUnixTime": null
+      },
+      "notReady": "RuntimeError('kunlun: ')"
+    }
+  },
+  "freshness": {
+    "passed": true,
+    "maxAgeSeconds": 180,
+    "masterSnapshotUnix": 1796886903.6082532,
+    "resourceSampleUnix": 1796886885.8984396,
+    "masterAgeSeconds": 17.748706340789795,
+    "resourceAgeSeconds": 35.45851993560791
+  },
+  "semantics": "Two complete v1/v2 publication-download rounds plus all three Workers training with baseVersion>=2. Not a three-hour stability or full-model numerical-equivalence claim."
+}

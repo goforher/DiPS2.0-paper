@@ -1,0 +1,23 @@
+{
+  "modern-sequential-draft.json": "8e7a7a63a02bc95e05d9d2aaafe03fe0371e28c1cea5326a6e3b5c276a2378da",
+  "modern-inspection.json": "774584fb923e233ad91075996b8687ccda9e21d78aa84c4382a6930f132ec493",
+  "modern-draft-patches.json": "de47dbd311d17eadeefda43b1624e3adf194f0384c134a18accc1bd691838d10",
+  "modern-current-raw.json": "0ae0d8230aa0db5c6e7032290034dd86bc92d972d37d20305a9db24b0327b154",
+  "modern-draft-validation.json": "fb419f7a9875b132694739f01244914e541d8f9faa0bd7238df39a6f11debe0b",
+  "modern-inspection-raw.json": "66b17bffd723803dbc4b1dd7dfd4f4d849f5f64fed03211414804b19ca5bf705",
+  "modern-patch-sources.json": "32e2b9d979f9d6c825fdd18dd931de1ee83e81927055e2f44d189671327fb151",
+  "modern-apex-probe.json": "8560160f95019b76fd5d0223542455fa812e11bdadbeb17c0ff3c8b9a9f208de",
+  "modern-apex-impl.json": "f6e328d398738b1fa5eabdef0df08b2cfcc1b699287d6c52aac9d0348219fae9",
+  "modern-services-raw.json": "b60b204d290d49af885ae1e9160175128a7224e47bf870200c03ee4dc0ac7c3a",
+  "modern-image-probe.json": "3669cb36131a1a64177eea38a5a8b9312b2061cdae032e76fdceff5446efcec9",
+  "modern-historical-diff.json": "a3fc5655972bfcfcd320798abbd4c0a34da2dd5a1f4184a654fc75d015e63989",
+  "modern-megatron-api-probe.json": "7bbe017c1cd9154fd357997fac775fd66de23addfb60c84615e84a40b5e2a882",
+  "prepare_modern_sequential.py": "5b014c21f1a0acae8753c3725f82931d7e2fb73a02483f1e58bd3668888b73f8",
+  "build_modern_sequential_draft.py": "bd81565402035a9bcc1eee442b75b83a248d2388f57767280ff0f11826178e38",
+  "write_modern_inspection.py": "cb7430b3c6e9b06c20218f55f6988e348bd81540ecc13b35595e12b18e5c9bdf",
+  "build_modern_patch_draft.py": "536c5c1c5959a8df3d5671f04f84772347a72fa04c3b57262c79bcde6cf77989",
+  "modern-draft-patches/01-grouped-fixed-etp.patch": "7b6e0f8f0f54943baebd1ce8f730d7e60d8525e363b90fe830c471b6dc0f94cb",
+  "modern-draft-patches/02-common-sgd0-no-checkpoint.patch": "860af10517153fd1fb1266b738c00c67a984e993e6d97076f2eb26db525d88de",
+  "modern-draft-patches/03-common-fp32-expert-compute-UNQUALIFIED.patch": "405bc03af8d3df1cc5e74e31415bca9f18e08926cceb92d014970311c42ed02d",
+  "modern-sequential-common-sgd0.patch": "332365198e9c214eb04e1905b6aee82ac5b784256a0950f2e0573a3ca264b4fc"
+}

@@ -1,0 +1,101 @@
+{
+  "collectedUtc": "2026-12-10T07:04:49.874123+00:00",
+  "files": {
+    "kunlun-stop-audit.txt": {
+      "node": "kunlun",
+      "command": "sudo -n journalctl _COMM=sudo --since \"2026-12-10 14:40:30\" --until \"2026-12-10 14:42:10\" --no-pager -o short-iso | grep \"COMMAND=\" | grep \"q32-three-20261210-r4-kunlun\"",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=15",
+        "ailab@10.201.6.9",
+        "ssh -o BatchMode=yes -o ConnectTimeout=15 ailab@10.201.6.48 'sudo -n journalctl _COMM=sudo --since \"2026-12-10 14:40:30\" --until \"2026-12-10 14:42:10\" --no-pager -o short-iso | grep \"COMMAND=\" | grep \"q32-three-20261210-r4-kunlun\"'"
+      ],
+      "returncode": 0,
+      "size": 1089,
+      "sha256": "ce8e407b93128c7215b1a69df51a195dce7b53b15ccb658e90c216c2dfb7e316"
+    },
+    "kunlun-stop-session.txt": {
+      "node": "kunlun",
+      "command": "sudo -n journalctl _PID=683296 --since \"2026-12-10 14:40:00\" --until \"2026-12-10 14:43:00\" --no-pager -o verbose | grep -E \"^[[:space:]]+(_SYSTEMD_SESSION|_AUDIT_SESSION|_AUDIT_LOGINUID|_UID|_COMM|_EXE|_CMDLINE|MESSAGE|_PID|_SYSTEMD_CGROUP)=\"",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=15",
+        "ailab@10.201.6.9",
+        "ssh -o BatchMode=yes -o ConnectTimeout=15 ailab@10.201.6.48 'sudo -n journalctl _PID=683296 --since \"2026-12-10 14:40:00\" --until \"2026-12-10 14:43:00\" --no-pager -o verbose | grep -E \"^[[:space:]]+(_SYSTEMD_SESSION|_AUDIT_SESSION|_AUDIT_LOGINUID|_UID|_COMM|_EXE|_CMDLINE|MESSAGE|_PID|_SYSTEMD_CGROUP)=\"'"
+      ],
+      "returncode": 0,
+      "size": 1267,
+      "sha256": "fc036053cf7e7c2d8edc41a960608d1a9924da6cba99d7723b7c386a2c569bf5"
+    },
+    "kunlun-kernel-order.txt": {
+      "node": "kunlun",
+      "command": "sudo -n journalctl -k --since \"2026-12-10 14:30:00\" --until \"2026-12-10 14:42:10\" --no-pager -o short-iso | grep -Ei \"Xid|err task|reason\\[|out of memory|oom-kill|killed process|kill process\"",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=15",
+        "ailab@10.201.6.9",
+        "ssh -o BatchMode=yes -o ConnectTimeout=15 ailab@10.201.6.48 'sudo -n journalctl -k --since \"2026-12-10 14:30:00\" --until \"2026-12-10 14:42:10\" --no-pager -o short-iso | grep -Ei \"Xid|err task|reason\\[|out of memory|oom-kill|killed process|kill process\"'"
+      ],
+      "returncode": 0,
+      "size": 4472,
+      "sha256": "939f32a9e34bf65de57e10d8b82800c8414632be373af67c1f6d374d449ce813"
+    },
+    "kunlun-watchdog-and-state.txt": {
+      "node": "kunlun",
+      "command": "date -u; ps -o pid,stat,wchan:32,etime,args -p 536570; cat /tmp/q32-three-20261210-r4-kunlun-deadline.log; sudo -n docker inspect --format \"State={{json .State}} Cmd={{json .Config.Cmd}} Entrypoint={{json .Config.Entrypoint}} Memory={{.HostConfig.Memory}} Labels={{json .Config.Labels}}\" q32-three-20261210-r4-kunlun",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=15",
+        "ailab@10.201.6.9",
+        "ssh -o BatchMode=yes -o ConnectTimeout=15 ailab@10.201.6.48 'date -u; ps -o pid,stat,wchan:32,etime,args -p 536570; cat /tmp/q32-three-20261210-r4-kunlun-deadline.log; sudo -n docker inspect --format \"State={{json .State}} Cmd={{json .Config.Cmd}} Entrypoint={{json .Config.Entrypoint}} Memory={{.HostConfig.Memory}} Labels={{json .Config.Labels}}\" q32-three-20261210-r4-kunlun'"
+      ],
+      "returncode": 0,
+      "size": 860,
+      "sha256": "6132a1341dcec4b0540e5635a564a03435c612650ce3ea4b72308410d8826930"
+    },
+    "r4-watchdog-source.txt": {
+      "node": "metax",
+      "command": "sed -n \"113,147p\" /data/di-ps/overnight-20261202/qwen32-three-platform-20261210/source-r4/example/qwen32-three-platform-3h/run.py; cat /data/di-ps/overnight-20261202/qwen32-three-platform-20261210/artifacts/verification/q32-three-20261210-r4/BUDGET.json",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=15",
+        "ailab@10.201.6.9",
+        "sed -n \"113,147p\" /data/di-ps/overnight-20261202/qwen32-three-platform-20261210/source-r4/example/qwen32-three-platform-3h/run.py; cat /data/di-ps/overnight-20261202/qwen32-three-platform-20261210/artifacts/verification/q32-three-20261210-r4/BUDGET.json"
+      ],
+      "returncode": 0,
+      "size": 2236,
+      "sha256": "87293bd39fbc1688455ce7c97dac23dc241231c18710d1a086538f13f774eebd"
+    },
+    "r4-resources.jsonl": {
+      "node": "metax",
+      "command": "cat /data/di-ps/overnight-20261202/qwen32-three-platform-20261210/artifacts/verification/q32-three-20261210-r4/resources.jsonl",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=15",
+        "ailab@10.201.6.9",
+        "cat /data/di-ps/overnight-20261202/qwen32-three-platform-20261210/artifacts/verification/q32-three-20261210-r4/resources.jsonl"
+      ],
+      "returncode": 0,
+      "size": 1629922,
+      "sha256": "afde2739c33b1790cfd23c26a4eecfbd0b402afc31fea2619e44e8641747957b"
+    }
+  }
+}

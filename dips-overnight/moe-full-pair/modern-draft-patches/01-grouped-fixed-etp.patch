@@ -1,0 +1,213 @@
+diff --git a/example/qwen3-30b-a3b/run.py b/example/qwen3-30b-a3b/run.py
+--- a/example/qwen3-30b-a3b/run.py
++++ b/example/qwen3-30b-a3b/run.py
+@@ -32,6 +32,9 @@
+     p.add_argument("--dp", type=int, default=1)
+     p.add_argument("--ep", type=int, default=1)
+     p.add_argument("--cp", type=int, default=1)
++    p.add_argument(
++        "--moe-expert-backend", choices=["sequential", "grouped-gemm"], default="sequential"
++    )
+     p.add_argument("--attention-backend", choices=["local", "transformer-engine"], default="local")
+     p.add_argument("--accumulation", type=int)
+     p.add_argument("--steps", type=int, default=2)
+@@ -68,6 +71,8 @@
+             str(ep),
+             "--cp",
+             str(cp),
++            "--moe-expert-backend",
++            args.moe_expert_backend,
+         ],
+         check=True,
+     )
+diff --git a/src/di_ps/distributed/cli.py b/src/di_ps/distributed/cli.py
+--- a/src/di_ps/distributed/cli.py
++++ b/src/di_ps/distributed/cli.py
+@@ -37,6 +37,7 @@
+             expertParallelSize=ep,
+             contextParallelSize=cp,
+             attentionBackend=getattr(args, "attention_backend", "local"),
++            moeExpertBackend=getattr(args, "moe_expert_backend", "sequential"),
+             microBatchSize=1,
+             gradientAccumulationSteps=1,
+             sequenceLength=2048,
+@@ -190,6 +191,9 @@
+     )
+     create.add_argument("--cp", type=int, default=1)
+     create.add_argument(
++        "--moe-expert-backend", choices=("sequential", "grouped-gemm"), default="sequential"
++    )
++    create.add_argument(
+         "--attention-backend", choices=("local", "transformer-engine"), default="local"
+     )
+     create.add_argument("--checkpoint")
+diff --git a/src/di_ps/distributed/worker.py b/src/di_ps/distributed/worker.py
+--- a/src/di_ps/distributed/worker.py
++++ b/src/di_ps/distributed/worker.py
+@@ -112,6 +112,7 @@
+             activationRecomputeLayers=training.get("activationRecomputeLayers", 0),
+             allowTF32=training.get("allowTF32", False),
+             attentionBackend=training.get("attentionBackend", "local"),
++            moeExpertBackend=training.get("moeExpertBackend", "sequential"),
+             tensorboard=training.get("tensorboard", True),
+             seed=training.get("seed", 20260923),
+         )
+diff --git a/src/di_ps/models/megatron_grouped_experts.py b/src/di_ps/models/megatron_grouped_experts.py
+new file mode 100644
+--- /dev/null
++++ b/src/di_ps/models/megatron_grouped_experts.py
+@@ -0,0 +1,23 @@
++"""Native Megatron GroupedMLP with an explicit differentiable BF16 boundary.
++
++The pinned grouped_gemm 1.1.4 CUDA kernels accept BF16 only. Persistent weights
++and AdamW states stay FP32; no cached cast survives an optimizer update/PS pull.
++"""
++
++import torch
++from megatron.core.transformer.moe.experts import GroupedMLP
++
++
++class BF16GroupedExperts(torch.nn.Module):
++    def __init__(self, num_local_experts, config):
++        super().__init__()
++        self.impl = GroupedMLP(num_local_experts, config)
++
++    def forward(self, hidden, tokens_per_expert):
++        parameters = {
++            name: value.to(torch.bfloat16) for name, value in self.impl.named_parameters()
++        }
++        output, bias = torch.func.functional_call(
++            self.impl, parameters, (hidden.to(torch.bfloat16), tokens_per_expert), strict=True
++        )
++        return output.to(hidden.dtype), bias
+diff --git a/src/di_ps/models/megatron_qwen.py b/src/di_ps/models/megatron_qwen.py
+--- a/src/di_ps/models/megatron_qwen.py
++++ b/src/di_ps/models/megatron_qwen.py
+@@ -23,6 +23,7 @@
+     ep: int = 1,
+     cp: int = 1,
+     attention_backend: str = "local",
++    moe_expert_backend: str = "sequential",
+ ) -> torch.nn.Module:
+     attention_policy(attention_backend, cp)
+     if (
+@@ -44,6 +45,16 @@
+         else {}
+     )
+     moe = config.get("model_type") == "qwen3_moe"
++    if moe_expert_backend not in ("sequential", "grouped-gemm"):
++        raise ValueError("unsupported MoE expert backend")
++    grouped = moe_expert_backend == "grouped-gemm"
++    if grouped and not moe:
++        raise ValueError("grouped-gemm requires a MoE model")
++    if grouped:
++        from megatron.core.transformer.moe import grouped_gemm_util as gg
++
++        if not gg.grouped_gemm_is_available():
++            raise RuntimeError("grouped-gemm requires the vendor grouped_gemm extension")
+     architecture(config).validate_parallel(config, tp, pp, 1)
+     extra = {}
+     if moe:
+@@ -56,7 +67,7 @@
+             moe_router_load_balancing_type="aux_loss",
+             moe_aux_loss_coeff=config.get("router_aux_loss_coef", 0.0) / dp,
+             moe_token_dispatcher_type="allgather",
+-            moe_grouped_gemm=False,
++            moe_grouped_gemm=grouped,
+             moe_expert_capacity_factor=None,
+         )
+     conf = TransformerConfig(
+@@ -96,7 +107,13 @@
+         qk_layernorm=True,
+         normalization="RMSNorm",
+         num_experts=config["num_experts"] if moe else None,
+-    )
++        moe_grouped_gemm=grouped,
++        moe_use_legacy_grouped_gemm=grouped,
++    )
++    if grouped:
++        from di_ps.models.megatron_grouped_experts import BF16GroupedExperts
++
++        spec.submodules.mlp.submodules.experts.module = BF16GroupedExperts
+     if attention_backend == "transformer-engine":
+         from di_ps.models.megatron_te_attention import NativeTEAttention
+ 
+diff --git a/src/di_ps/models/qwen_layout.py b/src/di_ps/models/qwen_layout.py
+--- a/src/di_ps/models/qwen_layout.py
++++ b/src/di_ps/models/qwen_layout.py
+@@ -56,6 +56,7 @@
+     pp_rank: int = 0,
+     ep: int = 1,
+     ep_rank: int = 0,
++    moe_expert_backend: str = "sequential",
+ ) -> dict[str, Any]:
+     # Transfer views share parameter storage but never belong to the autograd graph.
+     values = {name: value.detach() for name, value in model.named_parameters()}
+@@ -94,10 +95,18 @@
+                 expert = ep_rank * (config["num_experts"] // ep) + local_expert
+                 canonical = hf + f"mlp.experts.{expert}."
+                 local = native + f"mlp.experts.local_experts.{local_expert}."
+-                gate, up = values[local + "linear_fc1.weight"].chunk(2, dim=0)
++                if moe_expert_backend == "grouped-gemm":
++                    count = config["num_experts"] // ep
++                    hidden = config["hidden_size"]
++                    w1 = values[native + "mlp.experts.impl.weight1"].view(count, hidden, -1)
++                    w2 = values[native + "mlp.experts.impl.weight2"].view(count, -1, hidden)
++                    gate, up = w1[local_expert].transpose(0, 1).chunk(2, dim=0)
++                    bindings[canonical + "down_proj.weight"] = w2[local_expert].transpose(0, 1)
++                else:
++                    gate, up = values[local + "linear_fc1.weight"].chunk(2, dim=0)
++                    direct[canonical + "down_proj.weight"] = local + "linear_fc2.weight"
+                 bindings[canonical + "gate_proj.weight"] = gate
+                 bindings[canonical + "up_proj.weight"] = up
+-                direct[canonical + "down_proj.weight"] = local + "linear_fc2.weight"
+         else:
+             direct[hf + "mlp.down_proj.weight"] = native + "mlp.linear_fc2.weight"
+             gate, up = values[native + "mlp.linear_fc1.weight"].chunk(2, dim=0)
+diff --git a/src/di_ps/models/runtime.py b/src/di_ps/models/runtime.py
+--- a/src/di_ps/models/runtime.py
++++ b/src/di_ps/models/runtime.py
+@@ -30,6 +30,7 @@
+         pp_rank: int,
+         ep: int = 1,
+         ep_rank: int = 0,
++        moe_expert_backend: str = "sequential",
+     ) -> dict[str, Any]: ...
+ 
+ 
+@@ -47,6 +48,7 @@
+         ep: int = 1,
+         cp: int = 1,
+         attention_backend: str = "local",
++        moe_expert_backend: str = "sequential",
+     ) -> Any: ...
+     def layout(self) -> ParameterLayout: ...
+     def begin_step(self, model: Any, microbatches: int) -> None: ...
+diff --git a/src/di_ps/training/tp_run_worker.py b/src/di_ps/training/tp_run_worker.py
+--- a/src/di_ps/training/tp_run_worker.py
++++ b/src/di_ps/training/tp_run_worker.py
+@@ -236,7 +236,7 @@
+ 
+ 
+ def replica_group(name: str):
+-    if ".experts.local_experts." in name:
++    if ".experts." in name:
+         return parallel_state.get_expert_data_parallel_group()
+     return parallel_state.get_data_parallel_group(with_context_parallel=True)
+ 
+@@ -373,6 +373,7 @@
+         ep=ep,
+         cp=cp,
+         attention_backend=attention["attentionBackend"],
++        moe_expert_backend=manifest.get("moeExpertBackend", "sequential"),
+     )
+     print("ATTENTION_BACKEND " + json.dumps(dict(rank=rank, cp=cp, **attention)), flush=True)
+     layout = backend.layout()
+@@ -384,6 +385,7 @@
+         pp_rank,
+         ep=ep,
+         ep_rank=expert_coordinates(rank, manifest)[0],
++        moe_expert_backend=manifest.get("moeExpertBackend", "sequential"),
+     )
+     expected = {
+         name

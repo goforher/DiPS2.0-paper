@@ -1,0 +1,299 @@
+{
+  "rows": [
+    {
+      "tag": "npu-aa1",
+      "arm": "AA",
+      "runId": "a18cd73f7e494da7b461364e2ae845bd",
+      "predictionDigestAtAdmission": "7371d9e48ad6ca7a886b5eb00a1a76e04c0ecfbf03bd7c31056fc4d8c543e2c0",
+      "perVersionWorkerTokensDigest": "6997ab43d7c1b37dd49fea9da4573264711a4774dd9e7b56889708c281fe38c3",
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "completedVersions": 18,
+      "fromRunning": {
+        "seconds": 10,
+        "tokens": 0,
+        "tokensPerSecond": 0.0,
+        "versions": []
+      },
+      "fromVersion1": {
+        "seconds": 10,
+        "tokens": 488,
+        "tokensPerSecond": 48.8,
+        "versions": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "tag": "npu-ab1",
+      "arm": "AB",
+      "runId": "f8f8a821c7024128a849266387ec7336",
+      "predictionDigestAtAdmission": "7371d9e48ad6ca7a886b5eb00a1a76e04c0ecfbf03bd7c31056fc4d8c543e2c0",
+      "perVersionWorkerTokensDigest": "6997ab43d7c1b37dd49fea9da4573264711a4774dd9e7b56889708c281fe38c3",
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "completedVersions": 18,
+      "fromRunning": {
+        "seconds": 10,
+        "tokens": 0,
+        "tokensPerSecond": 0.0,
+        "versions": []
+      },
+      "fromVersion1": {
+        "seconds": 10,
+        "tokens": 488,
+        "tokensPerSecond": 48.8,
+        "versions": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "tag": "npu-ab2",
+      "arm": "AB",
+      "runId": "433f984542794e2b8bf4e49b0b3c1580",
+      "predictionDigestAtAdmission": "7371d9e48ad6ca7a886b5eb00a1a76e04c0ecfbf03bd7c31056fc4d8c543e2c0",
+      "perVersionWorkerTokensDigest": "6997ab43d7c1b37dd49fea9da4573264711a4774dd9e7b56889708c281fe38c3",
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "completedVersions": 18,
+      "fromRunning": {
+        "seconds": 10,
+        "tokens": 0,
+        "tokensPerSecond": 0.0,
+        "versions": []
+      },
+      "fromVersion1": {
+        "seconds": 10,
+        "tokens": 547,
+        "tokensPerSecond": 54.7,
+        "versions": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "tag": "npu-aa2",
+      "arm": "AA",
+      "runId": "36c71e7676784d798cdffb45e4b82e43",
+      "predictionDigestAtAdmission": "7371d9e48ad6ca7a886b5eb00a1a76e04c0ecfbf03bd7c31056fc4d8c543e2c0",
+      "perVersionWorkerTokensDigest": "6997ab43d7c1b37dd49fea9da4573264711a4774dd9e7b56889708c281fe38c3",
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "completedVersions": 18,
+      "fromRunning": {
+        "seconds": 10,
+        "tokens": 0,
+        "tokensPerSecond": 0.0,
+        "versions": []
+      },
+      "fromVersion1": {
+        "seconds": 10,
+        "tokens": 425,
+        "tokensPerSecond": 42.5,
+        "versions": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "tag": "npu-aa3",
+      "arm": "AA",
+      "runId": "edf1dd50250949d78c612ab92e8c94e4",
+      "predictionDigestAtAdmission": "7371d9e48ad6ca7a886b5eb00a1a76e04c0ecfbf03bd7c31056fc4d8c543e2c0",
+      "perVersionWorkerTokensDigest": "6997ab43d7c1b37dd49fea9da4573264711a4774dd9e7b56889708c281fe38c3",
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "completedVersions": 18,
+      "fromRunning": {
+        "seconds": 10,
+        "tokens": 0,
+        "tokensPerSecond": 0.0,
+        "versions": []
+      },
+      "fromVersion1": {
+        "seconds": 10,
+        "tokens": 488,
+        "tokensPerSecond": 48.8,
+        "versions": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "tag": "npu-ab3",
+      "arm": "AB",
+      "runId": "7e30ef2ec70a48ec83f15d46ce191eb9",
+      "predictionDigestAtAdmission": "7371d9e48ad6ca7a886b5eb00a1a76e04c0ecfbf03bd7c31056fc4d8c543e2c0",
+      "perVersionWorkerTokensDigest": "6997ab43d7c1b37dd49fea9da4573264711a4774dd9e7b56889708c281fe38c3",
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "completedVersions": 18,
+      "fromRunning": {
+        "seconds": 10,
+        "tokens": 0,
+        "tokensPerSecond": 0.0,
+        "versions": []
+      },
+      "fromVersion1": {
+        "seconds": 10,
+        "tokens": 610,
+        "tokensPerSecond": 61.0,
+        "versions": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    }
+  ],
+  "throughput": {
+    "fromRunning": {
+      "samples": {
+        "AA": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "AB": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "median": {
+        "AA": 0.0,
+        "AB": 0.0
+      },
+      "range": {
+        "AA": [
+          0.0,
+          0.0
+        ],
+        "AB": [
+          0.0,
+          0.0
+        ]
+      },
+      "splitChangePercent": null
+    },
+    "fromVersion1": {
+      "samples": {
+        "AA": [
+          48.8,
+          42.5,
+          48.8
+        ],
+        "AB": [
+          48.8,
+          54.7,
+          61.0
+        ]
+      },
+      "median": {
+        "AA": 48.8,
+        "AB": 54.7
+      },
+      "range": {
+        "AA": [
+          42.5,
+          48.8
+        ],
+        "AB": [
+          48.8,
+          61.0
+        ]
+      },
+      "splitChangePercent": 12.090163934426235
+    }
+  },
+  "cpuAndNativeTokenSequencesMatch": true,
+  "predicted": {
+    "fromRunning": {
+      "samples": {
+        "AA": [
+          12.2
+        ],
+        "AB": [
+          24.4
+        ]
+      },
+      "median": {
+        "AA": 12.2,
+        "AB": 24.4
+      },
+      "range": {
+        "AA": [
+          12.2,
+          12.2
+        ],
+        "AB": [
+          24.4,
+          24.4
+        ]
+      },
+      "splitChangePercent": 100.0
+    },
+    "fromVersion1": {
+      "samples": {
+        "AA": [
+          12.2
+        ],
+        "AB": [
+          24.4
+        ]
+      },
+      "median": {
+        "AA": 12.2,
+        "AB": 24.4
+      },
+      "range": {
+        "AA": [
+          12.2,
+          12.2
+        ],
+        "AB": [
+          24.4,
+          24.4
+        ]
+      },
+      "splitChangePercent": 100.0
+    }
+  }
+}

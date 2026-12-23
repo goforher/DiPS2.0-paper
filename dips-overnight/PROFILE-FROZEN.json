@@ -1,0 +1,28 @@
+{
+  "auditUse": "independent boundary check only",
+  "fitSource": "three stock H32 single-worker jobs",
+  "gapSecondsAdded": 0,
+  "rawDerivationSha256": "715958eb0b93900ac289d3bba7c990f42505862f51fb0e680bdb1de430e103ce",
+  "relativeDerivations": "timing-raw-derived.json",
+  "units": "seconds",
+  "workers": {
+    "four0": {
+      "cold": 3.2252098920289427,
+      "postInstall": 0.5128903159638867,
+      "steady": 0.4845627509057522,
+      "tag": "prior-stock-low"
+    },
+    "four1": {
+      "cold": 3.7401278940960765,
+      "postInstall": 0.5146995055256411,
+      "steady": 0.49129538610577583,
+      "tag": "prior-stock-high"
+    },
+    "one8": {
+      "cold": 3.6084175629075617,
+      "postInstall": 0.7205081465654075,
+      "steady": 0.8989357009995729,
+      "tag": "prior-stock-eight"
+    }
+  }
+}

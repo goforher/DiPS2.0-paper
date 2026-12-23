@@ -1,0 +1,105 @@
+{
+  "jobId": "8e79afcad19d4ec6b3e0816116f18582",
+  "listen": "127.0.0.1:53641",
+  "stateFile": "state/master.json",
+  "credentials": {
+    "admin": "admin.token",
+    "ps:ps0": "ps0.token",
+    "worker:worker1": "worker1.token",
+    "worker:worker2": "worker2.token"
+  },
+  "workers": [
+    {
+      "id": "worker1",
+      "workerNodeCount": 1,
+      "tensorParallelSize": 1,
+      "pipelineParallelSize": 4,
+      "dataParallelSize": 1,
+      "expertParallelSize": 1,
+      "expertTensorParallelSize": 1,
+      "contextParallelSize": 1,
+      "attentionBackend": "platform-flash",
+      "computeDtype": "BFLOAT16",
+      "overlapGradReduce": false,
+      "overlapParamGather": false,
+      "moeExpertBackend": "sequential",
+      "moeTokenDispatcher": "allgather",
+      "virtualPipelineSize": 1,
+      "overlapP2P": false,
+      "optimizerMode": "replicated",
+      "sequenceParallel": null,
+      "microBatchSize": 1,
+      "gradientAccumulationSteps": 2,
+      "sequenceLength": 64,
+      "learningRate": 1e-05,
+      "activationRecomputeLayers": 1,
+      "allowTF32": false,
+      "tensorboard": false,
+      "seed": 42,
+      "backend": "megatron",
+      "platform": "metax",
+      "optimizerOptions": {
+        "clipGradNorm": 1.0
+      }
+    },
+    {
+      "id": "worker2",
+      "workerNodeCount": 1,
+      "tensorParallelSize": 1,
+      "pipelineParallelSize": 4,
+      "dataParallelSize": 1,
+      "expertParallelSize": 1,
+      "expertTensorParallelSize": 1,
+      "contextParallelSize": 1,
+      "attentionBackend": "platform-flash",
+      "computeDtype": "BFLOAT16",
+      "overlapGradReduce": false,
+      "overlapParamGather": false,
+      "moeExpertBackend": "sequential",
+      "moeTokenDispatcher": "allgather",
+      "virtualPipelineSize": 1,
+      "overlapP2P": false,
+      "optimizerMode": "replicated",
+      "sequenceParallel": null,
+      "microBatchSize": 1,
+      "gradientAccumulationSteps": 2,
+      "sequenceLength": 64,
+      "learningRate": 1e-05,
+      "activationRecomputeLayers": 1,
+      "allowTF32": false,
+      "tensorboard": false,
+      "seed": 42,
+      "backend": "megatron",
+      "platform": "metax",
+      "optimizerOptions": {
+        "clipGradNorm": 1.0
+      }
+    }
+  ],
+  "steps": 8,
+  "stepsPerSync": 1,
+  "parameterDtype": "FLOAT32",
+  "canonicalLayoutRequired": true,
+  "leaseSeconds": 900,
+  "joinTimeoutSeconds": 3600,
+  "stopGraceSeconds": 45,
+  "psOptimizer": {
+    "name": "candidate"
+  },
+  "outerAggregation": {
+    "format": "bounded-stale-async-v1",
+    "maxStaleness": 0,
+    "serverLearningRate": 0.5,
+    "stalenessDecay": 1.0,
+    "timeoutMs": 300000
+  },
+  "database": {
+    "dsnFile": "/data/di-ps/deployment-hardware-20261210-mx1/control/database.dsn",
+    "schema": "mx_ba71f68cf66d41269bb765ca0bb10dac",
+    "leaseSeconds": 120
+  },
+  "checkpoint": {
+    "everySyncRounds": 8,
+    "timeoutSeconds": 1800
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "status": "SUCCEEDED",
+  "runId": "bfb5ceae224644318cd84c1f56e38df6",
+  "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+  "events": 8,
+  "finalVersion": 8,
+  "durableStep": 8,
+  "roleFailure": null,
+  "runtimeFailure": "_InactiveRpcError: <_InactiveRpcError of RPC that terminated with:\n\tstatus = StatusCode.INVALID_ARGUMENT\n\tdetails = \"async report requires a running enrolled PS\"\n\tdebug_error_string = \"UNKNOWN:Error received from peer ipv4:127.0.0.1:53641 {created_time:\"2026-12-10T16:06:44.381861059+08:00\", grpc_status:3, grpc_message:\"async report requires a running enrolled PS\"}\"\n>",
+  "workers": {
+    "worker1": {
+      "decisions": [
+        {
+          "eventIndex": 1,
+          "updateSequence": 1,
+          "action": "APPLIED",
+          "lag": 0,
+          "version": 1,
+          "processedTokens": 128,
+          "appliedTokens": 128
+        },
+        {
+          "eventIndex": 2,
+          "updateSequence": 2,
+          "action": "APPLIED",
+          "lag": 0,
+          "version": 2,
+          "processedTokens": 128,
+          "appliedTokens": 128
+        },
+        {
+          "eventIndex": 3,
+          "updateSequence": 3,
+          "action": "APPLIED",
+          "lag": 0,
+          "version": 3,
+          "processedTokens": 128,
+          "appliedTokens": 128
+        },
+        {
+          "eventIndex": 4,
+          "updateSequence": 4,
+          "action": "APPLIED",
+          "lag": 0,
+          "version": 4,
+          "processedTokens": 128,
+          "appliedTokens": 128
+        },
+        {
+          "eventIndex": 5,
+          "updateSequence": 5,
+          "action": "APPLIED",
+          "lag": 0,
+          "version": 5,
+          "processedTokens": 128,
+          "appliedTokens": 128
+        },
+        {
+          "eventIndex": 6,
+          "updateSequence": 6,
+          "action": "APPLIED",
+          "lag": 0,
+          "version": 6,
+          "processedTokens": 128,
+          "appliedTokens": 128
+        },
+        {
+          "eventIndex": 7,
+          "updateSequence": 7,
+          "action": "APPLIED",
+          "lag": 0,
+          "version": 7,
+          "processedTokens": 128,
+          "appliedTokens": 128
+        },
+        {
+          "eventIndex": 8,
+          "updateSequence": 8,
+          "action": "APPLIED",
+          "lag": 0,
+          "version": 8,
+          "processedTokens": 128,
+          "appliedTokens": 128
+        }
+      ],
+      "processedTokens": 1024,
+      "appliedTokens": 1024,
+      "injectedDelaySecondsPerLocalStep": 0
+    }
+  },
+  "verifiedRankCount": 4
+}

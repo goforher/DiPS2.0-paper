@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "response": "",
+  "argv": [
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "-w",
+    "/tmp",
+    "-v",
+    "/tmp/q32-three-20261210-r1-biren-source:/workspace:ro",
+    "-e",
+    "PYTHONPATH=/workspace/src",
+    "-e",
+    "LAYOUT_RUN_ID=q32-r2-cpu-check",
+    "-e",
+    "LAYOUT_EVENTS=/tmp/q32-r2-cpu-check.jsonl",
+    "--entrypoint",
+    "/opt/di-ps-venv/bin/python",
+    "sha256:675f0317e90c857f7e5d8e6f0296f1cf7d4cde6891e8f8090e4448bf4f904dc6",
+    "/workspace/example/qwen32-three-platform-3h/ps_observed.py",
+    "--check"
+  ],
+  "source": "/tmp/q32-three-20261210-r1-biren-source",
+  "note": "CPU only, no devices, no network; role argv verified separately"
+}

@@ -1,0 +1,20 @@
+{
+  "status": "FAIL",
+  "failure": "RuntimeError('Roles failed: {\"worker1\": 1}')",
+  "returncodes": {
+    "master": 1,
+    "ps0": 0,
+    "worker1": 1,
+    "worker2": 0,
+    "worker3": 0
+  },
+  "job": "/assets/jobs/q32-three-20261210-r3",
+  "runId": "482c839012db406ca0ce25f086fbb34e",
+  "topology": {
+    "master": "biren",
+    "ps0": "biren",
+    "worker1": "metax",
+    "worker2": "huawei",
+    "worker3": "kunlun"
+  }
+}

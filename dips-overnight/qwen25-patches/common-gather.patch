@@ -1,0 +1,32 @@
+--- a/3dps/param_server/integration/megatron_patch.py
++++ b/3dps/param_server/integration/megatron_patch.py
+@@ -103,7 +103,8 @@
+                     model_list[i].first_layer = first
+                     model_list[i].last_layer = last
+ 
+-                try_interact_with_param_server(model_list, optimizer, consume_tokens)
++                sync_chunks = model if getattr(args, 'overlap_param_gather', False) else ()
++                try_interact_with_param_server(model_list, optimizer, consume_tokens, sync_chunks)
+         
+         return result
+     
+--- a/3dps/param_server/client/megatron_send_recv.py
++++ b/3dps/param_server/client/megatron_send_recv.py
+@@ -117,7 +117,7 @@
+         logger.info("Successfully load model ckpt from ps")
+     
+ 
+-def try_interact_with_param_server(models, optimizer, consume_tokens):
++def try_interact_with_param_server(models, optimizer, consume_tokens, sync_chunks=()):
+     if is_rank_for_log():
+         start_ts = time.time()
+         logger.info("start try_interact_with_param_server")
+@@ -153,6 +153,8 @@
+     # 3. status=1: send weight + query compute status + pull weight, status=2: query compute status + pull weight
+     send_status = 0
+     if object_list[0] == 1:
++        for chunk in sync_chunks:
++            chunk.start_param_sync(force_sync=True)
+         send_status = client_send(models, consume_tokens, dynamic_config)
+         if is_rank_for_log():
+             end_client_send_ts = time.time()

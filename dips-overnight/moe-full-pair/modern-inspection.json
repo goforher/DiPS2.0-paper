@@ -1,0 +1,400 @@
+{
+  "format": "di-ps-modern-full-moe-inspection-v1",
+  "scope": "read-only MuXi source/image inspection; local candidate patches only; no GPU, training, or remote source mutation",
+  "host": "ailab@10.201.6.9",
+  "baseline": {
+    "repo": "/home/ailab/fzg/git/Di-PS-Distribute",
+    "revision": "215c5c6",
+    "target_reference": "af940b0",
+    "live_head_seen": "61131d6f12f6fe94fe87e37527a3a343a697e577",
+    "existing_untracked_work": "preserved; exact git status in modern-inspection-raw.json"
+  },
+  "checkpoint": {
+    "target": "Qwen/Qwen3-30B-A3B-Base",
+    "frozen_hf_revision_from_parent": "1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9",
+    "this_agent_loaded_weights": false
+  },
+  "entry": {
+    "historical_demo": "example/qwen3-30b-a3b/run.py",
+    "path": "demo -> di_ps.distributed init -> generated Master/PS/Worker config -> di_ps.distributed launch -> Worker torchrun -> di_ps.training.tp_run_worker -> MegatronQwenBackend",
+    "all_role_addresses": "demo rewrites Master and PS to 127.0.0.1; launch node host must still be audited local",
+    "prepare_command_af940b0": "PYTHONPATH=SOURCE/src python SOURCE/example/qwen3-30b-a3b/run.py --prepare-only --output RUN --model CHECKPOINT --data INPUT_DIR --tp 1 --pp 4 --dp 2 --ep 2 --etp 1 --moe-expert-backend grouped-gemm --moe-token-dispatcher allgather --attention-backend local --steps 3 --sync-steps 1 --sequence 128 --accumulation 4",
+    "prepare_command_fixed_etp_draft": "PYTHONPATH=SOURCE/src python SOURCE/example/qwen3-30b-a3b/run.py --prepare-only --output RUN --model CHECKPOINT --data INPUT_DIR --tp 1 --pp 4 --dp 2 --ep 2 --moe-expert-backend grouped-gemm --attention-backend local --steps 3 --sync-steps 1 --sequence 128 --accumulation 4",
+    "before_start": [
+      "Set master parameterDtype FLOAT32; initialize fresh PS state and separate output.",
+      "Set worker recipe allowTF32 false, agreed learningRate, seed, activation recomputation, exact same tokens/masks and effective supervised token count.",
+      "Confirm every launch node host is local and role commandPrefix uses intended source Python/PYTHONPATH, not unrelated image wheel.",
+      "Audit Worker gpuDevices and reservation; current eight devices are reserved by another 32B run.",
+      "Capture original sequential and grouped failure/success before classifying changes necessary."
+    ],
+    "launch_command": "PYTHONPATH=SOURCE/src python -m di_ps.distributed launch --plan RUN/launch.json",
+    "built_in_validation": "demo checks successful Master cleanup, rank localStep/completedVersion, finite losses, three PS aggregations and rank steps baseVersion=[0,1,2] for steps3 sync1; explicit numeric coverage/installation evidence still required."
+  },
+  "gate": {
+    "historical_af940b0_uses_vendor_json": false,
+    "evidence": "git grep over src/di_ps/distributed and platform has no vendor.json/modelTypes/worker_image hits; launch.command directly invokes commandPrefix + -m di_ps.distributed role",
+    "image_declared_modelTypes": [
+      "qwen3"
+    ],
+    "conclusion": "current image metadata declares qwen3 only, but that gate is not invoked by the historical custom-entrypoint path; not an observed blocker"
+  },
+  "image": {
+    "id": "sha256:912c1213ff84d82807907cf82690e6eef9ffdee1e2303c15bfeb3b6081d3f53d",
+    "torch": "2.4.0+metax3.0.0.3",
+    "grouped_gemm": "1.1.4+maca3.0.0.5",
+    "actual_dispatch": "GroupedMLP -> grouped_gemm.ops.gmm -> apex.grouped_gemm.grouped_gemm.GroupedGemm -> grouped_gemm_cuda.gmm",
+    "cpu_import_and_available": true,
+    "kernel_forward_backward_qualified": false,
+    "fp32_python_dtype_gate": "none; native binary support remains untested",
+    "grouped_gemm_backend_sha256": "3e6da86466fb13371d713078a752a11c3c8b7f191f8ebbe986ef9e188e668cc7",
+    "grouped_gemm_cuda_sha256": "82512d0712f1db5db6905f349b3cee4fefc5a54ca536641733a74bbeed72618b",
+    "apex_impl_sha256": "4786d1f4d45dc57502d7e4642e81c9c7d588e08a7725fadb5cf55d316bf53dd4",
+    "api_probe": {
+      "get_gpt_layer_local_spec": "(num_experts: Optional[int] = None, moe_grouped_gemm: Optional[bool] = False, qk_layernorm: Optional[bool] = False, multi_latent_attention: Optional[bool] = False, fp8: Optional[str] = None, moe_use_legacy_grouped_gemm: Optional[bool] = False, normalization: Optional[str] = None, qk_l2_norm: Optional[bool] = False) -> megatron.core.transformer.spec_utils.ModuleSpec",
+      "initialize_model_parallel": "(tensor_model_parallel_size: int = 1, pipeline_model_parallel_size: int = 1, virtual_pipeline_model_parallel_size: Optional[int] = None, pipeline_model_parallel_split_rank: Optional[int] = None, pipeline_model_parallel_comm_backend: Optional[str] = None, use_sharp: bool = False, context_parallel_size: int = 1, hierarchical_context_parallel_sizes: Optional[List[int]] = None, expert_model_parallel_size: int = 1, num_distributed_optimizer_instances: int = 1, expert_tensor_parallel_size: Optional[int] = None, nccl_communicator_config_path: Optional[str] = None, distributed_timeout_minutes: int = 30, order: str = 'tp-cp-ep-dp-pp', encoder_tensor_model_parallel_size: int = 0, encoder_pipeline_model_parallel_size: Optional[int] = 0, get_embedding_ranks: Optional[Callable[[List[int], Optional[int]], List[int]]] = None, get_position_embedding_ranks: Optional[Callable[[List[int], Optional[int]], List[int]]] = None, create_gloo_process_groups: bool = True) -> None",
+      "TransformerConfig_fields": [
+        "tensor_model_parallel_size",
+        "pipeline_model_parallel_comm_backend",
+        "pipeline_model_parallel_size",
+        "virtual_pipeline_model_parallel_size",
+        "sequence_parallel",
+        "context_parallel_size",
+        "hierarchical_context_parallel_sizes",
+        "expert_model_parallel_size",
+        "expert_tensor_parallel_size",
+        "moe_extended_tp",
+        "perform_initialization",
+        "use_cpu_initialization",
+        "fp16",
+        "bf16",
+        "params_dtype",
+        "timers",
+        "finalize_model_grads_func",
+        "grad_scale_func",
+        "no_sync_func",
+        "grad_sync_func",
+        "param_sync_func",
+        "deterministic_mode",
+        "enable_autocast",
+        "autocast_dtype",
+        "num_microbatches_with_partial_activation_checkpoints",
+        "gradient_accumulation_fusion",
+        "async_tensor_model_parallel_allreduce",
+        "use_te_rng_tracker",
+        "tp_comm_overlap",
+        "tp_comm_bulk_wgrad",
+        "tp_comm_bulk_dgrad",
+        "tp_comm_overlap_ag",
+        "tp_comm_overlap_rs",
+        "tp_comm_overlap_rs_dgrad",
+        "tp_comm_split_ag",
+        "tp_comm_atomic_ag",
+        "tp_comm_split_rs",
+        "tp_comm_atomic_rs",
+        "cross_entropy_loss_fusion",
+        "cross_entropy_fusion_impl",
+        "tp_comm_overlap_disable_qkv",
+        "tp_comm_overlap_disable_fc1",
+        "tp_comm_bootstrap_backend",
+        "pipeline_dtype",
+        "variable_seq_lengths",
+        "overlap_p2p_comm",
+        "batch_p2p_comm",
+        "batch_p2p_sync",
+        "use_ring_exchange_p2p",
+        "deallocate_pipeline_outputs",
+        "defer_embedding_wgrad_compute",
+        "wgrad_deferral_limit",
+        "pipeline_model_parallel_split_rank",
+        "overlap_p2p_comm_warmup_flush",
+        "microbatch_group_size_per_vp_stage",
+        "cpu_offloading",
+        "cpu_offloading_num_layers",
+        "_cpu_offloading_context",
+        "cpu_offloading_activations",
+        "cpu_offloading_weights",
+        "barrier_with_L1_time",
+        "num_layers",
+        "mtp_num_layers",
+        "mtp_loss_scaling_factor",
+        "num_layers_in_first_pipeline_stage",
+        "num_layers_in_last_pipeline_stage",
+        "account_for_embedding_in_pipeline_split",
+        "account_for_loss_in_pipeline_split",
+        "hidden_size",
+        "num_attention_heads",
+        "attention_backend",
+        "softmax_scale",
+        "num_query_groups",
+        "ffn_hidden_size",
+        "kv_channels",
+        "hidden_dropout",
+        "attention_dropout",
+        "fp32_residual_connection",
+        "apply_residual_connection_post_layernorm",
+        "layernorm_epsilon",
+        "layernorm_zero_centered_gamma",
+        "add_bias_linear",
+        "add_qkv_bias",
+        "gated_linear_unit",
+        "activation_func",
+        "activation_func_fp8_input_store",
+        "num_moe_experts",
+        "rotary_interleaved",
+        "window_size",
+        "normalization",
+        "qk_layernorm",
+        "test_mode",
+        "calculate_per_token_loss",
+        "multi_latent_attention",
+        "init_method",
+        "output_layer_init_method",
+        "init_method_std",
+        "init_model_with_meta_device",
+        "apply_query_key_layer_scaling",
+        "attention_softmax_in_fp32",
+        "disable_bf16_reduced_precision_matmul",
+        "bias_activation_fusion",
+        "masked_softmax_fusion",
+        "persist_layer_norm",
+        "memory_efficient_layer_norm",
+        "bias_dropout_fusion",
+        "apply_rope_fusion",
+        "recompute_granularity",
+        "recompute_method",
+        "recompute_num_layers",
+        "distribute_saved_activations",
+        "recompute_modules",
+        "fp8",
+        "fp8_recipe",
+        "fp8_param",
+        "fp8_margin",
+        "fp8_interval",
+        "fp8_amax_history_len",
+        "fp8_amax_compute_algo",
+        "fp8_wgrad",
+        "fp8_dot_product_attention",
+        "fp8_multi_head_attention",
+        "tp_only_amax_red",
+        "first_last_layers_bf16",
+        "num_layers_at_start_in_bf16",
+        "num_layers_at_end_in_bf16",
+        "moe_shared_expert_intermediate_size",
+        "moe_shared_expert_overlap",
+        "moe_layer_freq",
+        "moe_ffn_hidden_size",
+        "moe_router_load_balancing_type",
+        "moe_router_topk",
+        "moe_router_topk_limited_devices",
+        "moe_router_num_groups",
+        "moe_router_group_topk",
+        "moe_router_pre_softmax",
+        "moe_router_topk_scaling_factor",
+        "moe_router_score_function",
+        "moe_router_dtype",
+        "moe_router_enable_expert_bias",
+        "moe_router_bias_update_rate",
+        "moe_grouped_gemm",
+        "moe_use_legacy_grouped_gemm",
+        "moe_aux_loss_coeff",
+        "moe_z_loss_coeff",
+        "moe_input_jitter_eps",
+        "moe_token_dropping",
+        "moe_token_dispatcher_type",
+        "moe_enable_deepep",
+        "moe_per_layer_logging",
+        "moe_expert_capacity_factor",
+        "moe_pad_expert_input_to_capacity",
+        "moe_token_drop_policy",
+        "moe_layer_recompute",
+        "moe_permute_fusion",
+        "moe_apply_probs_on_input",
+        "cp_comm_type",
+        "enable_cuda_graph",
+        "cuda_graph_use_single_mempool",
+        "cuda_graph_retain_backward_graph",
+        "cuda_graph_warmup_steps",
+        "external_cuda_graph",
+        "cuda_graph_scope",
+        "clone_scatter_output_in_embedding",
+        "disable_parameter_transpose_cache",
+        "config_logger_dir",
+        "flash_decode",
+        "inference_rng_tracker",
+        "mrope_section",
+        "is_hybrid_model",
+        "mamba_state_dim",
+        "mamba_head_dim",
+        "mamba_num_groups",
+        "heterogeneous_block_specs"
+      ]
+    }
+  },
+  "precision": {
+    "af940b0": "persistent FP32 parameters, pipeline_dtype FP32, local attention; BF16GroupedExperts functionally casts expert parameters and activations to BF16 for GEMMs then returns original dtype",
+    "old_default": "BF16 cannot be assumed comparable; legacy agent reports local FP32 GQA path may require common prerequisite fix",
+    "paired_candidate": "FP32 persistent/compute/PS + SGD momentum0; optional patch03 removes new expert BF16 temporary cast but must first qualify MACA FP32 grouped forward/backward",
+    "checkpoint": "SGD smoke patch explicitly refuses checkpoint saving/recovery; this acceptance concerns loading HF and three training/PS cycles, not optimizer recovery"
+  },
+  "memory_lower_bounds": {
+    "geometry": {
+      "layers": 48,
+      "hidden": 2048,
+      "moe_intermediate": 768,
+      "experts": 128,
+      "vocab": 151936,
+      "attention_heads": 32,
+      "kv_heads": 4,
+      "head_dim": 128
+    },
+    "full_parameter_count": 30532122624,
+    "expert_params_per_layer": 603979776,
+    "other_params_per_layer": 19140864,
+    "pp4_dp2_ep2_tp1": {
+      "cards": 8,
+      "max_params_per_rank": 4164736000,
+      "fp32_adam_param_grad_m_v_GiB": 62.05940246582031,
+      "fp32_sgd0_param_grad_GiB": 31.029701232910156
+    },
+    "pp3_dp2_ep2_tp1": {
+      "cards": 6,
+      "max_params_per_rank": 5449259008,
+      "fp32_adam_param_grad_m_v_GiB": 81.20028686523438,
+      "fp32_sgd0_param_grad_GiB": 40.60014343261719
+    },
+    "limitations": "analytical minimum excludes activation/workspace/runtime/communication buffers, source load duplication, temporary BF16 copies; no measured peak"
+  },
+  "current_bd4c787_fallback": {
+    "repo": "/home/ailab/fzg/git/Di-PS-Distribute-3nodes",
+    "sgd_provider": "src/di_ps/optimizers/sgd_provider.py + backends/optimizer_build.py register torch-sgd",
+    "builtin_qwen_selects_sgd": false,
+    "extension_route": "register_model_execution(adapter, replace(ModelExecutionServices, optimizer_provider=lambda _: \"torch-sgd\")); current default service selects Adam variants",
+    "native_megatron_distributed_route": "EP must equal1, CP1,VPP1; hardcodes distributed Adam, so not EP2 SGD solution",
+    "comparison_boundary": "current deployment pairing must not replace historical first grouped capability cost without separate reporting"
+  },
+  "historical_runtime_evidence": {
+    "path": "af940b0:example/moe-expert-backends/official-performance-20260927.json",
+    "model": "Qwen/Qwen3-30B-A3B (not Base)",
+    "hardware": "8 NVIDIA A800 80GB",
+    "revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+    "recipe": "WikiText103 first32 rows, seq128, GBS8 MBS1, 8steps sync2",
+    "peak_grouped_GiB": "about61.04",
+    "limits": "not C500; not Base; official checkpoint/recovery not saved; precision equivalence not accepted"
+  },
+  "patch_draft": {
+    "status": "LOCAL_DRAFT_NOT_GPU_TESTED",
+    "base": "215c5c6",
+    "reference": "af940b0",
+    "scope": "TP1 ETP1 PP4 DP2 EP2 CP1 allgather; three-step PS acceptance; no checkpoint recovery; no independent ETP or alltoall feature claim",
+    "patches": [
+      {
+        "path": "/Users/xile/Documents/iSING/operational paper/dips-overnight/moe-full-pair/modern-draft-patches/01-grouped-fixed-etp.patch",
+        "sha256": "7b6e0f8f0f54943baebd1ce8f730d7e60d8525e363b90fe830c471b6dc0f94cb",
+        "files": [
+          {
+            "path": "example/qwen3-30b-a3b/run.py",
+            "added": 5,
+            "deleted": 0
+          },
+          {
+            "path": "src/di_ps/distributed/cli.py",
+            "added": 4,
+            "deleted": 0
+          },
+          {
+            "path": "src/di_ps/distributed/worker.py",
+            "added": 1,
+            "deleted": 0
+          },
+          {
+            "path": "src/di_ps/models/megatron_grouped_experts.py",
+            "added": 23,
+            "deleted": 0
+          },
+          {
+            "path": "src/di_ps/models/megatron_qwen.py",
+            "added": 19,
+            "deleted": 2
+          },
+          {
+            "path": "src/di_ps/models/qwen_layout.py",
+            "added": 11,
+            "deleted": 2
+          },
+          {
+            "path": "src/di_ps/models/runtime.py",
+            "added": 2,
+            "deleted": 0
+          },
+          {
+            "path": "src/di_ps/training/tp_run_worker.py",
+            "added": 3,
+            "deleted": 1
+          }
+        ],
+        "added": 68,
+        "deleted": 5
+      },
+      {
+        "path": "/Users/xile/Documents/iSING/operational paper/dips-overnight/moe-full-pair/modern-draft-patches/02-common-sgd0-no-checkpoint.patch",
+        "sha256": "860af10517153fd1fb1266b738c00c67a984e993e6d97076f2eb26db525d88de",
+        "files": [
+          {
+            "path": "src/di_ps/training/tp_run_worker.py",
+            "added": 4,
+            "deleted": 7
+          }
+        ],
+        "added": 4,
+        "deleted": 7
+      },
+      {
+        "path": "/Users/xile/Documents/iSING/operational paper/dips-overnight/moe-full-pair/modern-draft-patches/03-common-fp32-expert-compute-UNQUALIFIED.patch",
+        "sha256": "405bc03af8d3df1cc5e74e31415bca9f18e08926cceb92d014970311c42ed02d",
+        "files": [
+          {
+            "path": "src/di_ps/models/megatron_grouped_experts.py",
+            "added": 2,
+            "deleted": 7
+          }
+        ],
+        "added": 2,
+        "deleted": 7
+      }
+    ],
+    "excluded": [
+      "independent ETP",
+      "alltoall selector",
+      "checkpoint schema upgrade/recovery",
+      "ETP coordinate/PS changes",
+      "all future scenarios outside fixed topology"
+    ],
+    "cautions": [
+      "Original baselines must be attempted first. These are candidate changes, not proven necessary adaptation costs.",
+      "FP32 grouped kernel is unqualified on C500. If it fails, precision recipe and patch must be revised on both sides.",
+      "Recipe config must set parameterDtype FLOAT32 on master and matched loss mask/data/optimizer/clip/outer update.",
+      "No remote file was modified."
+    ]
+  },
+  "critical_evidence_boundary": "215c5c6 already supports sequential Qwen3 MoE. Grouped adapter additions are not automatically necessary to deploy this checkpoint. Must retain zero-model-core-modification outcome if original sequential path meets same resource/function acceptance. Candidate line counts are not demonstrated adaptation cost before original failure and patched success.",
+  "selected_pairing": {
+    "status": "LOCAL_DRAFT_SYNTAX_AND_APPLICATION_PASSED_NOT_TRAINED",
+    "baseline": "215c5c6",
+    "model_core_changes": 0,
+    "PS_algorithm_changes": 0,
+    "prerequisite": {
+      "path": "/Users/xile/Documents/iSING/operational paper/dips-overnight/moe-full-pair/modern-sequential-common-sgd0.patch",
+      "added": 4,
+      "deleted": 7,
+      "category": "common memory-feasible SGD0 optimizer prerequisite and reject unsupported checkpoint lifecycle",
+      "sha256": "332365198e9c214eb04e1905b6aee82ac5b784256a0950f2e0573a3ca264b4fc"
+    },
+    "precision": "Original sequential experts and local attention are FP32, so no grouped/BF16 wrapper or F32 expert patch is installed. master parameterDtype must be FLOAT32, allowTF32 false.",
+    "topology": "TP1 PP4 DP2 EP2 CP1 ETP=TP1, 8 GPUs",
+    "entry": "Original 215c5c6 example/qwen3-30b-a3b/run.py --prepare-only, then production di_ps.distributed launch.",
+    "no_training": "Eight GPU reservation belongs to another job; do not launch until reserved/free confirmation.",
+    "evidence_boundary": "These zero model-core/PS changes describe a code path and draft, not a successful deployment. Must run unmodified baseline with only the declared common prerequisite and capture actual result.",
+    "prepare_script": "/Users/xile/Documents/iSING/operational paper/dips-overnight/moe-full-pair/prepare_modern_sequential.py",
+    "do_not_install_grouped_patches": true
+  }
+}

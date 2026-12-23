@@ -1,0 +1,6 @@
+{
+  "root": "/data/di-ps/overnight-20261202/qwen32-three-platform-20261210/source-20261211-r6",
+  "archiveSha256": "10ad14fa6278b06d17b951e05d2bc5e460f4d963b18983068083865c6bd7163c",
+  "files": 695,
+  "semantics": "frozen prior 32B training source, host-moment storage patch, control-group warmup, metric device filter; current demo helpers"
+}

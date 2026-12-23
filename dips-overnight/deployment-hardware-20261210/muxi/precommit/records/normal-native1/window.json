@@ -1,0 +1,200 @@
+{
+  "start": {
+    "jobId": "94da770edda7426fb67ab55d545e1b94",
+    "runId": "faf1647b102e485ba873aa092ba085be",
+    "snapshotUnixTime": 1796890165.293998,
+    "timestampUncertaintySeconds": 0.00145670585334301,
+    "version": 0,
+    "asyncState": {
+      "eventIndex": 0,
+      "workerSequences": {
+        "worker1": 0,
+        "worker2": 0
+      }
+    }
+  },
+  "end": {
+    "jobId": "94da770edda7426fb67ab55d545e1b94",
+    "runId": "faf1647b102e485ba873aa092ba085be",
+    "snapshotUnixTime": 1796890951.390699,
+    "timestampUncertaintySeconds": 0.0008849031291902065,
+    "version": 3,
+    "asyncState": {
+      "eventIndex": 6,
+      "workerSequences": {
+        "worker1": 3,
+        "worker2": 3
+      }
+    }
+  },
+  "asyncLedger": [
+    {
+      "lag": 0,
+      "jobId": "94da770edda7426fb67ab55d545e1b94",
+      "runId": "faf1647b102e485ba873aa092ba085be",
+      "scale": 0.5,
+      "action": "APPLIED",
+      "format": "async-update-decision-v1",
+      "tokens": 128,
+      "version": 1,
+      "workerId": "worker1",
+      "localStep": 1,
+      "psDigests": {
+        "ps0": "a762b1a3c597c3b46e9b80c7b99cf6f62aab118a77ac27d9fe131a497ee962f3"
+      },
+      "eventIndex": 1,
+      "instanceId": "b98326413c0941e098713b1ca6308068",
+      "baseDigests": {
+        "ps0": "2fe9ce65ce972d03f0f73a9cbaca56e21503272c8f9f355c1e157730d18a7c50"
+      },
+      "baseVersion": 0,
+      "priorVersion": 0,
+      "contributionId": "8e51bbfada927d6b536cf3e6c72679352476ba32fa676d2cfc1f0097e9f3886b",
+      "decisionDigest": "88abf7a95a84c91d6de1d03cee114bb2a8aa58438cd7805b28b5b83b26292201",
+      "updateSequence": 1,
+      "configurationEpoch": 0
+    },
+    {
+      "lag": 1,
+      "jobId": "94da770edda7426fb67ab55d545e1b94",
+      "runId": "faf1647b102e485ba873aa092ba085be",
+      "scale": 0.0,
+      "action": "REJECTED_STALE",
+      "format": "async-update-decision-v1",
+      "tokens": 128,
+      "version": 1,
+      "workerId": "worker2",
+      "localStep": 1,
+      "psDigests": {
+        "ps0": "a762b1a3c597c3b46e9b80c7b99cf6f62aab118a77ac27d9fe131a497ee962f3"
+      },
+      "eventIndex": 2,
+      "instanceId": "6109cf292c6644adb6617337d3d1dded",
+      "baseDigests": {
+        "ps0": "2fe9ce65ce972d03f0f73a9cbaca56e21503272c8f9f355c1e157730d18a7c50"
+      },
+      "baseVersion": 0,
+      "priorVersion": 1,
+      "contributionId": "03435f6b5977da5a68901554b7fd8cfd3f786e93e9b5ec6729253bbf48d764bb",
+      "decisionDigest": "9a89cc5407e56f2990827d4b04d039b2e42a8248394bd82a1dd79e181769d60b",
+      "updateSequence": 1,
+      "configurationEpoch": 0
+    },
+    {
+      "lag": 0,
+      "jobId": "94da770edda7426fb67ab55d545e1b94",
+      "runId": "faf1647b102e485ba873aa092ba085be",
+      "scale": 0.5,
+      "action": "APPLIED",
+      "format": "async-update-decision-v1",
+      "tokens": 128,
+      "version": 2,
+      "workerId": "worker1",
+      "localStep": 2,
+      "psDigests": {
+        "ps0": "03018c1788f59768b5949fc9eae007ecaddbbe90fb67bdbb8d52c69f55a5ec08"
+      },
+      "eventIndex": 3,
+      "instanceId": "b98326413c0941e098713b1ca6308068",
+      "baseDigests": {
+        "ps0": "62401e848a862c0917f07cc29d91844889c06f4823f2e51ed107c412c5ea2308"
+      },
+      "baseVersion": 1,
+      "priorVersion": 1,
+      "contributionId": "69619f25b296a87daa72d9c87ab16cdbe8720c167859f56de3c16d36dbb7c66c",
+      "decisionDigest": "d18de41e23cb223c9046d762ddc7f1146ec1896721e76571f4006af26cc17cff",
+      "updateSequence": 2,
+      "configurationEpoch": 0
+    },
+    {
+      "lag": 1,
+      "jobId": "94da770edda7426fb67ab55d545e1b94",
+      "runId": "faf1647b102e485ba873aa092ba085be",
+      "scale": 0.0,
+      "action": "REJECTED_STALE",
+      "format": "async-update-decision-v1",
+      "tokens": 128,
+      "version": 2,
+      "workerId": "worker2",
+      "localStep": 2,
+      "psDigests": {
+        "ps0": "03018c1788f59768b5949fc9eae007ecaddbbe90fb67bdbb8d52c69f55a5ec08"
+      },
+      "eventIndex": 4,
+      "instanceId": "6109cf292c6644adb6617337d3d1dded",
+      "baseDigests": {
+        "ps0": "62401e848a862c0917f07cc29d91844889c06f4823f2e51ed107c412c5ea2308"
+      },
+      "baseVersion": 1,
+      "priorVersion": 2,
+      "contributionId": "1fa88663a4fe5c35c3f7d1ee79905d4b4ab6a81af27825632e32d4a8024ec845",
+      "decisionDigest": "bb805c7f154428cf6082dd11e2bcf5915c29dcb181d46fe9d2d9e5f19794ae18",
+      "updateSequence": 2,
+      "configurationEpoch": 0
+    },
+    {
+      "lag": 0,
+      "jobId": "94da770edda7426fb67ab55d545e1b94",
+      "runId": "faf1647b102e485ba873aa092ba085be",
+      "scale": 0.5,
+      "action": "APPLIED",
+      "format": "async-update-decision-v1",
+      "tokens": 128,
+      "version": 3,
+      "workerId": "worker1",
+      "localStep": 3,
+      "psDigests": {
+        "ps0": "68af4e34601154d1c24a9b4c2b9a9e92d8f47f60956848607f4a0bffc18b5824"
+      },
+      "eventIndex": 5,
+      "instanceId": "b98326413c0941e098713b1ca6308068",
+      "baseDigests": {
+        "ps0": "edbdb44edf63c8b573db98825e1821354c4b6bcabf1885180fab972dbeeff429"
+      },
+      "baseVersion": 2,
+      "priorVersion": 2,
+      "contributionId": "cdaf68c3df9ddded00294ccad228ca3a07c2f69dca671a11db3927bfd7db821e",
+      "decisionDigest": "e3609f0f86996147ceadec527fb20384599bb399f28dcfa9ce31d60da576643b",
+      "updateSequence": 3,
+      "configurationEpoch": 0
+    },
+    {
+      "lag": 1,
+      "jobId": "94da770edda7426fb67ab55d545e1b94",
+      "runId": "faf1647b102e485ba873aa092ba085be",
+      "scale": 0.0,
+      "action": "REJECTED_STALE",
+      "format": "async-update-decision-v1",
+      "tokens": 128,
+      "version": 3,
+      "workerId": "worker2",
+      "localStep": 3,
+      "psDigests": {
+        "ps0": "68af4e34601154d1c24a9b4c2b9a9e92d8f47f60956848607f4a0bffc18b5824"
+      },
+      "eventIndex": 6,
+      "instanceId": "6109cf292c6644adb6617337d3d1dded",
+      "baseDigests": {
+        "ps0": "edbdb44edf63c8b573db98825e1821354c4b6bcabf1885180fab972dbeeff429"
+      },
+      "baseVersion": 2,
+      "priorVersion": 3,
+      "contributionId": "f4135fd499aacf23bcf46e52bbe9f39010135ba85cc7c7d22db652d9c4512c1f",
+      "decisionDigest": "e5f9387a8479c12f1c02b88135badb837143c1c10242f746d6bf3ac24ff487b0",
+      "updateSequence": 3,
+      "configurationEpoch": 0
+    }
+  ],
+  "requestedDurationSeconds": 786.0,
+  "stepsPerSync": 1,
+  "outerAggregation": {
+    "format": "bounded-stale-async-v1",
+    "maxStaleness": 0,
+    "serverLearningRate": 0.5,
+    "stalenessDecay": 1.0,
+    "timeoutMs": 300000
+  },
+  "trigger": "first observed RUNNING Master snapshot with durableStep=0",
+  "triggerSnapshotUnixTime": 1796890165.2726529,
+  "startsBeforeAnyDecision": true
+}

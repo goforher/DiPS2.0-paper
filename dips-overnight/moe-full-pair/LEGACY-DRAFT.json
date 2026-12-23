@@ -1,0 +1,74 @@
+{
+  "status": "DRAFT_NOT_EXECUTED",
+  "remote_execution_this_subtask": false,
+  "primary_layout": "sequential, unmodified legacy 251747b exchange; no grouped requirement",
+  "entrypoints": {
+    "prepare": "tools/legacy_prepare.py",
+    "dry_run_launch_and_owned_stop": "tools/legacy_run.py",
+    "worker": "tools/legacy_worker_entry.py",
+    "services": "tools/legacy_service_entry.py",
+    "observations": "tools/legacy_observe.py",
+    "acceptance_check": "tools/legacy_check.py"
+  },
+  "remote_source_paths": {
+    "legacy": "/data/di-ps/overnight-20261202/moe-full-pair-20261210/sources/legacy-251747b",
+    "vendor": "/data/di-ps/overnight-20261202/moe-full-pair-20261210/sources/vendor-46db178e"
+  },
+  "commands_templates": [
+    "python3 tools/legacy_prepare.py --legacy-source sources/legacy-251747b --vendor-source sources/vendor-46db178e --hf model --checkpoint outputs/qwen3-moe-flat-fp32.pt --shared-npz <the-exact-shared-tokens-masks.npz> --output prepared-legacy-parent",
+    "python3 tools/legacy_run.py --prepared prepared-legacy-parent --task-id moe-parent-first --worker-image sha256:912c1213ff84d82807907cf82690e6eef9ffdee1e2303c15bfeb3b6081d3f53d",
+    "python3 tools/legacy_run.py --prepared <prepared> --task-id <id> --worker-image <pinned-image> --lease <actual-allocation.json> --execute",
+    "python3 tools/legacy_run.py --prepared <prepared> --task-id <same-id> --worker-image <pinned-image> --stop",
+    "python3 tools/legacy_check.py --run <prepared>/runs/<id> --output <new-acceptance.json>"
+  ],
+  "actual_failure_then_fix": [
+    "default includes no shape/unwrap/GQA patch",
+    "--fix-attention-shape requires --failure-record",
+    "--fix-fp32-unwrapping requires --failure-record",
+    "--fix-local-gqa requires --failure-record",
+    "Use a new output/run ID for every attempt"
+  ],
+  "shared_recipe": {
+    "FP32": true,
+    "SGD_momentum": 0,
+    "weight_decay": 0,
+    "local_clip": 0,
+    "tf32": false,
+    "lr": 1e-05,
+    "TP": 1,
+    "PP": 4,
+    "DP": 2,
+    "EP": 2,
+    "ETP": 1,
+    "steps": 3,
+    "H": 1,
+    "GBS": 8,
+    "MBS": 1,
+    "accumulation": 4,
+    "sequence_length": 128,
+    "router_aux_coef": 0.001,
+    "outer_sgd_lr": 1,
+    "outer_momentum": 0,
+    "outer_clip": null
+  },
+  "numerical_observations": [
+    "initial all-key/all-value binding against converted checkpoint on every rank plus optimizer identity",
+    "local optimizer outputs -> full export -> actual PUT multipart bytes -> PS received bytes",
+    "PS pseudo-gradient = current - actual received per key; published = current - pseudo-gradient in FP32",
+    "all received and installed keys match PS publication for v0..v3",
+    "third-step model forward prehook hashes every actual bound parameter against installed v2"
+  ],
+  "known_boundaries": [
+    "All observer/runner hooks unexecuted; static syntax and CLI-name checks only",
+    "Full parameter hashing has major CPU/PCIe/timing overhead; do not report its throughput as training performance",
+    "Shared NPZ must have tokens[rows,seq+1] and masks[rows,seq]; labels are shifted tokens, no retokenization",
+    "Require equal positive supervised token counts per microbatch; arbitrary differing masks would change legacy/new normalization",
+    "Token vocabulary bounds do not establish tokenizer semantic identity; original NPZ provenance/tokenizer still needs matching",
+    "Native padding uses existing --make-vocab-size-divisible-by151936 at TP1; runtime asserts HF padded vocabulary exactly151936",
+    "Raw parent service import would patch Megatron; explicit PS_FRAMEWORK=cpu_ps uses its existing non-megatron branch, an environment route not an officially listed framework",
+    "Runtime imports, dependencies and FP32 native kernels remain untested; no new dependency fixes silently included",
+    "PS uses actual production Master/PS and two rotating full snapshots; ensure CPU RAM and disk headroom",
+    "No GPU allocation granted by these scripts; current 0-7 reservation must first be released and rechecked",
+    "Config/target-shape/common-FP32 fixes separate; observer/input-fixture/verification code is not the necessary model adapter delta"
+  ]
+}

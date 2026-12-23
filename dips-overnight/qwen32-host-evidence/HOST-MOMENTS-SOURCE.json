@@ -1,0 +1,10 @@
+{
+  "original": "/data/di-ps/overnight-20261202/layout-decision/source-bd4c787",
+  "patched": "/data/di-ps/overnight-20261202/qwen3-32b-performance-20261208/source-host-moments",
+  "file": "src/di_ps/training/device_sharded_adam.py",
+  "originalSha256": "751b06d7ea0955f99742ab5096ce8f717a5a595b8a19004729e6b0a37dec80f4",
+  "patchedSha256": "fd14bd8fa244258f8405ec3b871949dd90b16fae46af17f3e97e621dba313c61",
+  "patchSha256": "f6c6e307b703c15d5b754349eaabefa4697f45d7864c9b1867a2f4c7d3fa949b",
+  "hostMomentTargetBytes": 8589934592,
+  "semantics": "FP32 moments stored in pageable host memory; synchronous block transfers; functional AdamW executes on GPU; scalar step bookkeeping unchanged"
+}

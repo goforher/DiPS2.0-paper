@@ -1,0 +1,4 @@
+Thu Dec 10 07:04:48 UTC 2026
+    PID STAT WCHAN                                ELAPSED COMMAND
+ 536570 S    do_select                           01:00:40 python3 -c import time,subprocess; time.sleep(max(0,1796891536.1026607-time.time())); subprocess.run(['sudo', '-n', 'docker', 'stop', '--time', '30', '5e8e3bb98c2619c94ba21bf34b061b8213e4b6a881b8d4c156173533cda1ec9c'],timeout=50)
+State={"Status":"exited","Running":false,"Paused":false,"Restarting":false,"OOMKilled":false,"Dead":false,"Pid":0,"ExitCode":137,"Error":"","StartedAt":"2026-12-10T06:01:28.811184802Z","FinishedAt":"2026-12-10T06:42:00.287909256Z"} Cmd=["-c","sleep infinity"] Entrypoint=["bash"] Memory=0 Labels={"description":"vLLM-Kunlun main-0.11.0 universal image for Kunlun XPU (uv_base)","dips.experiment":"q32-three-20261210-r4","maintainer":"ljay","version":"vllm-kunlun-main-0.11.0"}

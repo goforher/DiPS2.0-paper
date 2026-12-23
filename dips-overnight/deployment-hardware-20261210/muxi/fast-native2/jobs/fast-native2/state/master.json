@@ -1,0 +1,335 @@
+{
+  "controlRevision": 43512,
+  "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+  "runId": "bfb5ceae224644318cd84c1f56e38df6",
+  "status": "SUCCEEDED",
+  "reason": "all Workers completed requested steps",
+  "targetStatus": "SUCCEEDED",
+  "version": 8,
+  "psIds": [
+    "ps0"
+  ],
+  "partitionDigest": "d6f2530362da34b6af8434991b02403ed6316ade299768022350192f48d754c9",
+  "preparedPSs": [],
+  "asyncState": {
+    "eventIndex": 8,
+    "workerSequences": {
+      "worker1": 8
+    },
+    "pendingEvent": null,
+    "readyPSs": [],
+    "reports": {
+      "ps:ps0": {
+        "eventIndex": 8,
+        "seals": [],
+        "arrivals": {
+          "worker1": {
+            "checkpointStep": 8,
+            "updateSequence": 8
+          }
+        }
+      }
+    }
+  },
+  "formalMetadataCommit": true,
+  "durableStep": 8,
+  "checkpointState": null,
+  "snapshotUnixTime": 1796890004.6726577,
+  "nodes": {
+    "worker:worker1": {
+      "instanceId": "d562ba904d6c430b961c06f70685aefa",
+      "lastHeartbeat": 2742800.37509278,
+      "progressAt": 2742511.451977014,
+      "exited": true,
+      "phase": "EXITED",
+      "localStep": 8,
+      "trainingPhase": "COMPLETING",
+      "microBatchSize": 1,
+      "exitReason": "all Workers completed requested steps"
+    },
+    "ps:ps0": {
+      "instanceId": "487598318a054ff3b6d58c35f0ac9348",
+      "lastHeartbeat": 2742800.677156377,
+      "progressAt": 2741308.673182483,
+      "exited": true,
+      "phase": "EXITED",
+      "exitReason": "all Workers completed requested steps"
+    }
+  },
+  "finishedWorkers": [
+    "worker:worker1"
+  ],
+  "unconfirmedCleanup": [],
+  "events": [
+    {
+      "event": "registered",
+      "node": "worker:worker1"
+    },
+    {
+      "event": "registered",
+      "node": "ps:ps0"
+    },
+    {
+      "event": "running",
+      "workers": 1
+    },
+    {
+      "event": "checkpoint-committed",
+      "step": 0,
+      "version": 0
+    },
+    {
+      "event": "async-update-committed",
+      "format": "async-update-decision-v1",
+      "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+      "runId": "bfb5ceae224644318cd84c1f56e38df6",
+      "configurationEpoch": 0,
+      "eventIndex": 1,
+      "contributionId": "35412b6a910cdbd144e84a6e88819c3995c2478a8b611acde35bc0f57f19ab96",
+      "workerId": "worker1",
+      "instanceId": "d562ba904d6c430b961c06f70685aefa",
+      "updateSequence": 1,
+      "localStep": 1,
+      "baseVersion": 0,
+      "priorVersion": 0,
+      "version": 1,
+      "lag": 0,
+      "action": "APPLIED",
+      "scale": 0.5,
+      "tokens": 128,
+      "psDigests": {
+        "ps0": "a762b1a3c597c3b46e9b80c7b99cf6f62aab118a77ac27d9fe131a497ee962f3"
+      },
+      "baseDigests": {
+        "ps0": "2fe9ce65ce972d03f0f73a9cbaca56e21503272c8f9f355c1e157730d18a7c50"
+      },
+      "decisionDigest": "40a5d2253f3ece2ab281be7ed030460df9e4687fe49f33676f718c7aecf1e206"
+    },
+    {
+      "event": "async-update-committed",
+      "format": "async-update-decision-v1",
+      "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+      "runId": "bfb5ceae224644318cd84c1f56e38df6",
+      "configurationEpoch": 0,
+      "eventIndex": 2,
+      "contributionId": "f407fc73d8c15c4e4d2aa280042a0e5835c208ecd49916a2af5c66cd25cc43b2",
+      "workerId": "worker1",
+      "instanceId": "d562ba904d6c430b961c06f70685aefa",
+      "updateSequence": 2,
+      "localStep": 2,
+      "baseVersion": 1,
+      "priorVersion": 1,
+      "version": 2,
+      "lag": 0,
+      "action": "APPLIED",
+      "scale": 0.5,
+      "tokens": 128,
+      "psDigests": {
+        "ps0": "03018c1788f59768b5949fc9eae007ecaddbbe90fb67bdbb8d52c69f55a5ec08"
+      },
+      "baseDigests": {
+        "ps0": "62401e848a862c0917f07cc29d91844889c06f4823f2e51ed107c412c5ea2308"
+      },
+      "decisionDigest": "f4ebe820ab5cb10feafc093d2339d5e076ca615f5959a1333bc4948f812e0ea2"
+    },
+    {
+      "event": "async-update-committed",
+      "format": "async-update-decision-v1",
+      "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+      "runId": "bfb5ceae224644318cd84c1f56e38df6",
+      "configurationEpoch": 0,
+      "eventIndex": 3,
+      "contributionId": "280d09bec2706f21c9c64d66276fdfdaa2967814206446d5d8faf58e2037184e",
+      "workerId": "worker1",
+      "instanceId": "d562ba904d6c430b961c06f70685aefa",
+      "updateSequence": 3,
+      "localStep": 3,
+      "baseVersion": 2,
+      "priorVersion": 2,
+      "version": 3,
+      "lag": 0,
+      "action": "APPLIED",
+      "scale": 0.5,
+      "tokens": 128,
+      "psDigests": {
+        "ps0": "68af4e34601154d1c24a9b4c2b9a9e92d8f47f60956848607f4a0bffc18b5824"
+      },
+      "baseDigests": {
+        "ps0": "edbdb44edf63c8b573db98825e1821354c4b6bcabf1885180fab972dbeeff429"
+      },
+      "decisionDigest": "78f4bc4417bf1328c165131751d536ac661a4732adcf5e3a47b5655202d43668"
+    },
+    {
+      "event": "async-update-committed",
+      "format": "async-update-decision-v1",
+      "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+      "runId": "bfb5ceae224644318cd84c1f56e38df6",
+      "configurationEpoch": 0,
+      "eventIndex": 4,
+      "contributionId": "715520fbb9ee516a1cf9080c755adb2b36ffa236d8bef98ed306506945ed6e38",
+      "workerId": "worker1",
+      "instanceId": "d562ba904d6c430b961c06f70685aefa",
+      "updateSequence": 4,
+      "localStep": 4,
+      "baseVersion": 3,
+      "priorVersion": 3,
+      "version": 4,
+      "lag": 0,
+      "action": "APPLIED",
+      "scale": 0.5,
+      "tokens": 128,
+      "psDigests": {
+        "ps0": "38de7ee9ccaca31cefa524c3fb04e079c3ecb680f78952eb68f0b04ba92e2a32"
+      },
+      "baseDigests": {
+        "ps0": "c65c5a30ff272e18b77364436fe267887eb0ca7e995ca0b91103e11eac96800b"
+      },
+      "decisionDigest": "d27f075f25b0f6c6d45ea819f211282dbec5c3c89d8925ef3517af0c23f5351d"
+    },
+    {
+      "event": "async-update-committed",
+      "format": "async-update-decision-v1",
+      "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+      "runId": "bfb5ceae224644318cd84c1f56e38df6",
+      "configurationEpoch": 0,
+      "eventIndex": 5,
+      "contributionId": "f225251b88147074d4d957362fc5e73578d4d5d5465c0c373b6759c7276b145a",
+      "workerId": "worker1",
+      "instanceId": "d562ba904d6c430b961c06f70685aefa",
+      "updateSequence": 5,
+      "localStep": 5,
+      "baseVersion": 4,
+      "priorVersion": 4,
+      "version": 5,
+      "lag": 0,
+      "action": "APPLIED",
+      "scale": 0.5,
+      "tokens": 128,
+      "psDigests": {
+        "ps0": "2e4ee2ebf1f95c3a3898277a8388f27c6b7c94a2f47875598139b86accd6127a"
+      },
+      "baseDigests": {
+        "ps0": "85859e42a30e67e38a490db6c42792a4019d476469ce14d507b7b65d21acc321"
+      },
+      "decisionDigest": "d04fa98bc6fdde9d4a0f598a0478bda6ef6ecb2dea4622c2bf106a9c2d96b88d"
+    },
+    {
+      "event": "async-update-committed",
+      "format": "async-update-decision-v1",
+      "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+      "runId": "bfb5ceae224644318cd84c1f56e38df6",
+      "configurationEpoch": 0,
+      "eventIndex": 6,
+      "contributionId": "596902773d23748d9f6790b0e7c06d95cbe1fbd8122b96d88b9d5681b52f88bc",
+      "workerId": "worker1",
+      "instanceId": "d562ba904d6c430b961c06f70685aefa",
+      "updateSequence": 6,
+      "localStep": 6,
+      "baseVersion": 5,
+      "priorVersion": 5,
+      "version": 6,
+      "lag": 0,
+      "action": "APPLIED",
+      "scale": 0.5,
+      "tokens": 128,
+      "psDigests": {
+        "ps0": "8d733c65dc6786db22bb3bc8a2a76f3ffe8e9e3c2ba86c6cd177d3c30613a8a5"
+      },
+      "baseDigests": {
+        "ps0": "a576db9baa7ee425c6a42cf041ebf69320ae0698893e6a72e547e484892d245e"
+      },
+      "decisionDigest": "2c8d9f4a4c0115235486426d33be7b687f9cf009c6e54a2163e43f548299f062"
+    },
+    {
+      "event": "async-update-committed",
+      "format": "async-update-decision-v1",
+      "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+      "runId": "bfb5ceae224644318cd84c1f56e38df6",
+      "configurationEpoch": 0,
+      "eventIndex": 7,
+      "contributionId": "b7389e30b35e04b650f5e0c873e66406763e2567b382b52912bbcb2cf42364f9",
+      "workerId": "worker1",
+      "instanceId": "d562ba904d6c430b961c06f70685aefa",
+      "updateSequence": 7,
+      "localStep": 7,
+      "baseVersion": 6,
+      "priorVersion": 6,
+      "version": 7,
+      "lag": 0,
+      "action": "APPLIED",
+      "scale": 0.5,
+      "tokens": 128,
+      "psDigests": {
+        "ps0": "5cf740e0d392aabb12282b20a48ba9d6e4d48a88c0dfeee68e178fbacc68597c"
+      },
+      "baseDigests": {
+        "ps0": "476720593e399ee7e81e4cde2fc93d9e405c8b169c324562394f74d5249018f2"
+      },
+      "decisionDigest": "42285461a55fe0cb6f096663ee908ce98095ebcb8f2f591f05d96786a5fe286b"
+    },
+    {
+      "event": "async-update-committed",
+      "format": "async-update-decision-v1",
+      "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+      "runId": "bfb5ceae224644318cd84c1f56e38df6",
+      "configurationEpoch": 0,
+      "eventIndex": 8,
+      "contributionId": "d57a99e12c8791a7755aa36e1332257d9a217a2e795932875652db337cacecb7",
+      "workerId": "worker1",
+      "instanceId": "d562ba904d6c430b961c06f70685aefa",
+      "updateSequence": 8,
+      "localStep": 8,
+      "baseVersion": 7,
+      "priorVersion": 7,
+      "version": 8,
+      "lag": 0,
+      "action": "APPLIED",
+      "scale": 0.5,
+      "tokens": 128,
+      "psDigests": {
+        "ps0": "a263a145684a83c6348d7df9eb90197fa4d69e710d13a05572bdf09a5d04393b"
+      },
+      "baseDigests": {
+        "ps0": "b291ec7af0eaea2e743978537bf7b18ce59568a10696f8f8514b8020ccbdf747"
+      },
+      "decisionDigest": "a703d2da43ffc5cf9b17b7878d9237f320b0f2d84d6e22583689b7c899eaaed3"
+    },
+    {
+      "event": "checkpoint-committed",
+      "step": 8,
+      "version": 8
+    },
+    {
+      "event": "stop-requested",
+      "target": "SUCCEEDED",
+      "reason": "all Workers completed requested steps"
+    }
+  ],
+  "eventHistory": {
+    "total": 14,
+    "retained": 14,
+    "journal": "/data/di-ps/deployment-hardware-20261210-mx1/jobs/fast-native2/state/master.events.jsonl"
+  },
+  "failureEvents": [],
+  "pendingWorkerFailures": {},
+  "roleFailureObservationSeconds": 0,
+  "asyncAlignment": null,
+  "drainRequest": null,
+  "drainRejection": null,
+  "workerRecoveryEnabled": false,
+  "workerRecovery": null,
+  "psReplicationRequest": null,
+  "workerHealth": {
+    "elapsedSeconds": 1494.1262628328986,
+    "workers": {
+      "worker1": {
+        "registered": true,
+        "exited": true,
+        "localStep": 8,
+        "phase": "COMPLETING",
+        "heartbeatAgeSeconds": 0.30354378279298544,
+        "progressAgeSeconds": 289.22665954893455
+      }
+    }
+  }
+}

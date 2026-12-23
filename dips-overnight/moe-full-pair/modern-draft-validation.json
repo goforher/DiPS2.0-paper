@@ -1,0 +1,25 @@
+[
+  {
+    "patch": "/Users/xile/Documents/iSING/operational paper/dips-overnight/moe-full-pair/modern-draft-patches/01-grouped-fixed-etp.patch",
+    "check_rc": 0,
+    "apply_rc": 0,
+    "stderr": ""
+  },
+  {
+    "patch": "/Users/xile/Documents/iSING/operational paper/dips-overnight/moe-full-pair/modern-draft-patches/02-common-sgd0-no-checkpoint.patch",
+    "check_rc": 0,
+    "apply_rc": 0,
+    "stderr": ""
+  },
+  {
+    "patch": "/Users/xile/Documents/iSING/operational paper/dips-overnight/moe-full-pair/modern-draft-patches/03-common-fp32-expert-compute-UNQUALIFIED.patch",
+    "check_rc": 0,
+    "apply_rc": 0,
+    "stderr": ""
+  },
+  {
+    "all_selected_sources_match_generated_draft": true,
+    "python_ast_parse": "passed in build script",
+    "gpu_or_production_runtime_test": "NOT_RUN"
+  }
+]

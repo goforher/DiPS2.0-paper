@@ -1,0 +1,37 @@
+{
+  "tag": "deployment-hw-20261210-solo4-pilot-r1",
+  "layout": "solo4",
+  "devices": [
+    [
+      0,
+      1,
+      2,
+      3
+    ]
+  ],
+  "dp": 1,
+  "tp": 1,
+  "pp": 4,
+  "steps": 3,
+  "stepsPerSync": 1,
+  "globalEffectiveTokensPerUpdate": 128,
+  "workers": [
+    {
+      "id": "worker1",
+      "microBatch": 1,
+      "accumulation": 2,
+      "tokensPerUpdate": 128
+    }
+  ],
+  "stockSource": "bd4c787",
+  "data": "cbdd8b4e643ff81f2741c39ef6f6b03e64c0a053a3d129e50cd78c2e0e171b8b",
+  "modelPayloadLock": "sha256:2f159060b351ac724442e5477ef30fff2b18ec69ad2912ea46e6fe4ead82fa70",
+  "noFullSnapshotOrStateDigest": true,
+  "masterControl": {
+    "name": "nesterov",
+    "lr": 0.8,
+    "momentum": 0.9,
+    "clipPseudoGrad": 1.0,
+    "normThreads": 12
+  }
+}

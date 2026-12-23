@@ -1,0 +1,1501 @@
+{
+  "frozenUTC": "2026-12-02T19:41:54.129462+00:00",
+  "selectedH": [
+    16,
+    128
+  ],
+  "points": {
+    "16": {
+      "H": 16,
+      "tokens": 12288,
+      "sharedSchedulePath": "profiles/step-vectors-H16.json",
+      "sharedScheduleSHA256": "6eb7934eb11762bf80b1d46cdb9a08c2e637376823093443c4e3a54c20918653",
+      "sharedArraySHA256": "69d84a7e059aeb3614ef4fa9de2eaed8b14d01be63d067c33eb3bdeb427a9329",
+      "methods": {
+        "旧 profile 分摊": {
+          "A": 37.25610497054558,
+          "B": 28.24366371273503,
+          "choice": "A",
+          "predictedSeconds": {
+            "A": 329.8251389863435,
+            "B": 435.07103486929554
+          },
+          "stages": {
+            "A": [
+              {
+                "cycle": 1,
+                "noncomputeSeconds": 100.73324966430664,
+                "uploadSpanSeconds": 9.318258047103882,
+                "psAggregateSeconds": 47.51801436697133,
+                "psApplySeconds": 28.573005173821002,
+                "psServiceSeconds": 76.09116039588116,
+                "downloadSpanSeconds": 13.615269660949707,
+                "otherOrOverlapSeconds": 1.7085615603718907,
+                "roleComputeSeconds": {
+                  "one8": 14.537991799646989
+                },
+                "computeBlockSpanSeconds": 14.537991799646989,
+                "predictedCycleSeconds": 115.27124146395363
+              },
+              {
+                "cycle": 2,
+                "noncomputeSeconds": 96.22006821632385,
+                "uploadSpanSeconds": 8.904643297195435,
+                "psAggregateSeconds": 46.5577439700719,
+                "psApplySeconds": 28.48567330511287,
+                "psServiceSeconds": 75.04346147901379,
+                "downloadSpanSeconds": 12.253708600997925,
+                "otherOrOverlapSeconds": 0.018254839116707444,
+                "roleComputeSeconds": {
+                  "one8": 11.726355742663145
+                },
+                "computeBlockSpanSeconds": 11.726355742663145,
+                "predictedCycleSeconds": 107.946423958987
+              },
+              {
+                "cycle": 3,
+                "noncomputeSeconds": 94.88111782073975,
+                "uploadSpanSeconds": 7.1833815574646,
+                "psAggregateSeconds": 46.57946764607914,
+                "psApplySeconds": 28.62919314415194,
+                "psServiceSeconds": 75.20870322105475,
+                "downloadSpanSeconds": 12.473268032073975,
+                "otherOrOverlapSeconds": 0.015765010146424174,
+                "roleComputeSeconds": {
+                  "one8": 11.726355742663145
+                },
+                "computeBlockSpanSeconds": 11.726355742663145,
+                "predictedCycleSeconds": 106.60747356340289
+              }
+            ],
+            "B": [
+              {
+                "cycle": 1,
+                "noncomputeSeconds": 146.87678694725037,
+                "uploadSpanSeconds": 11.141587972640991,
+                "psAggregateSeconds": 84.91116510308348,
+                "psApplySeconds": 36.396691523958,
+                "psServiceSeconds": 121.30802364391275,
+                "downloadSpanSeconds": 14.28997254371643,
+                "otherOrOverlapSeconds": 0.13720278698019683,
+                "roleComputeSeconds": {
+                  "four0": 11.148313571116887,
+                  "four1": 11.232920820009895
+                },
+                "computeBlockSpanSeconds": 11.232920820009895,
+                "predictedCycleSeconds": 158.10970776726026
+              },
+              {
+                "cycle": 2,
+                "noncomputeSeconds": 126.24238324165344,
+                "uploadSpanSeconds": 8.32538914680481,
+                "psAggregateSeconds": 78.11228233808652,
+                "psApplySeconds": 27.63124390807934,
+                "psServiceSeconds": 105.74357631709427,
+                "downloadSpanSeconds": 13.834818840026855,
+                "otherOrOverlapSeconds": -1.661401062272489,
+                "roleComputeSeconds": {
+                  "four0": 8.578955424949527,
+                  "four1": 8.534105928614736
+                },
+                "computeBlockSpanSeconds": 8.578955424949527,
+                "predictedCycleSeconds": 134.82133866660297
+              },
+              {
+                "cycle": 3,
+                "noncomputeSeconds": 133.5610330104828,
+                "uploadSpanSeconds": 9.674142360687256,
+                "psAggregateSeconds": 82.05916219996288,
+                "psApplySeconds": 28.439066651975736,
+                "psServiceSeconds": 110.49828965007327,
+                "downloadSpanSeconds": 13.859148025512695,
+                "otherOrOverlapSeconds": -0.47054702579043806,
+                "roleComputeSeconds": {
+                  "four0": 8.578955424949527,
+                  "four1": 8.534105928614736
+                },
+                "computeBlockSpanSeconds": 8.578955424949527,
+                "predictedCycleSeconds": 142.13998843543231
+              }
+            ]
+          },
+          "details": {
+            "A": {
+              "activeSeconds": 329.8251389863435,
+              "tokensPerSecond": 37.25610497054558,
+              "cycles": [
+                {
+                  "cycle": 1,
+                  "noncomputeSeconds": 100.73324966430664,
+                  "uploadSpanSeconds": 9.318258047103882,
+                  "psAggregateSeconds": 47.51801436697133,
+                  "psApplySeconds": 28.573005173821002,
+                  "psServiceSeconds": 76.09116039588116,
+                  "downloadSpanSeconds": 13.615269660949707,
+                  "otherOrOverlapSeconds": 1.7085615603718907,
+                  "roleComputeSeconds": {
+                    "one8": 14.537991799646989
+                  },
+                  "computeBlockSpanSeconds": 14.537991799646989,
+                  "predictedCycleSeconds": 115.27124146395363
+                },
+                {
+                  "cycle": 2,
+                  "noncomputeSeconds": 96.22006821632385,
+                  "uploadSpanSeconds": 8.904643297195435,
+                  "psAggregateSeconds": 46.5577439700719,
+                  "psApplySeconds": 28.48567330511287,
+                  "psServiceSeconds": 75.04346147901379,
+                  "downloadSpanSeconds": 12.253708600997925,
+                  "otherOrOverlapSeconds": 0.018254839116707444,
+                  "roleComputeSeconds": {
+                    "one8": 11.726355742663145
+                  },
+                  "computeBlockSpanSeconds": 11.726355742663145,
+                  "predictedCycleSeconds": 107.946423958987
+                },
+                {
+                  "cycle": 3,
+                  "noncomputeSeconds": 94.88111782073975,
+                  "uploadSpanSeconds": 7.1833815574646,
+                  "psAggregateSeconds": 46.57946764607914,
+                  "psApplySeconds": 28.62919314415194,
+                  "psServiceSeconds": 75.20870322105475,
+                  "downloadSpanSeconds": 12.473268032073975,
+                  "otherOrOverlapSeconds": 0.015765010146424174,
+                  "roleComputeSeconds": {
+                    "one8": 11.726355742663145
+                  },
+                  "computeBlockSpanSeconds": 11.726355742663145,
+                  "predictedCycleSeconds": 106.60747356340289
+                }
+              ],
+              "sharedArraySHA256": "a59d91e0470c357d017682c665eddd2f49d0baf08818f74dc874c8e75f5426f1",
+              "sourceCalibration": "formal-a2",
+              "stageSource": "H1 representative median-residual trial, preserved substage receipts; no separate fits"
+            },
+            "B": {
+              "activeSeconds": 435.07103486929554,
+              "tokensPerSecond": 28.24366371273503,
+              "cycles": [
+                {
+                  "cycle": 1,
+                  "noncomputeSeconds": 146.87678694725037,
+                  "uploadSpanSeconds": 11.141587972640991,
+                  "psAggregateSeconds": 84.91116510308348,
+                  "psApplySeconds": 36.396691523958,
+                  "psServiceSeconds": 121.30802364391275,
+                  "downloadSpanSeconds": 14.28997254371643,
+                  "otherOrOverlapSeconds": 0.13720278698019683,
+                  "roleComputeSeconds": {
+                    "four0": 11.148313571116887,
+                    "four1": 11.232920820009895
+                  },
+                  "computeBlockSpanSeconds": 11.232920820009895,
+                  "predictedCycleSeconds": 158.10970776726026
+                },
+                {
+                  "cycle": 2,
+                  "noncomputeSeconds": 126.24238324165344,
+                  "uploadSpanSeconds": 8.32538914680481,
+                  "psAggregateSeconds": 78.11228233808652,
+                  "psApplySeconds": 27.63124390807934,
+                  "psServiceSeconds": 105.74357631709427,
+                  "downloadSpanSeconds": 13.834818840026855,
+                  "otherOrOverlapSeconds": -1.661401062272489,
+                  "roleComputeSeconds": {
+                    "four0": 8.578955424949527,
+                    "four1": 8.534105928614736
+                  },
+                  "computeBlockSpanSeconds": 8.578955424949527,
+                  "predictedCycleSeconds": 134.82133866660297
+                },
+                {
+                  "cycle": 3,
+                  "noncomputeSeconds": 133.5610330104828,
+                  "uploadSpanSeconds": 9.674142360687256,
+                  "psAggregateSeconds": 82.05916219996288,
+                  "psApplySeconds": 28.439066651975736,
+                  "psServiceSeconds": 110.49828965007327,
+                  "downloadSpanSeconds": 13.859148025512695,
+                  "otherOrOverlapSeconds": -0.47054702579043806,
+                  "roleComputeSeconds": {
+                    "four0": 8.578955424949527,
+                    "four1": 8.534105928614736
+                  },
+                  "computeBlockSpanSeconds": 8.578955424949527,
+                  "predictedCycleSeconds": 142.13998843543231
+                }
+              ],
+              "sharedArraySHA256": "a59d91e0470c357d017682c665eddd2f49d0baf08818f74dc874c8e75f5426f1",
+              "sourceCalibration": "formal-b2",
+              "stageSource": "H1 representative median-residual trial, preserved substage receipts; no separate fits"
+            }
+          }
+        },
+        "新 profile 分摊": {
+          "A": 36.426592093664816,
+          "B": 28.34222725191726,
+          "choice": "A",
+          "predictedSeconds": {
+            "A": 337.3359761023894,
+            "B": 433.55802247929387
+          },
+          "stages": {
+            "A": [
+              {
+                "cycle": 1,
+                "noncomputeSeconds": 100.73324966430664,
+                "uploadSpanSeconds": 9.318258047103882,
+                "psAggregateSeconds": 47.51801436697133,
+                "psApplySeconds": 28.573005173821002,
+                "psServiceSeconds": 76.09116039588116,
+                "downloadSpanSeconds": 13.615269660949707,
+                "otherOrOverlapSeconds": 1.7085615603718907,
+                "roleComputeSeconds": {
+                  "one8": 17.092453077901155
+                },
+                "computeBlockSpanSeconds": 17.092453077901155,
+                "predictedCycleSeconds": 117.8257027422078
+              },
+              {
+                "cycle": 2,
+                "noncomputeSeconds": 96.22006821632385,
+                "uploadSpanSeconds": 8.904643297195435,
+                "psAggregateSeconds": 46.5577439700719,
+                "psApplySeconds": 28.48567330511287,
+                "psServiceSeconds": 75.04346147901379,
+                "downloadSpanSeconds": 12.253708600997925,
+                "otherOrOverlapSeconds": 0.018254839116707444,
+                "roleComputeSeconds": {
+                  "one8": 14.204543661559
+                },
+                "computeBlockSpanSeconds": 14.204543661559,
+                "predictedCycleSeconds": 110.42461187788285
+              },
+              {
+                "cycle": 3,
+                "noncomputeSeconds": 94.88111782073975,
+                "uploadSpanSeconds": 7.1833815574646,
+                "psAggregateSeconds": 46.57946764607914,
+                "psApplySeconds": 28.62919314415194,
+                "psServiceSeconds": 75.20870322105475,
+                "downloadSpanSeconds": 12.473268032073975,
+                "otherOrOverlapSeconds": 0.015765010146424174,
+                "roleComputeSeconds": {
+                  "one8": 14.204543661559
+                },
+                "computeBlockSpanSeconds": 14.204543661559,
+                "predictedCycleSeconds": 109.08566148229875
+              }
+            ],
+            "B": [
+              {
+                "cycle": 1,
+                "noncomputeSeconds": 146.87678694725037,
+                "uploadSpanSeconds": 11.141587972640991,
+                "psAggregateSeconds": 84.91116510308348,
+                "psApplySeconds": 36.396691523958,
+                "psServiceSeconds": 121.30802364391275,
+                "downloadSpanSeconds": 14.28997254371643,
+                "otherOrOverlapSeconds": 0.13720278698019683,
+                "roleComputeSeconds": {
+                  "four0": 10.493651155615225,
+                  "four1": 11.109558685682714
+                },
+                "computeBlockSpanSeconds": 11.109558685682714,
+                "predictedCycleSeconds": 157.98634563293308
+              },
+              {
+                "cycle": 2,
+                "noncomputeSeconds": 126.24238324165344,
+                "uploadSpanSeconds": 8.32538914680481,
+                "psAggregateSeconds": 78.11228233808652,
+                "psApplySeconds": 27.63124390807934,
+                "psServiceSeconds": 105.74357631709427,
+                "downloadSpanSeconds": 13.834818840026855,
+                "otherOrOverlapSeconds": -1.661401062272489,
+                "roleComputeSeconds": {
+                  "four0": 7.781331579550169,
+                  "four1": 7.884130297112279
+                },
+                "computeBlockSpanSeconds": 7.884130297112279,
+                "predictedCycleSeconds": 134.12651353876572
+              },
+              {
+                "cycle": 3,
+                "noncomputeSeconds": 133.5610330104828,
+                "uploadSpanSeconds": 9.674142360687256,
+                "psAggregateSeconds": 82.05916219996288,
+                "psApplySeconds": 28.439066651975736,
+                "psServiceSeconds": 110.49828965007327,
+                "downloadSpanSeconds": 13.859148025512695,
+                "otherOrOverlapSeconds": -0.47054702579043806,
+                "roleComputeSeconds": {
+                  "four0": 7.781331579550169,
+                  "four1": 7.884130297112279
+                },
+                "computeBlockSpanSeconds": 7.884130297112279,
+                "predictedCycleSeconds": 141.44516330759507
+              }
+            ]
+          },
+          "details": {
+            "A": {
+              "activeSeconds": 337.3359761023894,
+              "tokensPerSecond": 36.426592093664816,
+              "cycles": [
+                {
+                  "cycle": 1,
+                  "noncomputeSeconds": 100.73324966430664,
+                  "uploadSpanSeconds": 9.318258047103882,
+                  "psAggregateSeconds": 47.51801436697133,
+                  "psApplySeconds": 28.573005173821002,
+                  "psServiceSeconds": 76.09116039588116,
+                  "downloadSpanSeconds": 13.615269660949707,
+                  "otherOrOverlapSeconds": 1.7085615603718907,
+                  "roleComputeSeconds": {
+                    "one8": 17.092453077901155
+                  },
+                  "computeBlockSpanSeconds": 17.092453077901155,
+                  "predictedCycleSeconds": 117.8257027422078
+                },
+                {
+                  "cycle": 2,
+                  "noncomputeSeconds": 96.22006821632385,
+                  "uploadSpanSeconds": 8.904643297195435,
+                  "psAggregateSeconds": 46.5577439700719,
+                  "psApplySeconds": 28.48567330511287,
+                  "psServiceSeconds": 75.04346147901379,
+                  "downloadSpanSeconds": 12.253708600997925,
+                  "otherOrOverlapSeconds": 0.018254839116707444,
+                  "roleComputeSeconds": {
+                    "one8": 14.204543661559
+                  },
+                  "computeBlockSpanSeconds": 14.204543661559,
+                  "predictedCycleSeconds": 110.42461187788285
+                },
+                {
+                  "cycle": 3,
+                  "noncomputeSeconds": 94.88111782073975,
+                  "uploadSpanSeconds": 7.1833815574646,
+                  "psAggregateSeconds": 46.57946764607914,
+                  "psApplySeconds": 28.62919314415194,
+                  "psServiceSeconds": 75.20870322105475,
+                  "downloadSpanSeconds": 12.473268032073975,
+                  "otherOrOverlapSeconds": 0.015765010146424174,
+                  "roleComputeSeconds": {
+                    "one8": 14.204543661559
+                  },
+                  "computeBlockSpanSeconds": 14.204543661559,
+                  "predictedCycleSeconds": 109.08566148229875
+                }
+              ],
+              "sharedArraySHA256": "69d84a7e059aeb3614ef4fa9de2eaed8b14d01be63d067c33eb3bdeb427a9329",
+              "sourceCalibration": "formal-a2",
+              "stageSource": "H1 representative median-residual trial, preserved substage receipts; no separate fits"
+            },
+            "B": {
+              "activeSeconds": 433.55802247929387,
+              "tokensPerSecond": 28.34222725191726,
+              "cycles": [
+                {
+                  "cycle": 1,
+                  "noncomputeSeconds": 146.87678694725037,
+                  "uploadSpanSeconds": 11.141587972640991,
+                  "psAggregateSeconds": 84.91116510308348,
+                  "psApplySeconds": 36.396691523958,
+                  "psServiceSeconds": 121.30802364391275,
+                  "downloadSpanSeconds": 14.28997254371643,
+                  "otherOrOverlapSeconds": 0.13720278698019683,
+                  "roleComputeSeconds": {
+                    "four0": 10.493651155615225,
+                    "four1": 11.109558685682714
+                  },
+                  "computeBlockSpanSeconds": 11.109558685682714,
+                  "predictedCycleSeconds": 157.98634563293308
+                },
+                {
+                  "cycle": 2,
+                  "noncomputeSeconds": 126.24238324165344,
+                  "uploadSpanSeconds": 8.32538914680481,
+                  "psAggregateSeconds": 78.11228233808652,
+                  "psApplySeconds": 27.63124390807934,
+                  "psServiceSeconds": 105.74357631709427,
+                  "downloadSpanSeconds": 13.834818840026855,
+                  "otherOrOverlapSeconds": -1.661401062272489,
+                  "roleComputeSeconds": {
+                    "four0": 7.781331579550169,
+                    "four1": 7.884130297112279
+                  },
+                  "computeBlockSpanSeconds": 7.884130297112279,
+                  "predictedCycleSeconds": 134.12651353876572
+                },
+                {
+                  "cycle": 3,
+                  "noncomputeSeconds": 133.5610330104828,
+                  "uploadSpanSeconds": 9.674142360687256,
+                  "psAggregateSeconds": 82.05916219996288,
+                  "psApplySeconds": 28.439066651975736,
+                  "psServiceSeconds": 110.49828965007327,
+                  "downloadSpanSeconds": 13.859148025512695,
+                  "otherOrOverlapSeconds": -0.47054702579043806,
+                  "roleComputeSeconds": {
+                    "four0": 7.781331579550169,
+                    "four1": 7.884130297112279
+                  },
+                  "computeBlockSpanSeconds": 7.884130297112279,
+                  "predictedCycleSeconds": 141.44516330759507
+                }
+              ],
+              "sharedArraySHA256": "69d84a7e059aeb3614ef4fa9de2eaed8b14d01be63d067c33eb3bdeb427a9329",
+              "sourceCalibration": "formal-b2",
+              "stageSource": "H1 representative median-residual trial, preserved substage receipts; no separate fits"
+            }
+          }
+        },
+        "新 profile Emulator": {
+          "A": 34.527112666888186,
+          "B": 18.366140896011522,
+          "choice": "A",
+          "predictedSeconds": {
+            "A": 355.89422488212585,
+            "B": 669.0572651911061
+          },
+          "stages": {
+            "A": [
+              {
+                "cycle": 1,
+                "roleInputSeconds": {
+                  "one8": 17.092453077901155
+                },
+                "inputComputeBlockSeconds": 17.092453077901155,
+                "roleObservedComputeSleepSum": {
+                  "worker1": 17.0935356549453
+                },
+                "computeBlockSpanSeconds": 17.10066051990725,
+                "uploadSpanSeconds": 9.734399307984859,
+                "psAggregateSeconds": 52.101680159103125,
+                "psApplySeconds": 37.02917683008127,
+                "psServiceSeconds": 89.1308569891844,
+                "downloadSpanSeconds": 13.923273224150762,
+                "waitSpanSeconds": 89.13428264087997,
+                "noncomputeSeconds": 112.79276856500655,
+                "predictedCycleSeconds": 129.8934290849138
+              },
+              {
+                "cycle": 2,
+                "roleInputSeconds": {
+                  "one8": 14.204543661559
+                },
+                "inputComputeBlockSeconds": 14.204543661559,
+                "roleObservedComputeSleepSum": {
+                  "worker1": 14.2055176012218
+                },
+                "computeBlockSpanSeconds": 14.213289734208956,
+                "uploadSpanSeconds": 9.32076440914534,
+                "psAggregateSeconds": 47.397921298164874,
+                "psApplySeconds": 26.257535475073382,
+                "psServiceSeconds": 73.65545677323826,
+                "downloadSpanSeconds": 14.23407246498391,
+                "waitSpanSeconds": 73.65677386894822,
+                "noncomputeSeconds": 97.21245009591803,
+                "predictedCycleSeconds": 111.42573983012699
+              },
+              {
+                "cycle": 3,
+                "roleInputSeconds": {
+                  "one8": 14.204543661559
+                },
+                "inputComputeBlockSeconds": 14.204543661559,
+                "roleObservedComputeSleepSum": {
+                  "worker1": 14.20557503704913
+                },
+                "computeBlockSpanSeconds": 14.2116963500157,
+                "uploadSpanSeconds": 8.134168750839308,
+                "psAggregateSeconds": 47.30835746601224,
+                "psApplySeconds": 30.073439810890704,
+                "psServiceSeconds": 77.38179727690294,
+                "downloadSpanSeconds": 14.846094232983887,
+                "waitSpanSeconds": 77.38288142997772,
+                "noncomputeSeconds": 100.36335961706936,
+                "predictedCycleSeconds": 114.57505596708506
+              }
+            ],
+            "B": [
+              {
+                "cycle": 1,
+                "roleInputSeconds": {
+                  "four0": 10.493651155615225,
+                  "four1": 11.109558685682714
+                },
+                "inputComputeBlockSeconds": 11.109558685682714,
+                "roleObservedComputeSleepSum": {
+                  "worker1": 10.494625730672851,
+                  "worker2": 11.110606468748301
+                },
+                "computeBlockSpanSeconds": 12.131598287029192,
+                "uploadSpanSeconds": 12.300007220823318,
+                "psAggregateSeconds": 79.38756673503667,
+                "psApplySeconds": 26.737516765017062,
+                "psServiceSeconds": 106.12508350005373,
+                "downloadSpanSeconds": 16.225580110913143,
+                "waitSpanSeconds": 107.83955061482266,
+                "noncomputeSeconds": 132.8070537499152,
+                "predictedCycleSeconds": 144.9386520369444
+              },
+              {
+                "cycle": 2,
+                "roleInputSeconds": {
+                  "four0": 7.781331579550169,
+                  "four1": 7.884130297112279
+                },
+                "inputComputeBlockSeconds": 7.884130297112279,
+                "roleObservedComputeSleepSum": {
+                  "worker1": 7.782391882268712,
+                  "worker2": 7.885172399226576
+                },
+                "computeBlockSpanSeconds": 8.107755903154612,
+                "uploadSpanSeconds": 9.935237491270527,
+                "psAggregateSeconds": 166.98561676498502,
+                "psApplySeconds": 26.670247295172885,
+                "psServiceSeconds": 193.6558640601579,
+                "downloadSpanSeconds": 43.08449301193468,
+                "waitSpanSeconds": 194.806015945971,
+                "noncomputeSeconds": 245.6234987489879,
+                "predictedCycleSeconds": 253.73125465214252
+              },
+              {
+                "cycle": 3,
+                "roleInputSeconds": {
+                  "four0": 7.781331579550169,
+                  "four1": 7.884130297112279
+                },
+                "inputComputeBlockSeconds": 7.884130297112279,
+                "roleObservedComputeSleepSum": {
+                  "worker1": 7.782272886484861,
+                  "worker2": 7.885167988250032
+                },
+                "computeBlockSpanSeconds": 8.52268531685695,
+                "uploadSpanSeconds": 9.02858181297779,
+                "psAggregateSeconds": 199.79343340313062,
+                "psApplySeconds": 26.61911001894623,
+                "psServiceSeconds": 226.41254342207685,
+                "downloadSpanSeconds": 27.05370926600881,
+                "waitSpanSeconds": 227.50966933206655,
+                "noncomputeSeconds": 261.86467318516225,
+                "predictedCycleSeconds": 270.3873585020192
+              }
+            ]
+          },
+          "details": {
+            "A": {
+              "activeSeconds": 355.89422488212585,
+              "tokensPerSecond": 34.527112666888186,
+              "cycles": [
+                {
+                  "cycle": 1,
+                  "roleInputSeconds": {
+                    "one8": 17.092453077901155
+                  },
+                  "inputComputeBlockSeconds": 17.092453077901155,
+                  "roleObservedComputeSleepSum": {
+                    "worker1": 17.0935356549453
+                  },
+                  "computeBlockSpanSeconds": 17.10066051990725,
+                  "uploadSpanSeconds": 9.734399307984859,
+                  "psAggregateSeconds": 52.101680159103125,
+                  "psApplySeconds": 37.02917683008127,
+                  "psServiceSeconds": 89.1308569891844,
+                  "downloadSpanSeconds": 13.923273224150762,
+                  "waitSpanSeconds": 89.13428264087997,
+                  "noncomputeSeconds": 112.79276856500655,
+                  "predictedCycleSeconds": 129.8934290849138
+                },
+                {
+                  "cycle": 2,
+                  "roleInputSeconds": {
+                    "one8": 14.204543661559
+                  },
+                  "inputComputeBlockSeconds": 14.204543661559,
+                  "roleObservedComputeSleepSum": {
+                    "worker1": 14.2055176012218
+                  },
+                  "computeBlockSpanSeconds": 14.213289734208956,
+                  "uploadSpanSeconds": 9.32076440914534,
+                  "psAggregateSeconds": 47.397921298164874,
+                  "psApplySeconds": 26.257535475073382,
+                  "psServiceSeconds": 73.65545677323826,
+                  "downloadSpanSeconds": 14.23407246498391,
+                  "waitSpanSeconds": 73.65677386894822,
+                  "noncomputeSeconds": 97.21245009591803,
+                  "predictedCycleSeconds": 111.42573983012699
+                },
+                {
+                  "cycle": 3,
+                  "roleInputSeconds": {
+                    "one8": 14.204543661559
+                  },
+                  "inputComputeBlockSeconds": 14.204543661559,
+                  "roleObservedComputeSleepSum": {
+                    "worker1": 14.20557503704913
+                  },
+                  "computeBlockSpanSeconds": 14.2116963500157,
+                  "uploadSpanSeconds": 8.134168750839308,
+                  "psAggregateSeconds": 47.30835746601224,
+                  "psApplySeconds": 30.073439810890704,
+                  "psServiceSeconds": 77.38179727690294,
+                  "downloadSpanSeconds": 14.846094232983887,
+                  "waitSpanSeconds": 77.38288142997772,
+                  "noncomputeSeconds": 100.36335961706936,
+                  "predictedCycleSeconds": 114.57505596708506
+                }
+              ],
+              "sharedArraySHA256": "69d84a7e059aeb3614ef4fa9de2eaed8b14d01be63d067c33eb3bdeb427a9329",
+              "sourceScoreSHA256": "cd35207b881a673d572abc68d71b4372cda7a23f8efc26ea6b2e89368595ef7a",
+              "stageSource": "native clock traces; actual local process sleeps, service, and overlapped transfers"
+            },
+            "B": {
+              "activeSeconds": 669.0572651911061,
+              "tokensPerSecond": 18.366140896011522,
+              "cycles": [
+                {
+                  "cycle": 1,
+                  "roleInputSeconds": {
+                    "four0": 10.493651155615225,
+                    "four1": 11.109558685682714
+                  },
+                  "inputComputeBlockSeconds": 11.109558685682714,
+                  "roleObservedComputeSleepSum": {
+                    "worker1": 10.494625730672851,
+                    "worker2": 11.110606468748301
+                  },
+                  "computeBlockSpanSeconds": 12.131598287029192,
+                  "uploadSpanSeconds": 12.300007220823318,
+                  "psAggregateSeconds": 79.38756673503667,
+                  "psApplySeconds": 26.737516765017062,
+                  "psServiceSeconds": 106.12508350005373,
+                  "downloadSpanSeconds": 16.225580110913143,
+                  "waitSpanSeconds": 107.83955061482266,
+                  "noncomputeSeconds": 132.8070537499152,
+                  "predictedCycleSeconds": 144.9386520369444
+                },
+                {
+                  "cycle": 2,
+                  "roleInputSeconds": {
+                    "four0": 7.781331579550169,
+                    "four1": 7.884130297112279
+                  },
+                  "inputComputeBlockSeconds": 7.884130297112279,
+                  "roleObservedComputeSleepSum": {
+                    "worker1": 7.782391882268712,
+                    "worker2": 7.885172399226576
+                  },
+                  "computeBlockSpanSeconds": 8.107755903154612,
+                  "uploadSpanSeconds": 9.935237491270527,
+                  "psAggregateSeconds": 166.98561676498502,
+                  "psApplySeconds": 26.670247295172885,
+                  "psServiceSeconds": 193.6558640601579,
+                  "downloadSpanSeconds": 43.08449301193468,
+                  "waitSpanSeconds": 194.806015945971,
+                  "noncomputeSeconds": 245.6234987489879,
+                  "predictedCycleSeconds": 253.73125465214252
+                },
+                {
+                  "cycle": 3,
+                  "roleInputSeconds": {
+                    "four0": 7.781331579550169,
+                    "four1": 7.884130297112279
+                  },
+                  "inputComputeBlockSeconds": 7.884130297112279,
+                  "roleObservedComputeSleepSum": {
+                    "worker1": 7.782272886484861,
+                    "worker2": 7.885167988250032
+                  },
+                  "computeBlockSpanSeconds": 8.52268531685695,
+                  "uploadSpanSeconds": 9.02858181297779,
+                  "psAggregateSeconds": 199.79343340313062,
+                  "psApplySeconds": 26.61911001894623,
+                  "psServiceSeconds": 226.41254342207685,
+                  "downloadSpanSeconds": 27.05370926600881,
+                  "waitSpanSeconds": 227.50966933206655,
+                  "noncomputeSeconds": 261.86467318516225,
+                  "predictedCycleSeconds": 270.3873585020192
+                }
+              ],
+              "sharedArraySHA256": "69d84a7e059aeb3614ef4fa9de2eaed8b14d01be63d067c33eb3bdeb427a9329",
+              "sourceScoreSHA256": "5f222c12bd792188700e70d8f66e23077916b93d95e7ad61c17495137ada9857",
+              "stageSource": "native clock traces; actual local process sleeps, service, and overlapped transfers"
+            }
+          }
+        }
+      },
+      "emulatorRaw": [
+        "emulator/scores/h16-one8.json",
+        "emulator/scores/h16-two4.json"
+      ],
+      "missing": "旧 profile 未在本轮两个留出 H 运行原生 Emulator。"
+    },
+    "128": {
+      "H": 128,
+      "tokens": 98304,
+      "sharedSchedulePath": "profiles/step-vectors-H128.json",
+      "sharedScheduleSHA256": "4cf3e892c9f8e8bc3cf87c618cc9451462bf36a439094d2ac90fa55975f61900",
+      "sharedArraySHA256": "9b0e4bb35ab5d0ee17ed34182c0f7ff91823d98096a3e40accdab4193a5b4a5c",
+      "methods": {
+        "旧 profile 分摊": {
+          "A": 170.64337811689091,
+          "B": 159.8063566385911,
+          "choice": "A",
+          "predictedSeconds": {
+            "A": 576.0786095822696,
+            "B": 615.1444915443426
+          },
+          "stages": {
+            "A": [
+              {
+                "cycle": 1,
+                "noncomputeSeconds": 100.73324966430664,
+                "uploadSpanSeconds": 9.318258047103882,
+                "psAggregateSeconds": 47.51801436697133,
+                "psApplySeconds": 28.573005173821002,
+                "psServiceSeconds": 76.09116039588116,
+                "downloadSpanSeconds": 13.615269660949707,
+                "otherOrOverlapSeconds": 1.7085615603718907,
+                "roleComputeSeconds": {
+                  "one8": 96.622481998289
+                },
+                "computeBlockSpanSeconds": 96.622481998289,
+                "predictedCycleSeconds": 197.35573166259564
+              },
+              {
+                "cycle": 2,
+                "noncomputeSeconds": 96.22006821632385,
+                "uploadSpanSeconds": 8.904643297195435,
+                "psAggregateSeconds": 46.5577439700719,
+                "psApplySeconds": 28.48567330511287,
+                "psServiceSeconds": 75.04346147901379,
+                "downloadSpanSeconds": 12.253708600997925,
+                "otherOrOverlapSeconds": 0.018254839116707444,
+                "roleComputeSeconds": {
+                  "one8": 93.81084594130516
+                },
+                "computeBlockSpanSeconds": 93.81084594130516,
+                "predictedCycleSeconds": 190.030914157629
+              },
+              {
+                "cycle": 3,
+                "noncomputeSeconds": 94.88111782073975,
+                "uploadSpanSeconds": 7.1833815574646,
+                "psAggregateSeconds": 46.57946764607914,
+                "psApplySeconds": 28.62919314415194,
+                "psServiceSeconds": 75.20870322105475,
+                "downloadSpanSeconds": 12.473268032073975,
+                "otherOrOverlapSeconds": 0.015765010146424174,
+                "roleComputeSeconds": {
+                  "one8": 93.81084594130516
+                },
+                "computeBlockSpanSeconds": 93.81084594130516,
+                "predictedCycleSeconds": 188.6919637620449
+              }
+            ],
+            "B": [
+              {
+                "cycle": 1,
+                "noncomputeSeconds": 146.87678694725037,
+                "uploadSpanSeconds": 11.141587972640991,
+                "psAggregateSeconds": 84.91116510308348,
+                "psApplySeconds": 36.396691523958,
+                "psServiceSeconds": 121.30802364391275,
+                "downloadSpanSeconds": 14.28997254371643,
+                "otherOrOverlapSeconds": 0.13720278698019683,
+                "roleComputeSeconds": {
+                  "four0": 71.20100154576357,
+                  "four1": 70.97166232031304
+                },
+                "computeBlockSpanSeconds": 71.20100154576357,
+                "predictedCycleSeconds": 218.07778849301394
+              },
+              {
+                "cycle": 2,
+                "noncomputeSeconds": 126.24238324165344,
+                "uploadSpanSeconds": 8.32538914680481,
+                "psAggregateSeconds": 78.11228233808652,
+                "psApplySeconds": 27.63124390807934,
+                "psServiceSeconds": 105.74357631709427,
+                "downloadSpanSeconds": 13.834818840026855,
+                "otherOrOverlapSeconds": -1.661401062272489,
+                "roleComputeSeconds": {
+                  "four0": 68.63164339959621,
+                  "four1": 68.27284742891788
+                },
+                "computeBlockSpanSeconds": 68.63164339959621,
+                "predictedCycleSeconds": 194.87402664124966
+              },
+              {
+                "cycle": 3,
+                "noncomputeSeconds": 133.5610330104828,
+                "uploadSpanSeconds": 9.674142360687256,
+                "psAggregateSeconds": 82.05916219996288,
+                "psApplySeconds": 28.439066651975736,
+                "psServiceSeconds": 110.49828965007327,
+                "downloadSpanSeconds": 13.859148025512695,
+                "otherOrOverlapSeconds": -0.47054702579043806,
+                "roleComputeSeconds": {
+                  "four0": 68.63164339959621,
+                  "four1": 68.27284742891788
+                },
+                "computeBlockSpanSeconds": 68.63164339959621,
+                "predictedCycleSeconds": 202.192676410079
+              }
+            ]
+          },
+          "details": {
+            "A": {
+              "activeSeconds": 576.0786095822696,
+              "tokensPerSecond": 170.64337811689091,
+              "cycles": [
+                {
+                  "cycle": 1,
+                  "noncomputeSeconds": 100.73324966430664,
+                  "uploadSpanSeconds": 9.318258047103882,
+                  "psAggregateSeconds": 47.51801436697133,
+                  "psApplySeconds": 28.573005173821002,
+                  "psServiceSeconds": 76.09116039588116,
+                  "downloadSpanSeconds": 13.615269660949707,
+                  "otherOrOverlapSeconds": 1.7085615603718907,
+                  "roleComputeSeconds": {
+                    "one8": 96.622481998289
+                  },
+                  "computeBlockSpanSeconds": 96.622481998289,
+                  "predictedCycleSeconds": 197.35573166259564
+                },
+                {
+                  "cycle": 2,
+                  "noncomputeSeconds": 96.22006821632385,
+                  "uploadSpanSeconds": 8.904643297195435,
+                  "psAggregateSeconds": 46.5577439700719,
+                  "psApplySeconds": 28.48567330511287,
+                  "psServiceSeconds": 75.04346147901379,
+                  "downloadSpanSeconds": 12.253708600997925,
+                  "otherOrOverlapSeconds": 0.018254839116707444,
+                  "roleComputeSeconds": {
+                    "one8": 93.81084594130516
+                  },
+                  "computeBlockSpanSeconds": 93.81084594130516,
+                  "predictedCycleSeconds": 190.030914157629
+                },
+                {
+                  "cycle": 3,
+                  "noncomputeSeconds": 94.88111782073975,
+                  "uploadSpanSeconds": 7.1833815574646,
+                  "psAggregateSeconds": 46.57946764607914,
+                  "psApplySeconds": 28.62919314415194,
+                  "psServiceSeconds": 75.20870322105475,
+                  "downloadSpanSeconds": 12.473268032073975,
+                  "otherOrOverlapSeconds": 0.015765010146424174,
+                  "roleComputeSeconds": {
+                    "one8": 93.81084594130516
+                  },
+                  "computeBlockSpanSeconds": 93.81084594130516,
+                  "predictedCycleSeconds": 188.6919637620449
+                }
+              ],
+              "sharedArraySHA256": "4721f9301bed848eef3e79896b604f7b76b945fd6d6484ea2a72f50ad1268201",
+              "sourceCalibration": "formal-a2",
+              "stageSource": "H1 representative median-residual trial, preserved substage receipts; no separate fits"
+            },
+            "B": {
+              "activeSeconds": 615.1444915443426,
+              "tokensPerSecond": 159.8063566385911,
+              "cycles": [
+                {
+                  "cycle": 1,
+                  "noncomputeSeconds": 146.87678694725037,
+                  "uploadSpanSeconds": 11.141587972640991,
+                  "psAggregateSeconds": 84.91116510308348,
+                  "psApplySeconds": 36.396691523958,
+                  "psServiceSeconds": 121.30802364391275,
+                  "downloadSpanSeconds": 14.28997254371643,
+                  "otherOrOverlapSeconds": 0.13720278698019683,
+                  "roleComputeSeconds": {
+                    "four0": 71.20100154576357,
+                    "four1": 70.97166232031304
+                  },
+                  "computeBlockSpanSeconds": 71.20100154576357,
+                  "predictedCycleSeconds": 218.07778849301394
+                },
+                {
+                  "cycle": 2,
+                  "noncomputeSeconds": 126.24238324165344,
+                  "uploadSpanSeconds": 8.32538914680481,
+                  "psAggregateSeconds": 78.11228233808652,
+                  "psApplySeconds": 27.63124390807934,
+                  "psServiceSeconds": 105.74357631709427,
+                  "downloadSpanSeconds": 13.834818840026855,
+                  "otherOrOverlapSeconds": -1.661401062272489,
+                  "roleComputeSeconds": {
+                    "four0": 68.63164339959621,
+                    "four1": 68.27284742891788
+                  },
+                  "computeBlockSpanSeconds": 68.63164339959621,
+                  "predictedCycleSeconds": 194.87402664124966
+                },
+                {
+                  "cycle": 3,
+                  "noncomputeSeconds": 133.5610330104828,
+                  "uploadSpanSeconds": 9.674142360687256,
+                  "psAggregateSeconds": 82.05916219996288,
+                  "psApplySeconds": 28.439066651975736,
+                  "psServiceSeconds": 110.49828965007327,
+                  "downloadSpanSeconds": 13.859148025512695,
+                  "otherOrOverlapSeconds": -0.47054702579043806,
+                  "roleComputeSeconds": {
+                    "four0": 68.63164339959621,
+                    "four1": 68.27284742891788
+                  },
+                  "computeBlockSpanSeconds": 68.63164339959621,
+                  "predictedCycleSeconds": 202.192676410079
+                }
+              ],
+              "sharedArraySHA256": "4721f9301bed848eef3e79896b604f7b76b945fd6d6484ea2a72f50ad1268201",
+              "sourceCalibration": "formal-b2",
+              "stageSource": "H1 representative median-residual trial, preserved substage receipts; no separate fits"
+            }
+          }
+        },
+        "新 profile 分摊": {
+          "A": 153.7493358558889,
+          "B": 164.21405986498192,
+          "choice": "B",
+          "predictedSeconds": {
+            "A": 639.3783716382459,
+            "B": 598.6332722108345
+          },
+          "stages": {
+            "A": [
+              {
+                "cycle": 1,
+                "noncomputeSeconds": 100.73324966430664,
+                "uploadSpanSeconds": 9.318258047103882,
+                "psAggregateSeconds": 47.51801436697133,
+                "psApplySeconds": 28.573005173821002,
+                "psServiceSeconds": 76.09116039588116,
+                "downloadSpanSeconds": 13.615269660949707,
+                "otherOrOverlapSeconds": 1.7085615603718907,
+                "roleComputeSeconds": {
+                  "one8": 117.77325158985332
+                },
+                "computeBlockSpanSeconds": 117.77325158985332,
+                "predictedCycleSeconds": 218.50650125415996
+              },
+              {
+                "cycle": 2,
+                "noncomputeSeconds": 96.22006821632385,
+                "uploadSpanSeconds": 8.904643297195435,
+                "psAggregateSeconds": 46.5577439700719,
+                "psApplySeconds": 28.48567330511287,
+                "psServiceSeconds": 75.04346147901379,
+                "downloadSpanSeconds": 12.253708600997925,
+                "otherOrOverlapSeconds": 0.018254839116707444,
+                "roleComputeSeconds": {
+                  "one8": 114.88534217351116
+                },
+                "computeBlockSpanSeconds": 114.88534217351116,
+                "predictedCycleSeconds": 211.10541038983501
+              },
+              {
+                "cycle": 3,
+                "noncomputeSeconds": 94.88111782073975,
+                "uploadSpanSeconds": 7.1833815574646,
+                "psAggregateSeconds": 46.57946764607914,
+                "psApplySeconds": 28.62919314415194,
+                "psServiceSeconds": 75.20870322105475,
+                "downloadSpanSeconds": 12.473268032073975,
+                "otherOrOverlapSeconds": 0.015765010146424174,
+                "roleComputeSeconds": {
+                  "one8": 114.88534217351116
+                },
+                "computeBlockSpanSeconds": 114.88534217351116,
+                "predictedCycleSeconds": 209.7664599942509
+              }
+            ],
+            "B": [
+              {
+                "cycle": 1,
+                "noncomputeSeconds": 146.87678694725037,
+                "uploadSpanSeconds": 11.141587972640991,
+                "psAggregateSeconds": 84.91116510308348,
+                "psApplySeconds": 36.396691523958,
+                "psServiceSeconds": 121.30802364391275,
+                "downloadSpanSeconds": 14.28997254371643,
+                "otherOrOverlapSeconds": 0.13720278698019683,
+                "roleComputeSeconds": {
+                  "four0": 64.76467925705947,
+                  "four1": 66.13464192952961
+                },
+                "computeBlockSpanSeconds": 66.13464192952961,
+                "predictedCycleSeconds": 213.01142887677997
+              },
+              {
+                "cycle": 2,
+                "noncomputeSeconds": 126.24238324165344,
+                "uploadSpanSeconds": 8.32538914680481,
+                "psAggregateSeconds": 78.11228233808652,
+                "psApplySeconds": 27.63124390807934,
+                "psServiceSeconds": 105.74357631709427,
+                "downloadSpanSeconds": 13.834818840026855,
+                "otherOrOverlapSeconds": -1.661401062272489,
+                "roleComputeSeconds": {
+                  "four0": 62.052359680994414,
+                  "four1": 62.90921354095917
+                },
+                "computeBlockSpanSeconds": 62.90921354095917,
+                "predictedCycleSeconds": 189.15159678261261
+              },
+              {
+                "cycle": 3,
+                "noncomputeSeconds": 133.5610330104828,
+                "uploadSpanSeconds": 9.674142360687256,
+                "psAggregateSeconds": 82.05916219996288,
+                "psApplySeconds": 28.439066651975736,
+                "psServiceSeconds": 110.49828965007327,
+                "downloadSpanSeconds": 13.859148025512695,
+                "otherOrOverlapSeconds": -0.47054702579043806,
+                "roleComputeSeconds": {
+                  "four0": 62.052359680994414,
+                  "four1": 62.90921354095917
+                },
+                "computeBlockSpanSeconds": 62.90921354095917,
+                "predictedCycleSeconds": 196.47024655144196
+              }
+            ]
+          },
+          "details": {
+            "A": {
+              "activeSeconds": 639.3783716382459,
+              "tokensPerSecond": 153.7493358558889,
+              "cycles": [
+                {
+                  "cycle": 1,
+                  "noncomputeSeconds": 100.73324966430664,
+                  "uploadSpanSeconds": 9.318258047103882,
+                  "psAggregateSeconds": 47.51801436697133,
+                  "psApplySeconds": 28.573005173821002,
+                  "psServiceSeconds": 76.09116039588116,
+                  "downloadSpanSeconds": 13.615269660949707,
+                  "otherOrOverlapSeconds": 1.7085615603718907,
+                  "roleComputeSeconds": {
+                    "one8": 117.77325158985332
+                  },
+                  "computeBlockSpanSeconds": 117.77325158985332,
+                  "predictedCycleSeconds": 218.50650125415996
+                },
+                {
+                  "cycle": 2,
+                  "noncomputeSeconds": 96.22006821632385,
+                  "uploadSpanSeconds": 8.904643297195435,
+                  "psAggregateSeconds": 46.5577439700719,
+                  "psApplySeconds": 28.48567330511287,
+                  "psServiceSeconds": 75.04346147901379,
+                  "downloadSpanSeconds": 12.253708600997925,
+                  "otherOrOverlapSeconds": 0.018254839116707444,
+                  "roleComputeSeconds": {
+                    "one8": 114.88534217351116
+                  },
+                  "computeBlockSpanSeconds": 114.88534217351116,
+                  "predictedCycleSeconds": 211.10541038983501
+                },
+                {
+                  "cycle": 3,
+                  "noncomputeSeconds": 94.88111782073975,
+                  "uploadSpanSeconds": 7.1833815574646,
+                  "psAggregateSeconds": 46.57946764607914,
+                  "psApplySeconds": 28.62919314415194,
+                  "psServiceSeconds": 75.20870322105475,
+                  "downloadSpanSeconds": 12.473268032073975,
+                  "otherOrOverlapSeconds": 0.015765010146424174,
+                  "roleComputeSeconds": {
+                    "one8": 114.88534217351116
+                  },
+                  "computeBlockSpanSeconds": 114.88534217351116,
+                  "predictedCycleSeconds": 209.7664599942509
+                }
+              ],
+              "sharedArraySHA256": "9b0e4bb35ab5d0ee17ed34182c0f7ff91823d98096a3e40accdab4193a5b4a5c",
+              "sourceCalibration": "formal-a2",
+              "stageSource": "H1 representative median-residual trial, preserved substage receipts; no separate fits"
+            },
+            "B": {
+              "activeSeconds": 598.6332722108345,
+              "tokensPerSecond": 164.21405986498192,
+              "cycles": [
+                {
+                  "cycle": 1,
+                  "noncomputeSeconds": 146.87678694725037,
+                  "uploadSpanSeconds": 11.141587972640991,
+                  "psAggregateSeconds": 84.91116510308348,
+                  "psApplySeconds": 36.396691523958,
+                  "psServiceSeconds": 121.30802364391275,
+                  "downloadSpanSeconds": 14.28997254371643,
+                  "otherOrOverlapSeconds": 0.13720278698019683,
+                  "roleComputeSeconds": {
+                    "four0": 64.76467925705947,
+                    "four1": 66.13464192952961
+                  },
+                  "computeBlockSpanSeconds": 66.13464192952961,
+                  "predictedCycleSeconds": 213.01142887677997
+                },
+                {
+                  "cycle": 2,
+                  "noncomputeSeconds": 126.24238324165344,
+                  "uploadSpanSeconds": 8.32538914680481,
+                  "psAggregateSeconds": 78.11228233808652,
+                  "psApplySeconds": 27.63124390807934,
+                  "psServiceSeconds": 105.74357631709427,
+                  "downloadSpanSeconds": 13.834818840026855,
+                  "otherOrOverlapSeconds": -1.661401062272489,
+                  "roleComputeSeconds": {
+                    "four0": 62.052359680994414,
+                    "four1": 62.90921354095917
+                  },
+                  "computeBlockSpanSeconds": 62.90921354095917,
+                  "predictedCycleSeconds": 189.15159678261261
+                },
+                {
+                  "cycle": 3,
+                  "noncomputeSeconds": 133.5610330104828,
+                  "uploadSpanSeconds": 9.674142360687256,
+                  "psAggregateSeconds": 82.05916219996288,
+                  "psApplySeconds": 28.439066651975736,
+                  "psServiceSeconds": 110.49828965007327,
+                  "downloadSpanSeconds": 13.859148025512695,
+                  "otherOrOverlapSeconds": -0.47054702579043806,
+                  "roleComputeSeconds": {
+                    "four0": 62.052359680994414,
+                    "four1": 62.90921354095917
+                  },
+                  "computeBlockSpanSeconds": 62.90921354095917,
+                  "predictedCycleSeconds": 196.47024655144196
+                }
+              ],
+              "sharedArraySHA256": "9b0e4bb35ab5d0ee17ed34182c0f7ff91823d98096a3e40accdab4193a5b4a5c",
+              "sourceCalibration": "formal-b2",
+              "stageSource": "H1 representative median-residual trial, preserved substage receipts; no separate fits"
+            }
+          }
+        },
+        "新 profile Emulator": {
+          "A": 155.26653319477995,
+          "B": 143.65635239923566,
+          "choice": "A",
+          "predictedSeconds": {
+            "A": 633.1306430129334,
+            "B": 684.2997080059722
+          },
+          "stages": {
+            "A": [
+              {
+                "cycle": 1,
+                "roleInputSeconds": {
+                  "one8": 117.77325158985332
+                },
+                "inputComputeBlockSeconds": 117.77325158985332,
+                "roleObservedComputeSleepSum": {
+                  "worker1": 117.78166525787674
+                },
+                "computeBlockSpanSeconds": 117.84652185207233,
+                "uploadSpanSeconds": 9.25156570598483,
+                "psAggregateSeconds": 49.155718257883564,
+                "psApplySeconds": 25.95348025416024,
+                "psServiceSeconds": 75.1091985120438,
+                "downloadSpanSeconds": 16.119363816920668,
+                "waitSpanSeconds": 75.11214999086224,
+                "noncomputeSeconds": 100.48387600900605,
+                "predictedCycleSeconds": 218.33039786107838
+              },
+              {
+                "cycle": 2,
+                "roleInputSeconds": {
+                  "one8": 114.88534217351116
+                },
+                "inputComputeBlockSeconds": 114.88534217351116,
+                "roleObservedComputeSleepSum": {
+                  "worker1": 114.89359161560424
+                },
+                "computeBlockSpanSeconds": 114.94385333987884,
+                "uploadSpanSeconds": 8.248024800093845,
+                "psAggregateSeconds": 44.03273203200661,
+                "psApplySeconds": 26.17569714295678,
+                "psServiceSeconds": 70.20842917496338,
+                "downloadSpanSeconds": 13.928441224852577,
+                "waitSpanSeconds": 70.20948785613291,
+                "noncomputeSeconds": 92.38668768201023,
+                "predictedCycleSeconds": 207.33054102188908
+              },
+              {
+                "cycle": 3,
+                "roleInputSeconds": {
+                  "one8": 114.88534217351116
+                },
+                "inputComputeBlockSeconds": 114.88534217351116,
+                "roleObservedComputeSleepSum": {
+                  "worker1": 114.89364144625142
+                },
+                "computeBlockSpanSeconds": 114.94407876697369,
+                "uploadSpanSeconds": 7.248662983998656,
+                "psAggregateSeconds": 45.076466924045235,
+                "psApplySeconds": 26.054868075065315,
+                "psServiceSeconds": 71.13133499911055,
+                "downloadSpanSeconds": 14.144277762854472,
+                "waitSpanSeconds": 71.13248128886335,
+                "noncomputeSeconds": 92.52562536299229,
+                "predictedCycleSeconds": 207.46970412996598
+              }
+            ],
+            "B": [
+              {
+                "cycle": 1,
+                "roleInputSeconds": {
+                  "four0": 64.76467925705947,
+                  "four1": 66.13464192952961
+                },
+                "inputComputeBlockSeconds": 66.13464192952961,
+                "roleObservedComputeSleepSum": {
+                  "worker1": 64.77271916717291,
+                  "worker2": 66.14205397875048
+                },
+                "computeBlockSpanSeconds": 69.6391781650018,
+                "uploadSpanSeconds": 14.29015998612158,
+                "psAggregateSeconds": 79.89476200006902,
+                "psApplySeconds": 26.735601800959557,
+                "psServiceSeconds": 106.63036380102858,
+                "downloadSpanSeconds": 16.91989321098663,
+                "waitSpanSeconds": 111.466264460003,
+                "noncomputeSeconds": 132.65632243803702,
+                "predictedCycleSeconds": 202.29550060303882
+              },
+              {
+                "cycle": 2,
+                "roleInputSeconds": {
+                  "four0": 62.052359680994414,
+                  "four1": 62.90921354095917
+                },
+                "inputComputeBlockSeconds": 62.90921354095917,
+                "roleObservedComputeSleepSum": {
+                  "worker1": 62.060386259807274,
+                  "worker2": 62.917427870677784
+                },
+                "computeBlockSpanSeconds": 62.96355160884559,
+                "uploadSpanSeconds": 9.808063367148861,
+                "psAggregateSeconds": 173.5643337459769,
+                "psApplySeconds": 25.670149048790336,
+                "psServiceSeconds": 199.23448279476725,
+                "downloadSpanSeconds": 15.544435690157115,
+                "waitSpanSeconds": 200.58050985098816,
+                "noncomputeSeconds": 224.02939461101778,
+                "predictedCycleSeconds": 286.99294621986337
+              },
+              {
+                "cycle": 3,
+                "roleInputSeconds": {
+                  "four0": 62.052359680994414,
+                  "four1": 62.90921354095917
+                },
+                "inputComputeBlockSeconds": 62.90921354095917,
+                "roleObservedComputeSleepSum": {
+                  "worker1": 62.060573909198865,
+                  "worker2": 62.91752831754275
+                },
+                "computeBlockSpanSeconds": 62.964341558050364,
+                "uploadSpanSeconds": 10.089624837040901,
+                "psAggregateSeconds": 77.24994201399386,
+                "psApplySeconds": 26.759284676983953,
+                "psServiceSeconds": 104.00922669097781,
+                "downloadSpanSeconds": 18.715291049098596,
+                "waitSpanSeconds": 105.24163005012088,
+                "noncomputeSeconds": 132.04691962501965,
+                "predictedCycleSeconds": 195.01126118307002
+              }
+            ]
+          },
+          "details": {
+            "A": {
+              "activeSeconds": 633.1306430129334,
+              "tokensPerSecond": 155.26653319477995,
+              "cycles": [
+                {
+                  "cycle": 1,
+                  "roleInputSeconds": {
+                    "one8": 117.77325158985332
+                  },
+                  "inputComputeBlockSeconds": 117.77325158985332,
+                  "roleObservedComputeSleepSum": {
+                    "worker1": 117.78166525787674
+                  },
+                  "computeBlockSpanSeconds": 117.84652185207233,
+                  "uploadSpanSeconds": 9.25156570598483,
+                  "psAggregateSeconds": 49.155718257883564,
+                  "psApplySeconds": 25.95348025416024,
+                  "psServiceSeconds": 75.1091985120438,
+                  "downloadSpanSeconds": 16.119363816920668,
+                  "waitSpanSeconds": 75.11214999086224,
+                  "noncomputeSeconds": 100.48387600900605,
+                  "predictedCycleSeconds": 218.33039786107838
+                },
+                {
+                  "cycle": 2,
+                  "roleInputSeconds": {
+                    "one8": 114.88534217351116
+                  },
+                  "inputComputeBlockSeconds": 114.88534217351116,
+                  "roleObservedComputeSleepSum": {
+                    "worker1": 114.89359161560424
+                  },
+                  "computeBlockSpanSeconds": 114.94385333987884,
+                  "uploadSpanSeconds": 8.248024800093845,
+                  "psAggregateSeconds": 44.03273203200661,
+                  "psApplySeconds": 26.17569714295678,
+                  "psServiceSeconds": 70.20842917496338,
+                  "downloadSpanSeconds": 13.928441224852577,
+                  "waitSpanSeconds": 70.20948785613291,
+                  "noncomputeSeconds": 92.38668768201023,
+                  "predictedCycleSeconds": 207.33054102188908
+                },
+                {
+                  "cycle": 3,
+                  "roleInputSeconds": {
+                    "one8": 114.88534217351116
+                  },
+                  "inputComputeBlockSeconds": 114.88534217351116,
+                  "roleObservedComputeSleepSum": {
+                    "worker1": 114.89364144625142
+                  },
+                  "computeBlockSpanSeconds": 114.94407876697369,
+                  "uploadSpanSeconds": 7.248662983998656,
+                  "psAggregateSeconds": 45.076466924045235,
+                  "psApplySeconds": 26.054868075065315,
+                  "psServiceSeconds": 71.13133499911055,
+                  "downloadSpanSeconds": 14.144277762854472,
+                  "waitSpanSeconds": 71.13248128886335,
+                  "noncomputeSeconds": 92.52562536299229,
+                  "predictedCycleSeconds": 207.46970412996598
+                }
+              ],
+              "sharedArraySHA256": "9b0e4bb35ab5d0ee17ed34182c0f7ff91823d98096a3e40accdab4193a5b4a5c",
+              "sourceScoreSHA256": "7ac003f5e26dabc4246c215fae5e456cf91aad03501bef161915a77801def471",
+              "stageSource": "native clock traces; actual local process sleeps, service, and overlapped transfers"
+            },
+            "B": {
+              "activeSeconds": 684.2997080059722,
+              "tokensPerSecond": 143.65635239923566,
+              "cycles": [
+                {
+                  "cycle": 1,
+                  "roleInputSeconds": {
+                    "four0": 64.76467925705947,
+                    "four1": 66.13464192952961
+                  },
+                  "inputComputeBlockSeconds": 66.13464192952961,
+                  "roleObservedComputeSleepSum": {
+                    "worker1": 64.77271916717291,
+                    "worker2": 66.14205397875048
+                  },
+                  "computeBlockSpanSeconds": 69.6391781650018,
+                  "uploadSpanSeconds": 14.29015998612158,
+                  "psAggregateSeconds": 79.89476200006902,
+                  "psApplySeconds": 26.735601800959557,
+                  "psServiceSeconds": 106.63036380102858,
+                  "downloadSpanSeconds": 16.91989321098663,
+                  "waitSpanSeconds": 111.466264460003,
+                  "noncomputeSeconds": 132.65632243803702,
+                  "predictedCycleSeconds": 202.29550060303882
+                },
+                {
+                  "cycle": 2,
+                  "roleInputSeconds": {
+                    "four0": 62.052359680994414,
+                    "four1": 62.90921354095917
+                  },
+                  "inputComputeBlockSeconds": 62.90921354095917,
+                  "roleObservedComputeSleepSum": {
+                    "worker1": 62.060386259807274,
+                    "worker2": 62.917427870677784
+                  },
+                  "computeBlockSpanSeconds": 62.96355160884559,
+                  "uploadSpanSeconds": 9.808063367148861,
+                  "psAggregateSeconds": 173.5643337459769,
+                  "psApplySeconds": 25.670149048790336,
+                  "psServiceSeconds": 199.23448279476725,
+                  "downloadSpanSeconds": 15.544435690157115,
+                  "waitSpanSeconds": 200.58050985098816,
+                  "noncomputeSeconds": 224.02939461101778,
+                  "predictedCycleSeconds": 286.99294621986337
+                },
+                {
+                  "cycle": 3,
+                  "roleInputSeconds": {
+                    "four0": 62.052359680994414,
+                    "four1": 62.90921354095917
+                  },
+                  "inputComputeBlockSeconds": 62.90921354095917,
+                  "roleObservedComputeSleepSum": {
+                    "worker1": 62.060573909198865,
+                    "worker2": 62.91752831754275
+                  },
+                  "computeBlockSpanSeconds": 62.964341558050364,
+                  "uploadSpanSeconds": 10.089624837040901,
+                  "psAggregateSeconds": 77.24994201399386,
+                  "psApplySeconds": 26.759284676983953,
+                  "psServiceSeconds": 104.00922669097781,
+                  "downloadSpanSeconds": 18.715291049098596,
+                  "waitSpanSeconds": 105.24163005012088,
+                  "noncomputeSeconds": 132.04691962501965,
+                  "predictedCycleSeconds": 195.01126118307002
+                }
+              ],
+              "sharedArraySHA256": "9b0e4bb35ab5d0ee17ed34182c0f7ff91823d98096a3e40accdab4193a5b4a5c",
+              "sourceScoreSHA256": "5508c5a7af4919aedcb763a9d65b835f2c413d8ea0293127f8c6f656f0c58be8",
+              "stageSource": "native clock traces; actual local process sleeps, service, and overlapped transfers"
+            }
+          }
+        }
+      },
+      "emulatorRaw": [
+        "emulator/scores/h128-one8.json",
+        "emulator/scores/h128-two4.json"
+      ],
+      "missing": "旧 profile 未在本轮两个留出 H 运行原生 Emulator。"
+    }
+  },
+  "selectionScreen": [
+    {
+      "H": 128,
+      "simpleA": 153.7493358558889,
+      "simpleB": 164.21405986498192,
+      "ratioBoverA": 1.0680635395973466,
+      "inputSHA256": "4cf3e892c9f8e8bc3cf87c618cc9451462bf36a439094d2ac90fa55975f61900"
+    }
+  ],
+  "sourcesSHA256": {
+    "emulator/scores/prediction-H16.json": "011db4f5bc1712f33b1fe6907fb65df892b4c57d8ee099164804497cd87ac2d1",
+    "emulator/scores/h16-one8.json": "cd35207b881a673d572abc68d71b4372cda7a23f8efc26ea6b2e89368595ef7a",
+    "emulator/scores/h16-two4.json": "5f222c12bd792188700e70d8f66e23077916b93d95e7ad61c17495137ada9857",
+    "emulator/scores/prediction-H128.json": "6916f16303833cee71e72b57143b6cdbd8d5607e676c22c936de3ac34568615c",
+    "emulator/scores/h128-one8.json": "7ac003f5e26dabc4246c215fae5e456cf91aad03501bef161915a77801def471",
+    "emulator/scores/h128-two4.json": "5508c5a7af4919aedcb763a9d65b835f2c413d8ea0293127f8c6f656f0c58be8",
+    "emulator/input-seal.json": "4b95af615b4df24cec1e68b30a9727da6e8f09a9a1cf10970f9727aae66fb1c3",
+    "emulator/METHOD.md": "0e7ff17600d28c7255197e7938dc0c6dbfb43d4a2523a1bae16c5e46faface84",
+    "emulator/old-new-simple.json": "fa3dfc7193f683c5cff4f2e192982a7ecb3070a1e5f9566f3215257e1ed2528c",
+    "emulator/historical-counterfactual.json": "f14b0c394381cd27ed1c7ccc20f26fca4e4248cdbd180c92f4827c9b81db1082",
+    "emulator/finish.py": "674098f641483d930687fa2dfb884e4818e4c0862f869b7728be0f82b7185171",
+    "decision/PROTOCOL.md": "cdf12b325dd094053c01799539167071b1c744c7c47084e1575e9e4b3e625f31",
+    "profiles/common-profile.json": "838244a38e0c0d616740e66aabcbfc46bc81ec3a46bc1b5d9ae2263a765234c4",
+    "profiles/step-vectors-H16.json": "6eb7934eb11762bf80b1d46cdb9a08c2e637376823093443c4e3a54c20918653",
+    "profiles/step-vectors-H128.json": "4cf3e892c9f8e8bc3cf87c618cc9451462bf36a439094d2ac90fa55975f61900",
+    "profiles/step-vectors-H64.json": "87d2f8e0b9e6d1059e4aba7ee2a650b6202588c8aa0067aaafb7d2552aa997ca",
+    "profiles/step-vectors-H181.json": "bb4a1236d57b725c053420981baff554289b933566a6aa683f78a2cce7efcb0a"
+  },
+  "historicalOnlyPath": "emulator/historical-counterfactual.json",
+  "historicalSHA256": "f14b0c394381cd27ed1c7ccc20f26fca4e4248cdbd180c92f4827c9b81db1082"
+}

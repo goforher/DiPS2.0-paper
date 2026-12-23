@@ -1,0 +1,135 @@
+{
+  "checkedUnix": 1796884256.4193852,
+  "progress": {
+    "metax": {
+      "localStep": 20,
+      "exampleCursor": 20,
+      "version": 1,
+      "phase": "TRAINING",
+      "updatedUnixTime": 1796884252.1440096,
+      "latest": {
+        "step": 19,
+        "baseVersion": 1,
+        "loss": 3.6332085132598877,
+        "lossSum": 465.0506896972656,
+        "examples": 1,
+        "supervisedTokens": 128,
+        "seconds": 3.1891850321553648,
+        "phaseSeconds": {
+          "zeroGradSeconds": 0.0005170442163944244,
+          "forwardBackwardSeconds": 0.44052726263180375,
+          "gradientFinalizeAndMetricsSeconds": 1.137467637192458,
+          "optimizerSeconds": 1.6106082811020315,
+          "schedulerSeconds": 6.115064024925232e-05
+        },
+        "startedUnixTime": 1796884248.9511065,
+        "completedUnixTime": 1796884252.1402907,
+        "learningRate": 1e-05,
+        "nextLearningRate": 1e-05,
+        "gradNorm": 5.339970111846924,
+        "optimizerStepSucceeded": true,
+        "optimizerShards": {
+          "dataParallelSize": 1,
+          "dataParallelRank": 0,
+          "modelElements": 4095857664,
+          "localOptimizerElements": 4095857664,
+          "masterBytes": 16383430656,
+          "shardedMomentBytes": 32766861312,
+          "hostMomentBytes": 8622645248,
+          "deviceMomentBytes": 24144216064,
+          "gradientShardBytes": 8191715328,
+          "optimizerDevice": "cuda",
+          "masterDtype": "FLOAT32",
+          "gradientDtype": "BFLOAT16"
+        }
+      }
+    },
+    "huawei": {
+      "localStep": 21,
+      "exampleCursor": 21,
+      "version": 1,
+      "phase": "TRAINING",
+      "updatedUnixTime": 1796884254.9901612,
+      "latest": {
+        "step": 20,
+        "baseVersion": 1,
+        "loss": 4.006869316101074,
+        "lossSum": 512.8792724609375,
+        "examples": 1,
+        "supervisedTokens": 128,
+        "seconds": 3.7017315407283604,
+        "phaseSeconds": {
+          "zeroGradSeconds": 0.0005230889655649662,
+          "forwardBackwardSeconds": 0.8101788009516895,
+          "gradientFinalizeAndMetricsSeconds": 0.5069753481075168,
+          "optimizerSeconds": 2.383875200059265,
+          "schedulerSeconds": 0.00017606280744075775
+        },
+        "startedUnixTime": 1796884251.2831326,
+        "completedUnixTime": 1796884254.9848638,
+        "learningRate": 1e-05,
+        "nextLearningRate": 1e-05,
+        "gradNorm": 7.49812650680542,
+        "optimizerStepSucceeded": true,
+        "optimizerShards": {
+          "dataParallelSize": 1,
+          "dataParallelRank": 0,
+          "modelElements": 4095857664,
+          "localOptimizerElements": 4095857664,
+          "masterBytes": 16383430656,
+          "shardedMomentBytes": 32766861312,
+          "hostMomentBytes": 8622645248,
+          "deviceMomentBytes": 24144216064,
+          "gradientShardBytes": 8191715328,
+          "optimizerDevice": "npu",
+          "masterDtype": "FLOAT32",
+          "gradientDtype": "BFLOAT16"
+        }
+      }
+    },
+    "kunlun": {
+      "localStep": 19,
+      "exampleCursor": 19,
+      "version": 1,
+      "phase": "TRAINING",
+      "updatedUnixTime": 1796884253.567299,
+      "latest": {
+        "step": 18,
+        "baseVersion": 1,
+        "loss": 2.7400593757629395,
+        "lossSum": 350.72760009765625,
+        "examples": 1,
+        "supervisedTokens": 128,
+        "seconds": 4.355202844366431,
+        "phaseSeconds": {
+          "zeroGradSeconds": 0.00017543882131576538,
+          "forwardBackwardSeconds": 0.6111440397799015,
+          "gradientFinalizeAndMetricsSeconds": 0.5441246870905161,
+          "optimizerSeconds": 3.199691016227007,
+          "schedulerSeconds": 6.578676402568817e-05
+        },
+        "startedUnixTime": 1796884249.20855,
+        "completedUnixTime": 1796884253.563752,
+        "learningRate": 1e-05,
+        "nextLearningRate": 1e-05,
+        "gradNorm": 3.7847471237182617,
+        "optimizerStepSucceeded": true,
+        "optimizerShards": {
+          "dataParallelSize": 1,
+          "dataParallelRank": 0,
+          "modelElements": 4095857664,
+          "localOptimizerElements": 4095857664,
+          "masterBytes": 16383430656,
+          "shardedMomentBytes": 32766861312,
+          "hostMomentBytes": 8622645248,
+          "deviceMomentBytes": 24144216064,
+          "gradientShardBytes": 8191715328,
+          "optimizerDevice": "cuda",
+          "masterDtype": "FLOAT32",
+          "gradientDtype": "BFLOAT16"
+        }
+      }
+    }
+  },
+  "note": "all workers completed H16 PS cycle and trained using v1"
+}

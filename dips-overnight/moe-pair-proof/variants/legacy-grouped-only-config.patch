@@ -1,0 +1,37 @@
+diff --git a/3dps/param_server/common/config.py b/3dps/param_server/common/config.py
+index 12b6fcc..6c7a361 100644
+--- a/3dps/param_server/common/config.py
++++ b/3dps/param_server/common/config.py
+@@ -70,6 +70,7 @@ NUM_KV_ATTENTION_HEAD = MODEL_PARAM_DICT[model_type]["NUM_KV_ATTENTION_HEAD"]
+ VOCAB_SIZE = MODEL_PARAM_DICT[model_type]["VOCAB_SIZE"]
+ HEAD_DIM = MODEL_PARAM_DICT[model_type]["HEAD_DIM"]
+ NUM_EXPERTS = MODEL_PARAM_DICT[model_type]["NUM_EXPERTS"]
++MOE_INTERMEDIATE_SIZE = MODEL_PARAM_DICT[model_type].get("MOE_INTERMEDIATE_SIZE", 0)
+ 
+ model = dict(
+     dtype=torch.bfloat16,
+@@ -81,6 +82,7 @@ model = dict(
+     mlp_ratio=MLP_RATIO,
+     head_dim=HEAD_DIM,
+     num_experts=NUM_EXPERTS,
++    moe_intermediate_size=MOE_INTERMEDIATE_SIZE,
+ )
+ 
+ 
+@@ -135,6 +137,7 @@ def get_param_shapes(config):
+     attn_head_dim = config.get("head_dim")
+     q_dim = attn_head_dim * num_attention_heads
+     kv_dim = attn_head_dim * num_kv_attention_heads
++    moe_intermediate_size = config.get('moe_intermediate_size')
+ 
+     # Define parameter shapes and dtypes
+     param_shapes = {
+@@ -161,6 +164,8 @@ def get_param_shapes(config):
+         "output_layer.weight": {"shape": (vocab_size, hidden_size), "dtype": torch.bfloat16},
+         "pre_mlp_layernorm.bias": {"shape": (hidden_size, ), "dtype": torch.bfloat16},
+         "input_layernorm.bias": {"shape": (hidden_size, ), "dtype": torch.bfloat16},
++        "mlp.experts.weight1": {"shape": (hidden_size, moe_intermediate_size*num_experts*2), "dtype": torch.bfloat16},
++        "mlp.experts.weight2": {"shape": (moe_intermediate_size*num_experts, hidden_size), "dtype": torch.bfloat16},
+     }
+ 
+     return param_shapes

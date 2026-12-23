@@ -1,0 +1,13 @@
+{
+  "formula": "max(240,ceil(6*median(cycles))); delay=ceil(2*median(cycles))",
+  "sample": "native step completions 2,3,4 in fast-only job",
+  "job": "fast-native2",
+  "cyclesSeconds": [
+    167.90861749649048,
+    94.07755875587463
+  ],
+  "periodSeconds": 130.99308812618256,
+  "windowSeconds": 786,
+  "slowWorkerDelaySeconds": 262,
+  "steps": 8
+}

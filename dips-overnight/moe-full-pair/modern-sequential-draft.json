@@ -1,0 +1,18 @@
+{
+  "status": "LOCAL_DRAFT_SYNTAX_AND_APPLICATION_PASSED_NOT_TRAINED",
+  "baseline": "215c5c6",
+  "model_core_changes": 0,
+  "PS_algorithm_changes": 0,
+  "prerequisite": {
+    "path": "/Users/xile/Documents/iSING/operational paper/dips-overnight/moe-full-pair/modern-sequential-common-sgd0.patch",
+    "added": 4,
+    "deleted": 7,
+    "category": "common memory-feasible SGD0 optimizer prerequisite and reject unsupported checkpoint lifecycle",
+    "sha256": "332365198e9c214eb04e1905b6aee82ac5b784256a0950f2e0573a3ca264b4fc"
+  },
+  "precision": "Original sequential experts and local attention are FP32, so no grouped/BF16 wrapper or F32 expert patch is installed. master parameterDtype must be FLOAT32, allowTF32 false.",
+  "topology": "TP1 PP4 DP2 EP2 CP1 ETP=TP1, 8 GPUs",
+  "entry": "Original 215c5c6 example/qwen3-30b-a3b/run.py --prepare-only, then production di_ps.distributed launch.",
+  "no_training": "Eight GPU reservation belongs to another job; do not launch until reserved/free confirmation.",
+  "evidence_boundary": "These zero model-core/PS changes describe a code path and draft, not a successful deployment. Must run unmodified baseline with only the declared common prerequisite and capture actual result."
+}

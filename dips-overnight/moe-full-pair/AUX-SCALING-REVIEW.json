@@ -1,0 +1,119 @@
+{
+  "status": "SOURCE_AND_ALGEBRA_CHECK_PASS_NOT_RUNTIME_VALIDATED",
+  "legacy_vendor_commit": "46db178e57ce5d48581c70ec197b1686ec234516",
+  "modern_image": "sha256:912c1213ff84d82807907cf82690e6eef9ffdee1e2303c15bfeb3b6081d3f53d",
+  "modern_application_baseline": "215c5c6",
+  "comparisons": [
+    {
+      "file": "router",
+      "definition": "compute_routing_scores_for_aux_loss",
+      "text_identical": true,
+      "old": {
+        "first_line": 177,
+        "last_line": 195,
+        "sha256": "0e6f9c292bb60dbc198a2e7294806e87b0c95765d84323bcc7b8c3c8d8755c4d"
+      },
+      "new": {
+        "first_line": 175,
+        "last_line": 193,
+        "sha256": "0e6f9c292bb60dbc198a2e7294806e87b0c95765d84323bcc7b8c3c8d8755c4d"
+      }
+    },
+    {
+      "file": "router",
+      "definition": "apply_load_balancing_loss",
+      "text_identical": true,
+      "old": {
+        "first_line": 284,
+        "last_line": 319,
+        "sha256": "81aa494fe035ac377656be2c540de6a7eb8f787d86a83873fd627c77f2a8ce9b"
+      },
+      "new": {
+        "first_line": 280,
+        "last_line": 315,
+        "sha256": "81aa494fe035ac377656be2c540de6a7eb8f787d86a83873fd627c77f2a8ce9b"
+      }
+    },
+    {
+      "file": "utils",
+      "definition": "switch_load_balancing_loss_func",
+      "text_identical": true,
+      "old": {
+        "first_line": 102,
+        "last_line": 147,
+        "sha256": "6da0f97c8356944eff7ab84aeb0dcc179b7f2d1945c30a3f3bec863385cf2f17"
+      },
+      "new": {
+        "first_line": 23,
+        "last_line": 68,
+        "sha256": "6da0f97c8356944eff7ab84aeb0dcc179b7f2d1945c30a3f3bec863385cf2f17"
+      }
+    },
+    {
+      "file": "utils",
+      "definition": "MoEAuxLossAutoScaler",
+      "text_identical": true,
+      "old": {
+        "first_line": 254,
+        "last_line": 304,
+        "sha256": "bab45e4f8cbdfa91329cc008ba10a60b62b31f2c9113badb0b326ede1fa5c286"
+      },
+      "new": {
+        "first_line": 175,
+        "last_line": 225,
+        "sha256": "bab45e4f8cbdfa91329cc008ba10a60b62b31f2c9113badb0b326ede1fa5c286"
+      }
+    }
+  ],
+  "conditions": {
+    "TP": 1,
+    "CP": 1,
+    "DP": 2,
+    "EP": 2,
+    "PP": 4,
+    "dispatcher": "allgather",
+    "router_loss": "aux_loss",
+    "calculate_per_token_loss": false,
+    "microbatches": 4,
+    "legacy_optimizer_loss_scale": 1,
+    "precision": "FP32, no dynamic loss scaling",
+    "router_score": "softmax",
+    "router_pre_softmax": false,
+    "legacy_extra_norm_topk_prob": "false avoids a redundant renormalization; top-k softmax already sums to one"
+  },
+  "auxiliary_formula": {
+    "g_i_j": "gradient of coefficient-free local microbatch auxiliary objective on DP rank i, microbatch j",
+    "legacy": "c/(D*M) * sum_i sum_j g_i_j",
+    "modern": "(c/D)/M * sum_i sum_j g_i_j",
+    "legacy_coefficient": "0.001",
+    "modern_coefficient": "0.0005",
+    "effective_scale_per_rank_microbatch": "0.000125",
+    "token_scope": "local microbatch; TP=CP=1 yields sequence_partition_group=None; no EP/DP token-count reduction inside auxiliary loss",
+    "expert_note": "auxiliary objective directly differentiates router scores, not expert weights; EDP1 does not remove router DP reduction"
+  },
+  "main_loss_condition": "Old PP divides each microbatch by its own supervised token count, then microbatch count and DP; modern divides by total supervised tokens. Equal counts in all microbatches make them algebraically equivalent. Use identical all-one masks and observed identical batch assignment; unequal masks need additional treatment.",
+  "remaining_runtime_checks": [
+    "record actual TransformerConfig, DDP configuration, optimizer type and per-forward auxiliary scale",
+    "verify token/label/mask and DP sample mapping from executed inputs",
+    "measure first-step losses and actual parameter updates; source equivalence is not GPU numeric equality"
+  ],
+  "evidence_sha256": {
+    "legacy-training-entry.json": "0c2b6d237e0b5da3df8f563c8763e1bf9db7b18f6e23ea85ff079d7c46bf6a99",
+    "legacy-moe-utils.json": "0b7b2c22a1d5fad8babda9d2ea7e4fc2b727955a9a064183c13aed1b32c0aa09",
+    "modern-aux-vendor.json": "45f80b3bf078e644f23ab135467e25db5d71921fe00cdfb44ef9c89f68ea107a"
+  },
+  "source_sha256": {
+    "legacy": {
+      "router": "80d2e2a89259c4c3d1efcb2d2d2c04017c841f6ffcec5527178f7da3fc96b12f",
+      "utils": "ab16b254e778ec67abcc152a3dc7328d7d9836a738d7818af802e4c7fb4c077d",
+      "schedule": "cbfdcbbfa7cd419b5f448f8e4ed10d713132666a3b467da7667ce153d211054e",
+      "ddp": "6832f6129cdcc25da05bcdcd8099e8261a4a6396c7a446b53100d7b56673d506",
+      "optimizer": "98201e2727a73f56137b6c462b10d9d207ddf9b3c853641e3344871e487ea236"
+    },
+    "modern": {
+      "router": "aa2d5f3ec17f220388340c2df05dd41cc3e859320e3d4d1bd7611c414fef30a4",
+      "utils": "9de627e044c00e1b1be50a5a3dccd6e39ede8db84772e42fe455b8bdd70e8ca7",
+      "schedule": "9cc7ecb00532736cc6a0d56e12542cdd98a59b4726be2d1bdbe99f268b7c1a69"
+    }
+  }
+}

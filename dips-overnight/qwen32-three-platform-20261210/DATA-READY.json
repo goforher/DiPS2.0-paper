@@ -1,0 +1,8 @@
+{
+  "trainRows": 19695,
+  "rowsPerWorker": 6565,
+  "tokensPerWorker": 840320,
+  "trainSha256": "4ad59290bc5d793c501d4042cba561a100fff9c4ff09441dc9e98a3f82d1c00f",
+  "validationSha256": "2cf9636c588aaba96a45ca35587de701d9ad00f136c63326536ec664a354ff03",
+  "provenanceSha256": "14a14a8e221fce9be60147b296d04dcf257a1b761dae318c86de707407f5774b"
+}

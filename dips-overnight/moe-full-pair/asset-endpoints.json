@@ -1,0 +1,741 @@
+{
+  "hf": {
+    "url": "https://huggingface.co/api/models/Qwen/Qwen3-30B-A3B-Base?blobs=true",
+    "error": "URLError(OSError(97, 'Address family not supported by protocol'))",
+    "ok": false
+  },
+  "mirror": {
+    "url": "https://hf-mirror.com/api/models/Qwen/Qwen3-30B-A3B-Base?blobs=true",
+    "response": {
+      "_id": "680f0c1ce7b853214d784a83",
+      "id": "Qwen/Qwen3-30B-A3B-Base",
+      "private": false,
+      "pipeline_tag": "text-generation",
+      "library_name": "transformers",
+      "tags": [
+        "transformers",
+        "safetensors",
+        "qwen3_moe",
+        "text-generation",
+        "conversational",
+        "arxiv:2505.09388",
+        "license:apache-2.0",
+        "eval-results",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 70894,
+      "likes": 83,
+      "modelId": "Qwen/Qwen3-30B-A3B-Base",
+      "author": "Qwen",
+      "sha": "1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9",
+      "lastModified": "2025-07-26T03:45:29.000Z",
+      "gated": false,
+      "disabled": false,
+      "widgetData": [
+        {
+          "text": "Hi, what can you help me with?"
+        },
+        {
+          "text": "What is 84 * 3 / 2?"
+        },
+        {
+          "text": "Tell me an interesting fact about the universe!"
+        },
+        {
+          "text": "Explain quantum computing in simple terms."
+        }
+      ],
+      "model-index": null,
+      "config": {
+        "architectures": [
+          "Qwen3MoeForCausalLM"
+        ],
+        "model_type": "qwen3_moe",
+        "num_experts": 128,
+        "num_experts_per_tok": 8,
+        "tokenizer_config": {
+          "bos_token": null,
+          "eos_token": "<|endoftext|>",
+          "unk_token": null,
+          "pad_token": "<|endoftext|>",
+          "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0].role == 'system' %}\n        {{- messages[0].content + '\\n\\n' }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0].content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for message in messages[::-1] %}\n    {%- set index = (messages|length - 1) - loop.index0 %}\n    {%- if ns.multi_step_tool and message.role == \"user\" and not(message.content.startswith('<tool_response>') and message.content.endswith('</tool_response>')) %}\n        {%- set ns.multi_step_tool = false %}\n        {%- set ns.last_query_index = index %}\n    {%- endif %}\n{%- endfor %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set content = message.content %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is defined and message.reasoning_content is not none %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in message.content %}\n                {%- set content = message.content.split('</think>')[-1].lstrip('\\n') %}\n                {%- set reasoning_content = message.content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        {%- if loop.index0 > ns.last_query_index %}\n            {%- if loop.last or (not loop.last and reasoning_content) %}\n                {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content.strip('\\n') + '\\n</think>\\n\\n' + content.lstrip('\\n') }}\n            {%- else %}\n                {{- '<|im_start|>' + message.role + '\\n' + content }}\n            {%- endif %}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if (loop.first and content) or (not loop.first) %}\n                    {{- '\\n' }}\n                {%- endif %}\n                {%- if tool_call.function %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {{- '<tool_call>\\n{\"name\": \"' }}\n                {{- tool_call.name }}\n                {{- '\", \"arguments\": ' }}\n                {%- if tool_call.arguments is string %}\n                    {{- tool_call.arguments }}\n                {%- else %}\n                    {{- tool_call.arguments | tojson }}\n                {%- endif %}\n                {{- '}\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.first or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n    {%- if enable_thinking is defined and enable_thinking is false %}\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- endif %}\n{%- endif %}"
+        }
+      },
+      "cardData": {
+        "license": "apache-2.0",
+        "library_name": "transformers"
+      },
+      "transformersInfo": {
+        "auto_model": "AutoModelForCausalLM",
+        "pipeline_tag": "text-generation",
+        "processor": "AutoTokenizer"
+      },
+      "siblings": [
+        {
+          "rfilename": ".gitattributes",
+          "blobId": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+          "size": 1519
+        },
+        {
+          "rfilename": "LICENSE",
+          "blobId": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+          "size": 11343
+        },
+        {
+          "rfilename": "README.md",
+          "blobId": "5bb90c54b0be47cbe646668355d608fa427c8d4c",
+          "size": 3043
+        },
+        {
+          "rfilename": "config.json",
+          "blobId": "c7a4b9a1901f72526f7f3005bbb88f864a143081",
+          "size": 964
+        },
+        {
+          "rfilename": "generation_config.json",
+          "blobId": "cbbb3133034e192527e5321b4c679154e4819ab8",
+          "size": 138
+        },
+        {
+          "rfilename": "merges.txt",
+          "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+          "size": 1671853
+        },
+        {
+          "rfilename": "model-00001-of-00016.safetensors",
+          "blobId": "5b680086b8a94485fa0d013fa76d9ab592ba644a",
+          "size": 3999417504,
+          "lfs": {
+            "sha256": "7fe481b0c3796bee8d4fa63638f4d6d3d0b1c66339ef63a1aa03a4d784c53e73",
+            "size": 3999417504,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "model-00002-of-00016.safetensors",
+          "blobId": "cc912615aa39256c87cefe87d0fcab2f84da3f01",
+          "size": 3999974192,
+          "lfs": {
+            "sha256": "3b1e762dd99476a4b7c2d7b331432fe3e32e11e0dd7c90c2822bb84df4881ae2",
+            "size": 3999974192,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "model-00003-of-00016.safetensors",
+          "blobId": "0f1b96108bf9caa69957352488790dcb132bff0a",
+          "size": 3997360832,
+          "lfs": {
+            "sha256": "c66ff62c6aeb11e085e2215c64cfc5031b50fbcadaead02d0687054b9bf523ff",
+            "size": 3997360832,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "model-00004-of-00016.safetensors",
+          "blobId": "b73d0fccd2b573794435242b96c92008aea90248",
+          "size": 3999975056,
+          "lfs": {
+            "sha256": "534c0b5e5a215d95bbd77f9a034d5d74c3b4258f4d5d3918e56ed63dec1eec49",
+            "size": 3999975056,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "model-00005-of-00016.safetensors",
+          "blobId": "cf82d218622d2f54cd089f26951637122ba3ad5d",
+          "size": 3999975400,
+          "lfs": {
+            "sha256": "8082532f02d2473f51828f4ab5377b2747d5d77b934ba8d93a25d72d4d82078c",
+            "size": 3999975400,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "model-00006-of-00016.safetensors",
+          "blobId": "ef03855c065b74c4ba84652e69551a02e217b841",
+          "size": 3999975400,
+          "lfs": {
+            "sha256": "9fab34042ea6ee3348994dbb9b582773bfd51c54defca758beee4521cf54f0bd",
+            "size": 3999975400,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "model-00007-of-00016.safetensors",
+          "blobId": "5df0f216702da70b5f3e3820c0b330327a51dcba",
+          "size": 3999975472,
+          "lfs": {
+            "sha256": "02f0a1c1e62143483d1d0655afee52e22c03d25b6f24c8f6ed3b9d6cf47fbc1b",
+            "size": 3999975472,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "model-00008-of-00016.safetensors",
+          "blobId": "291041af16febabaaa199bb910501d528c4d40f9",
+          "size": 3997362064,
+          "lfs": {
+            "sha256": "b2ccbadc878ec61dc09cec19ae0c4d3ff8f25e9c0e659599a7d26eaa411a8a4d",
+            "size": 3997362064,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "model-00009-of-00016.safetensors",
+          "blobId": "3aca640ac4a4fbd5db488590bc8379ca50d6975e",
+          "size": 3999975408,
+          "lfs": {
+            "sha256": "0b9dc84d14919b4c65fa56e8b6ffd67c8cf431861673034275c26279a8dd525b",
+            "size": 3999975408,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "model-00010-of-00016.safetensors",
+          "blobId": "1efff2413f6cb9e75a82ca09c7267b6cf37b595e",
+          "size": 3999975400,
+          "lfs": {
+            "sha256": "70cb610487e592d19eea29eadc8785a9e4e4b88ee65b3dbd7ac50d0c54e61a4f",
+            "size": 3999975400,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "model-00011-of-00016.safetensors",
+          "blobId": "f5113b7c37834bb75627739d2e73282c37ef4476",
+          "size": 3999975408,
+          "lfs": {
+            "sha256": "662f6a0cb5607d3be8d52fac7c1f541769fd8426867cde36c588cbcef9e8bca9",
+            "size": 3999975408,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "model-00012-of-00016.safetensors",
+          "blobId": "c1c74caaa30aa4d7e36b1037559e55ede62772b8",
+          "size": 3987400496,
+          "lfs": {
+            "sha256": "c8ddc8ffa628697a3618f953a99cfdc51a34da97d0194ccf1ad9a5ba6022178b",
+            "size": 3987400496,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "model-00013-of-00016.safetensors",
+          "blobId": "bbdbb15e5acc7630e186596af808f5a50f567c77",
+          "size": 3997353632,
+          "lfs": {
+            "sha256": "2ea0a94f86a4eba612753a3159d9d06e307556c95873bde88294cb48f8c14f75",
+            "size": 3997353632,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "model-00014-of-00016.safetensors",
+          "blobId": "7c014db5e3deb2143d1a8dcc1299c02112a6a127",
+          "size": 3999975400,
+          "lfs": {
+            "sha256": "05d8098a9924ca0990db663b934550cb07a6287a6590b13e93b14cf139edc268",
+            "size": 3999975400,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "model-00015-of-00016.safetensors",
+          "blobId": "ece4f667532e4ea38957fd03b3701617fade2f5d",
+          "size": 3999975400,
+          "lfs": {
+            "sha256": "002936e6733de8b73ef36c815013cdd53f2c969ffe19ad62cc47ecab69909cff",
+            "size": 3999975400,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "model-00016-of-00016.safetensors",
+          "blobId": "45388c12353485a539a32befa15333d57756a4d8",
+          "size": 1087928584,
+          "lfs": {
+            "sha256": "90a2c863affd5c0a6e4bf14ae7e4ac7ff388b6328c3d49aed6ea18c3139c6536",
+            "size": 1087928584,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "model.safetensors.index.json",
+          "blobId": "9c1f15f44d45f6a4108ceb239ecec7b22f5c18a4",
+          "size": 1699758
+        },
+        {
+          "rfilename": "tokenizer.json",
+          "blobId": "443909a61d429dff23010e5bddd28ff530edda00",
+          "size": 7031645
+        },
+        {
+          "rfilename": "tokenizer_config.json",
+          "blobId": "6a3829ee9491f36113e64df37573be81df0366f5",
+          "size": 9678
+        },
+        {
+          "rfilename": "vocab.json",
+          "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+          "size": 2776833
+        }
+      ],
+      "spaces": [
+        "rahul7star/Preplexity",
+        "hplisiecki/pinocchio-inventory-explorer"
+      ],
+      "createdAt": "2025-04-28T05:03:24.000Z",
+      "safetensors": {
+        "parameters": {
+          "BF16": 30532122624
+        },
+        "total": 30532122624
+      },
+      "usedStorage": 61066575648
+    },
+    "ok": true
+  },
+  "modelscope": {
+    "url": "https://modelscope.cn/api/v1/models/Qwen/Qwen3-30B-A3B-Base/repo/files?Revision=master&Recursive=true",
+    "response": {
+      "Code": 200,
+      "Data": {
+        "Files": [
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834954,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": false,
+            "Mode": "33188",
+            "Name": ".gitattributes",
+            "Path": ".gitattributes",
+            "Revision": "cb6799d4a392c3bbe81ed9d052e050d078a454dd",
+            "Sha256": "088e25d6bceaa8943f4f292006210358292349cc36e7578f80c62fce75535f46",
+            "Size": 2127,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Create LICENSE",
+            "CommittedDate": 1753546385,
+            "CommitterName": "ai-modelscope",
+            "InCheck": false,
+            "IsLFS": false,
+            "Mode": "33188",
+            "Name": "LICENSE",
+            "Path": "LICENSE",
+            "Revision": "b4a03a639a3d9d5ece1ff5f6a5a4678669e70e05",
+            "Sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+            "Size": 11343,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Update README.md",
+            "CommittedDate": 1747844417,
+            "CommitterName": "ai-modelscope",
+            "InCheck": false,
+            "IsLFS": false,
+            "Mode": "33188",
+            "Name": "README.md",
+            "Path": "README.md",
+            "Revision": "0d1bbb51348c7473ca5816ba7eefab724d8dfbb7",
+            "Sha256": "f1b62f378b4da12da42478f7d987239259842cdc22432e830f3143e07e7abd59",
+            "Size": 3043,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Update config.json",
+            "CommittedDate": 1745856548,
+            "CommitterName": "ai-modelscope",
+            "InCheck": false,
+            "IsLFS": false,
+            "Mode": "33188",
+            "Name": "config.json",
+            "Path": "config.json",
+            "Revision": "44660417a67127198f14d039a6a577547a1b5014",
+            "Sha256": "7e4142150e976c6b4796adf88fce0a2a23e581ed63bcede7e1d69a645e73b362",
+            "Size": 964,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834954,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": false,
+            "Mode": "33188",
+            "Name": "configuration.json",
+            "Path": "configuration.json",
+            "Revision": "cb6799d4a392c3bbe81ed9d052e050d078a454dd",
+            "Sha256": "f888421726665e8a84b738eed42a64875aed79de8be7daade851ac8bf4c0cef9",
+            "Size": 73,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834954,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": false,
+            "Mode": "33188",
+            "Name": "generation_config.json",
+            "Path": "generation_config.json",
+            "Revision": "cb6799d4a392c3bbe81ed9d052e050d078a454dd",
+            "Sha256": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+            "Size": 138,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Update README.md",
+            "CommittedDate": 1745869298,
+            "CommitterName": "ai-modelscope",
+            "InCheck": false,
+            "IsLFS": false,
+            "Mode": "33188",
+            "Name": "merges.txt",
+            "Path": "merges.txt",
+            "Revision": "0b124ee4bcfeb82ae7dc3d8c743c959d6fe5c70e",
+            "Sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+            "Size": 1671853,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834955,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": true,
+            "Mode": "33188",
+            "Name": "model-00001-of-00016.safetensors",
+            "Path": "model-00001-of-00016.safetensors",
+            "Revision": "3accf527c1a2f2b23d7e6661b7647f2bb6712c7f",
+            "Sha256": "7fe481b0c3796bee8d4fa63638f4d6d3d0b1c66339ef63a1aa03a4d784c53e73",
+            "Size": 3999417504,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834955,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": true,
+            "Mode": "33188",
+            "Name": "model-00002-of-00016.safetensors",
+            "Path": "model-00002-of-00016.safetensors",
+            "Revision": "3accf527c1a2f2b23d7e6661b7647f2bb6712c7f",
+            "Sha256": "3b1e762dd99476a4b7c2d7b331432fe3e32e11e0dd7c90c2822bb84df4881ae2",
+            "Size": 3999974192,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834955,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": true,
+            "Mode": "33188",
+            "Name": "model-00003-of-00016.safetensors",
+            "Path": "model-00003-of-00016.safetensors",
+            "Revision": "3accf527c1a2f2b23d7e6661b7647f2bb6712c7f",
+            "Sha256": "c66ff62c6aeb11e085e2215c64cfc5031b50fbcadaead02d0687054b9bf523ff",
+            "Size": 3997360832,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834955,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": true,
+            "Mode": "33188",
+            "Name": "model-00004-of-00016.safetensors",
+            "Path": "model-00004-of-00016.safetensors",
+            "Revision": "3accf527c1a2f2b23d7e6661b7647f2bb6712c7f",
+            "Sha256": "534c0b5e5a215d95bbd77f9a034d5d74c3b4258f4d5d3918e56ed63dec1eec49",
+            "Size": 3999975056,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834955,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": true,
+            "Mode": "33188",
+            "Name": "model-00005-of-00016.safetensors",
+            "Path": "model-00005-of-00016.safetensors",
+            "Revision": "3accf527c1a2f2b23d7e6661b7647f2bb6712c7f",
+            "Sha256": "8082532f02d2473f51828f4ab5377b2747d5d77b934ba8d93a25d72d4d82078c",
+            "Size": 3999975400,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834955,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": true,
+            "Mode": "33188",
+            "Name": "model-00006-of-00016.safetensors",
+            "Path": "model-00006-of-00016.safetensors",
+            "Revision": "3accf527c1a2f2b23d7e6661b7647f2bb6712c7f",
+            "Sha256": "9fab34042ea6ee3348994dbb9b582773bfd51c54defca758beee4521cf54f0bd",
+            "Size": 3999975400,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834955,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": true,
+            "Mode": "33188",
+            "Name": "model-00007-of-00016.safetensors",
+            "Path": "model-00007-of-00016.safetensors",
+            "Revision": "3accf527c1a2f2b23d7e6661b7647f2bb6712c7f",
+            "Sha256": "02f0a1c1e62143483d1d0655afee52e22c03d25b6f24c8f6ed3b9d6cf47fbc1b",
+            "Size": 3999975472,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834955,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": true,
+            "Mode": "33188",
+            "Name": "model-00008-of-00016.safetensors",
+            "Path": "model-00008-of-00016.safetensors",
+            "Revision": "3accf527c1a2f2b23d7e6661b7647f2bb6712c7f",
+            "Sha256": "b2ccbadc878ec61dc09cec19ae0c4d3ff8f25e9c0e659599a7d26eaa411a8a4d",
+            "Size": 3997362064,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834955,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": true,
+            "Mode": "33188",
+            "Name": "model-00009-of-00016.safetensors",
+            "Path": "model-00009-of-00016.safetensors",
+            "Revision": "3accf527c1a2f2b23d7e6661b7647f2bb6712c7f",
+            "Sha256": "0b9dc84d14919b4c65fa56e8b6ffd67c8cf431861673034275c26279a8dd525b",
+            "Size": 3999975408,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834955,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": true,
+            "Mode": "33188",
+            "Name": "model-00010-of-00016.safetensors",
+            "Path": "model-00010-of-00016.safetensors",
+            "Revision": "3accf527c1a2f2b23d7e6661b7647f2bb6712c7f",
+            "Sha256": "70cb610487e592d19eea29eadc8785a9e4e4b88ee65b3dbd7ac50d0c54e61a4f",
+            "Size": 3999975400,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834955,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": true,
+            "Mode": "33188",
+            "Name": "model-00011-of-00016.safetensors",
+            "Path": "model-00011-of-00016.safetensors",
+            "Revision": "3accf527c1a2f2b23d7e6661b7647f2bb6712c7f",
+            "Sha256": "662f6a0cb5607d3be8d52fac7c1f541769fd8426867cde36c588cbcef9e8bca9",
+            "Size": 3999975408,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834955,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": true,
+            "Mode": "33188",
+            "Name": "model-00012-of-00016.safetensors",
+            "Path": "model-00012-of-00016.safetensors",
+            "Revision": "3accf527c1a2f2b23d7e6661b7647f2bb6712c7f",
+            "Sha256": "c8ddc8ffa628697a3618f953a99cfdc51a34da97d0194ccf1ad9a5ba6022178b",
+            "Size": 3987400496,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834955,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": true,
+            "Mode": "33188",
+            "Name": "model-00013-of-00016.safetensors",
+            "Path": "model-00013-of-00016.safetensors",
+            "Revision": "3accf527c1a2f2b23d7e6661b7647f2bb6712c7f",
+            "Sha256": "2ea0a94f86a4eba612753a3159d9d06e307556c95873bde88294cb48f8c14f75",
+            "Size": 3997353632,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834955,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": true,
+            "Mode": "33188",
+            "Name": "model-00014-of-00016.safetensors",
+            "Path": "model-00014-of-00016.safetensors",
+            "Revision": "3accf527c1a2f2b23d7e6661b7647f2bb6712c7f",
+            "Sha256": "05d8098a9924ca0990db663b934550cb07a6287a6590b13e93b14cf139edc268",
+            "Size": 3999975400,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834955,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": true,
+            "Mode": "33188",
+            "Name": "model-00015-of-00016.safetensors",
+            "Path": "model-00015-of-00016.safetensors",
+            "Revision": "3accf527c1a2f2b23d7e6661b7647f2bb6712c7f",
+            "Sha256": "002936e6733de8b73ef36c815013cdd53f2c969ffe19ad62cc47ecab69909cff",
+            "Size": 3999975400,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834955,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": true,
+            "Mode": "33188",
+            "Name": "model-00016-of-00016.safetensors",
+            "Path": "model-00016-of-00016.safetensors",
+            "Revision": "3accf527c1a2f2b23d7e6661b7647f2bb6712c7f",
+            "Sha256": "90a2c863affd5c0a6e4bf14ae7e4ac7ff388b6328c3d49aed6ea18c3139c6536",
+            "Size": 1087928584,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834954,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": false,
+            "Mode": "33188",
+            "Name": "model.safetensors.index.json",
+            "Path": "model.safetensors.index.json",
+            "Revision": "cb6799d4a392c3bbe81ed9d052e050d078a454dd",
+            "Sha256": "df0d481ec595c55a0ba58426d517390c6214a566ec4ff1c8fc4bbce9f57b3c24",
+            "Size": 1699758,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834954,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": true,
+            "Mode": "33188",
+            "Name": "tokenizer.json",
+            "Path": "tokenizer.json",
+            "Revision": "cb6799d4a392c3bbe81ed9d052e050d078a454dd",
+            "Sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+            "Size": 7031645,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "update tokenizer_config.json",
+            "CommittedDate": 1747757438,
+            "CommitterName": "ai-modelscope",
+            "InCheck": false,
+            "IsLFS": false,
+            "Mode": "33188",
+            "Name": "tokenizer_config.json",
+            "Path": "tokenizer_config.json",
+            "Revision": "a64d2d0131f3b0ccc5f9fbdee65d34e920e47a56",
+            "Sha256": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5",
+            "Size": 9678,
+            "Type": "blob"
+          },
+          {
+            "CommitMessage": "Upload folder using ModelScope SDK",
+            "CommittedDate": 1745834954,
+            "CommitterName": "Cherrytest",
+            "InCheck": false,
+            "IsLFS": false,
+            "Mode": "33188",
+            "Name": "vocab.json",
+            "Path": "vocab.json",
+            "Revision": "cb6799d4a392c3bbe81ed9d052e050d078a454dd",
+            "Sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+            "Size": 2776833,
+            "Type": "blob"
+          }
+        ],
+        "IsVisual": 0,
+        "LatestCommitter": {
+          "AuthorEmail": "",
+          "AuthorName": "ai-modelscope",
+          "AuthoredDate": 0,
+          "CommittedDate": 1753546385,
+          "CommitterEmail": "",
+          "CommitterName": "ai-modelscope",
+          "CreatedAt": 1753546385,
+          "Id": "",
+          "Message": "Create LICENSE",
+          "ParentIds": [
+            "0d1bbb51348c7473ca5816ba7eefab724d8dfbb7"
+          ],
+          "ShortId": "b4a03a63",
+          "Title": "Create LICENSE"
+        }
+      },
+      "Message": "success",
+      "RequestId": "0a191e35-c1de-4bab-9bf0-ca5cd34bff33",
+      "Success": true
+    },
+    "ok": true
+  },
+  "active_job": {
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 120208,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-10T05:36:48.184181103Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "command": [
+      "-c",
+      "sleep infinity"
+    ],
+    "entrypoint": [
+      "bash"
+    ],
+    "visible_devices": [],
+    "devices": [],
+    "mount_destinations": [
+      "/workspace",
+      "/assets/jobs",
+      "/run-data",
+      "/assets",
+      "/opt/mxdriver"
+    ]
+  }
+}

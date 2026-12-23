@@ -1,0 +1,11 @@
+--- a/opt/di-ps/vendor.json
++++ b/opt/di-ps/vendor.json
+@@ -22,7 +22,7 @@
+     ],
+     "maxDevices": 8,
+     "modelTypes": [
+-      "qwen3"
++      "qwen2", "qwen3"
+     ]
+   }
+ }

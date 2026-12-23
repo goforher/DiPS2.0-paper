@@ -1,0 +1,375 @@
+{
+  "scope": "isolated modern grouped-expert native binding capability",
+  "fixed_condition": {
+    "tp": 1,
+    "etp": 1
+  },
+  "parent_commit": "215c5c6f14968a7f2a6a35a97b77d4bc3e72ccea",
+  "child_commit": "af940b016aba3a80f7b881caafcac253e3f55b7c",
+  "source_path": "src/di_ps/models/qwen_layout.py",
+  "construction": "historical child layout with only unused etp argument removed",
+  "removed_from_historical_child": "    etp: int | None = None,",
+  "modern_grouped_only": {
+    "files": [
+      {
+        "path": "src/di_ps/models/qwen_layout.py",
+        "added": 11,
+        "deleted": 2
+      }
+    ],
+    "file_count": 1,
+    "added": 11,
+    "deleted": 2,
+    "line_edits": 13
+  },
+  "historical_layout_delta_including_etp_argument": {
+    "files": [
+      {
+        "path": "src/di_ps/models/qwen_layout.py",
+        "added": 12,
+        "deleted": 2
+      }
+    ],
+    "file_count": 1,
+    "added": 12,
+    "deleted": 2,
+    "line_edits": 14
+  },
+  "historical_commit_all_paths": {
+    "files": [
+      {
+        "path": "example/model-parallel/README.md",
+        "added": 3,
+        "deleted": 3
+      },
+      {
+        "path": "example/model-parallel/official.py",
+        "added": 44,
+        "deleted": 7
+      },
+      {
+        "path": "example/model-parallel/run.py",
+        "added": 53,
+        "deleted": 8
+      },
+      {
+        "path": "example/model-parallel/run_host.py",
+        "added": 13,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-expert-backends/Dockerfile",
+        "added": 19,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-expert-backends/README.md",
+        "added": 165,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-expert-backends/monitor_performance.py",
+        "added": 53,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-expert-backends/official-performance-20260927.json",
+        "added": 621,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-expert-backends/official-performance-20260927.md",
+        "added": 62,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-expert-backends/official_performance.py",
+        "added": 103,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-expert-backends/oracle.py",
+        "added": 92,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-expert-backends/performance_report.py",
+        "added": 107,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-expert-backends/regression.py",
+        "added": 60,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-expert-backends/verification-20260927.json",
+        "added": 551,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-expert-backends/verification-20260927.md",
+        "added": 51,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-precision-diagnosis/README.md",
+        "added": 98,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-precision-diagnosis/analyze.py",
+        "added": 149,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-precision-diagnosis/block_probe.py",
+        "added": 278,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-precision-diagnosis/loss-20260927.csv",
+        "added": 513,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-precision-diagnosis/report-20260927.md",
+        "added": 143,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-precision-diagnosis/result-20260927.json",
+        "added": 3916,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-precision-diagnosis/run.py",
+        "added": 111,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-precision-diagnosis/train_probe.py",
+        "added": 190,
+        "deleted": 0
+      },
+      {
+        "path": "example/moe-precision-diagnosis/weight_visibility.py",
+        "added": 57,
+        "deleted": 0
+      },
+      {
+        "path": "example/qwen3-30b-a3b/run.py",
+        "added": 19,
+        "deleted": 1
+      },
+      {
+        "path": "src/di_ps/distributed/cli.py",
+        "added": 15,
+        "deleted": 1
+      },
+      {
+        "path": "src/di_ps/distributed/master.py",
+        "added": 12,
+        "deleted": 8
+      },
+      {
+        "path": "src/di_ps/distributed/ps.py",
+        "added": 6,
+        "deleted": 3
+      },
+      {
+        "path": "src/di_ps/distributed/worker.py",
+        "added": 9,
+        "deleted": 11
+      },
+      {
+        "path": "src/di_ps/models/megatron_grouped_experts.py",
+        "added": 23,
+        "deleted": 0
+      },
+      {
+        "path": "src/di_ps/models/megatron_qwen.py",
+        "added": 33,
+        "deleted": 4
+      },
+      {
+        "path": "src/di_ps/models/moe.py",
+        "added": 13,
+        "deleted": 0
+      },
+      {
+        "path": "src/di_ps/models/qwen_layout.py",
+        "added": 12,
+        "deleted": 2
+      },
+      {
+        "path": "src/di_ps/models/qwen_runtime.py",
+        "added": 14,
+        "deleted": 3
+      },
+      {
+        "path": "src/di_ps/models/runtime.py",
+        "added": 5,
+        "deleted": 0
+      },
+      {
+        "path": "src/di_ps/training/parallel_layout.py",
+        "added": 29,
+        "deleted": 8
+      },
+      {
+        "path": "src/di_ps/training/torch_run_checkpoint.py",
+        "added": 47,
+        "deleted": 5
+      },
+      {
+        "path": "src/di_ps/training/tp_run_worker.py",
+        "added": 53,
+        "deleted": 6
+      },
+      {
+        "path": "tests/test_distributed_control.py",
+        "added": 12,
+        "deleted": 0
+      },
+      {
+        "path": "tests/test_extended_parallel.py",
+        "added": 11,
+        "deleted": 5
+      },
+      {
+        "path": "tests/test_megatron_moe_adapter.py",
+        "added": 38,
+        "deleted": 0
+      },
+      {
+        "path": "tests/test_moe_policy.py",
+        "added": 77,
+        "deleted": 0
+      },
+      {
+        "path": "tests/test_torch_run_checkpoint.py",
+        "added": 19,
+        "deleted": 0
+      }
+    ],
+    "file_count": 43,
+    "added": 7899,
+    "deleted": 75,
+    "line_edits": 7974
+  },
+  "historical_commit_src_paths": {
+    "files": [
+      {
+        "path": "src/di_ps/distributed/cli.py",
+        "added": 15,
+        "deleted": 1
+      },
+      {
+        "path": "src/di_ps/distributed/master.py",
+        "added": 12,
+        "deleted": 8
+      },
+      {
+        "path": "src/di_ps/distributed/ps.py",
+        "added": 6,
+        "deleted": 3
+      },
+      {
+        "path": "src/di_ps/distributed/worker.py",
+        "added": 9,
+        "deleted": 11
+      },
+      {
+        "path": "src/di_ps/models/megatron_grouped_experts.py",
+        "added": 23,
+        "deleted": 0
+      },
+      {
+        "path": "src/di_ps/models/megatron_qwen.py",
+        "added": 33,
+        "deleted": 4
+      },
+      {
+        "path": "src/di_ps/models/moe.py",
+        "added": 13,
+        "deleted": 0
+      },
+      {
+        "path": "src/di_ps/models/qwen_layout.py",
+        "added": 12,
+        "deleted": 2
+      },
+      {
+        "path": "src/di_ps/models/qwen_runtime.py",
+        "added": 14,
+        "deleted": 3
+      },
+      {
+        "path": "src/di_ps/models/runtime.py",
+        "added": 5,
+        "deleted": 0
+      },
+      {
+        "path": "src/di_ps/training/parallel_layout.py",
+        "added": 29,
+        "deleted": 8
+      },
+      {
+        "path": "src/di_ps/training/torch_run_checkpoint.py",
+        "added": 47,
+        "deleted": 5
+      },
+      {
+        "path": "src/di_ps/training/tp_run_worker.py",
+        "added": 53,
+        "deleted": 6
+      }
+    ],
+    "file_count": 13,
+    "added": 271,
+    "deleted": 51,
+    "line_edits": 322
+  },
+  "additional_backend_and_policy_changes_not_in_layout_variant": [
+    {
+      "path": "src/di_ps/models/megatron_grouped_experts.py",
+      "added": 23,
+      "deleted": 0
+    },
+    {
+      "path": "src/di_ps/models/megatron_qwen.py",
+      "added": 33,
+      "deleted": 4
+    },
+    {
+      "path": "src/di_ps/models/moe.py",
+      "added": 13,
+      "deleted": 0
+    }
+  ],
+  "boundaries": [
+    "13 line edits is the isolated parameter-layout patch, not full grouped-GEMM or model-family support cost.",
+    "Historical parent already has the Qwen3 MoE parameter schema; no new schema is built here.",
+    "GroupedMLP implementation, BF16GroupedExperts wrapper, selector propagation, runtime policy, checkpoint metadata and ETP changes are not included in this isolated variant.",
+    "The isolated binding expects the actual wrapper-native mlp.experts.impl.weight1/weight2 names; it does not rename vendor tensors.",
+    "Compile/apply checks do not establish forward, optimizer, PS exchange or numerical correctness.",
+    "This is a controlled extraction from historical code, not a historical standalone commit or a proven minimal patch."
+  ],
+  "checks": {
+    "git_apply_check": true,
+    "git_apply_matches_saved_variant": true,
+    "python_compile_parent_child_variant": true,
+    "other_layout_functions_unchanged": true,
+    "default_sequential_selector_preserved": true,
+    "etp_parameter_removed_without_remaining_etp_references": true,
+    "runtime_numerical_test_performed_by_this_script": false
+  },
+  "sha256": {
+    "grouped_history_json": "a9703fe5a4ff8575951f1a76ef58a6362a35275ebf90be187bc2a7e54799695c",
+    "parent": "188beb1e812514b8cb2c53dce0fe1b1b6ee1d2c59f95dbe5a84083c3787675dc",
+    "historical_child": "cdddfa2ea68bdb1a482f16708fef26a168a5fee9b6e0dfaeb1ecf03983d43f3e",
+    "variant": "22136a3c51544e7885c9d65265a30836831626dc512bd09274168d7532069172",
+    "variant_patch": "37dceecbc4bc3fe6dbba492c8791d13589d3ec16fb85e6d9588a0fb12c3de44b"
+  }
+}

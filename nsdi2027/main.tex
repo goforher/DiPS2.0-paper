@@ -1,4 +1,5 @@
-% Introduction updated from the author-provided revision dated 2026-12-02.
+% Introduction based on the author-provided revision dated 2026-12-02.
+% Decoupling section and terminology integrated on 2026-12-09.
 % Title and bibliography originate from the initial paper.docx conversion.
 % Official template: https://www.usenix.org/conferences/author-resources/paper-templates
 % NSDI 2027: https://www.usenix.org/conference/nsdi27/call-for-papers
@@ -34,6 +35,8 @@
   \nolinkurl{#1}\endgroup]}
 \pagestyle{plain} % NSDI review submissions require page numbers.
 \raggedbottom % Preserve natural paragraph gaps around kept-together text.
+\clubpenalty=10000
+\widowpenalty=10000
 \date{}
 \title{\Large\bfseries Evolving Di-PS into a General-Purpose Platform for Heterogeneous LLM Training}
 % No author information was supplied in the Word source.
@@ -43,56 +46,253 @@
 \begin{document}
 \maketitle
 
-% No abstract has been supplied. Insert the author-provided abstract here:
-% \begin{abstract}
-% \end{abstract}
+\begin{abstract}
+At Pujiang Lab, we adapted Di-PS, a parameter-server system for training language models across clusters, to new training backends and device allocations. In one deployment, a Worker successfully uploaded stale weights because the rank sending them had yet to receive the optimizer's updates. Waiting for outstanding transfers at export preserved overlap during training and recovered the reference parameters across three global versions. We also found that the best grouping of eight MetaX C500 devices depended on how often Workers exchanged parameters. One eight-device Worker delivered 39.0\% higher throughput than two four-device Workers at one local step per exchange. At 181 steps, two Workers were 16.4\% faster. A CPU emulator that replayed measured step times selected one Worker at both intervals. These cases show which values to inspect when qualifying a backend and which phases to remeasure when a layout decision is close.
+\end{abstract}
 
 \section{Introduction}
 \label{sec:introduction}
 
-At Pujiang Lab, the DeepLink project supports accelerator platforms from several domestic vendors. Their architectures and software stacks develop independently, while researchers continue to introduce new models and training backends. The devices available to a job also vary across sites and allocations. Some workloads require more resources than a single vendor or cluster can provide. Running these jobs across platforms requires us to accommodate differences in execution speed and software reliability without maintaining a separate training stack for each platform. Pooling these resources also fits national efforts to coordinate distributed computing capacity \cite{nda2023}.
+At Pujiang Lab, the DeepLink project supports several vendors' accelerator platforms. Pooling devices across sites can give a training job more capacity than any single cluster can provide~\cite{nda2023}. We build on Di-PS, which groups devices into \emph{Workers}. Each Worker trains locally, sends updated parameters to a parameter server (PS), and fetches a global version to resume training. The original Di-PS deployment trained a 100B-parameter model on more than 10,000 NPUs across up to nine clusters~\cite{li2026dips}. We describe the decisions involved in adapting that architecture to changes in models, backends, and device allocations.
 
-We build on Di-PS, which established a parameter-server (PS) architecture for asynchronous cross-cluster training and demonstrated a 100B-parameter model on more than 10,000 NPUs across up to nine clusters \cite{li2026dips}. This paper describes our experience adapting Di-PS for use across a wider range of models, backends, and resource allocations. Much of this work concerned decisions made before a training run could begin: where a new model or backend should connect to the existing code, how the available devices should be divided into worker groups, and how much PS capacity those groups would need. The choices also affected what happened during training, including which workers contributed updates and how the model behaved after synchronization.
+Two incidents shaped that work. In a Qwen3-8B run, the optimizer updated parameters and the Worker successfully uploaded them, yet the PS received old values. Overlapping parameter gathering with computation had left the sending rank with a partially refreshed model. In another deployment, a communication library crashed with large Workers. Splitting the same allocation allowed training to proceed, but now each smaller Worker sent its own model to the PS. Supporting a new stack required checking both the parameters leaving each Worker and the load those transfers placed on the receiver.
 
-% Revised framework figure supplied on 2026-12-02; embedded as vector PDF.
-% Declared early so the two-column float can appear on the next page.
+% Scope and recipe counts: dips-overnight/LAYOUT-H-RECIPES.md, lines 5--31.
+\paragraph{Deployment setting and evidence.}
+An archive on one MetaX host contained 200 distinct development, acceptance, and training job configurations. Of the 125 jobs with complete Worker-rank and PS records, 13 ran for at least 128 local optimizer steps. One Llama~3.1-8B job ran a MetaX Worker and an Ascend Worker for 2,368 local steps each and published 37 versions. These records establish which configurations ran on this installation. Our controlled experiments use an eight-device MetaX C500 host, an eight-device Ascend 910B2 host, and CPU replays. The placement trials run PS processes on both hosts. Fleet-wide usage and deployment duration still require an inventory.
+% Fleet inventory fields to complete from operational records:
+% \placeholder{DEPLOYMENT_PERIOD}, \placeholder{N_MODEL_FAMILIES},
+% \placeholder{N_BACKENDS}, \placeholder{N_ACCELERATOR_TYPES}.
+
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/di-ps-framework-simple.pdf}
-  \caption{Overview of the platform characteristics and reported implementations.}
+  \caption{DeepLink extensions to the Di-PS training platform. The detailed cases in Sections~\ref{sec:decoupling} and~\ref{sec:deployment-planning} examine integration and deployment planning.}
   \label{fig:platform-overview}
 \end{figure*}
 
-In the implementation we inherited, model adaptation, backend behavior, and device-specific execution were intertwined. A model could train within one cluster yet still require changes to the shared workflow before it could exchange parameters through the PS. Parameter exchange crossed several parts of the implementation: model code defined the meaning of each parameter, the backend determined its layout and sharding, and device interfaces handled its execution and transfer. Adding a configuration could therefore require changes to both workload-specific code and common coordination logic. We separated model adaptation, backend state handling, and hardware integration through interfaces that let supported configurations reuse the parameter-exchange and recovery workflows. Across \placeholder{N_INTEGRATIONS} subsequent integrations, the median number of modified core files falls from \placeholder{FILES_BEFORE} to \placeholder{FILES_AFTER}, and adaptation effort decreases by \placeholder{EFFORT_REDUCTION}\%.
+\paragraph{What changed in deployment.}
+We made the exporting backend wait for outstanding gathers and checked the published parameters against a run with overlap disabled. They matched bit for bit across three versions. Separating model descriptions, backend state, and device-specific operations also reduced the changes needed to launch a model that already had backend support (Section~\ref{sec:decoupling}).
 
-Once a configuration could run, we still had to decide how to group its devices. The same allocation could form one large group or several smaller groups, each training a local replica and exchanging updates through the PS. In one domestic accelerator deployment, the communication library crashed with larger groups. Splitting the same allocation into smaller groups allowed training to proceed. This changed the scale of local distributed execution, but it also changed the training rates and communication demands that the PS had to accommodate. We therefore needed to consider the tested operating range of the software stack when choosing group sizes.
+For deployment planning, the profiler measures feasible Worker configurations, the planner checks groupings and PS shard placements, and the emulator runs the resulting exchanges. Grouping changes when Workers arrive at the PS. Placement determines which arrivals share a host. On a single PS, increasing the interval between exchanges reversed the preferred eight-device grouping on hardware. The emulator missed the reversal. In a two-shard experiment, a CPU protocol probe correctly favored moving one shard to a second host, but predicted a 100\% throughput gain where hardware delivered 12.1\%. Section~\ref{sec:deployment-planning} traces these decisions to measured training and exchange phases. Section~\ref{sec:operating-limits} examines implications for PS capacity and training progress.
 
-Training rates mattered even when every group ran successfully. While a slow group completed its local steps, faster groups could advance the global model through several updates. The slow group's eventual update might then be rejected under the PS's update-selection policy. Di-PS already reports cases in which extreme performance differences caused slow clusters to repeatedly produce updates that were never accepted \cite{li2026dips}. Those clusters continued to consume device time and data. Their activity increased local work without contributing accepted updates to the global model. Choosing a group configuration thus required more information than device counts or aggregate compute capacity.
+\section{Integrating Vendor Training Stacks with Di-PS}
+\label{sec:decoupling}
 
-Our planning method uses measured execution and communication profiles to compare accelerator compositions, supported intra-cluster parallel configurations, and placements of the existing PS shards. It ranks candidates under the available resource budget and a specified update policy, with memory requirements and tested software limits restricting the search. We then use a CPU-based emulator to examine the candidates without reserving the full accelerator fleet for each one. The emulator abstracts local training and exercises worker--PS coordination and parameter exchange. It lets us inspect when updates arrive, whether transfers contend, and how much aggregation demand accumulates. Measurements on real devices establish the software limits; emulation shows how groups operating within those limits interact.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/decoupled-architecture.pdf}
+  \caption{The legacy MetaX integration and our refactored design. Shading identifies code specific to a model, backend, or platform. Both designs use the Worker--PS coordination path and vendor libraries.}
+  \label{fig:decoupled-architecture}
+\end{figure*}
 
-These emulation runs exposed PS memory pressure and communication bottlenecks. We adjusted PS provisioning and optimized the affected communication paths. We also found that PS resources remained tied to jobs during long periods of local computation. The CPUs could be idle while model and optimizer state still occupied memory, so unused compute capacity was not immediately available to another job. Simply colocating jobs would accumulate their resident state. We implemented shared PS resources with SSD offload for eligible inactive state, restoring that state when aggregation was needed. This reduces the memory held by inactive jobs, but makes storage bandwidth part of the aggregation path. Shard configuration and overlapping aggregation requests determine how many jobs the pool can serve and the delay they incur.
+\subsection{Where Parameter Exchange Broke Down}
+\label{sec:decoupling-requirements}
 
-We also examined training behavior that execution measurements alone could not explain. In our \placeholder{MODEL_AND_OPTIMIZER_CONFIGURATION} runs, we observed pronounced loss jumps near synchronization boundaries early in training with an interval of 64 local optimizer steps. The jumps weakened or disappeared later, although the interval had not changed. We distinguish the loss change immediately after global parameters replace local parameters from the subsequent local optimization trajectory. We compare synchronization policies using both the size of these excursions and the time required to reach a specified quality target.
+In a Qwen3-8B run on eight MetaX C500 devices, the legacy Worker completed three exchanges and installed each version returned by the PS. Yet the first upload contained stale parameters. The backend overlapped parameter gathering with computation. An optimizer rank had updated its own shard, but the replica from which the Worker exported was still waiting for that shard. At a traced coordinate, the value received by the PS matched the old replica value exactly. The PS consequently computed a zero update for a parameter that had changed locally. A successful upload and readback gave the operators no indication that the local update had been lost.
 
-Worker departures introduce a further problem when replicas have separate data assignments. Under exclusive assignment without reassignment, a permanently departed replica leaves part of its data unprocessed by the surviving replicas. A worker can also consume data before its resulting update is incorporated into the global model, and that update may be rejected. Local token counts therefore do not show which work has entered global optimization. We track local consumption separately from the data intervals associated with incorporated updates and report validation quality alongside throughput. These measurements let us distinguish work performed by the devices from updates applied to the global model and from the quality of the resulting model.
+A separate failure occurred before training began. The vendor backend could load Qwen2.5-7B-Instruct, but the legacy PS rejected its first fused query, key, and value tensor. The PS still expected the geometry of a Qwen3 model. Checkpoint conversion, Worker launch settings, and PS initialization each described part of the same model. Vendor-specific behavior was similarly dispersed: configuring attention on MetaX involved the launcher, the model specification, and Transformer Engine. These dependencies determined where a change to a model or backend could break an otherwise working deployment.
 
-% Keep the evaluation paragraph and its draft placeholders in one column.
-\begin{samepage}
-Our evaluation covers \placeholder{N_MODEL_FAMILIES} model families, \placeholder{N_BACKENDS} training backends, and \placeholder{N_ACCELERATOR_TYPES} accelerator types over \placeholder{DEPLOYMENT_PERIOD}. We emulate up to \placeholder{EMULATED_DEVICE_COUNT} accelerators in \placeholder{TRAINING_GROUP_COUNT} worker groups and validate configurations on \placeholder{PHYSICAL_DEVICE_COUNT} physical devices. Throughput predictions have a median relative error of \placeholder{MEDIAN_RELATIVE_ERROR}\%. The selected configurations improve sustained throughput by \placeholder{PLANNING_GAIN}\% over \placeholder{PLANNING_BASELINE}. With \placeholder{PS_RESOURCE_BUDGET}, the shared PS pool serves \placeholder{CONCURRENT_JOBS} jobs with a per-job slowdown of \placeholder{PER_JOB_SLOWDOWN}. Across \placeholder{WORKLOADS}, \placeholder{SYNCHRONIZATION_POLICY} changes loss-excursion magnitude by \placeholder{SPIKE_CHANGE} and time to \placeholder{QUALITY_TARGET} by \placeholder{TIME_CHANGE}.
-\par\end{samepage}
+\subsection{Changes to the Integration Interfaces}
+\label{sec:decoupling-design}
 
-The paper makes three contributions:
+\paragraph{Make the backend responsible for handoff.}
+Immediately before export, the Worker asks the training backend to make its updated parameters available. The native Megatron integration completes the parameter gather at this boundary, retaining overlap between exchanges. After the Worker installs the global parameters, the backend refreshes the optimizer's master weights as required. The next local step can then use the published version.
 
-\begin{enumerate}
-  \raggedright
-  \interlinepenalty=10000 % Keep each contribution together across columns.
-  \item An account of the integration problems encountered when extending Di-PS, the interfaces introduced to separate model, backend, and hardware responsibilities, and their measured effect on later integrations.
-  \item A planning method and CPU-based emulator for choosing worker groups and PS deployments from measured workload behavior and tested software limits, together with state offload for sharing PS resources across jobs.
-  \item An evaluation of throughput, PS capacity, and training behavior, including synchronization-related loss changes and the distinction between local data consumption and work incorporated into global updates.
-\end{enumerate}
+\paragraph{Share the model description between loading and exchange.}
+A model adapter reads the checkpoint configuration and declares logical parameter names, shapes, attention geometry, and projection biases. Backend bindings map these parameters to native tensors, including fused QKV and MLP weights. Loading and exchange use the same bindings. This gives the PS one consistent view of the model across backend storage layouts (Figure~\ref{fig:decoupled-architecture}).
 
-% Citation order matches [1] and [2] in the revised manuscript.
+\paragraph{Keep platform-dependent operators with the provider.}
+A hardware provider supplies device setup, runtime initialization, communication-group configuration, operator factories, and parameter staging. For attention, the common code checks semantics and converts layouts, and the provider invokes the vendor kernel. Supported models can share that path. Model, topology, and runtime-image checks restrict a deployment to combinations the stack supports.
+
+\subsection{Checking the Handoff and the Deployment Changes}
+\label{sec:decoupling-results}
+
+To test the diagnosis, we kept overlap enabled in the legacy Qwen3-8B run and waited for the gather immediately before export. We compared it with a run that disabled parameter-gather overlap on the same devices. The complete PS parameters matched bit for bit across all three published versions. This comparison localized the fault to the handoff and gave us a regression check: compare the updated value at its owning rank with the value the PS actually receives.
+
+For Qwen2.5-7B-Instruct, we compared deployments of the same checkpoint on the same eight C500 devices. Both baselines already supported the model computation and PS update algorithm. The legacy deployment needed changes to the Worker launch settings and PS geometry, totaling 26 line edits across two files. After refactoring, admitting the model type in one runtime-image configuration took two line edits (Table~\ref{tab:deployment-changes}). Both implementations completed three local updates and three exchanges, including training from the returned parameters.
+
+% Counts rechecked with git apply --numstat against qwen25-patches in
+% dips-overnight. These are recorded deployment deltas, not total effort.
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}lrr@{}}
+    \hline
+    Target-specific change & Legacy & Refactored \\
+    \hline
+    PS model geometry & +7/-1 & 0 \\
+    Worker model settings & +9/-9 & 0 \\
+    Image model admission & 0 & +1/-1 \\
+    Model/PS algorithm edits & 0 & 0 \\
+    \hline
+    Added + deleted lines & 26 & 2 \\
+    Files affected & 2 & 1 \\
+    \hline
+  \end{tabular}
+  \caption{Target-specific Qwen2.5-7B-Instruct deployment changes with existing family support. Line edits count additions plus deletions. Checkpoint preparation, experiment wrappers, instrumentation, and the generic gather fix are excluded.}
+  \label{tab:deployment-changes}
+\end{table}
+
+The scope of reuse depended on what was already in place. In the Qwen2 adapter's development history, adding the missing projection biases took ten production line edits in that adapter (+7/-3) because a common fused-bias binding already existed. The shared builder, PS, and transport required no edits. For the tested causal grouped-query attention configuration, the legacy dispatch and provider paths invoked the same vendor extension on the same C500 and produced bitwise-identical outputs and input gradients.
+
+These checks cover different failure modes. A handoff check can detect an update lost before upload even when the Worker and PS agree after readback. Equivalence over a full training run requires further evidence: the legacy Qwen2.5 run still showed an unexplained discrepancy in a feed-forward weight tensor. The deployment counts likewise describe changes for an already supported family. Estimating the effort to integrate a new family or physical platform would require matched first integrations and developer time records.
+
+\section{Deployment Planning}
+\label{sec:deployment-planning}
+
+\subsection{Choosing a Worker Grouping}
+\label{sec:planning-motivation}
+
+Asynchronous training lets fast Workers advance the global model while a slower Worker is still computing. In early small-scale experiments with extreme differences in training speed, the original Di-PS study observed slow clusters whose updates were repeatedly discarded as stale. The authors report no such episode in their production run~\cite{li2026dips}. In the affected runs, slow clusters continued to consume device time and training data even as their contributions to the global model stalled.
+
+Our eight-device experiment exposed a cost even when the PS incorporated \emph{every} update. We trained Qwen2.5-7B-Instruct on eight MetaX C500 devices with a single CPU PS on the same host. We grouped the devices into one Worker or two four-device Workers. Both layouts processed 256 supervised tokens in total per step and synchronized after every step. Summing the Workers' isolated compute rates favored the two-Worker layout (Table~\ref{tab:worker-layout}). Each four-device Worker uploaded and fetched a full model, doubling the bytes exchanged per round and giving the PS two contributions to aggregate. Across three exchanges, the single Worker delivered 39.0\% higher median end-to-end throughput.
+
+% Source: ../dips-overnight/LAYOUT-DECISION.md, deployment predictions,
+% formal runs, and per-round aggregation timings. GB uses decimal units.
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}lrr@{}}
+    \hline
+    Number of Workers & 1 & 2 \\
+    \hline
+    Local compute only (tokens/s) & 153.3 & 181.2 \\
+    Upload + download per round (GB) & 30.46 & 60.92 \\
+    PS aggregation per round (s) & 47.1 & 82.1 \\
+    End-to-end throughput (tokens/s) & 2.586 & 1.861 \\
+    \hline
+  \end{tabular}
+  \caption{One eight-device Worker versus two four-device Workers with a single PS. The first row sums rates from isolated profiles. Aggregation time is the median across nine rounds per layout. End-to-end throughput is the median of three runs per layout, timed from the first local step to the final parameter readback.}
+  \label{tab:worker-layout}
+\end{table}
+
+Worker grouping affects when each Worker is ready to exchange a model. Shard placement determines where those exchanges meet. Even with an independent link per Worker, colocated shards share one host's capacity to receive, aggregate, and return parameters. Spreading those shards across hosts changes which operations can proceed concurrently. Given fixed resources and an update policy, which combination of grouping and placement incorporates the most local training work into global updates per unit time?
+
+\subsection{Design}
+\label{sec:planning-design}
+
+We needed to compare the same fixed device allocation under several deployments. SimAI models training kernels and collective communication to predict execution at different scales~\cite{wang2025simai}. Here we could measure local training on the available devices. The uncertainty was how independently progressing Workers would interact when their parameters reached the PS. We therefore replay their measured step times and execute the exchange itself.
+
+\paragraph{Profiler.}
+For each supported Worker configuration, we measure tokens per step and step times on the target devices with the chosen intra-cluster parallel configuration. We time the startup step, the first step after installing global parameters, and the remaining steps separately so that we can replay different synchronization intervals. We also record which ranks exchange parameters, how many bytes they transfer, and how long upload and readback take. The planner uses the byte counts to budget traffic. The emulator uses the step times to drive each Worker and the transfer measurements to check its replay.
+
+\paragraph{Planner.}
+A candidate assigns devices to disjoint Workers, chooses a profiled configuration for each, and assigns each existing PS shard to a host. We restrict candidates to the memory budget and tested software limits, holding the synchronization interval and update policy fixed. For each proposed layout, the planner checks the topology and reports the CPU resources and transfer volume its processes require. Both eight-device layouts passed these checks. Each feasible layout and its Worker profiles then serve as input to the emulator.
+
+\paragraph{Emulator.}
+CPU processes replay each Worker's local step times. At an exchange, the ranks that own parameters send full-size synthetic weights over TCP to the PS. The PS aggregates the selected contributions and publishes a version for the Workers to fetch. Each Worker starts its next local interval after readback, so a delay at the PS also shifts its next arrival. The trace captures overlapping transfers and aggregation on the emulation hosts. Applying those timings to a different placement requires measurements on the corresponding hosts and links.
+
+We score each replay by summing the local tokens incorporated into published versions and dividing by elapsed wall-clock time. Each contribution counts once across all its shards. In both replay and hardware runs, each Worker records completed local steps. We join those steps to the coordinator's decisions by Worker and update sequence, retaining the base version, token count, and outcome. A snapshot of the published version and decision ledger at each window boundary distinguishes updates published in the window, updates rejected as stale, and completed work still awaiting a decision. This gives the planner both aggregate throughput and each Worker's share. Policies that inspect update values require representative training updates to validate those decisions.
+
+\subsection{Checking the Layout Decision on Hardware}
+\label{sec:planning-validation}
+
+We varied the number of local optimizer steps between exchanges, denoted by \emph{H}, using the Qwen2.5-7B-Instruct layouts in Table~\ref{tab:worker-layout}. An interval of 64 steps appeared in 12 of the 13 longer jobs identified in our archive. We chose 181 steps as a stress test because two preliminary cost estimates favored different layouts there. For each of five intervals, we recorded the emulator predictions before starting three independent runs per layout from the same checkpoint (30 runs in total). Each run completed three global versions. We timed from the first local step to the last Worker's readback of version three. All Workers contributed to every version, so all 256 supervised tokens processed per step across the allocation counted toward throughput.
+
+% Rows H=1,64,181: LAYOUT-DECISION.md and LAYOUT-H-DECISION.md.
+% Rows H=16,128: PROFILE-LAYOUT-DECISION.md (revised independent profiles).
+\begin{table}[b]
+  \centering
+  \small
+  \begin{tabular}{@{}rrrrr@{}}
+    \hline
+    & \multicolumn{2}{c}{Emulator} & \multicolumn{2}{c}{Hardware} \\
+    \emph{H} & 1 Worker & 2 Workers & 1 Worker & 2 Workers \\
+    \hline
+    1   &   2.302 &   1.766 & \textbf{2.586} &   1.861 \\
+    64  & 107.328 &  94.386 & 101.940 &  98.011 \\
+    181 & 197.643 & 189.974 & 171.582 & \textbf{199.650} \\
+    \hline
+    16  &  34.527 &  18.366 &  27.820 &  29.019 \\
+    128 & 155.267 & 143.656 & 147.275 & 164.697 \\
+    \hline
+  \end{tabular}
+  \caption{Predicted and measured throughput (supervised tokens/s) for one eight-device Worker and two four-device Workers. Hardware values are medians of three runs. Bold marks a faster layout whose lead exceeded the observed run-to-run variation under our prespecified rule. The last two rows use revised local step profiles.}
+  \label{tab:planning-intervals}
+\end{table}
+
+The emulator favored one Worker at every tested interval (Table~\ref{tab:planning-intervals}). At one step per exchange, that choice was 39.0\% faster on hardware. At 181 steps per exchange, two Workers were 16.4\% faster. In the median-throughput run for each layout at 181 steps, splitting the devices saved 219.25~s of local training across three intervals. The rest of the run took 105.35~s longer, leaving a net saving of 113.90~s. The emulator missed this reversal. Only at these two intervals were the throughput ranges disjoint \emph{and} the median gap larger than the wider of the two ranges.
+
+At 16 and 128 steps we used independent profiles that distinguished startup, the first step after readback, and subsequent steps. Across the twelve hardware runs, the predicted sum of local step times was within 1.1\% of the measured sum, excluding gaps between steps. At 128 steps, a simple estimate using the same profiles and each layout's measured exchange overhead at one step favored two Workers, as did the hardware medians. The emulator still favored one. Accurate local timings alone therefore left enough error in the rest of the replay to change the deployment choice. The repetitions at 16, 64, and 128 steps leave the hardware ordering unresolved under our rule.
+
+% Post-run sensitivity: dips-overnight/LAYOUT-H-DECISION.md, lines 44--50.
+\paragraph{When to trust the ranking.}
+At 181 steps, substituting the measured local training spans into the replay estimate while leaving its other timings fixed changed its choice to two Workers. That check uses information available only after the run. At 128 steps, the local step profiles were already close and the exchange estimate changed the ordering. For an operator, these cases suggest a practical check before committing an allocation: compare the predicted margin with variation across independent runs, then measure the phase whose error could reverse the choice. A single end-to-end prediction hides which measurement would settle the decision.
+
+\subsection{Worker Contributions and PS Placement}
+\label{sec:planning-open}
+
+The preceding comparisons used one PS host and admitted every Worker at each exchange. We next measured which Workers contributed under asynchronous admission and where two PS shards should run.
+
+\paragraph{How much of a slow Worker's training enters the global model?}
+We counted the tokens a Worker finished computing and the subset accepted into global versions in the same wall-clock window. Each Worker submitted after every optimizer step. An update could advance the model only if its base version was still current. On eight Huawei Ascend 910B2 devices we trained a 172,672-parameter Qwen3 model with one or two tensor-parallel Workers, four devices per Worker and one CPU PS. Each Worker took 64 steps of 32 supervised tokens. We repeated each configuration three times from the same initial weights, preserved the first Worker's input across runs, and measured ten seconds from the initial durable checkpoint.
+
+Adding a second Worker lowered median published throughput under both configurations (Table~\ref{tab:async-contribution}). At native rates the second Worker completed 512--704 tokens per window and contributed none. Adding 1.6\,s to each step reduced its completed work to 128 tokens in each window. The full ledger distinguishes two outcomes hidden by the same zero. At native rates all 64 of the second Worker's updates were rejected in all three runs. With the delay, 53, 55, and 54 updates were eventually accepted, all after the first Worker's last submission.
+% Source: ../dips-overnight/deployment-hardware-20261210/huawei/repetitions/summary.json.
+
+After the first set of hardware runs, we replayed each configuration once using startup and steady-state step times from a separate four-device profile. The replay used one CPU transfer rank per Worker on a single macOS host. It reproduced the delayed Worker's zero contribution. With two native-rate Workers, it gave all publications to the second Worker, the opposite of all three hardware runs. Its system rates were 185.5, 179.2, and 185.6 tokens/s for the single, native-rate pair, and delayed pair, respectively. On this workload, the replay exposed the risk of starvation while overestimating every configuration's throughput.
+% Source: ../dips-overnight/deployment-hardware-20261210/huawei/cpu-replay.json.
+
+We repeated the contribution test with Qwen2.5-7B-Instruct on the C500 host. One or two four-device pipeline-parallel Workers each had eight steps of 128 supervised tokens, using BF16 computation, replicated Adam, and FP32 parameter exchange. Two warm-cycle intervals in the single-Worker run determined the 786-second observation window and a 262-second per-step delay, both fixed before the two-Worker runs. We used one run per configuration for the matched comparison.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \hline
+    & Single & Native pair & Delayed pair \\
+    \hline
+    \multicolumn{4}{@{}l}{System throughput (published tokens/s)} \\
+    Ascend, small Qwen3 & 111.90 & 64.00 & 92.74 \\
+    C500, Qwen2.5-7B & 0.814 & 0.488 & 0.814 \\
+    \hline
+    \multicolumn{4}{@{}l}{Second Worker's published / completed tokens} \\
+    Ascend, small Qwen3 & --- & 0/640 & 0/128 \\
+    C500, Qwen2.5-7B & --- & 0/512 & 0/128 \\
+    \hline
+  \end{tabular}
+  \caption{Asynchronous admission with a zero-staleness bound. The Ascend entries are medians of three ten-second windows per configuration. The C500 entries use one 786-second window per configuration. Each Worker uses four devices.}
+  \label{tab:async-contribution}
+\end{table}
+
+The native-rate pair published 384 tokens in the window, down from 640 for the single Worker. The second Worker later published one of its eight updates while the first was still training. In the delayed pair, the first Worker again published 640 tokens. The second Worker's update arrived two versions stale. Both pairs thus had a Worker that trained without contributing during the window, even at native speed.
+
+The delayed run also exposed a limit beyond the throughput window. The fast Worker reached the final checkpoint, where a 1,800-second I/O wait expired before the slow Worker finished. The window had closed 36 minutes earlier. Raising the PS and Worker I/O wait limit to 7,200 seconds allowed a fresh run to finish all eight steps and checkpoint global version 13. In this run the slow Worker published zero of its 256 completed tokens during the window and five of its eight updates over the full job, all after the fast Worker's last submission. The fast Worker published 896 tokens during the window, up from 640 in the first attempt. We retain the original attempt in Table~\ref{tab:async-contribution} and report the retry separately because its I/O limit changed.
+% Source: ../dips-overnight/deployment-hardware-20261210/muxi/.
+
+\paragraph{How does PS shard placement affect throughput?}
+We kept two four-device Workers on the Ascend host and trained the same small Qwen3 model with synchronous publication after each local step. Both PS shards ran on the Ascend host in one placement. In the other, we moved one shard to the MetaX host. Each PS had two logical CPUs, 2\,GiB of memory, and a 200\,Mbit/s cap in each direction. Each Worker processed 29--32 supervised tokens per step. The per-step counts, model, and partition matched across placements. Moving the shard changed both its CPU host and the network path from the Workers.
+
+We alternated placements across three pairs of runs and counted the tokens in versions committed in the ten seconds following the first publication. With colocated shards the median was 48.8 tokens/s (range 42.5--48.8). With split shards it was 54.7 (48.8--61.0), a 12.1\% increase. Two pairs favored split placement and one tied. All six runs took about 26 seconds to publish their first version, so a separate ten-second window starting at admission recorded zero throughput for both placements.
+
+Before the hardware trials, we ran the native CPU protocol probe once per placement with the same partition and a constant 45\,ms local step delay from the device profile. It predicted 12.2 and 24.4 tokens/s after the first publication. The ranking matched the hardware medians, but the predicted gain was 100\%. The probe sent each transfer rank's requests in sequence. On hardware, after excluding the initial and final readbacks, the four ranks' RPCs overlapped in all 420 per-Worker upload or download phases examined.
+% Source: ../dips-overnight/deployment-hardware-20261210/placement/.
+
+\section{Operating Limits and Follow-up Measurements}
+\label{sec:operating-limits}
+
+\paragraph{Provisioning a shared PS.}
+During local training the PS can have idle cores while its model and optimizer state still occupy memory. We measured resident memory in a CPU-only replay that sent synthetic parameters with the shapes and sizes of Qwen2.5-7B-Instruct through the production PS software. The median process high-water mark was 89.69~GiB with one contributor and 118.13~GiB with two (three independent runs per configuration, three published versions per run). Both figures are for a single job. Sharing the PS also requires space for each job's persistent state.
+% dips-overnight/PS-SERVICE.md:5 and PS-RESOURCE-RESULTS.md:3--11.
+
+We implemented SSD offload for eligible inactive state and restore it for aggregation. That choice trades resident memory for reads on the path to the next publication. Pool capacity therefore depends on whether jobs request aggregation together. The pending capacity measurement will report the number of concurrent jobs (\placeholder{CONCURRENT_JOBS}) sustained with \placeholder{PS_RESOURCE_BUDGET} and the per-job slowdown relative to a dedicated PS (\placeholder{PER_JOB_SLOWDOWN}).
+
+\paragraph{Following a version into training.}
+At a fixed exchange interval of 64 steps, we observed loss jumps after installing global parameters early in a run. The jumps weakened later at the same interval. To evaluate a synchronization policy, we will measure the immediate jump, the ensuing local trajectory, and time to a common validation target. Pollux includes statistical efficiency in its scheduling objective~\cite{qiao2021pollux}. Our incorporated-token rate measures work represented in published versions. Validation loss measures how the model responds to that work.
+
+When a Worker departs permanently, its remaining data must be reassigned for another Worker to process it. Some data it consumed may also belong to a pending or rejected update. Recording assigned data intervals at consumption and publication distinguishes unprocessed data from training work awaiting incorporation. The change in loss excursions (\placeholder{SPIKE_CHANGE}) and in time to the validation target (\placeholder{TIME_CHANGE}) under alternative synchronization policies remains open.
+% Retain the associated experimental conditions for the pending quality study:
+% \placeholder{MODEL_AND_OPTIMIZER_CONFIGURATION}, \placeholder{WORKLOADS},
+% \placeholder{SYNCHRONIZATION_POLICY}, \placeholder{QUALITY_TARGET}.
+% Fleet-wide planning evidence to complete from a representative comparison:
+% \placeholder{EMULATED_DEVICE_COUNT}, \placeholder{TRAINING_GROUP_COUNT},
+% \placeholder{PHYSICAL_DEVICE_COUNT}, \placeholder{MEDIAN_RELATIVE_ERROR},
+% \placeholder{PLANNING_BASELINE}, \placeholder{PLANNING_GAIN}.
+
+\section{Conclusion}
+A parameter exchange supplied two practical tests. To qualify a new backend, we compared the parameters received by the PS with the updated values on their owning ranks. That comparison exposed a stale replica even though the exchange completed. To qualify a layout, we followed training, aggregation, and readback over repeated exchanges at the intended interval. Under asynchronous admission we also needed to trace each Worker's completed steps to published versions. A Worker could appear productive when counted over the full job even though it contributed nothing while its peer was advancing the model. Replaying these exchanges helped identify which timing assumptions required a hardware check.
+
 \bibliographystyle{unsrt}
 \bibliography{references}
 

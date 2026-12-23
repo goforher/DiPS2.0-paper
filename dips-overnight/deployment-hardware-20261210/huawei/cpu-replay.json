@@ -1,0 +1,123 @@
+{
+  "qualification": "Post-hoc, one replay and one hardware run per arm",
+  "emulatorCommit": "c44d0b1",
+  "host": "localhost macOS, actual TCP and PostgreSQL; Linux process parent-death guard, affinity and capacity preflight unavailable",
+  "trainingMode": "synthetic resident CPU with one transfer rank per logical distributed TP4 Worker",
+  "delaySource": "separate synchronous native 12-step pilot: step 1 cold, median over remaining 11 steps",
+  "inputStepSeconds": {
+    "initial": 0.9170036250725389,
+    "steady": 0.04517799988389015,
+    "worker2ExtraInDelayed": 1.6
+  },
+  "nominalWindowSeconds": 10,
+  "arms": {
+    "fast": {
+      "jobId": "69cd19be0e4e4a2f82e63f5ceefeff42",
+      "runId": "9fe0a9eb65a14cd79fb8839d41a42ed9",
+      "elapsedSeconds": 10.003576040267944,
+      "rate": 185.53365241878916,
+      "hardwareRate": 111.90242197081659,
+      "rateErrorPercent": 65.79949669648357,
+      "byWorker": {
+        "worker1": {
+          "processed": 1888,
+          "published": 1856,
+          "share": 0.9830508474576272,
+          "hardwareShare": 1.0
+        }
+      },
+      "verification": {
+        "status": "PASSED",
+        "steps": 64,
+        "version": 64,
+        "workers": 1,
+        "ps": 1,
+        "policy": "bounded-stale-async-v1",
+        "attemptDecisions": 64,
+        "applied": 64,
+        "rejectedStale": 0,
+        "processedTokens": 2048,
+        "appliedTokens": 2048,
+        "allWorkersSamePublishedBytes": true,
+        "confirmedCleanup": true,
+        "syntheticTraining": true
+      }
+    },
+    "normal": {
+      "jobId": "a837705d150a4e49bfe0f6a6df4b9ee5",
+      "runId": "863ad1df5eb94406bffd8aa415402c24",
+      "elapsedSeconds": 10.001986980438232,
+      "rate": 179.1644003841209,
+      "hardwareRate": 67.20496550054756,
+      "rateErrorPercent": 166.5939920505742,
+      "byWorker": {
+        "worker1": {
+          "processed": 1792,
+          "published": 0,
+          "share": 0.0,
+          "hardwareShare": 0.9545454545454546
+        },
+        "worker2": {
+          "processed": 1792,
+          "published": 1792,
+          "share": 1.0,
+          "hardwareShare": 0.0
+        }
+      },
+      "verification": {
+        "status": "PASSED",
+        "steps": 64,
+        "version": 64,
+        "workers": 2,
+        "ps": 1,
+        "policy": "bounded-stale-async-v1",
+        "attemptDecisions": 128,
+        "applied": 64,
+        "rejectedStale": 64,
+        "processedTokens": 4096,
+        "appliedTokens": 2048,
+        "allWorkersSamePublishedBytes": true,
+        "confirmedCleanup": true,
+        "syntheticTraining": true
+      }
+    },
+    "delayed": {
+      "jobId": "a306976881cf4e819cdf3e1ea71338a9",
+      "runId": "109408eba34b40e9a93d8dcd0a869703",
+      "elapsedSeconds": 10.002281188964844,
+      "rate": 185.55767078890543,
+      "hardwareRate": 83.14308857743602,
+      "rateErrorPercent": 123.17870789234,
+      "byWorker": {
+        "worker1": {
+          "processed": 1856,
+          "published": 1856,
+          "share": 1.0,
+          "hardwareShare": 1.0
+        },
+        "worker2": {
+          "processed": 128,
+          "published": 0,
+          "share": 0.0,
+          "hardwareShare": 0.0
+        }
+      },
+      "verification": {
+        "status": "PASSED",
+        "steps": 64,
+        "version": 122,
+        "workers": 2,
+        "ps": 1,
+        "policy": "bounded-stale-async-v1",
+        "attemptDecisions": 128,
+        "applied": 122,
+        "rejectedStale": 6,
+        "processedTokens": 4096,
+        "appliedTokens": 3904,
+        "allWorkersSamePublishedBytes": true,
+        "confirmedCleanup": true,
+        "syntheticTraining": true
+      }
+    }
+  }
+}

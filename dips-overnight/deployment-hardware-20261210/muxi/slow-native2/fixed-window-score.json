@@ -1,0 +1,65 @@
+{
+  "format": "async-contribution-score-v1",
+  "jobId": "7f2710ba315d4a7497a4979aa307f9c7",
+  "runId": "94471934e9094cdda784d7e077a6430f",
+  "stepsPerSync": 1,
+  "startUnixTime": 1796895424.598589,
+  "endUnixTime": 1796896210.694864,
+  "elapsedSeconds": 786.0962750911713,
+  "firstExcludedEvent": 0,
+  "lastIncludedEvent": 9,
+  "startWorkerSequences": {
+    "worker1": 0,
+    "worker2": 0
+  },
+  "workerClockErrorBoundSeconds": 0.0,
+  "workers": {
+    "worker1": {
+      "processedTokens": 896,
+      "observedStepsInComputeAtCutoff": 0,
+      "publishedTokens": 896,
+      "rejectedTokens": 0,
+      "appliedFractionOfProcessed": 1.0,
+      "shareOfPublishedTokens": 1.0,
+      "publishedCarryInTokens": 0,
+      "appliedFromWindowProcessedTokens": 896,
+      "staleFromWindowProcessedTokens": 0,
+      "unsubmittedPartialRoundTokens": 0,
+      "decidedAfterWindowAppliedTokens": 0,
+      "decidedAfterWindowStaleTokens": 0,
+      "withoutObservedDecisionTokens": 0
+    },
+    "worker2": {
+      "processedTokens": 256,
+      "observedStepsInComputeAtCutoff": 1,
+      "publishedTokens": 0,
+      "rejectedTokens": 256,
+      "appliedFractionOfProcessed": 0.0,
+      "shareOfPublishedTokens": 0.0,
+      "publishedCarryInTokens": 0,
+      "appliedFromWindowProcessedTokens": 0,
+      "staleFromWindowProcessedTokens": 256,
+      "unsubmittedPartialRoundTokens": 0,
+      "decidedAfterWindowAppliedTokens": 0,
+      "decidedAfterWindowStaleTokens": 0,
+      "withoutObservedDecisionTokens": 0
+    }
+  },
+  "publishedTokens": 896,
+  "publishedTokensPerSecond": 1.139809497120543,
+  "requestedDurationSeconds": 786.0,
+  "comparisonControls": {
+    "fixed": "334776ce6f0fabdf244aeb8104199d731f883c277b2eabc3ebb6308964a9c708",
+    "workers": {
+      "worker1": "b0eeb690f4167a0008b636ef92665a9478e9f77d8783037f5aec75490593d43d",
+      "worker2": "f5af4abae981ba545644da8d3ea8621985ee0a9c0892d9effd39daf4bd919a34"
+    }
+  },
+  "outerAggregation": {
+    "format": "bounded-stale-async-v1",
+    "maxStaleness": 0,
+    "serverLearningRate": 0.5,
+    "stalenessDecay": 1.0,
+    "timeoutMs": 300000
+  }
+}

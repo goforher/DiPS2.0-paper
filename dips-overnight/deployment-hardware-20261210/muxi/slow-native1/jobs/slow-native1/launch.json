@@ -1,0 +1,48 @@
+{
+  "adminConfig": "admin.json",
+  "output": "launch-logs",
+  "nodes": [
+    {
+      "name": "master",
+      "role": "master",
+      "host": "local",
+      "cwd": "/data/di-ps/deployment-hardware-20261210-mx1/jobs/slow-native1",
+      "commandPrefix": [
+        "/opt/di-ps-venv/bin/python"
+      ],
+      "config": "master.json"
+    },
+    {
+      "name": "ps0",
+      "role": "ps",
+      "host": "local",
+      "cwd": "/data/di-ps/deployment-hardware-20261210-mx1/jobs/slow-native1",
+      "commandPrefix": [
+        "/opt/di-ps-venv/bin/python"
+      ],
+      "config": "ps0.json"
+    },
+    {
+      "name": "worker1",
+      "role": "worker",
+      "host": "local",
+      "cwd": "/data/di-ps/deployment-hardware-20261210-mx1/jobs/slow-native1",
+      "commandPrefix": [
+        "/opt/di-ps-venv/bin/python"
+      ],
+      "config": "worker1.json"
+    },
+    {
+      "name": "worker2",
+      "role": "worker",
+      "host": "local",
+      "cwd": "/data/di-ps/deployment-hardware-20261210-mx1/jobs/slow-native1",
+      "commandPrefix": [
+        "/opt/di-ps-venv/bin/python"
+      ],
+      "config": "worker2.json"
+    }
+  ],
+  "cleanupTimeoutSeconds": 65,
+  "startupTimeoutSeconds": 180
+}

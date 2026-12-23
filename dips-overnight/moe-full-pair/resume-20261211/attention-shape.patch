@@ -1,0 +1,11 @@
+--- a/3dps/param_server/common/config.py
++++ b/3dps/param_server/common/config.py
+@@ -142,7 +142,7 @@
+         "self_attention.k_layernorm.weight": {"shape": (attn_head_dim, ), "dtype": torch.bfloat16},
+         "embedding.word_embeddings.weight": {"shape": (vocab_size, hidden_size), "dtype": torch.bfloat16},
+         "input_layernorm.weight": {"shape": (hidden_size,), "dtype": torch.bfloat16},
+-        "self_attention.linear_proj.weight": {"shape": (hidden_size, hidden_size), "dtype": torch.bfloat16},
++        "self_attention.linear_proj.weight": {"shape": (hidden_size, attn_head_dim*num_attention_heads), "dtype": torch.bfloat16},
+         "self_attention.linear_proj.bias": {"shape": (hidden_size,), "dtype": torch.bfloat16},
+         "self_attention.linear_qkv.layer_norm_weight": {"shape": (hidden_size,), "dtype": torch.bfloat16},
+         "self_attention.linear_qkv.layer_norm_bias": {"shape": (hidden_size,), "dtype": torch.bfloat16},

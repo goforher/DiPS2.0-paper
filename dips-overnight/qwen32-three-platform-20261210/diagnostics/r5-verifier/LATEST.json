@@ -1,0 +1,6 @@
+{
+  "status": "PENDING",
+  "evidenceDirectory": "/data/di-ps/overnight-20261202/qwen32-three-platform-20261210/diagnostics/r5-verifier/20261210T071521-1796886921353277299",
+  "checkedUnix": 1796886921.3569596,
+  "verificationSha256": "433f17f60ea8ec2a5f83940b1f66147eaf2cbb7de9cc9f3f913b5b58e1790826"
+}

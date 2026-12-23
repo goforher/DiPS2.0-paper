@@ -1,0 +1,258 @@
+{
+  "repository": "Qwen/Qwen3-30B-A3B-Base",
+  "revision": "1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9",
+  "primary_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Base/tree/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9",
+  "totalBytes": 61079780903,
+  "files": [
+    {
+      "path": "LICENSE",
+      "sizeBytes": 11343,
+      "gitBlob": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+      "sha256": null,
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/b4a03a639a3d9d5ece1ff5f6a5a4678669e70e05/LICENSE",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/LICENSE"
+      ]
+    },
+    {
+      "path": "README.md",
+      "sizeBytes": 3043,
+      "gitBlob": "5bb90c54b0be47cbe646668355d608fa427c8d4c",
+      "sha256": null,
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/0d1bbb51348c7473ca5816ba7eefab724d8dfbb7/README.md",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/README.md"
+      ]
+    },
+    {
+      "path": "config.json",
+      "sizeBytes": 964,
+      "gitBlob": "c7a4b9a1901f72526f7f3005bbb88f864a143081",
+      "sha256": null,
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/44660417a67127198f14d039a6a577547a1b5014/config.json",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/config.json"
+      ]
+    },
+    {
+      "path": "generation_config.json",
+      "sizeBytes": 138,
+      "gitBlob": "cbbb3133034e192527e5321b4c679154e4819ab8",
+      "sha256": null,
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/cb6799d4a392c3bbe81ed9d052e050d078a454dd/generation_config.json",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/generation_config.json"
+      ]
+    },
+    {
+      "path": "merges.txt",
+      "sizeBytes": 1671853,
+      "gitBlob": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "sha256": null,
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/0b124ee4bcfeb82ae7dc3d8c743c959d6fe5c70e/merges.txt",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/merges.txt"
+      ]
+    },
+    {
+      "path": "model-00001-of-00016.safetensors",
+      "sizeBytes": 3999417504,
+      "gitBlob": "5b680086b8a94485fa0d013fa76d9ab592ba644a",
+      "sha256": "7fe481b0c3796bee8d4fa63638f4d6d3d0b1c66339ef63a1aa03a4d784c53e73",
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/3accf527c1a2f2b23d7e6661b7647f2bb6712c7f/model-00001-of-00016.safetensors",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/model-00001-of-00016.safetensors"
+      ]
+    },
+    {
+      "path": "model-00002-of-00016.safetensors",
+      "sizeBytes": 3999974192,
+      "gitBlob": "cc912615aa39256c87cefe87d0fcab2f84da3f01",
+      "sha256": "3b1e762dd99476a4b7c2d7b331432fe3e32e11e0dd7c90c2822bb84df4881ae2",
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/3accf527c1a2f2b23d7e6661b7647f2bb6712c7f/model-00002-of-00016.safetensors",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/model-00002-of-00016.safetensors"
+      ]
+    },
+    {
+      "path": "model-00003-of-00016.safetensors",
+      "sizeBytes": 3997360832,
+      "gitBlob": "0f1b96108bf9caa69957352488790dcb132bff0a",
+      "sha256": "c66ff62c6aeb11e085e2215c64cfc5031b50fbcadaead02d0687054b9bf523ff",
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/3accf527c1a2f2b23d7e6661b7647f2bb6712c7f/model-00003-of-00016.safetensors",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/model-00003-of-00016.safetensors"
+      ]
+    },
+    {
+      "path": "model-00004-of-00016.safetensors",
+      "sizeBytes": 3999975056,
+      "gitBlob": "b73d0fccd2b573794435242b96c92008aea90248",
+      "sha256": "534c0b5e5a215d95bbd77f9a034d5d74c3b4258f4d5d3918e56ed63dec1eec49",
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/3accf527c1a2f2b23d7e6661b7647f2bb6712c7f/model-00004-of-00016.safetensors",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/model-00004-of-00016.safetensors"
+      ]
+    },
+    {
+      "path": "model-00005-of-00016.safetensors",
+      "sizeBytes": 3999975400,
+      "gitBlob": "cf82d218622d2f54cd089f26951637122ba3ad5d",
+      "sha256": "8082532f02d2473f51828f4ab5377b2747d5d77b934ba8d93a25d72d4d82078c",
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/3accf527c1a2f2b23d7e6661b7647f2bb6712c7f/model-00005-of-00016.safetensors",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/model-00005-of-00016.safetensors"
+      ]
+    },
+    {
+      "path": "model-00006-of-00016.safetensors",
+      "sizeBytes": 3999975400,
+      "gitBlob": "ef03855c065b74c4ba84652e69551a02e217b841",
+      "sha256": "9fab34042ea6ee3348994dbb9b582773bfd51c54defca758beee4521cf54f0bd",
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/3accf527c1a2f2b23d7e6661b7647f2bb6712c7f/model-00006-of-00016.safetensors",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/model-00006-of-00016.safetensors"
+      ]
+    },
+    {
+      "path": "model-00007-of-00016.safetensors",
+      "sizeBytes": 3999975472,
+      "gitBlob": "5df0f216702da70b5f3e3820c0b330327a51dcba",
+      "sha256": "02f0a1c1e62143483d1d0655afee52e22c03d25b6f24c8f6ed3b9d6cf47fbc1b",
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/3accf527c1a2f2b23d7e6661b7647f2bb6712c7f/model-00007-of-00016.safetensors",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/model-00007-of-00016.safetensors"
+      ]
+    },
+    {
+      "path": "model-00008-of-00016.safetensors",
+      "sizeBytes": 3997362064,
+      "gitBlob": "291041af16febabaaa199bb910501d528c4d40f9",
+      "sha256": "b2ccbadc878ec61dc09cec19ae0c4d3ff8f25e9c0e659599a7d26eaa411a8a4d",
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/3accf527c1a2f2b23d7e6661b7647f2bb6712c7f/model-00008-of-00016.safetensors",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/model-00008-of-00016.safetensors"
+      ]
+    },
+    {
+      "path": "model-00009-of-00016.safetensors",
+      "sizeBytes": 3999975408,
+      "gitBlob": "3aca640ac4a4fbd5db488590bc8379ca50d6975e",
+      "sha256": "0b9dc84d14919b4c65fa56e8b6ffd67c8cf431861673034275c26279a8dd525b",
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/3accf527c1a2f2b23d7e6661b7647f2bb6712c7f/model-00009-of-00016.safetensors",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/model-00009-of-00016.safetensors"
+      ]
+    },
+    {
+      "path": "model-00010-of-00016.safetensors",
+      "sizeBytes": 3999975400,
+      "gitBlob": "1efff2413f6cb9e75a82ca09c7267b6cf37b595e",
+      "sha256": "70cb610487e592d19eea29eadc8785a9e4e4b88ee65b3dbd7ac50d0c54e61a4f",
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/3accf527c1a2f2b23d7e6661b7647f2bb6712c7f/model-00010-of-00016.safetensors",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/model-00010-of-00016.safetensors"
+      ]
+    },
+    {
+      "path": "model-00011-of-00016.safetensors",
+      "sizeBytes": 3999975408,
+      "gitBlob": "f5113b7c37834bb75627739d2e73282c37ef4476",
+      "sha256": "662f6a0cb5607d3be8d52fac7c1f541769fd8426867cde36c588cbcef9e8bca9",
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/3accf527c1a2f2b23d7e6661b7647f2bb6712c7f/model-00011-of-00016.safetensors",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/model-00011-of-00016.safetensors"
+      ]
+    },
+    {
+      "path": "model-00012-of-00016.safetensors",
+      "sizeBytes": 3987400496,
+      "gitBlob": "c1c74caaa30aa4d7e36b1037559e55ede62772b8",
+      "sha256": "c8ddc8ffa628697a3618f953a99cfdc51a34da97d0194ccf1ad9a5ba6022178b",
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/3accf527c1a2f2b23d7e6661b7647f2bb6712c7f/model-00012-of-00016.safetensors",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/model-00012-of-00016.safetensors"
+      ]
+    },
+    {
+      "path": "model-00013-of-00016.safetensors",
+      "sizeBytes": 3997353632,
+      "gitBlob": "bbdbb15e5acc7630e186596af808f5a50f567c77",
+      "sha256": "2ea0a94f86a4eba612753a3159d9d06e307556c95873bde88294cb48f8c14f75",
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/3accf527c1a2f2b23d7e6661b7647f2bb6712c7f/model-00013-of-00016.safetensors",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/model-00013-of-00016.safetensors"
+      ]
+    },
+    {
+      "path": "model-00014-of-00016.safetensors",
+      "sizeBytes": 3999975400,
+      "gitBlob": "7c014db5e3deb2143d1a8dcc1299c02112a6a127",
+      "sha256": "05d8098a9924ca0990db663b934550cb07a6287a6590b13e93b14cf139edc268",
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/3accf527c1a2f2b23d7e6661b7647f2bb6712c7f/model-00014-of-00016.safetensors",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/model-00014-of-00016.safetensors"
+      ]
+    },
+    {
+      "path": "model-00015-of-00016.safetensors",
+      "sizeBytes": 3999975400,
+      "gitBlob": "ece4f667532e4ea38957fd03b3701617fade2f5d",
+      "sha256": "002936e6733de8b73ef36c815013cdd53f2c969ffe19ad62cc47ecab69909cff",
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/3accf527c1a2f2b23d7e6661b7647f2bb6712c7f/model-00015-of-00016.safetensors",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/model-00015-of-00016.safetensors"
+      ]
+    },
+    {
+      "path": "model-00016-of-00016.safetensors",
+      "sizeBytes": 1087928584,
+      "gitBlob": "45388c12353485a539a32befa15333d57756a4d8",
+      "sha256": "90a2c863affd5c0a6e4bf14ae7e4ac7ff388b6328c3d49aed6ea18c3139c6536",
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/3accf527c1a2f2b23d7e6661b7647f2bb6712c7f/model-00016-of-00016.safetensors",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/model-00016-of-00016.safetensors"
+      ]
+    },
+    {
+      "path": "model.safetensors.index.json",
+      "sizeBytes": 1699758,
+      "gitBlob": "9c1f15f44d45f6a4108ceb239ecec7b22f5c18a4",
+      "sha256": null,
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/cb6799d4a392c3bbe81ed9d052e050d078a454dd/model.safetensors.index.json",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/model.safetensors.index.json"
+      ]
+    },
+    {
+      "path": "tokenizer.json",
+      "sizeBytes": 7031645,
+      "gitBlob": "443909a61d429dff23010e5bddd28ff530edda00",
+      "sha256": null,
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/cb6799d4a392c3bbe81ed9d052e050d078a454dd/tokenizer.json",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/tokenizer.json"
+      ]
+    },
+    {
+      "path": "tokenizer_config.json",
+      "sizeBytes": 9678,
+      "gitBlob": "6a3829ee9491f36113e64df37573be81df0366f5",
+      "sha256": null,
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/a64d2d0131f3b0ccc5f9fbdee65d34e920e47a56/tokenizer_config.json",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/tokenizer_config.json"
+      ]
+    },
+    {
+      "path": "vocab.json",
+      "sizeBytes": 2776833,
+      "gitBlob": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "sha256": null,
+      "urls": [
+        "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/cb6799d4a392c3bbe81ed9d052e050d078a454dd/vocab.json",
+        "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/vocab.json"
+      ]
+    }
+  ]
+}

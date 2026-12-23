@@ -1,0 +1,12 @@
+{
+  "firstWorkerLaunchUnix": 1796880796.1026607,
+  "deadlineUnix": 1796891596.1026607,
+  "seconds": 10800,
+  "includes": [
+    "loading",
+    "first H16 qualification",
+    "training",
+    "cleanup"
+  ],
+  "inheritedFrom": "q32-three-20261210-r1"
+}

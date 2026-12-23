@@ -1,0 +1,2233 @@
+{
+  "passed": true,
+  "checks": 555,
+  "frozenSourceFiles": 532,
+  "fullJobs": [
+    "diag-b1",
+    "diag-b2",
+    "scratch-c1"
+  ],
+  "scope": "offline receipt/source/hash reanalysis only; original full arrays were checked during the recorded jobs",
+  "details": [
+    {
+      "check": "delivery SHA256SUMS",
+      "passed": true
+    },
+    {
+      "check": "TOOLS-FROZEN.sha256",
+      "passed": true
+    },
+    {
+      "check": "SCRATCH-FROZEN.sha256",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/algorithms/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/algorithms/canonical.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/algorithms/initialization.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/algorithms/native_ps_norm.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/algorithms/shard_numerics.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/algorithms/updates.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/api.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/capabilities.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/cpu_master.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/hf_models.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/implementation.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/kunlun.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/kunlun_execution.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/legacy_platform.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/admission.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/bindings/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/bindings/decoder.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/bindings/qwen36.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/bindings/qwen3_next.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/builders.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/decoder.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/grouped_experts.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/hot_path.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/integration.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/llama.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/mla_attention.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/model_services.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/native_runtime.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/next_admission.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/next_capacity.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/next_layers.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/next_model.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/next_mtp.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/next_parallel.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/next_routing.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/next_shards.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/next_training_session.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/next_weights.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/norms.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/parallel.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/parameter_io.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/platform_flash.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/plugin.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/probe.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/qwen36.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/qwen36_admission.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/qwen36_vision.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/qwen_services.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/recipe_bridge.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/rope.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/runtime.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/sandwich.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/te_attention.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/tied.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/megatron/topology_conversion.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/native_tracing.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/optimizer_build.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/optimizer_execution.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/platform_runtime.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/plugin_contract.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/portable_models.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/registry.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/runtime.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/runtime_registry.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/runtime_services.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/scheduling.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/tiny_reference.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/torch_execution.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/torch_reference.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/training_runtime.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/worker_backend.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/backends/worker_services.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/cli/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/cli/__main__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/communication/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/communication/buffers.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/communication/chunk_transport.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/communication/cpu_bridge.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/communication/dlslime_stream.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/communication/mooncake_stream.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/communication/parameter_transport.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/communication/rank_executor.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/communication/registered_buffers.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/communication/registry.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/communication/tcp_chunks.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/communication/tcp_connect.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/communication/tcp_server.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/communication/tensor_chunks.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/communication/wire.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/communication/zmq_chunks.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/communication/zmq_contributions.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/communication/zmq_stream.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/compat.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/commits.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/config.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/contribution_storage.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/errors.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/identity.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/lifecycle.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/metadata_projection.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/paged_index.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/recovery.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/replica_distribution.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/resources.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/rpc.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/runtime.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/specs.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/training.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/transfer.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/transfer_routing.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/updates.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/weights.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/contracts/worker_group.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/__main__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/adaptive_ps.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/aggregation_policy.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/alignment_parent.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/async_alignment.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/async_policy.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/async_ps.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/async_ps_recovery.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/async_recovery.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/async_rounds.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/async_worker.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/attempts.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/backend_options.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/checkpoint_files.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/checkpoint_parent.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/checkpoint_protocol.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/checkpoint_staging.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/child.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/cli.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/common.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/durability.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/elastic.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/event_history.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/health_recovery.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/job_recipe.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/journal_parent.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/launch.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/master.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/node.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/portable_checkpoint.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/portable_wire.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/portable_worker.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/probe_journal.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/probe_worker.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/ps.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/ps_checkpoint.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/ps_reconfigure.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/ps_replication.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/ps_supervision.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/quorum_rounds.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/rank_child.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/reconfigure.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/recovery_transport.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/resume.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/rpc.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/shards.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/storage_paths.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/supervisor.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/topology_change.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/training_options.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/worker.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/worker_health.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/worker_nodes.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/distributed/worker_ownership.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/domain/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/domain/canonical_read.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/domain/contributions.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/domain/decisions.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/domain/digest.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/domain/group_values.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/domain/initialization.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/domain/owner_chunks.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/domain/parameters.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/domain/partition.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/domain/rounds.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/domain/tensors.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/domain/uploads.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/identity/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/identity/authenticator.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/identity/credentials.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/identity/membership.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/identity/node_enrollment.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/identity/node_proofs.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/identity/tls_enrollment.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/megatron.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/authority.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/candidates.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/commit_material.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/commit_service.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/commits.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/configuration.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/contribution_instances.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/contribution_objects.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/contribution_pins.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/cycle_admission.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/cycle_expiry.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/data_assignment.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/data_operations.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/discovery.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/distributed_async.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/distributed_checkpoint_staging.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/distributed_checkpoints.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/distributed_supervision.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/distributed_transitions.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/genesis.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/group_admission.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/group_cutoffs.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/group_lease_reader.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/group_leases.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/group_lifecycle.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/group_ready.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/group_shutdown.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/initialization.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/initialization_service.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/job_status.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/leadership.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/lease_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/material_config.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/member_rows.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/member_service.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/members.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/migrations.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/observed_write.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/postgres.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/preparation.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/preparation_service.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/projection_values.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/projections.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/publication.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/read_leases.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/round_admission.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/round_freeze.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/round_material.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/round_repository.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/service.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/shard_read_service.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/transactions.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/update_plan.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/upload_acceptance.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/upload_repository.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/upload_reservation.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/worker_group_repository.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/metadata/worker_group_service.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/adapters/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/adapters/api.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/adapters/chatglm.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/adapters/deepseek_v3.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/adapters/glm4.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/adapters/glm4_moe.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/adapters/llama.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/adapters/qwen2.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/adapters/qwen3.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/adapters/qwen36.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/adapters/qwen36_vision.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/adapters/qwen3_next.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/adapters/reference.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/adapters/registry.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/attention.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/decoder_layout.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/decoder_parallel.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/facts.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/inspect.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/layout_conformance.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/layout_contract.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/llama.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/megatron_grouped_experts.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/megatron_llama.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/megatron_parallel.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/megatron_qwen.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/megatron_te_attention.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/megatron_tied.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/moe.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/onboard.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/parameter_rules.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/portable_moe_training.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/preflight.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/qwen3.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/qwen36_media.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/qwen_layout.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/qwen_runtime.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/qwen_training_contract.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/reference.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/runtime.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/signature.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/training_contract.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/validate.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/models/variants.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/optimizers/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/optimizers/_host_bundles.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/optimizers/_host_resources.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/optimizers/_sgd_config.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/optimizers/adamw_checkpoint.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/optimizers/checkpoint.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/optimizers/content.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/optimizers/execution.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/optimizers/outer.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/optimizers/registry.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/optimizers/sgd_checkpoint.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/optimizers/sgd_provider.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/performance/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/performance/__main__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/performance/profile.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/performance/runtime_trace.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/platform/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/platform/accelerator.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/platform/ascend_native_optimizer.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/platform/builtin_hardware.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/platform/codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/platform/command_adapter.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/platform/device_services.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/platform/docker_command.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/platform/execution_profiles.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/platform/flash_ops.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/platform/megatron.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/platform/megatron_ascend.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/platform/metax_reference_ops.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/platform/native_bf16_compat.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/platform/parameter_staging.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/platform/probe.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/platform/providers.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/platform/reference_tensor_ops.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/platform/worker_image.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/ports/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/ports/contributions.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/ports/control.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/ports/metadata.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/ports/paged_index.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/ports/resources.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/ports/runtime.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/ports/training.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/ports/transport.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/ports/updates.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/ports/weights.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/ports/worker_group.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/preparation/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/preparation/deployment.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/preparation/job_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/preparation/job_values.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/preparation/plugins.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/preparation/run_preparer.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/preparation/selection.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/preparation/shard_placement.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/preparation/worker_specs.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rank_entry.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/recovery/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/recovery/policy.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/assembly.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/backend_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/backend_results.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/chunk_control.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/commit_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/contribution_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/control_transport.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/cycle_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/data_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/dispatch.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/envelopes.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/grpc_transport.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/http_client.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/http_server.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/initialization_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/job_status_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/json_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/member_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/metadata_client.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/node_frames.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/operation_registry.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/proto/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/proto/control_pb2.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/read_lease_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/round_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/shard_client.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/shard_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/tensor_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/upload_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/upload_descriptor_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/rpc/worker_group_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/runtime/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/runtime/backend_journal.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/runtime/bounded_executor.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/runtime/clock.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/runtime/composition.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/runtime/node_journal.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/runtime/process_host.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/runtime/shard_process.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/runtime/shard_resources.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/sessions/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/sessions/initial_state.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/sessions/local_download.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/sessions/shard.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/sessions/shard_service.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/sessions/shard_snapshots.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/sessions/shard_update.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/sessions/snapshot_wire.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/sessions/stream_snapshot.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/sessions/zmq_snapshot.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/storage/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/storage/errors.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/storage/index_budget.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/storage/index_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/storage/index_content.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/storage/local_directory.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/storage/paged_index.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/storage/ram_contributions.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/storage/shard_state.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/storage/shard_verify.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/storage/worker_artifact_bundles.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/storage/worker_artifact_codec.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/storage/worker_artifacts.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/strategies/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/strategies/_config.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/strategies/_evidence.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/strategies/_global.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/strategies/_global_config.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/strategies/_global_evidence.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/strategies/_global_schemas.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/strategies/_schemas.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/strategies/async_window.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/strategies/global_registry.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/strategies/policy.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/strategies/quorum.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/strategies/registry.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/strategies/strict_all.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/adapters.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/async_alignment.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/background_checkpoint.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/best_model.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/bf16_optimizer.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/canonical_checkpoint.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/canonical_exchange.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/checkpoint_reshard.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/cpu_offload_optimizer.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/cpu_parameter_io.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/cpu_profile.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/cpu_resources.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/cuda_profile.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/data_assignment.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/data_runtime.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/dataset_geometry.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/device_sharded_adam.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/document_tokens.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/elastic_data.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/execution_policy.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/fused_adam_checkpoint.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/fused_adam_compatibility.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/hf_qwen3_config.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/host_control.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/layout.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/legacy_ps_norm.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/legacy_recipe.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/local_compatibility.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/local_state.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/loss_reporting.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/megatron_entry.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/megatron_group.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/megatron_profile.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/megatron_qwen3.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/megatron_runtime.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/megatron_worker.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/memory_budget.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/native_checkpoint_builtins.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/native_checkpoint_codecs.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/native_optimizer_checkpoint.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/native_ps_norm.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/native_round_journal.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/next_corpus.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/numpy_host_resources.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/numpy_shard_numerics.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/parallel_layout.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/portable_model.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/portable_moe.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/portable_parallel.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/portable_parallel_model.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/qwen36_media.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/qwen3_config.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/round_journal.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/run_checkpoint.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/sharded_adam.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/state_payloads.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/synthetic_dataset.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/tcp_connect.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/tensor_checks.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/torch_backend.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/torch_bundles.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/torch_cpu_copy.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/torch_cpu_resources.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/torch_cuda_backend.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/torch_cuda_copy.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/torch_cuda_resources.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/torch_megatron_backend.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/torch_packed_data.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/torch_qwen3.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/torch_run_checkpoint.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/torch_sgd.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/torch_state.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/torch_synthetic_data.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/tp_run_pipeline.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/tp_run_ps.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/tp_run_wire.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/tp_run_worker.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/train_command.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/train_config.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/verified_bundles.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/virtual_pipeline.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/weight_identity.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/training/worker_weights.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/weights/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/weights/custom.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/weights/deterministic.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/weights/initial_stream.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/weights/initial_torch.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/weights/legacy_torch.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/weights/local_hf.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/weights/next_assets.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/weights/readers.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/weights/safetensors.py",
+      "passed": true
+    },
+    {
+      "check": "source /frozen/src/di_ps/weights/source_content.py",
+      "passed": true
+    },
+    {
+      "check": "source /sim/src/dips_sim/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source /sim/src/dips_sim/model.py",
+      "passed": true
+    },
+    {
+      "check": "source /sim/src/dips_sim/prepared.py",
+      "passed": true
+    },
+    {
+      "check": "all frozen sources",
+      "passed": true
+    },
+    {
+      "check": "diag-b1 completed CPU-only full three-round job",
+      "passed": true
+    },
+    {
+      "check": "diag-b1 production stack identity",
+      "passed": true
+    },
+    {
+      "check": "diag-b2 completed CPU-only full three-round job",
+      "passed": true
+    },
+    {
+      "check": "diag-b2 production stack identity",
+      "passed": true
+    },
+    {
+      "check": "scratch-c1 completed CPU-only full three-round job",
+      "passed": true
+    },
+    {
+      "check": "scratch-c1 production stack identity",
+      "passed": true
+    },
+    {
+      "check": "sequential bounded budget",
+      "passed": true
+    },
+    {
+      "check": "targeted plan frozen before run",
+      "passed": true
+    },
+    {
+      "check": "computation profile unchanged receipt",
+      "passed": true
+    },
+    {
+      "check": "timing TIMING-AUDIT.json",
+      "passed": true
+    },
+    {
+      "check": "timing TIMING-AUDIT.md",
+      "passed": true
+    },
+    {
+      "check": "rounds NEW-ROUNDS.json",
+      "passed": true
+    },
+    {
+      "check": "rounds NEW-ROUNDS.md",
+      "passed": true
+    },
+    {
+      "check": "numerics NUMERICS.json",
+      "passed": true
+    },
+    {
+      "check": "numerics NUMERICS.md",
+      "passed": true
+    },
+    {
+      "check": "native RESOURCE-NATIVE.json",
+      "passed": true
+    },
+    {
+      "check": "native RESOURCE-NATIVE.md",
+      "passed": true
+    },
+    {
+      "check": "score SCRATCH-SCORE.json",
+      "passed": true
+    },
+    {
+      "check": "score SCRATCH-SCORE.md",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+2026-12-10T14:40:54+0800 qianfan03 sudo[682032]:    ailab : PWD=/home/ailab ; USER=root ; COMMAND=/usr/bin/docker exec -w /tmp q32-three-20261210-r4-kunlun cat /assets/jobs/q32-three-20261210-r4/runs/worker3/training/progress.json
+2026-12-10T14:41:19+0800 qianfan03 sudo[683260]:    ailab : PWD=/home/ailab ; USER=root ; COMMAND=/usr/bin/docker --host unix:///var/run/docker.sock inspect q32-three-20261210-r4-kunlun --format {{.Id}}
+2026-12-10T14:41:19+0800 qianfan03 sudo[683296]:    ailab : PWD=/home/ailab ; USER=root ; COMMAND=/usr/bin/docker --host unix:///var/run/docker.sock stop --time 25 q32-three-20261210-r4-kunlun
+2026-12-10T14:41:25+0800 qianfan03 sudo[683664]:    ailab : PWD=/home/ailab ; USER=root ; COMMAND=/usr/bin/docker exec -w /tmp q32-three-20261210-r4-kunlun cat /assets/jobs/q32-three-20261210-r4/runs/worker3/training/progress.json
+2026-12-10T14:42:00+0800 qianfan03 sudo[685484]:    ailab : PWD=/home/ailab ; USER=root ; COMMAND=/usr/bin/docker exec -w /tmp q32-three-20261210-r4-kunlun cat /assets/jobs/q32-three-20261210-r4/runs/worker3/training/progress.json

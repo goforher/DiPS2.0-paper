@@ -1,0 +1,90 @@
+{
+  "node": "metax",
+  "host": "local",
+  "devices": {
+    "argv": [
+      "mx-smi"
+    ],
+    "unixTime": 1796880054.1393626,
+    "returncode": 0,
+    "stdout": "mx-smi  version: 2.2.6\n\n=================== MetaX System Management Interface Log ===================\nTimestamp                                         : Thu Dec 10 14:20:53 2026\n\nAttached GPUs                                     : 8\n+---------------------------------------------------------------------------------+\n| MX-SMI 2.2.6                        Kernel Mode Driver Version: 2.16.0          |\n| MACA Version: 3.0.0.8               BIOS Version: 1.25.1.0                      |\n|------------------------------------+---------------------+----------------------+\n| GPU     NAME         Persistence-M | Bus-id              | GPU-Util      sGPU-M |\n| Temp    Pwr:Usage/Cap         Perf | Memory-Usage        | GPU-State            |\n|====================================+=====================+======================|\n| 0       MetaX C500             Off | 0000:08:00.0        | 0%            Native |\n| 33C     60W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 1       MetaX C500             Off | 0000:09:00.0        | 0%            Native |\n| 33C     57W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 2       MetaX C500             Off | 0000:0e:00.0        | 0%            Native |\n| 31C     56W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 3       MetaX C500             Off | 0000:11:00.0        | 0%            Native |\n| 32C     57W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 4       MetaX C500             Off | 0000:32:00.0        | 0%            Native |\n| 32C     58W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 5       MetaX C500             Off | 0000:38:00.0        | 0%            Native |\n| 33C     58W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 6       MetaX C500             Off | 0000:3b:00.0        | 0%            Native |\n| 32C     56W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 7       MetaX C500             Off | 0000:3c:00.0        | 0%            Native |\n| 33C     56W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n\n+---------------------------------------------------------------------------------+\n| Process:                                                                        |\n|  GPU                    PID         Process Name                 GPU Memory     |\n|                                                                  Usage(MiB)     |\n|=================================================================================|\n|  no process found                                                               |\n+---------------------------------------------------------------------------------+\n\nEnd of Log\n",
+    "stderr": ""
+  },
+  "memory": {
+    "argv": [
+      "free",
+      "-b"
+    ],
+    "unixTime": 1796880054.1418355,
+    "returncode": 0,
+    "stdout": "               total        used        free      shared  buff/cache   available\nMem:     2164234915840 17596268544 155961188352    45039616 1990677458944 2136151269376\nSwap:              0           0           0\n",
+    "stderr": ""
+  },
+  "template": {
+    "argv": [
+      "docker",
+      "inspect",
+      "dips-packages-metax-full-v2"
+    ],
+    "unixTime": 1796880054.1561747,
+    "returncode": 0,
+    "stderr": "",
+    "selected": {
+      "name": "/dips-packages-metax-full-v2",
+      "id": "d2ba5ce0118e308ea72ab50c5bff783d06f06dc3aeb9d0eb8c19076b19946d17",
+      "image": "sha256:2e3bdad388e0bf5dfbc763c0fb21e2fc2b4464da723dc66552b4755941fdc42e",
+      "running": true,
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/data/di-ps",
+          "Destination": "/assets",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/opt/mxdriver",
+          "Destination": "/opt/mxdriver",
+          "Mode": "ro",
+          "RW": false,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/ailab/fzg/git/Di-PS-Distribute-3nodes",
+          "Destination": "/workspace",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "devices": [
+        {
+          "PathOnHost": "/dev/dri",
+          "PathInContainer": "/dev/dri",
+          "CgroupPermissions": "rwm"
+        },
+        {
+          "PathOnHost": "/dev/mxcd",
+          "PathInContainer": "/dev/mxcd",
+          "CgroupPermissions": "rwm"
+        }
+      ],
+      "privileged": false,
+      "network": "host",
+      "user": "root",
+      "entrypoint": null,
+      "cmd": [
+        "sleep",
+        "infinity"
+      ],
+      "runtimeEnv": [
+        "PATH=/opt/mxdriver/bin:/opt/di-ps-venv/bin:/opt/maca/bin:/opt/maca/mxgpu_llvm/bin:/opt/maca/ompi/bin:/opt/maca/ucx/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "LD_LIBRARY_PATH=/opt/mxdriver/lib:/opt/maca/lib:/opt/maca/mxgpu_llvm/lib:/opt/maca/ompi/lib:/opt/maca/ucx/lib",
+        "PYTHONPATH=/workspace/src"
+      ]
+    }
+  }
+}

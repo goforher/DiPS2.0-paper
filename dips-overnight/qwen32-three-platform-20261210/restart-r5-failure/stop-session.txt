@@ -1,0 +1,30 @@
+    _UID=1001
+    _AUDIT_LOGINUID=1001
+    _COMM=sudo
+    _EXE=/usr/bin/sudo
+    _AUDIT_SESSION=83536
+    _SYSTEMD_CGROUP=/user.slice/user-1001.slice/session-83536.scope
+    _SYSTEMD_SESSION=83536
+    MESSAGE=   ailab : PWD=/home/ailab ; USER=root ; COMMAND=/usr/bin/docker --host unix:///var/run/docker.sock stop --time 25 q32-three-20261210-r5-kunlun
+    _PID=789170
+    _CMDLINE=sudo -n docker --host unix:///var/run/docker.sock stop --time 25 q32-three-20261210-r5-kunlun
+    _UID=1001
+    _AUDIT_LOGINUID=1001
+    _COMM=sudo
+    _EXE=/usr/bin/sudo
+    MESSAGE=pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1001)
+    _AUDIT_SESSION=83536
+    _SYSTEMD_CGROUP=/user.slice/user-1001.slice/session-83536.scope
+    _SYSTEMD_SESSION=83536
+    _PID=789170
+    _CMDLINE=sudo -n docker --host unix:///var/run/docker.sock stop --time 25 q32-three-20261210-r5-kunlun
+    _UID=1001
+    _AUDIT_LOGINUID=1001
+    _COMM=sudo
+    _EXE=/usr/bin/sudo
+    MESSAGE=pam_unix(sudo:session): session closed for user root
+    _AUDIT_SESSION=83536
+    _SYSTEMD_CGROUP=/user.slice/user-1001.slice/session-83536.scope
+    _SYSTEMD_SESSION=83536
+    _PID=789170
+    _CMDLINE=sudo -n docker --host unix:///var/run/docker.sock stop --time 25 q32-three-20261210-r5-kunlun

@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Base/resolve/3accf527c1a2f2b23d7e6661b7647f2bb6712c7f/model-00001-of-00016.safetensors",
+    "seconds": 8.441336932126433,
+    "bytes": 8388608,
+    "sha256": "28017d85a81db25f06c10570facc9b1934512bd8ee87e7a6157e29bae93f685b",
+    "ok": true
+  },
+  {
+    "url": "https://hf-mirror.com/Qwen/Qwen3-30B-A3B-Base/resolve/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9/model-00001-of-00016.safetensors",
+    "seconds": 12.96691038319841,
+    "bytes": 8388608,
+    "sha256": "28017d85a81db25f06c10570facc9b1934512bd8ee87e7a6157e29bae93f685b",
+    "ok": true
+  }
+]

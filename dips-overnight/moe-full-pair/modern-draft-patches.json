@@ -1,0 +1,95 @@
+{
+  "status": "LOCAL_DRAFT_NOT_GPU_TESTED",
+  "base": "215c5c6",
+  "reference": "af940b0",
+  "scope": "TP1 ETP1 PP4 DP2 EP2 CP1 allgather; three-step PS acceptance; no checkpoint recovery; no independent ETP or alltoall feature claim",
+  "patches": [
+    {
+      "path": "/Users/xile/Documents/iSING/operational paper/dips-overnight/moe-full-pair/modern-draft-patches/01-grouped-fixed-etp.patch",
+      "sha256": "7b6e0f8f0f54943baebd1ce8f730d7e60d8525e363b90fe830c471b6dc0f94cb",
+      "files": [
+        {
+          "path": "example/qwen3-30b-a3b/run.py",
+          "added": 5,
+          "deleted": 0
+        },
+        {
+          "path": "src/di_ps/distributed/cli.py",
+          "added": 4,
+          "deleted": 0
+        },
+        {
+          "path": "src/di_ps/distributed/worker.py",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "src/di_ps/models/megatron_grouped_experts.py",
+          "added": 23,
+          "deleted": 0
+        },
+        {
+          "path": "src/di_ps/models/megatron_qwen.py",
+          "added": 19,
+          "deleted": 2
+        },
+        {
+          "path": "src/di_ps/models/qwen_layout.py",
+          "added": 11,
+          "deleted": 2
+        },
+        {
+          "path": "src/di_ps/models/runtime.py",
+          "added": 2,
+          "deleted": 0
+        },
+        {
+          "path": "src/di_ps/training/tp_run_worker.py",
+          "added": 3,
+          "deleted": 1
+        }
+      ],
+      "added": 68,
+      "deleted": 5
+    },
+    {
+      "path": "/Users/xile/Documents/iSING/operational paper/dips-overnight/moe-full-pair/modern-draft-patches/02-common-sgd0-no-checkpoint.patch",
+      "sha256": "860af10517153fd1fb1266b738c00c67a984e993e6d97076f2eb26db525d88de",
+      "files": [
+        {
+          "path": "src/di_ps/training/tp_run_worker.py",
+          "added": 4,
+          "deleted": 7
+        }
+      ],
+      "added": 4,
+      "deleted": 7
+    },
+    {
+      "path": "/Users/xile/Documents/iSING/operational paper/dips-overnight/moe-full-pair/modern-draft-patches/03-common-fp32-expert-compute-UNQUALIFIED.patch",
+      "sha256": "405bc03af8d3df1cc5e74e31415bca9f18e08926cceb92d014970311c42ed02d",
+      "files": [
+        {
+          "path": "src/di_ps/models/megatron_grouped_experts.py",
+          "added": 2,
+          "deleted": 7
+        }
+      ],
+      "added": 2,
+      "deleted": 7
+    }
+  ],
+  "excluded": [
+    "independent ETP",
+    "alltoall selector",
+    "checkpoint schema upgrade/recovery",
+    "ETP coordinate/PS changes",
+    "all future scenarios outside fixed topology"
+  ],
+  "cautions": [
+    "Original baselines must be attempted first. These are candidate changes, not proven necessary adaptation costs.",
+    "FP32 grouped kernel is unqualified on C500. If it fails, precision recipe and patch must be revised on both sides.",
+    "Recipe config must set parameterDtype FLOAT32 on master and matched loss mask/data/optimizer/clip/outer update.",
+    "No remote file was modified."
+  ]
+}

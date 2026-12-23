@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "psArgv": [
+    "env",
+    "LAYOUT_EVENTS=/assets/jobs/q32-three-20261210-r2/ps-events.jsonl",
+    "LAYOUT_RUN_ID=q32-three-20261210-r2",
+    "OMP_NUM_THREADS=1",
+    "OPENBLAS_NUM_THREADS=1",
+    "/opt/di-ps-venv/bin/python",
+    "/workspace/example/qwen32-three-platform-3h/ps_observed.py",
+    "-m",
+    "di_ps.distributed",
+    "ps",
+    "--config",
+    "/assets/jobs/q32-three-20261210-r2/ps0.json",
+    "--run-id",
+    "3c3fcfcd92ea469eaf2036c11b7fadbc"
+  ],
+  "source": "/data/di-ps/overnight-20261202/qwen32-three-platform-20261210/source-r2",
+  "budget": {
+    "firstWorkerLaunchUnix": 1796880796.1026607,
+    "deadlineUnix": 1796891596.1026607,
+    "seconds": 10800,
+    "includes": [
+      "loading",
+      "first H16 qualification",
+      "training",
+      "cleanup"
+    ]
+  },
+  "scriptSha256": "eb89ae991d8cfa37d97a7ad26752b71ae2aa6ca59939a0adea90133e61b2ea65"
+}

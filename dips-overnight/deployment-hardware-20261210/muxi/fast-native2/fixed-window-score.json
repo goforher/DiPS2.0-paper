@@ -1,0 +1,48 @@
+{
+  "format": "async-contribution-score-v1",
+  "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+  "runId": "bfb5ceae224644318cd84c1f56e38df6",
+  "stepsPerSync": 1,
+  "startUnixTime": 1796888660.033697,
+  "endUnixTime": 1796889446.294867,
+  "elapsedSeconds": 786.2611701488495,
+  "firstExcludedEvent": 0,
+  "lastIncludedEvent": 5,
+  "startWorkerSequences": {
+    "worker1": 0
+  },
+  "workerClockErrorBoundSeconds": 0.0,
+  "workers": {
+    "worker1": {
+      "processedTokens": 768,
+      "observedStepsInComputeAtCutoff": 0,
+      "publishedTokens": 640,
+      "rejectedTokens": 0,
+      "appliedFractionOfProcessed": 0.8333333333333334,
+      "shareOfPublishedTokens": 1.0,
+      "publishedCarryInTokens": 0,
+      "appliedFromWindowProcessedTokens": 640,
+      "staleFromWindowProcessedTokens": 0,
+      "unsubmittedPartialRoundTokens": 0,
+      "decidedAfterWindowAppliedTokens": 128,
+      "decidedAfterWindowStaleTokens": 0,
+      "withoutObservedDecisionTokens": 0
+    }
+  },
+  "publishedTokens": 640,
+  "publishedTokensPerSecond": 0.8139788969596955,
+  "requestedDurationSeconds": 786,
+  "comparisonControls": {
+    "fixed": "334776ce6f0fabdf244aeb8104199d731f883c277b2eabc3ebb6308964a9c708",
+    "workers": {
+      "worker1": "b0eeb690f4167a0008b636ef92665a9478e9f77d8783037f5aec75490593d43d"
+    }
+  },
+  "outerAggregation": {
+    "format": "bounded-stale-async-v1",
+    "maxStaleness": 0,
+    "serverLearningRate": 0.5,
+    "stalenessDecay": 1.0,
+    "timeoutMs": 300000
+  }
+}

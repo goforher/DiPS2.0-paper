@@ -1,0 +1,25 @@
+--- a/3dps/param_server/common/config.py
++++ b/3dps/param_server/common/config.py
+@@ -7,7 +7,7 @@
+ 
+ USE_DLSLIME_RDMA_TRANSFER = False
+ NUM_PS = len(ps_servers)
+-model_type = "QWEN_3_8B"
++model_type = os.environ.get("DIPS_MODEL_TYPE", "QWEN_3_8B")
+ 
+ MASTER_ADDR = ps_servers[0]
+ MASTER_PORT = 56500
+@@ -37,7 +37,13 @@
+ zmq_servers = {ps_id: f"tcp://{server}:{ZMQ_PORT}" for ps_id, server in ps_servers.items()}
+ 
+ MODEL_TYPE_LIST = ["LLAMA_3_8B", "MOE_TEST", "QWEN_3_8B", "QWEN_3_30B_A3B", "QWEN_3_235B_A22B"]
++MODEL_TYPE_LIST.append("QWEN_2_5_7B")
+ MODEL_PARAM_DICT = dict()
++MODEL_PARAM_DICT["QWEN_2_5_7B"] = dict(
++    NUM_LAYERS=28, HIDDEN_SIZE=3584, MLP_RATIO=18944 / 3584,
++    NUM_ATTENTION_HEAD=28, NUM_KV_ATTENTION_HEAD=4,
++    VOCAB_SIZE=152064, HEAD_DIM=128, NUM_EXPERTS=-1,
++)
+ MODEL_PARAM_DICT["LLAMA_3_8B"] = dict()
+ MODEL_PARAM_DICT["LLAMA_3_8B"]["NUM_LAYERS"] = 32
+ MODEL_PARAM_DICT["LLAMA_3_8B"]["MLP_RATIO"] = 3.5

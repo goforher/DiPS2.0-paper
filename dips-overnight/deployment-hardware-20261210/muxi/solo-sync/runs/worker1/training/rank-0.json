@@ -1,0 +1,1088 @@
+{
+  "backend": "megatron",
+  "backendVersion": "megatron-core-0.12.0+di-ps-1",
+  "trainingContributionContract": {
+    "kind": "FULL_CANONICAL_WEIGHTS",
+    "schemaDigest": "9721a6e13fc40b0b68952be8a4cdbd7e91b271e1f4b4ac17fdce2f8b71161208",
+    "layoutDigest": "150ba24a9dd8d0b471afbadd76835c2335174761e2a9cf1daf6aab3a0c455653"
+  },
+  "platform": "metax",
+  "runtimeIdentity": {
+    "platform": "metax",
+    "torchVersion": "2.4.0+metax3.0.0.3",
+    "megatronVersion": "0.12.0",
+    "megatronCommit": "d580efc68a9f0dbf1945f834f6f6200cd01d3343",
+    "sourceTreeSha256": "10527bf844754a643de010e64e15b5216b61d2bc8ced64aa37a2b21f004996f2",
+    "sourceDirectory": "/opt/di-ps/megatron/megatron",
+    "deviceRuntime": {
+      "torchCudaVersion": "11.6"
+    },
+    "adapter": {
+      "name": "MACA CUDA-compatible API",
+      "nativeBF16EmptyFP8Compatibility": {
+        "target": "megatron.core.fp8_utils.quantize_param_shard",
+        "sourceSha256": "c09ed55bb81c410fe120a85b1a1f10e9600bab4ffecd801d844e6aea804437bf",
+        "scope": "skip only three empty FP8 argument lists with no FSDP shard; nonempty calls unchanged"
+      }
+    },
+    "precisionPolicy": {
+      "backend": "cuda-compatible",
+      "matmulAllowTF32": false,
+      "cudnnAllowTF32": false,
+      "float32MatmulPrecision": "highest"
+    },
+    "pluginContract": {
+      "format": "selected-plugins-v2",
+      "implementation": "megatron-current",
+      "providers": {
+        "worker": {
+          "name": "megatron",
+          "version": "1",
+          "callbacks": {
+            "validate_options": "di_ps.backends.worker_backend:_megatron_options",
+            "launch": "di_ps.backends.worker_backend:_megatron_launch",
+            "validate_model": "di_ps.backends.worker_backend:_megatron_model",
+            "validate_local": "di_ps.backends.worker_backend:_megatron_options",
+            "prepare": "di_ps.backends.worker_backend:_megatron_prepare",
+            "runtime_factory": "di_ps.backends.worker_backend:_megatron_factory",
+            "optimizer_providers": "di_ps.backends.worker_backend:_megatron_optimizers",
+            "topology_sizes": "di_ps.backends.worker_backend:_megatron_topology",
+            "convert_topology": "di_ps.backends.worker_backend:_megatron_convert",
+            "defaults": "di_ps.backends.worker_backend:_bootstrap.<locals>.<lambda>",
+            "recovery_capabilities": "di_ps.backends.worker_backend:_megatron_recovery",
+            "scheduling_capabilities": "di_ps.backends.scheduling:megatron_scheduling",
+            "checkpoint_files": "di_ps.backends.scheduling:rank_checkpoint_files"
+          },
+          "rankEntryModules": [
+            "di_ps.training.tp_run_worker",
+            "di_ps.training.megatron_entry"
+          ]
+        },
+        "model": {
+          "modelType": "qwen2",
+          "version": "1",
+          "callbacks": {
+            "architecture": "di_ps.models.adapters.qwen2:_architecture",
+            "layout": "di_ps.models.adapters.qwen2:_layout",
+            "facts": "di_ps.models.adapters.qwen2:_facts",
+            "matches": "di_ps.models.adapters.api:architecture_is.<locals>.matches",
+            "names": "di_ps.models.adapters.api:_default_names"
+          },
+          "variant": {
+            "variantId": "builtin/qwen2",
+            "version": "1"
+          }
+        },
+        "hardware": {
+          "name": "metax",
+          "version": "1",
+          "callbacks": {
+            "device_environment": "[\"di_ps.platform.builtin_hardware:_environment\", [\"metax\"], {}]",
+            "require_idle": "[\"di_ps.platform.builtin_hardware:_idle\", [\"metax\"], {}]",
+            "device_services": "di_ps.platform.builtin_hardware:_device_services"
+          },
+          "megatron": {
+            "before_import": "[\"di_ps.platform.builtin_hardware:_before\", [\"metax\"], {}]",
+            "initialize": "[\"di_ps.platform.builtin_hardware:_initialize\", [\"metax\"], {}]",
+            "after_import": "[\"di_ps.platform.builtin_hardware:_after\", [\"metax\"], {}]",
+            "flash_factory": "[\"di_ps.platform.builtin_hardware:_flash\", [\"metax\"], {}]",
+            "group_options": "[\"di_ps.platform.builtin_hardware:_options\", [\"metax\"], {}]",
+            "warm_groups": "[\"di_ps.platform.builtin_hardware:_warm\", [\"metax\"], {}]",
+            "launch_environment": "[\"di_ps.platform.builtin_hardware:_launch\", [\"metax\"], {}]",
+            "validate": "[\"di_ps.platform.builtin_hardware:_validate\", [\"metax\"], {}]"
+          }
+        },
+        "modelData": {
+          "optional_fields": "di_ps.models.training_contract:ModelTrainingContract.<lambda>",
+          "validate_data": "di_ps.models.training_contract:ModelTrainingContract.<lambda>",
+          "components": "di_ps.models.training_contract:ModelTrainingContract.<lambda>"
+        },
+        "modelExecution": {
+          "validate_model": "di_ps.backends.megatron.model_services:_validate_model",
+          "validate_worker": "di_ps.backends.megatron.model_services:_validate_worker",
+          "requires_moe_sequence_parallel": "di_ps.backends.megatron.model_services:ModelExecutionServices.<lambda>",
+          "build_options": "di_ps.backends.megatron.model_services:ModelExecutionServices.<lambda>",
+          "batch": "di_ps.backends.megatron.model_services:_batch",
+          "sync_gradients": "di_ps.backends.megatron.model_services:_sync",
+          "norm_squared": "di_ps.backends.megatron.model_services:_norm",
+          "optimizer_provider": "di_ps.backends.megatron.model_services:_optimizer",
+          "bind_optimizer": "di_ps.backends.megatron.model_services:ModelExecutionServices.<lambda>",
+          "metrics": "di_ps.backends.megatron.model_services:ModelExecutionServices.<lambda>",
+          "validation_groups": "di_ps.backends.megatron.model_services:ModelExecutionServices.<lambda>"
+        },
+        "modelIntegration": {
+          "variantId": "builtin/qwen2",
+          "version": "1",
+          "builder": "di_ps.backends.megatron.builders:_decoder_family",
+          "binding": "di_ps.backends.megatron.bindings:_decoder_family"
+        },
+        "optimizerExtensions": [],
+        "runtimeFactory": "di_ps.backends.training_runtime:_megatron_runtime",
+        "runtimeAliasFactory": "di_ps.backends.worker_backend:_megatron_factory",
+        "optimizerBuilders": [
+          {
+            "name": "megatron-distributed-adamw",
+            "version": "1",
+            "algorithm": "adamw",
+            "stateOwner": "native-shards",
+            "gradientOwner": "megatron-ddp",
+            "clippingOwner": "optimizer",
+            "callbacks": {
+              "factory": "di_ps.backends.optimizer_build:_native_adamw",
+              "spec_type": "di_ps.backends.optimizer_build:AdamWSpec"
+            },
+            "checkpointCodec": null
+          }
+        ],
+        "parameterTransports": [
+          {
+            "descriptor": {
+              "backend": "tcp"
+            },
+            "registeredHostBuffers": false,
+            "workerJournalRecovery": true,
+            "defaultPacking": "tensor-v1",
+            "callbacks": {
+              "connect": "di_ps.communication.registry:_tcp_connect",
+              "listen": "di_ps.communication.registry:_TcpServer"
+            }
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "package": "di_ps",
+          "format": "python-sources-v1",
+          "files": 529,
+          "digest": "sha256:fe9151ffc901617a6076cb90bb321fb7eee1b6ed97e6e9d19a9a1187377bd101"
+        }
+      ]
+    },
+    "bridgeOptionalPackageIsolation": [
+      "apex",
+      "transformer_engine"
+    ]
+  },
+  "modelClass": "megatron.core.distributed.distributed_data_parallel.DistributedDataParallel",
+  "collectiveBackend": "nccl",
+  "lossReporting": {
+    "dtype": "float64",
+    "reductionBackend": "nccl",
+    "pipelineBroadcastBackend": "nccl"
+  },
+  "executionPolicy": {
+    "computeDtype": "BFLOAT16",
+    "overlapGradReduce": true,
+    "overlapParamGather": true,
+    "optimizerMode": "megatron-distributed",
+    "sequenceParallel": null,
+    "virtualPipelineSize": 1,
+    "overlapP2P": false
+  },
+  "scheduler": {
+    "name": "constant"
+  },
+  "trainingNodeCount": 1,
+  "optimizerMemory": {
+    "masterDtype": "FLOAT32",
+    "computeDtype": "BFLOAT16",
+    "optimizerClass": "ChainedOptimizer",
+    "optimizerClasses": [
+      "DistributedOptimizer"
+    ],
+    "localOptimizerElements": 2176401920
+  },
+  "sequenceParallel": false,
+  "rank": 0,
+  "pid": 1898,
+  "device": 0,
+  "tp": 1,
+  "pp": 4,
+  "dp": 1,
+  "ep": 1,
+  "cp": 1,
+  "parallelRank": [
+    0,
+    0,
+    0
+  ],
+  "attention": {
+    "attentionBackend": "platform-flash",
+    "cpImplementation": "disabled",
+    "attentionComputeDtype": "bfloat16",
+    "fallbackReason": null,
+    "implementation": [
+      "di_ps.backends.megatron.platform_flash.PlatformFlashAttention"
+    ],
+    "kernelPlatforms": [
+      "metax"
+    ]
+  },
+  "etp": 1,
+  "expertComputeDtype": "float32",
+  "moeExpertBackend": "sequential",
+  "moeTokenDispatcher": "allgather",
+  "activationRecomputeLayers": 1,
+  "microBatchSize": 1,
+  "allowTF32": false,
+  "steps": [
+    {
+      "step": 0,
+      "baseVersion": 0,
+      "loss": 3.342756748199463,
+      "lossSum": 427.87286376953125,
+      "examples": 2,
+      "supervisedTokens": 128,
+      "seconds": 3.2924473197199404,
+      "startedUnixTime": 1796888008.659777,
+      "completedUnixTime": 1796888011.9522228,
+      "learningRate": 1e-05,
+      "nextLearningRate": 1e-05,
+      "gradNorm": 49.0874861734447,
+      "optimizerStepSucceeded": true
+    },
+    {
+      "step": 1,
+      "baseVersion": 1,
+      "loss": 1.7115743160247803,
+      "lossSum": 219.08151245117188,
+      "examples": 2,
+      "supervisedTokens": 128,
+      "seconds": 0.5154040511697531,
+      "startedUnixTime": 1796888109.1859007,
+      "completedUnixTime": 1796888109.7013028,
+      "learningRate": 1e-05,
+      "nextLearningRate": 1e-05,
+      "gradNorm": 37.52015734283707,
+      "optimizerStepSucceeded": true
+    },
+    {
+      "step": 2,
+      "baseVersion": 2,
+      "loss": 0.8835958242416382,
+      "lossSum": 113.10026550292969,
+      "examples": 2,
+      "supervisedTokens": 128,
+      "seconds": 0.5198562541045249,
+      "startedUnixTime": 1796888201.073287,
+      "completedUnixTime": 1796888201.5931404,
+      "learningRate": 1e-05,
+      "nextLearningRate": 1e-05,
+      "gradNorm": 24.18665590218021,
+      "optimizerStepSucceeded": true
+    }
+  ],
+  "validation": [],
+  "trainingData": {
+    "sourceExamples": 128,
+    "mode": "fixed-shards",
+    "workerIndex": 0,
+    "workerCount": 1,
+    "loadedExamples": 128,
+    "arraysSha256": "f75826ed7df14e63c71ed20eb5cfb792909852d8d83194a53fc91ad1a7ac111b"
+  },
+  "transfers": [
+    {
+      "action": "download",
+      "version": 0,
+      "completedUnixTime": 1796888008.6204944,
+      "seconds": 12.40647633606568,
+      "bytes": 4352803840,
+      "phases": {
+        "copyEnqueueSeconds": 0.3183278148062527,
+        "copyWaitSeconds": 0.005588960368186235,
+        "socketAndHashSeconds": 12.035981135442853,
+        "chunks": 1100,
+        "bytes": 4352803840,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 0,
+        "bytes": 4352803840
+      }
+    },
+    {
+      "action": "upload",
+      "version": 0,
+      "completedUnixTime": 1796888020.7251384,
+      "seconds": 8.763670989312232,
+      "bytes": 4352803840,
+      "phases": {
+        "copyEnqueueSeconds": 0.156407009344548,
+        "copyWaitSeconds": 0.002986450679600239,
+        "socketAndHashSeconds": 8.551503995899111,
+        "chunks": 1100,
+        "bytes": 4352803840,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 0,
+        "bytes": 4352803840
+      }
+    },
+    {
+      "action": "download",
+      "version": 1,
+      "completedUnixTime": 1796888108.6055932,
+      "seconds": 11.68733148695901,
+      "bytes": 4352803840,
+      "phases": {
+        "copyEnqueueSeconds": 0.3068910017609596,
+        "copyWaitSeconds": 0.005361013114452362,
+        "socketAndHashSeconds": 11.338545619510114,
+        "chunks": 1100,
+        "bytes": 4352803840,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 1,
+        "bytes": 4352803840
+      }
+    },
+    {
+      "action": "upload",
+      "version": 1,
+      "completedUnixTime": 1796888116.2873235,
+      "seconds": 6.579184886999428,
+      "bytes": 4352803840,
+      "phases": {
+        "copyEnqueueSeconds": 0.14957698015496135,
+        "copyWaitSeconds": 0.002594554331153631,
+        "socketAndHashSeconds": 6.375057653989643,
+        "chunks": 1100,
+        "bytes": 4352803840,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 1,
+        "bytes": 4352803840
+      }
+    },
+    {
+      "action": "download",
+      "version": 2,
+      "completedUnixTime": 1796888201.0632877,
+      "seconds": 12.107591214124113,
+      "bytes": 4352803840,
+      "phases": {
+        "copyEnqueueSeconds": 0.2942155566997826,
+        "copyWaitSeconds": 0.005318041890859604,
+        "socketAndHashSeconds": 11.768231015652418,
+        "chunks": 1100,
+        "bytes": 4352803840,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 2,
+        "bytes": 4352803840
+      }
+    },
+    {
+      "action": "upload",
+      "version": 2,
+      "completedUnixTime": 1796888208.771905,
+      "seconds": 7.171500730328262,
+      "bytes": 4352803840,
+      "phases": {
+        "copyEnqueueSeconds": 0.14908877480775118,
+        "copyWaitSeconds": 0.00265010679140687,
+        "socketAndHashSeconds": 6.966717488132417,
+        "chunks": 1100,
+        "bytes": 4352803840,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 2,
+        "bytes": 4352803840
+      }
+    },
+    {
+      "action": "download",
+      "version": 3,
+      "completedUnixTime": 1796888296.8792868,
+      "seconds": 12.207810525782406,
+      "bytes": 4352803840,
+      "phases": {
+        "copyEnqueueSeconds": 0.2583155366592109,
+        "copyWaitSeconds": 0.004397009965032339,
+        "socketAndHashSeconds": 11.908901565242559,
+        "chunks": 1100,
+        "bytes": 4352803840,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 3,
+        "bytes": 4352803840
+      }
+    }
+  ],
+  "formalMetadataCommit": false,
+  "identity": "0c7cba0360823e6797c5c52646711e10497b27548901f561522b18bb46dc2f94",
+  "jobId": "fafc708bbaca4f9da2185f06a9eaf0c3",
+  "components": {},
+  "backendImplementation": "megatron-current",
+  "implementationVersion": "di-ps-current-v1",
+  "implementationCapabilities": {
+    "nativeCheckpoint": false,
+    "canonicalCheckpoint": false
+  },
+  "executionCapabilities": {
+    "format": "execution-capabilities-v1",
+    "scheduling": {
+      "async_updates": false,
+      "background_checkpoints": false,
+      "canonical_refs": false,
+      "recovery_max_ranks": null
+    },
+    "backend": "megatron",
+    "platform": "metax",
+    "modelType": "qwen2",
+    "modelConfigDigest": "sha256:b6891f5037cc0853d4325d96957f76765bb3ec11b01eee59670e33b825694a06",
+    "scope": {
+      "virtualPipelineSize": 1,
+      "tp": 1,
+      "pp": 4,
+      "dp": 1,
+      "ep": 1,
+      "etp": 1,
+      "cp": 1,
+      "parameterDtype": "BFLOAT16",
+      "sequenceLength": 64,
+      "microBatchSize": 1,
+      "activationRecomputeLayers": 1,
+      "computeDtype": "BFLOAT16",
+      "crossEntropyLossFusion": false,
+      "attentionBackend": "platform-flash",
+      "optimizerMode": "megatron-distributed",
+      "platform": "metax",
+      "trainingImplementation": "megatron-current",
+      "megatronRecipe": null,
+      "backend": "megatron"
+    },
+    "admission": {
+      "status": "accepted",
+      "issues": []
+    },
+    "recovery": {
+      "localState": {
+        "availability": "unsupported",
+        "verification": "not-run"
+      },
+      "processRestart": {
+        "availability": "unsupported",
+        "verification": "not-run"
+      },
+      "psCoordinated": {
+        "availability": "unsupported",
+        "verification": "not-run"
+      },
+      "canonical": {
+        "availability": "unsupported",
+        "verification": "not-run"
+      },
+      "topologyConversion": {
+        "availability": "unsupported",
+        "verification": "not-run"
+      }
+    },
+    "construction": {
+      "verification": "not-run"
+    },
+    "numerics": {
+      "verification": "not-run"
+    }
+  },
+  "pluginContractStatus": "matched",
+  "optimizerBuildContract": {
+    "format": "optimizer-build-v1",
+    "provider": "megatron-distributed-adamw",
+    "version": "1",
+    "algorithm": "adamw",
+    "options": {
+      "learning_rate": 1e-05,
+      "beta1": 0.9,
+      "beta2": 0.95,
+      "epsilon": 1e-08,
+      "weight_decay": 0.01,
+      "exclude_norm_and_bias_decay": false,
+      "clip_grad_norm": 1.0
+    },
+    "stateOwner": "native-shards",
+    "gradientOwner": "megatron-ddp",
+    "clippingOwner": "optimizer"
+  },
+  "nativeModelClass": "megatron.core.models.gpt.gpt_model.GPTModel",
+  "crossEntropyLossFusion": false,
+  "nativeExecution": {
+    "optimizerClass": "ChainedOptimizer",
+    "optimizerClasses": [
+      "DistributedOptimizer"
+    ],
+    "parameterPrefetchHookCount": 127,
+    "overlapGradReduce": true,
+    "overlapParamGather": true,
+    "gradReduceInFP32": true
+  },
+  "canonicalBindings": {
+    "model.embed_tokens.weight": [
+      152064,
+      3584
+    ],
+    "model.layers.0.input_layernorm.weight": [
+      3584
+    ],
+    "model.layers.0.mlp.down_proj.weight": [
+      3584,
+      18944
+    ],
+    "model.layers.0.mlp.gate_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.0.mlp.up_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.0.post_attention_layernorm.weight": [
+      3584
+    ],
+    "model.layers.0.self_attn.k_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.0.self_attn.k_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.0.self_attn.o_proj.weight": [
+      3584,
+      3584
+    ],
+    "model.layers.0.self_attn.q_proj.bias": [
+      4,
+      896
+    ],
+    "model.layers.0.self_attn.q_proj.weight": [
+      4,
+      896,
+      3584
+    ],
+    "model.layers.0.self_attn.v_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.0.self_attn.v_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.1.input_layernorm.weight": [
+      3584
+    ],
+    "model.layers.1.mlp.down_proj.weight": [
+      3584,
+      18944
+    ],
+    "model.layers.1.mlp.gate_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.1.mlp.up_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.1.post_attention_layernorm.weight": [
+      3584
+    ],
+    "model.layers.1.self_attn.k_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.1.self_attn.k_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.1.self_attn.o_proj.weight": [
+      3584,
+      3584
+    ],
+    "model.layers.1.self_attn.q_proj.bias": [
+      4,
+      896
+    ],
+    "model.layers.1.self_attn.q_proj.weight": [
+      4,
+      896,
+      3584
+    ],
+    "model.layers.1.self_attn.v_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.1.self_attn.v_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.2.input_layernorm.weight": [
+      3584
+    ],
+    "model.layers.2.mlp.down_proj.weight": [
+      3584,
+      18944
+    ],
+    "model.layers.2.mlp.gate_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.2.mlp.up_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.2.post_attention_layernorm.weight": [
+      3584
+    ],
+    "model.layers.2.self_attn.k_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.2.self_attn.k_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.2.self_attn.o_proj.weight": [
+      3584,
+      3584
+    ],
+    "model.layers.2.self_attn.q_proj.bias": [
+      4,
+      896
+    ],
+    "model.layers.2.self_attn.q_proj.weight": [
+      4,
+      896,
+      3584
+    ],
+    "model.layers.2.self_attn.v_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.2.self_attn.v_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.3.input_layernorm.weight": [
+      3584
+    ],
+    "model.layers.3.mlp.down_proj.weight": [
+      3584,
+      18944
+    ],
+    "model.layers.3.mlp.gate_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.3.mlp.up_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.3.post_attention_layernorm.weight": [
+      3584
+    ],
+    "model.layers.3.self_attn.k_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.3.self_attn.k_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.3.self_attn.o_proj.weight": [
+      3584,
+      3584
+    ],
+    "model.layers.3.self_attn.q_proj.bias": [
+      4,
+      896
+    ],
+    "model.layers.3.self_attn.q_proj.weight": [
+      4,
+      896,
+      3584
+    ],
+    "model.layers.3.self_attn.v_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.3.self_attn.v_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.4.input_layernorm.weight": [
+      3584
+    ],
+    "model.layers.4.mlp.down_proj.weight": [
+      3584,
+      18944
+    ],
+    "model.layers.4.mlp.gate_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.4.mlp.up_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.4.post_attention_layernorm.weight": [
+      3584
+    ],
+    "model.layers.4.self_attn.k_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.4.self_attn.k_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.4.self_attn.o_proj.weight": [
+      3584,
+      3584
+    ],
+    "model.layers.4.self_attn.q_proj.bias": [
+      4,
+      896
+    ],
+    "model.layers.4.self_attn.q_proj.weight": [
+      4,
+      896,
+      3584
+    ],
+    "model.layers.4.self_attn.v_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.4.self_attn.v_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.5.input_layernorm.weight": [
+      3584
+    ],
+    "model.layers.5.mlp.down_proj.weight": [
+      3584,
+      18944
+    ],
+    "model.layers.5.mlp.gate_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.5.mlp.up_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.5.post_attention_layernorm.weight": [
+      3584
+    ],
+    "model.layers.5.self_attn.k_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.5.self_attn.k_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.5.self_attn.o_proj.weight": [
+      3584,
+      3584
+    ],
+    "model.layers.5.self_attn.q_proj.bias": [
+      4,
+      896
+    ],
+    "model.layers.5.self_attn.q_proj.weight": [
+      4,
+      896,
+      3584
+    ],
+    "model.layers.5.self_attn.v_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.5.self_attn.v_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.6.input_layernorm.weight": [
+      3584
+    ],
+    "model.layers.6.mlp.down_proj.weight": [
+      3584,
+      18944
+    ],
+    "model.layers.6.mlp.gate_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.6.mlp.up_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.6.post_attention_layernorm.weight": [
+      3584
+    ],
+    "model.layers.6.self_attn.k_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.6.self_attn.k_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.6.self_attn.o_proj.weight": [
+      3584,
+      3584
+    ],
+    "model.layers.6.self_attn.q_proj.bias": [
+      4,
+      896
+    ],
+    "model.layers.6.self_attn.q_proj.weight": [
+      4,
+      896,
+      3584
+    ],
+    "model.layers.6.self_attn.v_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.6.self_attn.v_proj.weight": [
+      4,
+      128,
+      3584
+    ]
+  },
+  "parameterCount": 2176401920,
+  "parameterDevices": [
+    "cuda:0"
+  ],
+  "parameterDtypes": [
+    "torch.bfloat16"
+  ],
+  "source": "PS",
+  "initializationSeconds": 12.469530524220318,
+  "runtimeConstructionSeconds": 10.26910874992609,
+  "trainingContributions": [
+    {
+      "backend": "megatron",
+      "backendVersion": "megatron-core-0.12.0+di-ps-1",
+      "kind": "FULL_CANONICAL_WEIGHTS",
+      "workerId": "worker1",
+      "baseVersion": 0,
+      "completedOptimizerSteps": 1,
+      "contributedTokens": 128,
+      "schemaDigest": "9721a6e13fc40b0b68952be8a4cdbd7e91b271e1f4b4ac17fdce2f8b71161208",
+      "layoutDigest": "150ba24a9dd8d0b471afbadd76835c2335174761e2a9cf1daf6aab3a0c455653"
+    },
+    {
+      "backend": "megatron",
+      "backendVersion": "megatron-core-0.12.0+di-ps-1",
+      "kind": "FULL_CANONICAL_WEIGHTS",
+      "workerId": "worker1",
+      "baseVersion": 1,
+      "completedOptimizerSteps": 2,
+      "contributedTokens": 128,
+      "schemaDigest": "9721a6e13fc40b0b68952be8a4cdbd7e91b271e1f4b4ac17fdce2f8b71161208",
+      "layoutDigest": "150ba24a9dd8d0b471afbadd76835c2335174761e2a9cf1daf6aab3a0c455653"
+    },
+    {
+      "backend": "megatron",
+      "backendVersion": "megatron-core-0.12.0+di-ps-1",
+      "kind": "FULL_CANONICAL_WEIGHTS",
+      "workerId": "worker1",
+      "baseVersion": 2,
+      "completedOptimizerSteps": 3,
+      "contributedTokens": 128,
+      "schemaDigest": "9721a6e13fc40b0b68952be8a4cdbd7e91b271e1f4b4ac17fdce2f8b71161208",
+      "layoutDigest": "150ba24a9dd8d0b471afbadd76835c2335174761e2a9cf1daf6aab3a0c455653"
+    }
+  ],
+  "syncs": [
+    {
+      "step": 1,
+      "tokens": 128,
+      "receipt": {
+        "aggregationBuffer": "upload-reuse",
+        "psOptimizer": {
+          "name": "nesterov",
+          "lr": 0.8,
+          "momentum": 0.9,
+          "clipPseudoGrad": 1.0,
+          "normThreads": 12
+        },
+        "psMasterDtype": "FLOAT32",
+        "clipPseudoGrad": 1.0,
+        "clipNorm": 0.44046118511565874,
+        "clipScale": 1.0,
+        "clipNormVariant": "weighted-candidate-l2",
+        "clipNormImplementation": "torch-per-tensor-fp32",
+        "legacyCandidateSquaredNorms": [
+          0.1940060555934906
+        ],
+        "accumulatorDtype": "FLOAT32",
+        "workspaceInitializationSeconds": 0.00016373861581087112,
+        "workspacePreparationSeconds": 0.0,
+        "workspaceMemoryPolicy": "default",
+        "workspacePreparation": "lazy",
+        "workspaceBytes": 15732744,
+        "aggregateSeconds": 48.810596456285566,
+        "aggregatePhases": {
+          "legacyNormSeconds": 13.322096793912351,
+          "promoteCurrentSeconds": 12.339271263685077,
+          "differenceSeconds": 0.027072961442172527,
+          "candidateNormSeconds": 9.79156926413998,
+          "weightedSumSeconds": 3.741938232909888,
+          "aggregateNormSeconds": 9.568161370698363
+        },
+        "applySeconds": 27.025407773908228,
+        "totalSeconds": 75.83620066102594,
+        "cpuSeconds": 76.15778257400001,
+        "squaredNorm": 0.19432154297828674,
+        "weightedCandidateSquaredNorm": 0.19432154297828674,
+        "version": 1,
+        "workerContributions": 1,
+        "contributionTokens": {
+          "worker1": 128
+        },
+        "normalizedWeights": {
+          "worker1": 1.0
+        }
+      },
+      "completedUnixTime": 1796888096.9136975,
+      "waitAndAggregateSeconds": 76.18623238429427
+    },
+    {
+      "step": 2,
+      "tokens": 128,
+      "receipt": {
+        "aggregationBuffer": "upload-reuse",
+        "psOptimizer": {
+          "name": "nesterov",
+          "lr": 0.8,
+          "momentum": 0.9,
+          "clipPseudoGrad": 1.0,
+          "normThreads": 12
+        },
+        "psMasterDtype": "FLOAT32",
+        "clipPseudoGrad": 1.0,
+        "clipNorm": 0.5024586369680442,
+        "clipScale": 1.0,
+        "clipNormVariant": "weighted-candidate-l2",
+        "clipNormImplementation": "torch-per-tensor-fp32",
+        "legacyCandidateSquaredNorms": [
+          0.2524646818637848
+        ],
+        "accumulatorDtype": "FLOAT32",
+        "workspaceInitializationSeconds": 1.1509284377098083e-05,
+        "workspacePreparationSeconds": 0.0,
+        "workspaceMemoryPolicy": "default",
+        "workspacePreparation": "lazy",
+        "workspaceBytes": 15732744,
+        "aggregateSeconds": 45.9358131242916,
+        "aggregatePhases": {
+          "legacyNormSeconds": 12.459023368079215,
+          "promoteCurrentSeconds": 10.404590132180601,
+          "differenceSeconds": 0.026292454451322556,
+          "candidateNormSeconds": 9.721289907582104,
+          "weightedSumSeconds": 3.7219127397984266,
+          "aggregateNormSeconds": 9.58270235126838
+        },
+        "applySeconds": 26.392399724107236,
+        "totalSeconds": 72.32826404459774,
+        "cpuSeconds": 72.606725442,
+        "squaredNorm": 0.25132718682289124,
+        "weightedCandidateSquaredNorm": 0.25132718682289124,
+        "version": 2,
+        "workerContributions": 1,
+        "contributionTokens": {
+          "worker1": 128
+        },
+        "normalizedWeights": {
+          "worker1": 1.0
+        }
+      },
+      "completedUnixTime": 1796888188.9518707,
+      "waitAndAggregateSeconds": 72.33169024204835
+    },
+    {
+      "step": 3,
+      "tokens": 128,
+      "receipt": {
+        "aggregationBuffer": "upload-reuse",
+        "psOptimizer": {
+          "name": "nesterov",
+          "lr": 0.8,
+          "momentum": 0.9,
+          "clipPseudoGrad": 1.0,
+          "normThreads": 12
+        },
+        "psMasterDtype": "FLOAT32",
+        "clipPseudoGrad": 1.0,
+        "clipNorm": 0.23949132928801828,
+        "clipScale": 1.0,
+        "clipNormVariant": "weighted-candidate-l2",
+        "clipNormImplementation": "torch-per-tensor-fp32",
+        "legacyCandidateSquaredNorms": [
+          0.057356096804142
+        ],
+        "accumulatorDtype": "FLOAT32",
+        "workspaceInitializationSeconds": 3.914814442396164e-06,
+        "workspacePreparationSeconds": 0.0,
+        "workspaceMemoryPolicy": "default",
+        "workspacePreparation": "lazy",
+        "workspaceBytes": 15732744,
+        "aggregateSeconds": 46.42112731002271,
+        "aggregatePhases": {
+          "legacyNormSeconds": 12.611929452046752,
+          "promoteCurrentSeconds": 10.858048499561846,
+          "differenceSeconds": 0.028031533118337393,
+          "candidateNormSeconds": 9.687963472213596,
+          "weightedSumSeconds": 3.717274374794215,
+          "aggregateNormSeconds": 9.496882377192378
+        },
+        "applySeconds": 29.465253927279264,
+        "totalSeconds": 75.88641866715625,
+        "cpuSeconds": 76.20419231400001,
+        "squaredNorm": 0.0573013573884964,
+        "weightedCandidateSquaredNorm": 0.0573013573884964,
+        "version": 3,
+        "workerContributions": 1,
+        "contributionTokens": {
+          "worker1": 128
+        },
+        "normalizedWeights": {
+          "worker1": 1.0
+        }
+      },
+      "completedUnixTime": 1796888284.667153,
+      "waitAndAggregateSeconds": 75.89256663294509
+    }
+  ],
+  "checkpointSaved": false,
+  "localStep": 3,
+  "exampleCursor": 6,
+  "completedVersion": 3,
+  "maxCudaAllocatedBytes": 47992579584,
+  "maxCudaReservedBytes": 53229912064,
+  "maxHostRssBytes": 12705501184
+}

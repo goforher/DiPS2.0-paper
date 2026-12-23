@@ -1,0 +1,7 @@
+H	method	predA	predB	selection	actualWinner	lossTPS	lossFraction
+16	旧 profile 分摊	37.256	28.244	1×8	2×4	1.199	4.13%
+16	新 profile 分摊	36.427	28.342	1×8	2×4	1.199	4.13%
+16	新 profile Emulator	34.527	18.366	1×8	2×4	1.199	4.13%
+128	旧 profile 分摊	170.643	159.806	1×8	2×4	17.421	10.58%
+128	新 profile 分摊	153.749	164.214	2×4	2×4	0.000	0.00%
+128	新 profile Emulator	155.267	143.656	1×8	2×4	17.421	10.58%

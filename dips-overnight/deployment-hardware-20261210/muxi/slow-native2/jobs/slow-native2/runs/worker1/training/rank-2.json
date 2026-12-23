@@ -1,0 +1,1445 @@
+{
+  "backend": "megatron",
+  "backendVersion": "megatron-core-0.12.0+di-ps-1",
+  "trainingContributionContract": {
+    "kind": "FULL_CANONICAL_WEIGHTS",
+    "schemaDigest": "ecd7d4c5060658680ba214e0fc958bd24bfbe8c735912548029bc6a53b254fbf",
+    "layoutDigest": "150ba24a9dd8d0b471afbadd76835c2335174761e2a9cf1daf6aab3a0c455653"
+  },
+  "platform": "metax",
+  "runtimeIdentity": {
+    "platform": "metax",
+    "torchVersion": "2.4.0+metax3.0.0.3",
+    "megatronVersion": "0.12.0",
+    "megatronCommit": "d580efc68a9f0dbf1945f834f6f6200cd01d3343",
+    "sourceTreeSha256": "10527bf844754a643de010e64e15b5216b61d2bc8ced64aa37a2b21f004996f2",
+    "sourceDirectory": "/opt/di-ps/megatron/megatron",
+    "deviceRuntime": {
+      "torchCudaVersion": "11.6"
+    },
+    "adapter": {
+      "name": "MACA CUDA-compatible API"
+    },
+    "precisionPolicy": {
+      "backend": "cuda-compatible",
+      "matmulAllowTF32": false,
+      "cudnnAllowTF32": false,
+      "float32MatmulPrecision": "highest"
+    },
+    "pluginContract": {
+      "format": "selected-plugins-v2",
+      "implementation": "megatron-current",
+      "providers": {
+        "worker": {
+          "name": "megatron",
+          "version": "1",
+          "callbacks": {
+            "validate_options": "di_ps.backends.worker_backend:_megatron_options",
+            "launch": "di_ps.backends.worker_backend:_megatron_launch",
+            "validate_model": "di_ps.backends.worker_backend:_megatron_model",
+            "validate_local": "di_ps.backends.worker_backend:_megatron_options",
+            "prepare": "di_ps.backends.worker_backend:_megatron_prepare",
+            "runtime_factory": "di_ps.backends.worker_backend:_megatron_factory",
+            "optimizer_providers": "di_ps.backends.worker_backend:_megatron_optimizers",
+            "topology_sizes": "di_ps.backends.worker_backend:_megatron_topology",
+            "convert_topology": "di_ps.backends.worker_backend:_megatron_convert",
+            "defaults": "di_ps.backends.worker_backend:_bootstrap.<locals>.<lambda>",
+            "recovery_capabilities": "di_ps.backends.worker_backend:_megatron_recovery",
+            "scheduling_capabilities": "di_ps.backends.scheduling:megatron_scheduling",
+            "checkpoint_files": "di_ps.backends.scheduling:rank_checkpoint_files"
+          },
+          "rankEntryModules": [
+            "di_ps.training.tp_run_worker",
+            "di_ps.training.megatron_entry"
+          ]
+        },
+        "model": {
+          "modelType": "qwen2",
+          "version": "1",
+          "callbacks": {
+            "architecture": "di_ps.models.adapters.qwen2:_architecture",
+            "layout": "di_ps.models.adapters.qwen2:_layout",
+            "facts": "di_ps.models.adapters.qwen2:_facts",
+            "matches": "di_ps.models.adapters.api:architecture_is.<locals>.matches",
+            "names": "di_ps.models.adapters.api:_default_names"
+          },
+          "variant": {
+            "variantId": "builtin/qwen2",
+            "version": "1"
+          }
+        },
+        "hardware": {
+          "name": "metax",
+          "version": "1",
+          "callbacks": {
+            "device_environment": "[\"di_ps.platform.builtin_hardware:_environment\", [\"metax\"], {}]",
+            "require_idle": "[\"di_ps.platform.builtin_hardware:_idle\", [\"metax\"], {}]",
+            "device_services": "di_ps.platform.builtin_hardware:_device_services"
+          },
+          "megatron": {
+            "before_import": "[\"di_ps.platform.builtin_hardware:_before\", [\"metax\"], {}]",
+            "initialize": "[\"di_ps.platform.builtin_hardware:_initialize\", [\"metax\"], {}]",
+            "after_import": "[\"di_ps.platform.builtin_hardware:_after\", [\"metax\"], {}]",
+            "flash_factory": "[\"di_ps.platform.builtin_hardware:_flash\", [\"metax\"], {}]",
+            "group_options": "[\"di_ps.platform.builtin_hardware:_options\", [\"metax\"], {}]",
+            "warm_groups": "[\"di_ps.platform.builtin_hardware:_warm\", [\"metax\"], {}]",
+            "launch_environment": "[\"di_ps.platform.builtin_hardware:_launch\", [\"metax\"], {}]",
+            "validate": "[\"di_ps.platform.builtin_hardware:_validate\", [\"metax\"], {}]"
+          }
+        },
+        "modelData": {
+          "optional_fields": "di_ps.models.training_contract:ModelTrainingContract.<lambda>",
+          "validate_data": "di_ps.models.training_contract:ModelTrainingContract.<lambda>",
+          "components": "di_ps.models.training_contract:ModelTrainingContract.<lambda>"
+        },
+        "modelExecution": {
+          "validate_model": "di_ps.backends.megatron.model_services:_validate_model",
+          "validate_worker": "di_ps.backends.megatron.model_services:_validate_worker",
+          "requires_moe_sequence_parallel": "di_ps.backends.megatron.model_services:ModelExecutionServices.<lambda>",
+          "build_options": "di_ps.backends.megatron.model_services:ModelExecutionServices.<lambda>",
+          "batch": "di_ps.backends.megatron.model_services:_batch",
+          "sync_gradients": "di_ps.backends.megatron.model_services:_sync",
+          "norm_squared": "di_ps.backends.megatron.model_services:_norm",
+          "optimizer_provider": "di_ps.backends.megatron.model_services:_optimizer",
+          "bind_optimizer": "di_ps.backends.megatron.model_services:ModelExecutionServices.<lambda>",
+          "metrics": "di_ps.backends.megatron.model_services:ModelExecutionServices.<lambda>",
+          "validation_groups": "di_ps.backends.megatron.model_services:ModelExecutionServices.<lambda>"
+        },
+        "modelIntegration": {
+          "variantId": "builtin/qwen2",
+          "version": "1",
+          "builder": "di_ps.backends.megatron.builders:_decoder_family",
+          "binding": "di_ps.backends.megatron.bindings:_decoder_family"
+        },
+        "optimizerExtensions": [],
+        "runtimeFactory": "di_ps.backends.training_runtime:_megatron_runtime",
+        "runtimeAliasFactory": "di_ps.backends.worker_backend:_megatron_factory",
+        "optimizerBuilders": [
+          {
+            "name": "bf16-master-adamw",
+            "version": "1",
+            "algorithm": "adamw",
+            "stateOwner": "fp32-masters",
+            "gradientOwner": "runtime",
+            "clippingOwner": "runtime",
+            "callbacks": {
+              "factory": "di_ps.backends.optimizer_build:_bf16_adamw",
+              "spec_type": "di_ps.backends.optimizer_build:AdamWSpec",
+              "execution_factory": "di_ps.backends.optimizer_execution:MasterOptimizerExecution"
+            },
+            "checkpointCodec": null
+          }
+        ],
+        "parameterTransports": [
+          {
+            "descriptor": {
+              "backend": "tcp"
+            },
+            "registeredHostBuffers": false,
+            "workerJournalRecovery": true,
+            "defaultPacking": "tensor-v1",
+            "callbacks": {
+              "connect": "di_ps.communication.registry:_tcp_connect",
+              "listen": "di_ps.communication.registry:_TcpServer"
+            }
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "package": "di_ps",
+          "format": "python-sources-v1",
+          "files": 529,
+          "digest": "sha256:0d0698a2b1895e3dfc5c9a504bb778fd021e323014cb944c5da2453cd1877ad6"
+        }
+      ]
+    },
+    "bridgeOptionalPackageIsolation": [
+      "apex",
+      "transformer_engine"
+    ]
+  },
+  "modelClass": "megatron.core.models.gpt.gpt_model.GPTModel",
+  "collectiveBackend": "nccl",
+  "lossReporting": {
+    "dtype": "float64",
+    "reductionBackend": "nccl",
+    "pipelineBroadcastBackend": "nccl"
+  },
+  "executionPolicy": {
+    "computeDtype": "BFLOAT16",
+    "optimizerMode": "replicated",
+    "sequenceParallel": null,
+    "virtualPipelineSize": 1,
+    "overlapP2P": false
+  },
+  "scheduler": {
+    "name": "constant"
+  },
+  "trainingNodeCount": 1,
+  "optimizerMemory": {
+    "computeDtype": "BFLOAT16",
+    "masterDtype": "FLOAT32",
+    "masterBytes": 6525618176
+  },
+  "sequenceParallel": false,
+  "rank": 2,
+  "pid": 4876,
+  "device": 2,
+  "tp": 1,
+  "pp": 4,
+  "dp": 1,
+  "ep": 1,
+  "cp": 1,
+  "parallelRank": [
+    0,
+    2,
+    0
+  ],
+  "attention": {
+    "attentionBackend": "platform-flash",
+    "cpImplementation": "disabled",
+    "attentionComputeDtype": "bfloat16",
+    "fallbackReason": null,
+    "implementation": [
+      "di_ps.backends.megatron.platform_flash.PlatformFlashAttention"
+    ],
+    "kernelPlatforms": [
+      "metax"
+    ]
+  },
+  "etp": 1,
+  "expertComputeDtype": "float32",
+  "moeExpertBackend": "sequential",
+  "moeTokenDispatcher": "allgather",
+  "activationRecomputeLayers": 1,
+  "microBatchSize": 1,
+  "allowTF32": false,
+  "steps": [
+    {
+      "step": 0,
+      "baseVersion": 0,
+      "loss": 3.342756748199463,
+      "lossSum": 427.87286376953125,
+      "examples": 2,
+      "supervisedTokens": 128,
+      "seconds": 3.188958730082959,
+      "startedUnixTime": 1796895425.4308536,
+      "completedUnixTime": 1796895428.6219068,
+      "learningRate": 1e-05,
+      "nextLearningRate": 1e-05,
+      "gradNorm": 49.087486267089844,
+      "optimizerStepSucceeded": true,
+      "injectedDelaySeconds": 0.0
+    },
+    {
+      "step": 1,
+      "baseVersion": 1,
+      "loss": 2.7162530422210693,
+      "lossSum": 347.6803894042969,
+      "examples": 2,
+      "supervisedTokens": 128,
+      "seconds": 0.4664073660969734,
+      "startedUnixTime": 1796895544.7959354,
+      "completedUnixTime": 1796895545.26441,
+      "learningRate": 1e-05,
+      "nextLearningRate": 1e-05,
+      "gradNorm": 46.6328239440918,
+      "optimizerStepSucceeded": true,
+      "injectedDelaySeconds": 0.0
+    },
+    {
+      "step": 2,
+      "baseVersion": 2,
+      "loss": 2.202375888824463,
+      "lossSum": 281.90411376953125,
+      "examples": 2,
+      "supervisedTokens": 128,
+      "seconds": 0.45888478122651577,
+      "startedUnixTime": 1796895672.647359,
+      "completedUnixTime": 1796895673.1079874,
+      "learningRate": 1e-05,
+      "nextLearningRate": 1e-05,
+      "gradNorm": 44.49049758911133,
+      "optimizerStepSucceeded": true,
+      "injectedDelaySeconds": 0.0
+    },
+    {
+      "step": 3,
+      "baseVersion": 3,
+      "loss": 1.7751743793487549,
+      "lossSum": 227.22232055664062,
+      "examples": 2,
+      "supervisedTokens": 128,
+      "seconds": 0.4606879106722772,
+      "startedUnixTime": 1796895811.6834114,
+      "completedUnixTime": 1796895812.1455877,
+      "learningRate": 1e-05,
+      "nextLearningRate": 1e-05,
+      "gradNorm": 39.72461700439453,
+      "optimizerStepSucceeded": true,
+      "injectedDelaySeconds": 0.0
+    },
+    {
+      "step": 4,
+      "baseVersion": 4,
+      "loss": 1.4074385166168213,
+      "lossSum": 180.15213012695312,
+      "examples": 2,
+      "supervisedTokens": 128,
+      "seconds": 0.45649320632219315,
+      "startedUnixTime": 1796895901.1315796,
+      "completedUnixTime": 1796895901.589838,
+      "learningRate": 1e-05,
+      "nextLearningRate": 1e-05,
+      "gradNorm": 33.32899856567383,
+      "optimizerStepSucceeded": true,
+      "injectedDelaySeconds": 0.0
+    },
+    {
+      "step": 5,
+      "baseVersion": 5,
+      "loss": 1.0640698671340942,
+      "lossSum": 136.20094299316406,
+      "examples": 2,
+      "supervisedTokens": 128,
+      "seconds": 0.47072939202189445,
+      "startedUnixTime": 1796895989.688685,
+      "completedUnixTime": 1796895990.161308,
+      "learningRate": 1e-05,
+      "nextLearningRate": 1e-05,
+      "gradNorm": 28.79606056213379,
+      "optimizerStepSucceeded": true,
+      "injectedDelaySeconds": 0.0
+    },
+    {
+      "step": 6,
+      "baseVersion": 6,
+      "loss": 0.6996996402740479,
+      "lossSum": 89.56155395507812,
+      "examples": 2,
+      "supervisedTokens": 128,
+      "seconds": 0.46391034685075283,
+      "startedUnixTime": 1796896079.260652,
+      "completedUnixTime": 1796896079.727139,
+      "learningRate": 1e-05,
+      "nextLearningRate": 1e-05,
+      "gradNorm": 38.12788009643555,
+      "optimizerStepSucceeded": true,
+      "injectedDelaySeconds": 0.0
+    },
+    {
+      "step": 7,
+      "baseVersion": 7,
+      "loss": 0.6293127536773682,
+      "lossSum": 80.55203247070312,
+      "examples": 2,
+      "supervisedTokens": 128,
+      "seconds": 0.46954947523772717,
+      "startedUnixTime": 1796896224.3224785,
+      "completedUnixTime": 1796896224.7937243,
+      "learningRate": 1e-05,
+      "nextLearningRate": 1e-05,
+      "gradNorm": 50.02852249145508,
+      "optimizerStepSucceeded": true,
+      "injectedDelaySeconds": 0.0
+    }
+  ],
+  "validation": [],
+  "trainingData": {
+    "sourceExamples": 128,
+    "mode": "fixed-shards",
+    "workerIndex": 0,
+    "workerCount": 2,
+    "loadedExamples": 64,
+    "arraysSha256": "c0a104631341701015464c643a36095e37b2b3e7383f6332372f1d6e960e9794"
+  },
+  "transfers": [
+    {
+      "action": "download",
+      "version": 0,
+      "completedUnixTime": 1796895342.003446,
+      "seconds": 7.664319868199527,
+      "bytes": 6525618176,
+      "phases": {
+        "copyEnqueueSeconds": 0.3786146752536297,
+        "copyWaitSeconds": 0.005176502745598555,
+        "socketAndHashSeconds": 7.231696854811162,
+        "chunks": 1610,
+        "bytes": 6525618176,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 0,
+        "bytes": 6525618176
+      }
+    },
+    {
+      "action": "download",
+      "version": 0,
+      "completedUnixTime": 1796895353.1088767,
+      "seconds": 7.629388291854411,
+      "bytes": 6525618176,
+      "phases": {
+        "copyEnqueueSeconds": 0.3863436356186867,
+        "copyWaitSeconds": 0.005250432528555393,
+        "socketAndHashSeconds": 7.201314319390804,
+        "chunks": 1610,
+        "bytes": 6525618176,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 0,
+        "bytes": 6525618176
+      }
+    },
+    {
+      "action": "upload",
+      "version": 0,
+      "completedUnixTime": 1796895452.0208707,
+      "seconds": 23.360777377150953,
+      "bytes": 6525618176,
+      "phases": {
+        "copyEnqueueSeconds": 0.3343095905147493,
+        "copyWaitSeconds": 0.004231040831655264,
+        "socketAndHashSeconds": 22.935599690303206,
+        "chunks": 1610,
+        "bytes": 6525618176,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 0,
+        "bytes": 6525618176
+      }
+    },
+    {
+      "action": "download",
+      "version": 1,
+      "completedUnixTime": 1796895542.4139996,
+      "seconds": 7.439755469094962,
+      "bytes": 6525618176,
+      "phases": {
+        "copyEnqueueSeconds": 0.3577463161200285,
+        "copyWaitSeconds": 0.0044671776704490185,
+        "socketAndHashSeconds": 7.037433508783579,
+        "chunks": 1610,
+        "bytes": 6525618176,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 1,
+        "bytes": 6525618176
+      }
+    },
+    {
+      "action": "upload",
+      "version": 1,
+      "completedUnixTime": 1796895552.271448,
+      "seconds": 6.971255665179342,
+      "bytes": 6525618176,
+      "phases": {
+        "copyEnqueueSeconds": 0.326854158192873,
+        "copyWaitSeconds": 0.003813760355114937,
+        "socketAndHashSeconds": 6.5763752539642155,
+        "chunks": 1610,
+        "bytes": 6525618176,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 1,
+        "bytes": 6525618176
+      }
+    },
+    {
+      "action": "download",
+      "version": 2,
+      "completedUnixTime": 1796895670.155881,
+      "seconds": 7.461468308232725,
+      "bytes": 6525618176,
+      "phases": {
+        "copyEnqueueSeconds": 0.3648231481201947,
+        "copyWaitSeconds": 0.004931716248393059,
+        "socketAndHashSeconds": 7.046075160615146,
+        "chunks": 1610,
+        "bytes": 6525618176,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 2,
+        "bytes": 6525618176
+      }
+    },
+    {
+      "action": "upload",
+      "version": 2,
+      "completedUnixTime": 1796895680.1419194,
+      "seconds": 6.999297265894711,
+      "bytes": 6525618176,
+      "phases": {
+        "copyEnqueueSeconds": 0.3036313368938863,
+        "copyWaitSeconds": 0.003621653188019991,
+        "socketAndHashSeconds": 6.628181935753673,
+        "chunks": 1610,
+        "bytes": 6525618176,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 2,
+        "bytes": 6525618176
+      }
+    },
+    {
+      "action": "download",
+      "version": 3,
+      "completedUnixTime": 1796895809.0527923,
+      "seconds": 7.723520941566676,
+      "bytes": 6525618176,
+      "phases": {
+        "copyEnqueueSeconds": 0.46489118225872517,
+        "copyWaitSeconds": 0.0069222524762153625,
+        "socketAndHashSeconds": 7.202813083771616,
+        "chunks": 1610,
+        "bytes": 6525618176,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 3,
+        "bytes": 6525618176
+      }
+    },
+    {
+      "action": "upload",
+      "version": 3,
+      "completedUnixTime": 1796895819.1047812,
+      "seconds": 6.924105671234429,
+      "bytes": 6525618176,
+      "phases": {
+        "copyEnqueueSeconds": 0.3090973552316427,
+        "copyWaitSeconds": 0.004070602357387543,
+        "socketAndHashSeconds": 6.545981949195266,
+        "chunks": 1610,
+        "bytes": 6525618176,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 3,
+        "bytes": 6525618176
+      }
+    },
+    {
+      "action": "download",
+      "version": 4,
+      "completedUnixTime": 1796895898.7563965,
+      "seconds": 7.367569628171623,
+      "bytes": 6525618176,
+      "phases": {
+        "copyEnqueueSeconds": 0.349383351393044,
+        "copyWaitSeconds": 0.004544464871287346,
+        "socketAndHashSeconds": 6.971053620334715,
+        "chunks": 1610,
+        "bytes": 6525618176,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 4,
+        "bytes": 6525618176
+      }
+    },
+    {
+      "action": "upload",
+      "version": 4,
+      "completedUnixTime": 1796895908.6261091,
+      "seconds": 7.001899871043861,
+      "bytes": 6525618176,
+      "phases": {
+        "copyEnqueueSeconds": 0.33216726826503873,
+        "copyWaitSeconds": 0.0040464214980602264,
+        "socketAndHashSeconds": 6.602380443364382,
+        "chunks": 1610,
+        "bytes": 6525618176,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 4,
+        "bytes": 6525618176
+      }
+    },
+    {
+      "action": "download",
+      "version": 5,
+      "completedUnixTime": 1796895987.2725585,
+      "seconds": 7.469665583688766,
+      "bytes": 6525618176,
+      "phases": {
+        "copyEnqueueSeconds": 0.35773334465920925,
+        "copyWaitSeconds": 0.004794438369572163,
+        "socketAndHashSeconds": 7.0625767153687775,
+        "chunks": 1610,
+        "bytes": 6525618176,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 5,
+        "bytes": 6525618176
+      }
+    },
+    {
+      "action": "upload",
+      "version": 5,
+      "completedUnixTime": 1796895997.1652741,
+      "seconds": 6.968610724899918,
+      "bytes": 6525618176,
+      "phases": {
+        "copyEnqueueSeconds": 0.30081251775845885,
+        "copyWaitSeconds": 0.0037536630406975746,
+        "socketAndHashSeconds": 6.601084251888096,
+        "chunks": 1610,
+        "bytes": 6525618176,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 5,
+        "bytes": 6525618176
+      }
+    },
+    {
+      "action": "download",
+      "version": 6,
+      "completedUnixTime": 1796896076.7041252,
+      "seconds": 7.459259868133813,
+      "bytes": 6525618176,
+      "phases": {
+        "copyEnqueueSeconds": 0.36037167254835367,
+        "copyWaitSeconds": 0.004767128266394138,
+        "socketAndHashSeconds": 7.050327831879258,
+        "chunks": 1610,
+        "bytes": 6525618176,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 6,
+        "bytes": 6525618176
+      }
+    },
+    {
+      "action": "upload",
+      "version": 6,
+      "completedUnixTime": 1796896139.954522,
+      "seconds": 60.1920009679161,
+      "bytes": 6525618176,
+      "phases": {
+        "copyEnqueueSeconds": 0.3339071497321129,
+        "copyWaitSeconds": 0.003799701575189829,
+        "socketAndHashSeconds": 6.815932232886553,
+        "chunks": 1610,
+        "bytes": 6525618176,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 6,
+        "bytes": 6525618176
+      }
+    },
+    {
+      "action": "download",
+      "version": 7,
+      "completedUnixTime": 1796896221.849848,
+      "seconds": 7.363171325065196,
+      "bytes": 6525618176,
+      "phases": {
+        "copyEnqueueSeconds": 0.3398898425512016,
+        "copyWaitSeconds": 0.004165247082710266,
+        "socketAndHashSeconds": 6.979312757495791,
+        "chunks": 1610,
+        "bytes": 6525618176,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 7,
+        "bytes": 6525618176
+      }
+    },
+    {
+      "action": "upload",
+      "version": 7,
+      "completedUnixTime": 1796896231.8949606,
+      "seconds": 7.065905837342143,
+      "bytes": 6525618176,
+      "phases": {
+        "copyEnqueueSeconds": 0.3139470345340669,
+        "copyWaitSeconds": 0.0038145557045936584,
+        "socketAndHashSeconds": 6.686306767165661,
+        "chunks": 1610,
+        "bytes": 6525618176,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 7,
+        "bytes": 6525618176
+      }
+    },
+    {
+      "action": "download",
+      "version": 8,
+      "completedUnixTime": 1796896313.574175,
+      "seconds": 7.288896519225091,
+      "bytes": 6525618176,
+      "phases": {
+        "copyEnqueueSeconds": 0.34121786104515195,
+        "copyWaitSeconds": 0.0042896512895822525,
+        "socketAndHashSeconds": 6.9058388555422425,
+        "chunks": 1610,
+        "bytes": 6525618176,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 8,
+        "bytes": 6525618176
+      }
+    },
+    {
+      "action": "download",
+      "version": 13,
+      "completedUnixTime": 1796898312.603749,
+      "seconds": 7.64689344028011,
+      "bytes": 6525618176,
+      "phases": {
+        "copyEnqueueSeconds": 0.4165795957669616,
+        "copyWaitSeconds": 0.005865116138011217,
+        "socketAndHashSeconds": 7.171149146743119,
+        "chunks": 1610,
+        "bytes": 6525618176,
+        "pinnedBufferBytes": 8388608
+      },
+      "response": {
+        "version": 13,
+        "bytes": 6525618176
+      }
+    }
+  ],
+  "formalMetadataCommit": true,
+  "identity": "0c7cba0360823e6797c5c52646711e10497b27548901f561522b18bb46dc2f94",
+  "jobId": "7f2710ba315d4a7497a4979aa307f9c7",
+  "workerId": "worker1",
+  "runId": "94471934e9094cdda784d7e077a6430f",
+  "components": {},
+  "backendImplementation": "megatron-current",
+  "implementationVersion": "di-ps-current-v1",
+  "implementationCapabilities": {
+    "nativeCheckpoint": true,
+    "canonicalCheckpoint": false
+  },
+  "executionCapabilities": {
+    "format": "execution-capabilities-v1",
+    "scheduling": {
+      "async_updates": true,
+      "background_checkpoints": true,
+      "canonical_refs": false,
+      "recovery_max_ranks": null
+    },
+    "backend": "megatron",
+    "platform": "metax",
+    "modelType": "qwen2",
+    "modelConfigDigest": "sha256:b6891f5037cc0853d4325d96957f76765bb3ec11b01eee59670e33b825694a06",
+    "scope": {
+      "virtualPipelineSize": 1,
+      "tp": 1,
+      "pp": 4,
+      "dp": 1,
+      "ep": 1,
+      "etp": 1,
+      "cp": 1,
+      "parameterDtype": "FLOAT32",
+      "sequenceLength": 64,
+      "microBatchSize": 1,
+      "activationRecomputeLayers": 1,
+      "computeDtype": "BFLOAT16",
+      "crossEntropyLossFusion": false,
+      "attentionBackend": "platform-flash",
+      "optimizerMode": "replicated",
+      "platform": "metax",
+      "trainingImplementation": "megatron-current",
+      "megatronRecipe": null,
+      "backend": "megatron"
+    },
+    "admission": {
+      "status": "accepted",
+      "issues": []
+    },
+    "recovery": {
+      "localState": {
+        "availability": "available",
+        "verification": "not-run"
+      },
+      "processRestart": {
+        "availability": "available",
+        "verification": "not-run"
+      },
+      "psCoordinated": {
+        "availability": "available",
+        "verification": "not-run"
+      },
+      "canonical": {
+        "availability": "unsupported",
+        "verification": "not-run"
+      },
+      "topologyConversion": {
+        "availability": "unsupported",
+        "verification": "not-run"
+      }
+    },
+    "construction": {
+      "verification": "not-run"
+    },
+    "numerics": {
+      "verification": "not-run"
+    }
+  },
+  "pluginContractStatus": "matched",
+  "optimizerBuildContract": {
+    "format": "optimizer-build-v1",
+    "provider": "bf16-master-adamw",
+    "version": "1",
+    "algorithm": "adamw",
+    "options": {
+      "learning_rate": 1e-05,
+      "beta1": 0.9,
+      "beta2": 0.95,
+      "epsilon": 1e-08,
+      "weight_decay": 0.01,
+      "exclude_norm_and_bias_decay": false,
+      "clip_grad_norm": 1.0
+    },
+    "stateOwner": "fp32-masters",
+    "gradientOwner": "runtime",
+    "clippingOwner": "runtime"
+  },
+  "canonicalBindings": {
+    "model.layers.14.input_layernorm.weight": [
+      3584
+    ],
+    "model.layers.14.mlp.down_proj.weight": [
+      3584,
+      18944
+    ],
+    "model.layers.14.mlp.gate_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.14.mlp.up_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.14.post_attention_layernorm.weight": [
+      3584
+    ],
+    "model.layers.14.self_attn.k_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.14.self_attn.k_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.14.self_attn.o_proj.weight": [
+      3584,
+      3584
+    ],
+    "model.layers.14.self_attn.q_proj.bias": [
+      4,
+      896
+    ],
+    "model.layers.14.self_attn.q_proj.weight": [
+      4,
+      896,
+      3584
+    ],
+    "model.layers.14.self_attn.v_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.14.self_attn.v_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.15.input_layernorm.weight": [
+      3584
+    ],
+    "model.layers.15.mlp.down_proj.weight": [
+      3584,
+      18944
+    ],
+    "model.layers.15.mlp.gate_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.15.mlp.up_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.15.post_attention_layernorm.weight": [
+      3584
+    ],
+    "model.layers.15.self_attn.k_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.15.self_attn.k_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.15.self_attn.o_proj.weight": [
+      3584,
+      3584
+    ],
+    "model.layers.15.self_attn.q_proj.bias": [
+      4,
+      896
+    ],
+    "model.layers.15.self_attn.q_proj.weight": [
+      4,
+      896,
+      3584
+    ],
+    "model.layers.15.self_attn.v_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.15.self_attn.v_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.16.input_layernorm.weight": [
+      3584
+    ],
+    "model.layers.16.mlp.down_proj.weight": [
+      3584,
+      18944
+    ],
+    "model.layers.16.mlp.gate_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.16.mlp.up_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.16.post_attention_layernorm.weight": [
+      3584
+    ],
+    "model.layers.16.self_attn.k_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.16.self_attn.k_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.16.self_attn.o_proj.weight": [
+      3584,
+      3584
+    ],
+    "model.layers.16.self_attn.q_proj.bias": [
+      4,
+      896
+    ],
+    "model.layers.16.self_attn.q_proj.weight": [
+      4,
+      896,
+      3584
+    ],
+    "model.layers.16.self_attn.v_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.16.self_attn.v_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.17.input_layernorm.weight": [
+      3584
+    ],
+    "model.layers.17.mlp.down_proj.weight": [
+      3584,
+      18944
+    ],
+    "model.layers.17.mlp.gate_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.17.mlp.up_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.17.post_attention_layernorm.weight": [
+      3584
+    ],
+    "model.layers.17.self_attn.k_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.17.self_attn.k_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.17.self_attn.o_proj.weight": [
+      3584,
+      3584
+    ],
+    "model.layers.17.self_attn.q_proj.bias": [
+      4,
+      896
+    ],
+    "model.layers.17.self_attn.q_proj.weight": [
+      4,
+      896,
+      3584
+    ],
+    "model.layers.17.self_attn.v_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.17.self_attn.v_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.18.input_layernorm.weight": [
+      3584
+    ],
+    "model.layers.18.mlp.down_proj.weight": [
+      3584,
+      18944
+    ],
+    "model.layers.18.mlp.gate_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.18.mlp.up_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.18.post_attention_layernorm.weight": [
+      3584
+    ],
+    "model.layers.18.self_attn.k_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.18.self_attn.k_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.18.self_attn.o_proj.weight": [
+      3584,
+      3584
+    ],
+    "model.layers.18.self_attn.q_proj.bias": [
+      4,
+      896
+    ],
+    "model.layers.18.self_attn.q_proj.weight": [
+      4,
+      896,
+      3584
+    ],
+    "model.layers.18.self_attn.v_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.18.self_attn.v_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.19.input_layernorm.weight": [
+      3584
+    ],
+    "model.layers.19.mlp.down_proj.weight": [
+      3584,
+      18944
+    ],
+    "model.layers.19.mlp.gate_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.19.mlp.up_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.19.post_attention_layernorm.weight": [
+      3584
+    ],
+    "model.layers.19.self_attn.k_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.19.self_attn.k_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.19.self_attn.o_proj.weight": [
+      3584,
+      3584
+    ],
+    "model.layers.19.self_attn.q_proj.bias": [
+      4,
+      896
+    ],
+    "model.layers.19.self_attn.q_proj.weight": [
+      4,
+      896,
+      3584
+    ],
+    "model.layers.19.self_attn.v_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.19.self_attn.v_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.20.input_layernorm.weight": [
+      3584
+    ],
+    "model.layers.20.mlp.down_proj.weight": [
+      3584,
+      18944
+    ],
+    "model.layers.20.mlp.gate_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.20.mlp.up_proj.weight": [
+      18944,
+      3584
+    ],
+    "model.layers.20.post_attention_layernorm.weight": [
+      3584
+    ],
+    "model.layers.20.self_attn.k_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.20.self_attn.k_proj.weight": [
+      4,
+      128,
+      3584
+    ],
+    "model.layers.20.self_attn.o_proj.weight": [
+      3584,
+      3584
+    ],
+    "model.layers.20.self_attn.q_proj.bias": [
+      4,
+      896
+    ],
+    "model.layers.20.self_attn.q_proj.weight": [
+      4,
+      896,
+      3584
+    ],
+    "model.layers.20.self_attn.v_proj.bias": [
+      4,
+      128
+    ],
+    "model.layers.20.self_attn.v_proj.weight": [
+      4,
+      128,
+      3584
+    ]
+  },
+  "parameterCount": 1631404544,
+  "parameterDevices": [
+    "cuda:2"
+  ],
+  "parameterDtypes": [
+    "torch.bfloat16"
+  ],
+  "source": "PS",
+  "initializationSeconds": 10.835776384919882,
+  "runtimeConstructionSeconds": 9.55391911836341,
+  "asyncCheckpointCuts": [
+    {
+      "version": 0,
+      "checkpointStep": 0,
+      "action": "CHECKPOINT_READY",
+      "decisionDigest": "04f36d3035b94eb7844e4c2c89c794e60ee8438bf0c88218f7e4163bb66375cf"
+    },
+    {
+      "version": 13,
+      "checkpointStep": 8,
+      "action": "CHECKPOINT_READY",
+      "decisionDigest": "73fa6413d926de96d86a6dabca613b7576c2dae2d7a3c26764be8d08022621b9"
+    }
+  ],
+  "trainingContributions": [
+    {
+      "backend": "megatron",
+      "backendVersion": "megatron-core-0.12.0+di-ps-1",
+      "kind": "FULL_CANONICAL_WEIGHTS",
+      "workerId": "worker1",
+      "baseVersion": 0,
+      "completedOptimizerSteps": 1,
+      "contributedTokens": 128,
+      "schemaDigest": "ecd7d4c5060658680ba214e0fc958bd24bfbe8c735912548029bc6a53b254fbf",
+      "layoutDigest": "150ba24a9dd8d0b471afbadd76835c2335174761e2a9cf1daf6aab3a0c455653"
+    },
+    {
+      "backend": "megatron",
+      "backendVersion": "megatron-core-0.12.0+di-ps-1",
+      "kind": "FULL_CANONICAL_WEIGHTS",
+      "workerId": "worker1",
+      "baseVersion": 1,
+      "completedOptimizerSteps": 2,
+      "contributedTokens": 128,
+      "schemaDigest": "ecd7d4c5060658680ba214e0fc958bd24bfbe8c735912548029bc6a53b254fbf",
+      "layoutDigest": "150ba24a9dd8d0b471afbadd76835c2335174761e2a9cf1daf6aab3a0c455653"
+    },
+    {
+      "backend": "megatron",
+      "backendVersion": "megatron-core-0.12.0+di-ps-1",
+      "kind": "FULL_CANONICAL_WEIGHTS",
+      "workerId": "worker1",
+      "baseVersion": 2,
+      "completedOptimizerSteps": 3,
+      "contributedTokens": 128,
+      "schemaDigest": "ecd7d4c5060658680ba214e0fc958bd24bfbe8c735912548029bc6a53b254fbf",
+      "layoutDigest": "150ba24a9dd8d0b471afbadd76835c2335174761e2a9cf1daf6aab3a0c455653"
+    },
+    {
+      "backend": "megatron",
+      "backendVersion": "megatron-core-0.12.0+di-ps-1",
+      "kind": "FULL_CANONICAL_WEIGHTS",
+      "workerId": "worker1",
+      "baseVersion": 3,
+      "completedOptimizerSteps": 4,
+      "contributedTokens": 128,
+      "schemaDigest": "ecd7d4c5060658680ba214e0fc958bd24bfbe8c735912548029bc6a53b254fbf",
+      "layoutDigest": "150ba24a9dd8d0b471afbadd76835c2335174761e2a9cf1daf6aab3a0c455653"
+    },
+    {
+      "backend": "megatron",
+      "backendVersion": "megatron-core-0.12.0+di-ps-1",
+      "kind": "FULL_CANONICAL_WEIGHTS",
+      "workerId": "worker1",
+      "baseVersion": 4,
+      "completedOptimizerSteps": 5,
+      "contributedTokens": 128,
+      "schemaDigest": "ecd7d4c5060658680ba214e0fc958bd24bfbe8c735912548029bc6a53b254fbf",
+      "layoutDigest": "150ba24a9dd8d0b471afbadd76835c2335174761e2a9cf1daf6aab3a0c455653"
+    },
+    {
+      "backend": "megatron",
+      "backendVersion": "megatron-core-0.12.0+di-ps-1",
+      "kind": "FULL_CANONICAL_WEIGHTS",
+      "workerId": "worker1",
+      "baseVersion": 5,
+      "completedOptimizerSteps": 6,
+      "contributedTokens": 128,
+      "schemaDigest": "ecd7d4c5060658680ba214e0fc958bd24bfbe8c735912548029bc6a53b254fbf",
+      "layoutDigest": "150ba24a9dd8d0b471afbadd76835c2335174761e2a9cf1daf6aab3a0c455653"
+    },
+    {
+      "backend": "megatron",
+      "backendVersion": "megatron-core-0.12.0+di-ps-1",
+      "kind": "FULL_CANONICAL_WEIGHTS",
+      "workerId": "worker1",
+      "baseVersion": 6,
+      "completedOptimizerSteps": 7,
+      "contributedTokens": 128,
+      "schemaDigest": "ecd7d4c5060658680ba214e0fc958bd24bfbe8c735912548029bc6a53b254fbf",
+      "layoutDigest": "150ba24a9dd8d0b471afbadd76835c2335174761e2a9cf1daf6aab3a0c455653"
+    },
+    {
+      "backend": "megatron",
+      "backendVersion": "megatron-core-0.12.0+di-ps-1",
+      "kind": "FULL_CANONICAL_WEIGHTS",
+      "workerId": "worker1",
+      "baseVersion": 7,
+      "completedOptimizerSteps": 8,
+      "contributedTokens": 128,
+      "schemaDigest": "ecd7d4c5060658680ba214e0fc958bd24bfbe8c735912548029bc6a53b254fbf",
+      "layoutDigest": "150ba24a9dd8d0b471afbadd76835c2335174761e2a9cf1daf6aab3a0c455653"
+    }
+  ],
+  "syncs": [
+    {
+      "step": 1,
+      "tokens": 128,
+      "receipt": {
+        "version": 1,
+        "action": "APPLIED",
+        "decisionDigest": "fad7eda5581c7a1c5a0ffd17c185fe90465d0f8e0234e9c353f1cba3e6789222",
+        "updateSequence": 1,
+        "contributionId": "4d952b485fa4d66abf2f2c20547e9262d2df988e2cf412fb0a1110c7e9163108",
+        "baseVersion": 0,
+        "workerId": "worker1",
+        "scale": 0.5,
+        "lag": 0,
+        "eventIndex": 1,
+        "processedTokens": 128,
+        "appliedTokens": 128
+      },
+      "completedUnixTime": 1796895534.9726686,
+      "waitAndAggregateSeconds": 79.25327090593055
+    },
+    {
+      "step": 2,
+      "tokens": 128,
+      "receipt": {
+        "version": 2,
+        "action": "APPLIED",
+        "decisionDigest": "ee62bdae83143a2aa1df5cba262e3e1ebd4c0922970c92da83e258c73e1ae535",
+        "updateSequence": 2,
+        "contributionId": "4dac2e670fea80787734a1b6736339c10ca07d3cf003750f452d728de4042428",
+        "baseVersion": 1,
+        "workerId": "worker1",
+        "scale": 0.5,
+        "lag": 0,
+        "eventIndex": 2,
+        "processedTokens": 128,
+        "appliedTokens": 128
+      },
+      "completedUnixTime": 1796895662.6938345,
+      "waitAndAggregateSeconds": 107.78310014493763
+    },
+    {
+      "step": 3,
+      "tokens": 128,
+      "receipt": {
+        "version": 3,
+        "action": "APPLIED",
+        "decisionDigest": "870ab34d480fec1f28214258f692704fbc06c157cf23a83004b0fcdabbe48d07",
+        "updateSequence": 3,
+        "contributionId": "ef5fbdf108463f247e19a91cd6a9d5589bb434600bd3d6b92c3f941c3d046b0e",
+        "baseVersion": 2,
+        "workerId": "worker1",
+        "scale": 0.5,
+        "lag": 0,
+        "eventIndex": 3,
+        "processedTokens": 128,
+        "appliedTokens": 128
+      },
+      "completedUnixTime": 1796895801.328639,
+      "waitAndAggregateSeconds": 118.99340644013137
+    },
+    {
+      "step": 4,
+      "tokens": 128,
+      "receipt": {
+        "version": 4,
+        "action": "APPLIED",
+        "decisionDigest": "07404b23d2f1e4b370b3e7716f59f555005c6607a5bbb334686f08f7072243bb",
+        "updateSequence": 4,
+        "contributionId": "52b9c22eae0f5ddd368973f0797e61f53e6c64a2b31f5de20902cf830b9b82b2",
+        "baseVersion": 3,
+        "workerId": "worker1",
+        "scale": 0.5,
+        "lag": 0,
+        "eventIndex": 5,
+        "processedTokens": 128,
+        "appliedTokens": 128
+      },
+      "completedUnixTime": 1796895891.388177,
+      "waitAndAggregateSeconds": 70.02838159818202
+    },
+    {
+      "step": 5,
+      "tokens": 128,
+      "receipt": {
+        "version": 5,
+        "action": "APPLIED",
+        "decisionDigest": "d15baa9959e8f76437d3a359b5ab0feb7daa3c5d2a63b46b82bd79aacd34071d",
+        "updateSequence": 5,
+        "contributionId": "361b065246216175deb08b6cb8390c3185a1b4b4f1449b6740cb2ef6b1b3eff9",
+        "baseVersion": 4,
+        "workerId": "worker1",
+        "scale": 0.5,
+        "lag": 0,
+        "eventIndex": 6,
+        "processedTokens": 128,
+        "appliedTokens": 128
+      },
+      "completedUnixTime": 1796895979.8022578,
+      "waitAndAggregateSeconds": 68.95770185533911
+    },
+    {
+      "step": 6,
+      "tokens": 128,
+      "receipt": {
+        "version": 6,
+        "action": "APPLIED",
+        "decisionDigest": "f2339b737e583ed9fa1889fb6b0e5a6a71e6e9b487a8fe89f9b1a9032b5931d8",
+        "updateSequence": 6,
+        "contributionId": "5e3624a8ffdb2b49b3e7d001c0c3246892938090229716843c4d327a0befece2",
+        "baseVersion": 5,
+        "workerId": "worker1",
+        "scale": 0.5,
+        "lag": 0,
+        "eventIndex": 7,
+        "processedTokens": 128,
+        "appliedTokens": 128
+      },
+      "completedUnixTime": 1796896069.24429,
+      "waitAndAggregateSeconds": 69.48986037401482
+    },
+    {
+      "step": 7,
+      "tokens": 128,
+      "receipt": {
+        "version": 7,
+        "action": "APPLIED",
+        "decisionDigest": "a18e0393a727140e782ecf758d5c3146182326cce20804bf34e5be23f3d1fcf4",
+        "updateSequence": 7,
+        "contributionId": "e0c8c4ef6e288285ab76fdc7aad8aecec21f2905afbfd2e95b46320a766a59b7",
+        "baseVersion": 6,
+        "workerId": "worker1",
+        "scale": 0.5,
+        "lag": 0,
+        "eventIndex": 9,
+        "processedTokens": 128,
+        "appliedTokens": 128
+      },
+      "completedUnixTime": 1796896214.4860613,
+      "waitAndAggregateSeconds": 74.52822046587244
+    },
+    {
+      "step": 8,
+      "tokens": 128,
+      "receipt": {
+        "version": 8,
+        "action": "APPLIED",
+        "decisionDigest": "5e09e9d831a49d1d9f3f9b2f74ddf2c156e5ab073355a292fc631be7225bbbe5",
+        "updateSequence": 8,
+        "contributionId": "42a1a13bebb624df66713d91b96abd871d802c261fda9ad01fb52893dfcf4831",
+        "baseVersion": 7,
+        "workerId": "worker1",
+        "scale": 0.5,
+        "lag": 0,
+        "eventIndex": 10,
+        "processedTokens": 128,
+        "appliedTokens": 128
+      },
+      "completedUnixTime": 1796896306.2847025,
+      "waitAndAggregateSeconds": 72.12926533492282
+    }
+  ],
+  "checkpointSaved": false,
+  "localStep": 8,
+  "exampleCursor": 16,
+  "completedVersion": 13,
+  "maxCudaAllocatedBytes": 33899930624,
+  "maxCudaReservedBytes": 34582036480,
+  "maxHostRssBytes": 12933636096
+}

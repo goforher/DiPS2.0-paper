@@ -1,0 +1,17 @@
+arm	rank_card	PP	DP	FC1_role	param_interval	owner_local_target
+aligned	0	0	0	exporter	[0,67895296)	-
+aligned	1	1	0	other-stage	-	-
+aligned	2	2	0	other-stage	-	-
+aligned	3	3	0	other-stage	-	-
+aligned	4	0	1	owner	[67895296,135790592)	[67314560,67314688)
+aligned	5	1	1	other-stage	-	-
+aligned	6	2	1	other-stage	-	-
+aligned	7	3	1	other-stage	-	-
+ceoff	0	0	0	exporter	[0,67895296)	-
+ceoff	1	0	1	owner	[67895296,135790592)	[67314560,67314688)
+ceoff	2	1	0	other-stage	-	-
+ceoff	3	1	1	other-stage	-	-
+ceoff	4	2	0	other-stage	-	-
+ceoff	5	2	1	other-stage	-	-
+ceoff	6	3	0	other-stage	-	-
+ceoff	7	3	1	other-stage	-	-

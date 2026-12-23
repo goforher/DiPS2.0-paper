@@ -1,0 +1,111 @@
+{
+  "source": "/data/di-ps/overnight-20261202/qwen3-32b-performance-20261208/source-host-moments/src/di_ps/backends/torch_execution.py",
+  "originalSHA256": "537c23f40e8f062a0e21ba733e769b91aa400f7442adb1dd47b2f87868543162",
+  "patchedSHA256": "e21eb03232772116e3901170f044572e3a3e1175240f37478b79b76e71dc2172",
+  "patchSHA256": "326e44a3560d55fae6377a950abbe8085276e04aa63993a9254ad75758ee768c",
+  "changedLines": {
+    "added": 9,
+    "removed": 0
+  },
+  "staticChecks": [
+    {
+      "case": "rank0",
+      "events": [
+        "new_group",
+        "broadcast",
+        "synchronize",
+        "yield",
+        "destroy"
+      ],
+      "passed": true
+    },
+    {
+      "case": "rank3",
+      "events": [
+        "new_group",
+        "broadcast",
+        "synchronize",
+        "yield",
+        "destroy"
+      ],
+      "passed": true
+    },
+    {
+      "case": "broadcast_failure",
+      "events": [
+        "new_group",
+        "broadcast",
+        "destroy"
+      ],
+      "passed": true
+    },
+    {
+      "case": "corrupt_payload",
+      "events": [
+        "new_group",
+        "broadcast",
+        "synchronize",
+        "destroy"
+      ],
+      "passed": true
+    }
+  ],
+  "gpuTestRun": false,
+  "ioTimeoutSeconds": 1800,
+  "explicitControlGroupTimeoutSeconds": 1860,
+  "psEvents": [
+    {
+      "event": "aggregate_begin",
+      "label": "qwen32-long-host",
+      "monoNs": 2521890981311653,
+      "unixNs": 1796669094975354998,
+      "baseVersion": 0,
+      "runId": "23d47bba613c4f9984652a35cc62afdf",
+      "psId": "ps0",
+      "contributions": {
+        "worker1": 2048
+      }
+    },
+    {
+      "event": "aggregate_end",
+      "label": "qwen32-long-host",
+      "monoNs": 2522303215126404,
+      "unixNs": 1796669507209170899,
+      "baseVersion": 0,
+      "runId": "23d47bba613c4f9984652a35cc62afdf",
+      "psId": "ps0",
+      "serviceSeconds": 412.2337068510242,
+      "applySeconds": 128.2168049030006,
+      "aggregateSeconds": 284.0166830923408
+    },
+    {
+      "event": "published",
+      "label": "qwen32-long-host",
+      "monoNs": 2522303215324487,
+      "unixNs": 1796669507209367793,
+      "baseVersion": 0,
+      "runId": "23d47bba613c4f9984652a35cc62afdf",
+      "psId": "ps0",
+      "version": 1,
+      "contributions": {
+        "worker1": 2048
+      }
+    },
+    {
+      "event": "model_snapshot_begin",
+      "label": "qwen32-long-host",
+      "monoNs": 2522303216375180,
+      "unixNs": 1796669507210418807,
+      "version": 1,
+      "bytes": 131048493056
+    },
+    {
+      "event": "model_snapshot_end",
+      "label": "qwen32-long-host",
+      "monoNs": 2522482485030138,
+      "unixNs": 1796669686479074155,
+      "version": 1,
+      "seconds": 179.25985808717087
+    }
+  ]
+}

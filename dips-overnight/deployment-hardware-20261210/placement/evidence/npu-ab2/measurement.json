@@ -1,0 +1,301 @@
+{
+  "tag": "npu-ab2",
+  "mode": "native",
+  "arm": "AB",
+  "runId": "433f984542794e2b8bf4e49b0b3c1580",
+  "status": "SUCCEEDED",
+  "confirmedCleanup": true,
+  "psIds": [
+    "ps0",
+    "ps1"
+  ],
+  "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+  "runningNs": 3863593525254973,
+  "predictionDigestAtAdmission": "7371d9e48ad6ca7a886b5eb00a1a76e04c0ecfbf03bd7c31056fc4d8c543e2c0",
+  "commits": [
+    {
+      "version": 1,
+      "psIds": [
+        "ps0",
+        "ps1"
+      ],
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "contributionTokens": {
+        "worker2": 31,
+        "worker1": 32
+      },
+      "placementMonotonicNs": 3863620169846354
+    },
+    {
+      "version": 2,
+      "psIds": [
+        "ps0",
+        "ps1"
+      ],
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "contributionTokens": {
+        "worker2": 29,
+        "worker1": 30
+      },
+      "placementMonotonicNs": 3863621537744527
+    },
+    {
+      "version": 3,
+      "psIds": [
+        "ps0",
+        "ps1"
+      ],
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "contributionTokens": {
+        "worker2": 31,
+        "worker1": 32
+      },
+      "placementMonotonicNs": 3863622678537002
+    },
+    {
+      "version": 4,
+      "psIds": [
+        "ps0",
+        "ps1"
+      ],
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "contributionTokens": {
+        "worker1": 30,
+        "worker2": 29
+      },
+      "placementMonotonicNs": 3863623738711720
+    },
+    {
+      "version": 5,
+      "psIds": [
+        "ps0",
+        "ps1"
+      ],
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "contributionTokens": {
+        "worker1": 32,
+        "worker2": 31
+      },
+      "placementMonotonicNs": 3863624725570931
+    },
+    {
+      "version": 6,
+      "psIds": [
+        "ps0",
+        "ps1"
+      ],
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "contributionTokens": {
+        "worker2": 29,
+        "worker1": 30
+      },
+      "placementMonotonicNs": 3863625697856371
+    },
+    {
+      "version": 7,
+      "psIds": [
+        "ps0",
+        "ps1"
+      ],
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "contributionTokens": {
+        "worker2": 31,
+        "worker1": 32
+      },
+      "placementMonotonicNs": 3863626781869484
+    },
+    {
+      "version": 8,
+      "psIds": [
+        "ps0",
+        "ps1"
+      ],
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "contributionTokens": {
+        "worker1": 30,
+        "worker2": 29
+      },
+      "placementMonotonicNs": 3863627545201248
+    },
+    {
+      "version": 9,
+      "psIds": [
+        "ps0",
+        "ps1"
+      ],
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "contributionTokens": {
+        "worker2": 31,
+        "worker1": 32
+      },
+      "placementMonotonicNs": 3863628520741881
+    },
+    {
+      "version": 10,
+      "psIds": [
+        "ps0",
+        "ps1"
+      ],
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "contributionTokens": {
+        "worker2": 29,
+        "worker1": 30
+      },
+      "placementMonotonicNs": 3863629573504066
+    },
+    {
+      "version": 11,
+      "psIds": [
+        "ps0",
+        "ps1"
+      ],
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "contributionTokens": {
+        "worker2": 31,
+        "worker1": 32
+      },
+      "placementMonotonicNs": 3863630361638551
+    },
+    {
+      "version": 12,
+      "psIds": [
+        "ps0",
+        "ps1"
+      ],
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "contributionTokens": {
+        "worker1": 30,
+        "worker2": 29
+      },
+      "placementMonotonicNs": 3863631189517295
+    },
+    {
+      "version": 13,
+      "psIds": [
+        "ps0",
+        "ps1"
+      ],
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "contributionTokens": {
+        "worker1": 32,
+        "worker2": 31
+      },
+      "placementMonotonicNs": 3863632742634931
+    },
+    {
+      "version": 14,
+      "psIds": [
+        "ps0",
+        "ps1"
+      ],
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "contributionTokens": {
+        "worker2": 29,
+        "worker1": 30
+      },
+      "placementMonotonicNs": 3863633649440944
+    },
+    {
+      "version": 15,
+      "psIds": [
+        "ps0",
+        "ps1"
+      ],
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "contributionTokens": {
+        "worker2": 31,
+        "worker1": 32
+      },
+      "placementMonotonicNs": 3863635045349192
+    },
+    {
+      "version": 16,
+      "psIds": [
+        "ps0",
+        "ps1"
+      ],
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "contributionTokens": {
+        "worker1": 30,
+        "worker2": 29
+      },
+      "placementMonotonicNs": 3863635849472882
+    },
+    {
+      "version": 17,
+      "psIds": [
+        "ps0",
+        "ps1"
+      ],
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "contributionTokens": {
+        "worker1": 32,
+        "worker2": 31
+      },
+      "placementMonotonicNs": 3863636744948267
+    },
+    {
+      "version": 18,
+      "psIds": [
+        "ps0",
+        "ps1"
+      ],
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "contributionTokens": {
+        "worker2": 29,
+        "worker1": 30
+      },
+      "placementMonotonicNs": 3863637829430508
+    }
+  ],
+  "worker1": {
+    "backend": "megatron",
+    "localStep": 18,
+    "version": 18,
+    "stepTokens": [
+      32,
+      30,
+      32,
+      30,
+      32,
+      30,
+      32,
+      30,
+      32,
+      30,
+      32,
+      30,
+      32,
+      30,
+      32,
+      30,
+      32,
+      30
+    ]
+  },
+  "worker2": {
+    "backend": "megatron",
+    "localStep": 18,
+    "version": 18,
+    "stepTokens": [
+      31,
+      29,
+      31,
+      29,
+      31,
+      29,
+      31,
+      29,
+      31,
+      29,
+      31,
+      29,
+      31,
+      29,
+      31,
+      29,
+      31,
+      29
+    ]
+  }
+}

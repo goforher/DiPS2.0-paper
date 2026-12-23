@@ -1,0 +1,11 @@
+{
+  "R4-PS-CLOSEOUT.md": "94136f20d3dca7a20f6682d27f24f976da31dc451bde3d5122eda48059252dd1",
+  "r4-ps-summary.json": "b4d20795f5ec3afb6f23c64d5fcfc9d03e40266e0098fe364ea9d3ca53e47b76",
+  "resources.jsonl": "afde2739c33b1790cfd23c26a4eecfbd0b402afc31fea2619e44e8641747957b",
+  "training/collected/biren/model-snapshots/v1/manifest.json": "715406c7b850522987594c7208213cfa48c21093e9022699aec5a56814169550",
+  "training/collected/biren/ps-events.jsonl": "6286ce9c42d9086298a676b27b5ecadf7a2bc4e3e0e254f49b3d7408b899ab9b",
+  "training/collected/biren/runs/ps0/result.json": "ad7ce0a5f650ecb7af15355b25d01f15127ab5db19023b436b923ba0aef23b6d",
+  "training/collected/biren/state/master.json": "73a52ab57992482f012089e47ef081e188825b3b50a80a7f8d4e0e7cb3a79ebf",
+  "training/spec.json": "672e2a64cc2681aeaeef67752e33f4f1de90879882f66e58bba9661d22b87c5a",
+  "training/summary.json": "0c4991ddad05dbe93f3cee68dda7c21299ef021de762cfecbc9ea309b88720c6"
+}

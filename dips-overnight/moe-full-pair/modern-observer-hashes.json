@@ -1,0 +1,11 @@
+{
+  "tools/modern_observer.py": "17b3fcede3ff659c2a73e5be4784379a0b9477929eafafbe23474f2d09183303",
+  "tools/observer_site/sitecustomize.py": "377f2890eae057a65986c8d7daac2e50acc201950c8dd0a321cd83f820646e70",
+  "tools/verify_modern_observer.py": "78726a8e7b81a8078d4f7596faa51fdbf80c713da0c6a8a4b4609b3f2b134193",
+  "prepare_modern_sequential.py": "36e7d6c952ee5652aca5a2d8dcfbdee4cd5e51eb35477a7783ce14a21908b940",
+  "modern-observer-plan.json": "b830d977286b2e3b843823ec4ff13320f2cff2ad662b1f4d2fdcf894a6e0723f",
+  "modern-sequential-common-sgd0.patch": "332365198e9c214eb04e1905b6aee82ac5b784256a0950f2e0573a3ca264b4fc",
+  "modern-observer-sources.json": "58ddd7d8715776c2d4223bdab5cd32d8e9a28b44dbb5eb969c04c2679c6f4063",
+  "modern-observer-extra.json": "c53780de77d66c64069ae451ad7136c974912e700f83aa2ad013e79e59196630",
+  "modern-aux-vendor.json": "45f80b3bf078e644f23ab135467e25db5d71921fe00cdfb44ef9c89f68ea107a"
+}

@@ -1,0 +1,26 @@
+{
+  "status": "frozen_before_numerical_run",
+  "claim_under_test": "For the same grouped-expert native weight layout, separating canonical views from exchange reduces the recorded implementation needed at the parameter-exchange boundary.",
+  "not_claimed": ["first-time Qwen3 family cost", "complete 30B pretrained checkpoint deployment", "full Di-PS Worker/Master/PS service acceptance", "developer time savings"],
+  "legacy_edge": "251747b -> b2406ee",
+  "modern_edge": "215c5c6 -> af940b0, before later unified adapter registration",
+  "control": "Both parent implementations already have sequential expert support. Hold native-state production, inputs, local update rule and PS numerical kernel constant. ETP=TP=1.",
+  "initial_test": {
+    "device": "MuXi host CPU only; no GPU devices exposed",
+    "distributed": "4 real Gloo processes, PP2/EP2/EDP1, only loopback within network=none container",
+    "fixture": "Synthetic native states with 48 layers and 128 experts; hidden=32, intermediate=16. Not the complete Qwen3-30B model.",
+    "local_computation": "Expert SwiGLU FFN forward/backward and SGD in a shared fixture, not a complete Qwen decoder or vendor grouped-GEMM kernel",
+    "ps": "Replay the saved legacy production Nesterov numerical function with a single contribution, buffer size 1, lr=0.8, momentum=0.9; no RPC service claim",
+    "rounds": 3
+  },
+  "pass_requirements": [
+    "Both unmodified parents reject grouped native state",
+    "Patched legacy export and modern canonical views cover all expert keys and values exactly",
+    "Three candidate, PS numerical-result and readback comparisons are bitwise equal",
+    "Local third FFN step reads the v2-installed native storage",
+    "Whole patch withdrawal restores the failure",
+    "Gate/up swap and wrong EP/PP ownership negative controls are detected",
+    "Any required shared-core change discovered in the new path is counted separately, including replica-group classification"
+  ],
+  "publication_gate": "Only add a narrowly worded component result if these checks pass and all necessary boundary changes are counted. Keep the absence of complete 30B service acceptance explicit. Do not label the result total model adaptation effort."
+}

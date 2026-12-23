@@ -1,0 +1,30 @@
+{
+  "recordedBeforeNewLaunchUtc": "2026-12-10T08:07:46.283452+00:00",
+  "blocks": {
+    "1": [
+      "fast",
+      "normal",
+      "delayed"
+    ],
+    "2": [
+      "normal",
+      "delayed",
+      "fast"
+    ],
+    "3": [
+      "delayed",
+      "fast",
+      "normal"
+    ]
+  },
+  "stepsPerWorker": 64,
+  "H": 1,
+  "tokensPerStep": 32,
+  "trigger": "durable genesis",
+  "observationSeconds": 10,
+  "delaySeconds": 1.6,
+  "maxStaleness": 0,
+  "platform": "PJ910000110017, 910B2",
+  "model": "existing pilot-model",
+  "rationale": "cyclic order; block 1 completed before scheduling blocks 2 and 3"
+}

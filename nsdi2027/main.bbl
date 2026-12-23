@@ -17,4 +17,21 @@ Shengwei Li et~al.
 \newblock Sections 4.2, 4.3, and 6; Algorithm 1.
   \url{https://www.usenix.org/system/files/nsdi26-li-shengwei.pdf}.
 
+\bibitem{wang2025simai}
+Xizheng Wang, Qingxu Li, Yichi Xu, Gang Lu, Dan Li, Li~Chen, Heyang Zhou,
+  Linkang Zheng, Sen Zhang, Yikai Zhu, Yang Liu, Pengcheng Zhang, Kun Qian,
+  Kunling He, Jiaqi Gao, Ennan Zhai, Dennis Cai, and Binzhang Fu.
+\newblock {SimAI}: Unifying architecture design and performance tuning for
+  large-scale large language model training with scalability and precision.
+\newblock In {\em 22nd USENIX Symposium on Networked Systems Design and
+  Implementation (NSDI 25)}, pages 541--558, 2025.
+
+\bibitem{qiao2021pollux}
+Aurick Qiao, Sang~Keun Choe, Suhas~Jayaram Subramanya, Willie Neiswanger,
+  Qirong Ho, Hao Zhang, Gregory~R. Ganger, and Eric~P. Xing.
+\newblock Pollux: Co-adaptive cluster scheduling for goodput-optimized deep
+  learning.
+\newblock In {\em 15th USENIX Symposium on Operating Systems Design and
+  Implementation (OSDI 21)}, pages 1--18, 2021.
+
 \end{thebibliography}

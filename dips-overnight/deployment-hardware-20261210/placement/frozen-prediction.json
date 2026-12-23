@@ -1,0 +1,114 @@
+{
+  "rows": [
+    {
+      "tag": "probe-aa-fixed",
+      "arm": "AA",
+      "runId": "eb1bfabd717d472790818a8e0a3ae673",
+      "predictionDigestAtAdmission": null,
+      "perVersionWorkerTokensDigest": "6997ab43d7c1b37dd49fea9da4573264711a4774dd9e7b56889708c281fe38c3",
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "completedVersions": 18,
+      "fromRunning": {
+        "seconds": 10,
+        "tokens": 122,
+        "tokensPerSecond": 12.2,
+        "versions": [
+          1,
+          2
+        ]
+      },
+      "fromVersion1": {
+        "seconds": 10,
+        "tokens": 122,
+        "tokensPerSecond": 12.2,
+        "versions": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "tag": "probe-ab-fixed",
+      "arm": "AB",
+      "runId": "dc46fae165e34263a9ed66adb25c174a",
+      "predictionDigestAtAdmission": null,
+      "perVersionWorkerTokensDigest": "6997ab43d7c1b37dd49fea9da4573264711a4774dd9e7b56889708c281fe38c3",
+      "partitionDigest": "7e8f20393c54f37f9561a257049690118582a8a3114950854179f79df0a0956a",
+      "completedVersions": 18,
+      "fromRunning": {
+        "seconds": 10,
+        "tokens": 244,
+        "tokensPerSecond": 24.4,
+        "versions": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "fromVersion1": {
+        "seconds": 10,
+        "tokens": 244,
+        "tokensPerSecond": 24.4,
+        "versions": [
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    }
+  ],
+  "throughput": {
+    "fromRunning": {
+      "samples": {
+        "AA": [
+          12.2
+        ],
+        "AB": [
+          24.4
+        ]
+      },
+      "median": {
+        "AA": 12.2,
+        "AB": 24.4
+      },
+      "range": {
+        "AA": [
+          12.2,
+          12.2
+        ],
+        "AB": [
+          24.4,
+          24.4
+        ]
+      },
+      "splitChangePercent": 100.0
+    },
+    "fromVersion1": {
+      "samples": {
+        "AA": [
+          12.2
+        ],
+        "AB": [
+          24.4
+        ]
+      },
+      "median": {
+        "AA": 12.2,
+        "AB": 24.4
+      },
+      "range": {
+        "AA": [
+          12.2,
+          12.2
+        ],
+        "AB": [
+          24.4,
+          24.4
+        ]
+      },
+      "splitChangePercent": 100.0
+    }
+  }
+}

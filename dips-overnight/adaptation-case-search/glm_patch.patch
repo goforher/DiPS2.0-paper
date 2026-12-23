@@ -1,0 +1,433 @@
+commit 5410a885ca137af5113fdbde0fe8cdc04f2e2885
+Author:     feizaige <411679657@qq.com>
+AuthorDate: Wed Oct 21 17:08:45 2026 +0800
+Commit:     feizaige <411679657@qq.com>
+CommitDate: Wed Oct 21 17:08:45 2026 +0800
+
+    Train GLM-4-0414 checkpoints with sandwich norm
+    
+    Glm4ForCausalLM is not a pre-norm Llama with QKV bias: it normalizes each
+    sublayer output before the residual add, fuses gate and up into one
+    gate_up_proj tensor, and pairs adjacent RoPE channels. The old glm4 adapter
+    described a layout no released checkpoint uses, which inspect-model exposed
+    as 80 missing and 120 unexpected tensors.
+    
+    Facts now carry normPlacement, fusedGateUp and rope.interleaved. The
+    Megatron backend installs a SandwichTransformerLayer only for layers that
+    ask for it, keeps every pinned submodule underneath, and binds the fused
+    projection straight to linear_fc1. A CPU test recomputes the block from the
+    same native weights with Hugging Face semantics; flipping the interleaved
+    flag makes it fail, so it constrains the convention rather than merely
+    running.
+    
+    Verified with GLM-4-9B-0414 real weights on three hosts: 9,400,279,040
+    parameters, TP2/PP4, 4 steps, 398.8 s, loss 14.62 -> 11.65 on MetaX and
+    13.56 -> 11.91 on Ascend, resources released.
+
+diff --git a/src/di_ps/backends/megatron/bindings/__init__.py b/src/di_ps/backends/megatron/bindings/__init__.py
+index 5ce2ce0..29546bf 100644
+--- a/src/di_ps/backends/megatron/bindings/__init__.py
++++ b/src/di_ps/backends/megatron/bindings/__init__.py
+@@ -63,6 +63,8 @@ def _decoder_family(
+         shared_experts=facts.moe.sharedExperts if facts.moe is not None else 0,
+         routed_experts=facts.moe.routedExperts if facts.moe is not None else 0,
+         mla=facts.attention.mla is not None,
++        fused_gate_up=facts.fusedGateUp,
++        sandwich_norm=any(layer.normPlacement == "sandwich" for layer in facts.layers),
+     )
+ 
+ 
+diff --git a/src/di_ps/backends/megatron/bindings/decoder.py b/src/di_ps/backends/megatron/bindings/decoder.py
+index 9500dd1..5a8e24c 100644
+--- a/src/di_ps/backends/megatron/bindings/decoder.py
++++ b/src/di_ps/backends/megatron/bindings/decoder.py
+@@ -27,6 +27,8 @@ def decoder_bindings(
+     shared_experts: int = 0,
+     routed_experts: int = 0,
+     mla: bool = False,
++    fused_gate_up: bool = False,
++    sandwich_norm: bool = False,
+ ) -> dict[str, Any]:
+     """Bind one canonical decoder family to its native Megatron parameters.
+ 
+@@ -57,6 +59,8 @@ def decoder_bindings(
+                     shared_experts=shared_experts,
+                     routed_experts=routed_experts,
+                     mla=mla,
++                    fused_gate_up=fused_gate_up,
++                    sandwich_norm=sandwich_norm,
+                 )
+             )
+         return result
+@@ -83,9 +87,13 @@ def decoder_bindings(
+             ("self_attn.o_proj.weight", "self_attention.linear_proj.weight"),
+             ("self_attn.q_norm.weight", "self_attention.q_layernorm.weight"),
+             ("self_attn.k_norm.weight", "self_attention.k_layernorm.weight"),
++            ("post_self_attn_layernorm.weight", "post_self_attn_layernorm.weight"),
++            ("post_mlp_layernorm.weight", "post_mlp_layernorm.weight"),
+         ):
+             if not qk_norm and source.startswith(("self_attn.q_norm", "self_attn.k_norm")):
+                 continue
++            if not sandwich_norm and source.startswith(("post_self_attn", "post_mlp")):
++                continue
+             direct[hf + source] = native + target
+         if mla:
+             direct[hf + "self_attn.q_a_proj.weight"] = (
+@@ -158,8 +166,13 @@ def decoder_bindings(
+                 )
+         else:
+             direct[hf + "mlp.down_proj.weight"] = native + "mlp.linear_fc2.weight"
+-            gate, up = values[native + "mlp.linear_fc1.weight"].chunk(2, dim=0)
+-            bindings[hf + "mlp.gate_proj.weight"] = gate
+-            bindings[hf + "mlp.up_proj.weight"] = up
++            if fused_gate_up:
++                # HF stores gate first and up second, matching Megatron's
++                # gated-linear-unit chunk order on linear_fc1.
++                direct[hf + "mlp.gate_up_proj.weight"] = native + "mlp.linear_fc1.weight"
++            else:
++                gate, up = values[native + "mlp.linear_fc1.weight"].chunk(2, dim=0)
++                bindings[hf + "mlp.gate_proj.weight"] = gate
++                bindings[hf + "mlp.up_proj.weight"] = up
+     bindings.update({key: values[name] for key, name in direct.items() if name in values})
+     return bindings
+diff --git a/src/di_ps/backends/megatron/builders.py b/src/di_ps/backends/megatron/builders.py
+index 32a9309..27b7ecf 100644
+--- a/src/di_ps/backends/megatron/builders.py
++++ b/src/di_ps/backends/megatron/builders.py
+@@ -22,6 +22,7 @@ MEGATRON_BACKEND_VERSION = "megatron-core-0.12.0+di-ps-1"
+ # ``decoder.py``: claiming support here without building it is a silent bug.
+ _SUPPORTED_ATTENTION = frozenset({"gqa", "mla"})
+ _SUPPORTED_ROPE = frozenset({None, "llama3", "yarn"})
++_SUPPORTED_NORM_PLACEMENT = frozenset({"pre", "sandwich"})
+ 
+ MegatronBuilder = Callable[[ModelAdapter, dict[str, Any]], Any]
+ 
+@@ -60,6 +61,8 @@ def check_megatron_facts(facts: ModelFacts) -> None:
+             reject(f"layers[{index}].attention={layer.attention!r}")
+         if not layer.rope:
+             reject(f"layers[{index}].rope=False (per-layer NoPE)")
++        if layer.normPlacement not in _SUPPORTED_NORM_PLACEMENT:
++            reject(f"layers[{index}].normPlacement={layer.normPlacement!r}")
+         if moe is None and layer.moe:
+             reject(f"layers[{index}].moe=True without MoE topology")
+ 
+diff --git a/src/di_ps/backends/megatron/decoder.py b/src/di_ps/backends/megatron/decoder.py
+index 1343cdf..a3502ac 100644
+--- a/src/di_ps/backends/megatron/decoder.py
++++ b/src/di_ps/backends/megatron/decoder.py
+@@ -47,6 +47,9 @@ class DecoderSpec:
+     topkScalingFactor: float = 1.0
+     ropeKind: str | None = None
+     ropeScaling: Mapping[str, Any] | None = None
++    normPlacements: tuple[str, ...] | None = None
++    fusedGateUp: bool = False
++    rotaryInterleaved: bool = False
+ 
+     @classmethod
+     def from_facts(cls, facts: ModelFacts) -> "DecoderSpec":
+@@ -75,6 +78,11 @@ class DecoderSpec:
+             topkScalingFactor=facts.moe.scalingFactor if facts.moe is not None else 1.0,
+             ropeKind=facts.rope.kind,
+             ropeScaling=facts.rope.scaling,
++            normPlacements=(
++                tuple(layer.normPlacement for layer in facts.layers) if facts.layers else None
++            ),
++            fusedGateUp=facts.fusedGateUp,
++            rotaryInterleaved=facts.rope.interleaved,
+         )
+ 
+ 
+@@ -210,6 +218,7 @@ def build_model(
+         hidden_dropout=0.0,
+         attention_dropout=0.0,
+         normalization="RMSNorm",
++        rotary_interleaved=decoder.rotaryInterleaved,
+         qk_layernorm=qk_norm or bool(mla_extra),
+         add_qkv_bias=decoder.qkvBias,
+         layernorm_epsilon=config["rms_norm_eps"],
+@@ -233,7 +242,7 @@ def build_model(
+ 
+     from di_ps.backends.megatron.parallel import ContextAttention, SequenceRMSNorm
+ 
+-    def build_layer_spec(is_moe: bool) -> Any:
++    def build_layer_spec(is_moe: bool, norm_placement: str) -> Any:
+         layer_spec = get_gpt_layer_local_spec(
+             qk_layernorm=qk_norm or bool(mla_extra),
+             multi_latent_attention=bool(mla_extra),
+@@ -266,6 +275,10 @@ def build_model(
+                 layer_spec.submodules.self_attention.submodules.k_layernorm = SequenceRMSNorm
+         if cp > 1 and attention_backend == "local":
+             layer_spec.submodules.self_attention.submodules.core_attention = ContextAttention
++        if norm_placement == "sandwich":
++            from di_ps.backends.megatron.sandwich import SandwichTransformerLayer
++
++            layer_spec.module = SandwichTransformerLayer
+         return layer_spec
+ 
+     layers_per_stage = config["num_hidden_layers"] // (pp * virtual_pipeline_size)
+@@ -279,8 +292,10 @@ def build_model(
+         virtual_rank * (config["num_hidden_layers"] // virtual_pipeline_size)
+         + pp_rank * layers_per_stage
+     )
++    placements = decoder.normPlacements or ("pre",) * config["num_hidden_layers"]
+     layer_specs = [
+-        build_layer_spec(pattern[offset + index]) for index in range(layers_per_stage)
++        build_layer_spec(pattern[offset + index], placements[offset + index])
++        for index in range(layers_per_stage)
+     ]
+     # Installing TE must not implicitly replace the final Torch RMSNorm.
+     # Keep the exact legacy local norm when SP and CP are both disabled.
+diff --git a/src/di_ps/backends/megatron/sandwich.py b/src/di_ps/backends/megatron/sandwich.py
+new file mode 100644
+index 0000000..0f19984
+--- /dev/null
++++ b/src/di_ps/backends/megatron/sandwich.py
+@@ -0,0 +1,104 @@
++"""Sandwich-norm decoder layer for GLM-4-0414-style checkpoints.
++
++Megatron-Core 0.12's ``TransformerLayer`` is pre-norm only: it normalizes the
++sublayer input and adds the residual afterwards. GLM-4-0414 normalizes the
++self-attention and MLP *outputs* before the residual add, so no combination of
++the pinned submodules can express it.
++
++This subclass keeps every submodule the pinned layer builds (attention, MLP,
++bias-dropout-add, TP/SP-aware norms) and replaces only the forward sequence. It
++is selected per layer through ``LayerPlan.normPlacement == "sandwich"``; the
++builder installs it as the layer class of the existing spec, so canonical names
++and native bindings are unchanged.
++"""
++
++from typing import Any
++
++import torch
++from megatron.core.transformer.spec_utils import build_module
++from megatron.core.transformer.transformer_layer import TransformerLayer
++from megatron.core.utils import deprecate_inference_params, make_viewless_tensor
++
++
++class SandwichTransformerLayer(TransformerLayer):
++    """Pre-norm attention/MLP with a norm on each sublayer output."""
++
++    def __init__(
++        self,
++        config: Any,
++        submodules: Any,
++        layer_number: int = 1,
++        hidden_dropout: float | None = None,
++    ) -> None:
++        super().__init__(config, submodules, layer_number, hidden_dropout)
++        # Reuse the input-layernorm spec so sequence-parallel norms stay
++        # identical to the ones the pinned layer already built.
++        self.post_self_attn_layernorm = build_module(
++            submodules.input_layernorm,
++            config=self.config,
++            hidden_size=self.config.hidden_size,
++            eps=self.config.layernorm_epsilon,
++        )
++        self.post_mlp_layernorm = build_module(
++            submodules.input_layernorm,
++            config=self.config,
++            hidden_size=self.config.hidden_size,
++            eps=self.config.layernorm_epsilon,
++        )
++
++    def forward(
++        self,
++        hidden_states: torch.Tensor,
++        attention_mask: torch.Tensor | None = None,
++        context: torch.Tensor | None = None,
++        context_mask: torch.Tensor | None = None,
++        rotary_pos_emb: torch.Tensor | None = None,
++        rotary_pos_cos: torch.Tensor | None = None,
++        rotary_pos_sin: torch.Tensor | None = None,
++        attention_bias: torch.Tensor | None = None,
++        inference_context: Any | None = None,
++        packed_seq_params: Any | None = None,
++        sequence_len_offset: torch.Tensor | None = None,
++        *,
++        inference_params: Any | None = None,
++    ) -> tuple[torch.Tensor, torch.Tensor | None]:
++        if context is not None:
++            raise NotImplementedError("sandwich norm does not implement cross-attention")
++        inference_context = deprecate_inference_params(inference_context, inference_params)
++
++        residual = hidden_states
++        normed = self.input_layernorm(hidden_states)
++        attention_output_with_bias = self.self_attention(
++            normed,
++            attention_mask=attention_mask,
++            inference_context=inference_context,
++            rotary_pos_emb=rotary_pos_emb,
++            rotary_pos_cos=rotary_pos_cos,
++            rotary_pos_sin=rotary_pos_sin,
++            attention_bias=attention_bias,
++            packed_seq_params=packed_seq_params,
++            sequence_len_offset=sequence_len_offset,
++        )
++        attention_output = self.post_self_attn_layernorm(attention_output_with_bias[0])
++        with self.bias_dropout_add_exec_handler():
++            hidden_states = self.self_attn_bda(self.training, self.config.bias_dropout_fusion)(
++                (attention_output, attention_output_with_bias[1]),
++                residual,
++                self.hidden_dropout,
++            )
++
++        residual = hidden_states
++        normed = self.pre_mlp_layernorm(hidden_states)
++        mlp_output_with_bias = self.mlp(normed)
++        mlp_output = self.post_mlp_layernorm(mlp_output_with_bias[0])
++        with self.bias_dropout_add_exec_handler():
++            hidden_states = self.mlp_bda(self.training, self.config.bias_dropout_fusion)(
++                (mlp_output, mlp_output_with_bias[1]),
++                residual,
++                self.hidden_dropout,
++            )
++
++        output = make_viewless_tensor(
++            inp=hidden_states, requires_grad=hidden_states.requires_grad, keep_graph=True
++        )
++        return output, context
+diff --git a/src/di_ps/models/adapters/api.py b/src/di_ps/models/adapters/api.py
+index 9463da5..9823382 100644
+--- a/src/di_ps/models/adapters/api.py
++++ b/src/di_ps/models/adapters/api.py
+@@ -44,6 +44,9 @@ class LayerPlan:
+     attention: str = "gqa"  # "gqa" | "sliding" | "mla" | "linear"
+     moe: bool = False
+     rope: bool = True
++    # "pre" is Megatron's standard placement; "sandwich" normalizes the
++    # sublayer output before the residual add (GLM-4-0414 and similar).
++    normPlacement: str = "pre"
+ 
+ 
+ @dataclass(frozen=True, slots=True)
+@@ -101,6 +104,9 @@ class RopeScheme:
+     theta: float = 10000.0
+     percent: float = 1.0
+     scaling: Mapping[str, Any] | None = None
++    # GLM-4-0414 pairs adjacent channels (GPT-NeoX convention); Llama-style
++    # models rotate the first and second halves.
++    interleaved: bool = False
+ 
+ 
+ @dataclass(frozen=True, slots=True)
+@@ -119,6 +125,8 @@ class ModelFacts:
+     rope: RopeScheme = field(default_factory=RopeScheme)
+     tiedEmbeddings: bool = False
+     mtpLayers: int = 0
++    # One fused ``mlp.gate_up_proj`` tensor instead of separate gate/up.
++    fusedGateUp: bool = False
+ 
+ 
+ def _matches_any(config: dict[str, Any]) -> bool:
+diff --git a/src/di_ps/models/adapters/glm4.py b/src/di_ps/models/adapters/glm4.py
+index 589bd25..97add9d 100644
+--- a/src/di_ps/models/adapters/glm4.py
++++ b/src/di_ps/models/adapters/glm4.py
+@@ -1,9 +1,14 @@
+-"""GLM-4 dense decoder family: GQA with QKV bias and partial RoPE.
++"""GLM-4 dense decoder family: GQA with QKV bias, partial RoPE, sandwich norm.
+ 
+-The family lives in this module: configuration interpretation, canonical
+-parameter shapes and structural facts. QKV bias and partial rotary are model
+-facts the Megatron backend already knows how to express, so no backend code is
+-specific to GLM.
++``Glm4ForCausalLM`` (the GLM-4-0414 checkpoints) differs from a plain Llama
++decoder in three ways: QKV biases, rotary applied to the first
++``partial_rotary_factor`` channels of each head, and a norm on each sublayer
++output before the residual add. The MLP also fuses gate and up into one
++``gate_up_proj`` tensor.
++
++Configuration interpretation, canonical shapes and structural facts live here;
++the sandwich layer itself is a backend module, because Megatron's pre-norm
++``TransformerLayer`` cannot express it.
+ """
+ 
+ import math
+@@ -117,7 +122,7 @@ class Glm4Architecture(DecoderParallelism):
+         for key in ("torch_dtype", "dtype"):
+             if key in c and c[key] not in ("bfloat16", "float32"):
+                 raise ValueError("unsupported GLM parameter dtype")
+-        per_layer = 12 if c["attention_bias"] else 9
++        per_layer = 13 if c["attention_bias"] else 10
+         if c["num_hidden_layers"] * per_layer + 3 > 65536:
+             raise ValueError("GLM parameter table exceeds budget")
+         shapes = {
+@@ -133,12 +138,13 @@ class Glm4Architecture(DecoderParallelism):
+                 {
+                     prefix + "input_layernorm.weight": (h,),
+                     prefix + "post_attention_layernorm.weight": (h,),
++                    prefix + "post_self_attn_layernorm.weight": (h,),
++                    prefix + "post_mlp_layernorm.weight": (h,),
+                     prefix + "self_attn.q_proj.weight": (q * d, h),
+                     prefix + "self_attn.k_proj.weight": (k * d, h),
+                     prefix + "self_attn.v_proj.weight": (k * d, h),
+                     prefix + "self_attn.o_proj.weight": (h, q * d),
+-                    prefix + "mlp.gate_proj.weight": (f, h),
+-                    prefix + "mlp.up_proj.weight": (f, h),
++                    prefix + "mlp.gate_up_proj.weight": (2 * f, h),
+                     prefix + "mlp.down_proj.weight": (h, f),
+                 }
+             )
+@@ -164,7 +170,7 @@ def _layout(config: dict[str, Any]) -> QwenLayout:
+ def _facts(config: dict[str, Any]) -> ModelFacts:
+     return ModelFacts(
+         layers=tuple(
+-            LayerPlan(attention="gqa", moe=False, rope=True)
++            LayerPlan(attention="gqa", moe=False, rope=True, normPlacement="sandwich")
+             for _ in range(int(config.get("num_hidden_layers", 0)))
+         ),
+         attention=AttentionFacts(
+@@ -179,8 +185,10 @@ def _facts(config: dict[str, Any]) -> ModelFacts:
+             kind=None,
+             theta=float(config.get("rope_theta", 10000.0)),
+             percent=float(config.get("partial_rotary_factor", 1.0)),
++            interleaved=True,
+         ),
+         tiedEmbeddings=bool(config.get("tie_word_embeddings", False)),
++        fusedGateUp=True,
+     )
+ 
+ 
+diff --git a/src/di_ps/models/decoder_layout.py b/src/di_ps/models/decoder_layout.py
+index 51b33e3..699e69f 100644
+--- a/src/di_ps/models/decoder_layout.py
++++ b/src/di_ps/models/decoder_layout.py
+@@ -20,6 +20,7 @@ def geometry(
+             "v_proj.weight",
+             "gate_proj.weight",
+             "up_proj.weight",
++            "gate_up_proj.weight",
+             "q_proj.bias",
+             "k_proj.bias",
+             "v_proj.bias",
+diff --git a/src/di_ps/models/inspect.py b/src/di_ps/models/inspect.py
+index e35d465..6d907de 100644
+--- a/src/di_ps/models/inspect.py
++++ b/src/di_ps/models/inspect.py
+@@ -97,9 +97,16 @@ class ModelInspection:
+                 rope_name = "default"
+             else:
+                 rope_name = "none"
++            details = []
++            percent = float(rope.get("percent", 1.0) or 1.0)
++            if percent != 1.0:
++                details.append(f"{percent:.0%} of head")
++            if rope.get("interleaved"):
++                details.append("interleaved")
++            suffix = f" ({', '.join(details)})" if details else ""
+             lines.append(
+                 f"  facts:        {self.facts['layers']} layers, attention {shape}, "
+-                f"rope {rope_name}"
++                f"rope {rope_name}{suffix}"
+             )
+             if moe is not None:
+                 lines.append(
+@@ -400,6 +407,7 @@ def _facts_payload(facts: ModelFacts) -> dict[str, Any]:
+             "theta": facts.rope.theta,
+             "percent": facts.rope.percent,
+             "scaling": None if facts.rope.scaling is None else dict(facts.rope.scaling),
++            "interleaved": facts.rope.interleaved,
+         },
+         "tiedEmbeddings": facts.tiedEmbeddings,
+         "mtpLayers": facts.mtpLayers,

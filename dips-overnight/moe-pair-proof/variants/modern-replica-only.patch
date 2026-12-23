@@ -1,0 +1,13 @@
+diff --git a/modern-parent-worker.py b/modern-replica-only-worker.py
+index cd270d7..229c2a8 100644
+--- a/modern-parent-worker.py
++++ b/modern-replica-only-worker.py
+@@ -236,7 +236,7 @@ def pipeline_step(
+ 
+ 
+ def replica_group(name: str):
+-    if ".experts.local_experts." in name:
++    if ".experts." in name:
+         return parallel_state.get_expert_data_parallel_group()
+     return parallel_state.get_data_parallel_group(with_context_parallel=True)
+ 

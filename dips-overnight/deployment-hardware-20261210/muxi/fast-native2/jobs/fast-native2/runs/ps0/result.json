@@ -1,0 +1,1641 @@
+{
+  "version": 8,
+  "psId": "ps0",
+  "partitionDigest": null,
+  "parameterElements": 7615616512,
+  "tensorCount": 339,
+  "dataTransport": {
+    "backend": "tcp"
+  },
+  "tensorPacking": "tensor-v1",
+  "failure": null,
+  "runtimeFailure": "_InactiveRpcError: <_InactiveRpcError of RPC that terminated with:\n\tstatus = StatusCode.INVALID_ARGUMENT\n\tdetails = \"async report requires a running enrolled PS\"\n\tdebug_error_string = \"UNKNOWN:Error received from peer ipv4:127.0.0.1:53641 {created_time:\"2026-12-10T16:06:44.381861059+08:00\", grpc_status:3, grpc_message:\"async report requires a running enrolled PS\"}\"\n>",
+  "asyncState": {
+    "eventIndex": 8,
+    "version": 8,
+    "workerSequences": {
+      "worker1": 8
+    },
+    "installedVersions": {
+      "worker1": 8
+    },
+    "targetVersions": {
+      "worker1": 8
+    },
+    "preparedEvent": null,
+    "seals": [],
+    "checkpointStep": 8,
+    "checkpointCutIndex": null,
+    "requestedCutIndex": null,
+    "checkpointBackpressure": false,
+    "arrivals": {
+      "worker1": {
+        "checkpointStep": 8,
+        "updateSequence": 8
+      }
+    }
+  },
+  "aggregations": [
+    {
+      "format": "async-update-decision-v1",
+      "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+      "runId": "bfb5ceae224644318cd84c1f56e38df6",
+      "configurationEpoch": 0,
+      "eventIndex": 1,
+      "contributionId": "35412b6a910cdbd144e84a6e88819c3995c2478a8b611acde35bc0f57f19ab96",
+      "workerId": "worker1",
+      "instanceId": "d562ba904d6c430b961c06f70685aefa",
+      "updateSequence": 1,
+      "localStep": 1,
+      "baseVersion": 0,
+      "priorVersion": 0,
+      "version": 1,
+      "lag": 0,
+      "action": "APPLIED",
+      "scale": 0.5,
+      "tokens": 128,
+      "psDigests": {
+        "ps0": "a762b1a3c597c3b46e9b80c7b99cf6f62aab118a77ac27d9fe131a497ee962f3"
+      },
+      "baseDigests": {
+        "ps0": "2fe9ce65ce972d03f0f73a9cbaca56e21503272c8f9f355c1e157730d18a7c50"
+      },
+      "decisionDigest": "40a5d2253f3ece2ab281be7ed030460df9e4687fe49f33676f718c7aecf1e206",
+      "processedTokens": 128,
+      "appliedTokens": 128
+    },
+    {
+      "format": "async-update-decision-v1",
+      "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+      "runId": "bfb5ceae224644318cd84c1f56e38df6",
+      "configurationEpoch": 0,
+      "eventIndex": 2,
+      "contributionId": "f407fc73d8c15c4e4d2aa280042a0e5835c208ecd49916a2af5c66cd25cc43b2",
+      "workerId": "worker1",
+      "instanceId": "d562ba904d6c430b961c06f70685aefa",
+      "updateSequence": 2,
+      "localStep": 2,
+      "baseVersion": 1,
+      "priorVersion": 1,
+      "version": 2,
+      "lag": 0,
+      "action": "APPLIED",
+      "scale": 0.5,
+      "tokens": 128,
+      "psDigests": {
+        "ps0": "03018c1788f59768b5949fc9eae007ecaddbbe90fb67bdbb8d52c69f55a5ec08"
+      },
+      "baseDigests": {
+        "ps0": "62401e848a862c0917f07cc29d91844889c06f4823f2e51ed107c412c5ea2308"
+      },
+      "decisionDigest": "f4ebe820ab5cb10feafc093d2339d5e076ca615f5959a1333bc4948f812e0ea2",
+      "processedTokens": 128,
+      "appliedTokens": 128
+    },
+    {
+      "format": "async-update-decision-v1",
+      "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+      "runId": "bfb5ceae224644318cd84c1f56e38df6",
+      "configurationEpoch": 0,
+      "eventIndex": 3,
+      "contributionId": "280d09bec2706f21c9c64d66276fdfdaa2967814206446d5d8faf58e2037184e",
+      "workerId": "worker1",
+      "instanceId": "d562ba904d6c430b961c06f70685aefa",
+      "updateSequence": 3,
+      "localStep": 3,
+      "baseVersion": 2,
+      "priorVersion": 2,
+      "version": 3,
+      "lag": 0,
+      "action": "APPLIED",
+      "scale": 0.5,
+      "tokens": 128,
+      "psDigests": {
+        "ps0": "68af4e34601154d1c24a9b4c2b9a9e92d8f47f60956848607f4a0bffc18b5824"
+      },
+      "baseDigests": {
+        "ps0": "edbdb44edf63c8b573db98825e1821354c4b6bcabf1885180fab972dbeeff429"
+      },
+      "decisionDigest": "78f4bc4417bf1328c165131751d536ac661a4732adcf5e3a47b5655202d43668",
+      "processedTokens": 128,
+      "appliedTokens": 128
+    },
+    {
+      "format": "async-update-decision-v1",
+      "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+      "runId": "bfb5ceae224644318cd84c1f56e38df6",
+      "configurationEpoch": 0,
+      "eventIndex": 4,
+      "contributionId": "715520fbb9ee516a1cf9080c755adb2b36ffa236d8bef98ed306506945ed6e38",
+      "workerId": "worker1",
+      "instanceId": "d562ba904d6c430b961c06f70685aefa",
+      "updateSequence": 4,
+      "localStep": 4,
+      "baseVersion": 3,
+      "priorVersion": 3,
+      "version": 4,
+      "lag": 0,
+      "action": "APPLIED",
+      "scale": 0.5,
+      "tokens": 128,
+      "psDigests": {
+        "ps0": "38de7ee9ccaca31cefa524c3fb04e079c3ecb680f78952eb68f0b04ba92e2a32"
+      },
+      "baseDigests": {
+        "ps0": "c65c5a30ff272e18b77364436fe267887eb0ca7e995ca0b91103e11eac96800b"
+      },
+      "decisionDigest": "d27f075f25b0f6c6d45ea819f211282dbec5c3c89d8925ef3517af0c23f5351d",
+      "processedTokens": 128,
+      "appliedTokens": 128
+    },
+    {
+      "format": "async-update-decision-v1",
+      "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+      "runId": "bfb5ceae224644318cd84c1f56e38df6",
+      "configurationEpoch": 0,
+      "eventIndex": 5,
+      "contributionId": "f225251b88147074d4d957362fc5e73578d4d5d5465c0c373b6759c7276b145a",
+      "workerId": "worker1",
+      "instanceId": "d562ba904d6c430b961c06f70685aefa",
+      "updateSequence": 5,
+      "localStep": 5,
+      "baseVersion": 4,
+      "priorVersion": 4,
+      "version": 5,
+      "lag": 0,
+      "action": "APPLIED",
+      "scale": 0.5,
+      "tokens": 128,
+      "psDigests": {
+        "ps0": "2e4ee2ebf1f95c3a3898277a8388f27c6b7c94a2f47875598139b86accd6127a"
+      },
+      "baseDigests": {
+        "ps0": "85859e42a30e67e38a490db6c42792a4019d476469ce14d507b7b65d21acc321"
+      },
+      "decisionDigest": "d04fa98bc6fdde9d4a0f598a0478bda6ef6ecb2dea4622c2bf106a9c2d96b88d",
+      "processedTokens": 128,
+      "appliedTokens": 128
+    },
+    {
+      "format": "async-update-decision-v1",
+      "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+      "runId": "bfb5ceae224644318cd84c1f56e38df6",
+      "configurationEpoch": 0,
+      "eventIndex": 6,
+      "contributionId": "596902773d23748d9f6790b0e7c06d95cbe1fbd8122b96d88b9d5681b52f88bc",
+      "workerId": "worker1",
+      "instanceId": "d562ba904d6c430b961c06f70685aefa",
+      "updateSequence": 6,
+      "localStep": 6,
+      "baseVersion": 5,
+      "priorVersion": 5,
+      "version": 6,
+      "lag": 0,
+      "action": "APPLIED",
+      "scale": 0.5,
+      "tokens": 128,
+      "psDigests": {
+        "ps0": "8d733c65dc6786db22bb3bc8a2a76f3ffe8e9e3c2ba86c6cd177d3c30613a8a5"
+      },
+      "baseDigests": {
+        "ps0": "a576db9baa7ee425c6a42cf041ebf69320ae0698893e6a72e547e484892d245e"
+      },
+      "decisionDigest": "2c8d9f4a4c0115235486426d33be7b687f9cf009c6e54a2163e43f548299f062",
+      "processedTokens": 128,
+      "appliedTokens": 128
+    },
+    {
+      "format": "async-update-decision-v1",
+      "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+      "runId": "bfb5ceae224644318cd84c1f56e38df6",
+      "configurationEpoch": 0,
+      "eventIndex": 7,
+      "contributionId": "b7389e30b35e04b650f5e0c873e66406763e2567b382b52912bbcb2cf42364f9",
+      "workerId": "worker1",
+      "instanceId": "d562ba904d6c430b961c06f70685aefa",
+      "updateSequence": 7,
+      "localStep": 7,
+      "baseVersion": 6,
+      "priorVersion": 6,
+      "version": 7,
+      "lag": 0,
+      "action": "APPLIED",
+      "scale": 0.5,
+      "tokens": 128,
+      "psDigests": {
+        "ps0": "5cf740e0d392aabb12282b20a48ba9d6e4d48a88c0dfeee68e178fbacc68597c"
+      },
+      "baseDigests": {
+        "ps0": "476720593e399ee7e81e4cde2fc93d9e405c8b169c324562394f74d5249018f2"
+      },
+      "decisionDigest": "42285461a55fe0cb6f096663ee908ce98095ebcb8f2f591f05d96786a5fe286b",
+      "processedTokens": 128,
+      "appliedTokens": 128
+    },
+    {
+      "format": "async-update-decision-v1",
+      "jobId": "4c0377d0273949a4bf8bb0dfd5bd889a",
+      "runId": "bfb5ceae224644318cd84c1f56e38df6",
+      "configurationEpoch": 0,
+      "eventIndex": 8,
+      "contributionId": "d57a99e12c8791a7755aa36e1332257d9a217a2e795932875652db337cacecb7",
+      "workerId": "worker1",
+      "instanceId": "d562ba904d6c430b961c06f70685aefa",
+      "updateSequence": 8,
+      "localStep": 8,
+      "baseVersion": 7,
+      "priorVersion": 7,
+      "version": 8,
+      "lag": 0,
+      "action": "APPLIED",
+      "scale": 0.5,
+      "tokens": 128,
+      "psDigests": {
+        "ps0": "a263a145684a83c6348d7df9eb90197fa4d69e710d13a05572bdf09a5d04393b"
+      },
+      "baseDigests": {
+        "ps0": "b291ec7af0eaea2e743978537bf7b18ce59568a10696f8f8514b8020ccbdf747"
+      },
+      "decisionDigest": "a703d2da43ffc5cf9b17b7878d9237f320b0f2d84d6e22583689b7c899eaaed3",
+      "processedTokens": 128,
+      "appliedTokens": 128
+    }
+  ],
+  "transfers": [
+    {
+      "workerId": "worker1",
+      "rank": 1,
+      "action": "download",
+      "version": 0,
+      "bytes": 6525618176,
+      "seconds": 7.235226896125823,
+      "phases": {
+        "packSeconds": 0.7436830862425268,
+        "hashSeconds": 4.925179454497993,
+        "socketSendSeconds": 1.516757226549089,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 2,
+      "action": "download",
+      "version": 0,
+      "bytes": 6525618176,
+      "seconds": 7.224112756084651,
+      "phases": {
+        "packSeconds": 0.760242038872093,
+        "hashSeconds": 4.914845335762948,
+        "socketSendSeconds": 1.5008057174272835,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 3,
+      "action": "download",
+      "version": 0,
+      "bytes": 8705622016,
+      "seconds": 9.609441308770329,
+      "phases": {
+        "packSeconds": 1.0336868930608034,
+        "hashSeconds": 6.538341754581779,
+        "socketSendSeconds": 1.9806811343878508,
+        "bytes": 8705622016.0,
+        "chunks": 2131.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 0,
+      "action": "download",
+      "version": 0,
+      "bytes": 8705607680,
+      "seconds": 9.640796422027051,
+      "phases": {
+        "packSeconds": 1.0491254031658173,
+        "hashSeconds": 6.545261871535331,
+        "socketSendSeconds": 1.9900450301356614,
+        "bytes": 8705607680.0,
+        "chunks": 2130.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 1,
+      "action": "download",
+      "version": 0,
+      "bytes": 6525618176,
+      "seconds": 7.46111394604668,
+      "phases": {
+        "packSeconds": 0.8817759519442916,
+        "hashSeconds": 4.9033600385300815,
+        "socketSendSeconds": 1.6243319953791797,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 2,
+      "action": "download",
+      "version": 0,
+      "bytes": 6525618176,
+      "seconds": 7.56395857501775,
+      "phases": {
+        "packSeconds": 0.8518439838662744,
+        "hashSeconds": 4.968554452527314,
+        "socketSendSeconds": 1.6906455582939088,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 0,
+      "action": "download",
+      "version": 0,
+      "bytes": 8705607680,
+      "seconds": 9.823369938880205,
+      "phases": {
+        "packSeconds": 1.1222814074717462,
+        "hashSeconds": 6.54238760843873,
+        "socketSendSeconds": 2.1002666200511158,
+        "bytes": 8705607680.0,
+        "chunks": 2130.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 3,
+      "action": "download",
+      "version": 0,
+      "bytes": 8705622016,
+      "seconds": 9.86184061365202,
+      "phases": {
+        "packSeconds": 1.1362415147013962,
+        "hashSeconds": 6.577160176821053,
+        "socketSendSeconds": 2.089567059651017,
+        "bytes": 8705622016.0,
+        "chunks": 2131.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 1,
+      "action": "upload",
+      "version": 0,
+      "bytes": 6525618176,
+      "seconds": 9.288765920326114,
+      "phases": {
+        "receiveWaitSeconds": 1.1652887375093997,
+        "verifyHashSeconds": 4.9832656141370535,
+        "finiteCheckSeconds": 0.4355482324026525,
+        "socketReceiveAndVerifySeconds": 6.61129803257063,
+        "installSeconds": 2.636538991704583,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 2,
+      "action": "upload",
+      "version": 0,
+      "bytes": 6525618176,
+      "seconds": 9.584851854015142,
+      "phases": {
+        "receiveWaitSeconds": 1.1382608283311129,
+        "verifyHashSeconds": 4.915160640608519,
+        "finiteCheckSeconds": 0.45278699789196253,
+        "socketReceiveAndVerifySeconds": 6.533234786707908,
+        "installSeconds": 3.012320324778557,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 0,
+      "action": "upload",
+      "version": 0,
+      "bytes": 8705607680,
+      "seconds": 11.441246102098376,
+      "phases": {
+        "receiveWaitSeconds": 1.4487149799242616,
+        "verifyHashSeconds": 6.537232446949929,
+        "finiteCheckSeconds": 0.5575125333853066,
+        "socketReceiveAndVerifySeconds": 8.580860699526966,
+        "installSeconds": 2.8117079087533057,
+        "bytes": 8705607680.0,
+        "chunks": 2130.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 3,
+      "action": "upload",
+      "version": 0,
+      "bytes": 8705622016,
+      "seconds": 12.582653963007033,
+      "phases": {
+        "receiveWaitSeconds": 1.4502478269860148,
+        "verifyHashSeconds": 6.679627315141261,
+        "finiteCheckSeconds": 0.5882643074728549,
+        "socketReceiveAndVerifySeconds": 8.75376029452309,
+        "installSeconds": 3.783321817871183,
+        "bytes": 8705622016.0,
+        "chunks": 2131.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 2,
+      "action": "download",
+      "version": 1,
+      "bytes": 6525618176,
+      "seconds": 7.317567076999694,
+      "phases": {
+        "packSeconds": 0.8313165521249175,
+        "hashSeconds": 4.888313369359821,
+        "socketSendSeconds": 1.5403439113870263,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 1,
+      "action": "download",
+      "version": 1,
+      "bytes": 6525618176,
+      "seconds": 7.351785606238991,
+      "phases": {
+        "packSeconds": 0.8443143032491207,
+        "hashSeconds": 4.926206418778747,
+        "socketSendSeconds": 1.5332341506145895,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 0,
+      "action": "download",
+      "version": 1,
+      "bytes": 8705607680,
+      "seconds": 9.58430360397324,
+      "phases": {
+        "packSeconds": 0.99705691030249,
+        "hashSeconds": 6.587031397968531,
+        "socketSendSeconds": 1.939080333802849,
+        "bytes": 8705607680.0,
+        "chunks": 2130.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 3,
+      "action": "download",
+      "version": 1,
+      "bytes": 8705622016,
+      "seconds": 9.76375511707738,
+      "phases": {
+        "packSeconds": 1.085280818399042,
+        "hashSeconds": 6.519074377603829,
+        "socketSendSeconds": 2.030174393206835,
+        "bytes": 8705622016.0,
+        "chunks": 2131.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 2,
+      "action": "upload",
+      "version": 1,
+      "bytes": 6525618176,
+      "seconds": 6.899370879866183,
+      "phases": {
+        "receiveWaitSeconds": 0.9651732491329312,
+        "verifyHashSeconds": 4.885411371011287,
+        "finiteCheckSeconds": 0.43727396009489894,
+        "socketReceiveAndVerifySeconds": 6.316161017399281,
+        "installSeconds": 0.5437580901198089,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 1,
+      "action": "upload",
+      "version": 1,
+      "bytes": 6525618176,
+      "seconds": 7.122654904145747,
+      "phases": {
+        "receiveWaitSeconds": 1.1697500352747738,
+        "verifyHashSeconds": 4.905980092007667,
+        "finiteCheckSeconds": 0.42730842996388674,
+        "socketReceiveAndVerifySeconds": 6.531406972557306,
+        "installSeconds": 0.5523631027899683,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 0,
+      "action": "upload",
+      "version": 1,
+      "bytes": 8705607680,
+      "seconds": 9.203899926040322,
+      "phases": {
+        "receiveWaitSeconds": 1.2785484264604747,
+        "verifyHashSeconds": 6.511014260351658,
+        "finiteCheckSeconds": 0.5864385087043047,
+        "socketReceiveAndVerifySeconds": 8.414726204238832,
+        "installSeconds": 0.7421183176338673,
+        "bytes": 8705607680.0,
+        "chunks": 2130.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 3,
+      "action": "upload",
+      "version": 1,
+      "bytes": 8705622016,
+      "seconds": 9.438509603962302,
+      "phases": {
+        "receiveWaitSeconds": 1.5107246926054358,
+        "verifyHashSeconds": 6.513560344930738,
+        "finiteCheckSeconds": 0.5918073151260614,
+        "socketReceiveAndVerifySeconds": 8.65322762541473,
+        "installSeconds": 0.7402675277553499,
+        "bytes": 8705622016.0,
+        "chunks": 2131.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 2,
+      "action": "download",
+      "version": 2,
+      "bytes": 6525618176,
+      "seconds": 7.336380618158728,
+      "phases": {
+        "packSeconds": 0.8233456066809595,
+        "hashSeconds": 4.906160953454673,
+        "socketSendSeconds": 1.5564605295658112,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 1,
+      "action": "download",
+      "version": 2,
+      "bytes": 6525618176,
+      "seconds": 7.375381303019822,
+      "phases": {
+        "packSeconds": 0.933526330627501,
+        "hashSeconds": 4.902256557717919,
+        "socketSendSeconds": 1.4851045608520508,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 0,
+      "action": "download",
+      "version": 2,
+      "bytes": 8705607680,
+      "seconds": 9.73156107030809,
+      "phases": {
+        "packSeconds": 1.0691841132938862,
+        "hashSeconds": 6.539177477359772,
+        "socketSendSeconds": 2.060998417902738,
+        "bytes": 8705607680.0,
+        "chunks": 2130.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 3,
+      "action": "download",
+      "version": 2,
+      "bytes": 8705622016,
+      "seconds": 9.829572975635529,
+      "phases": {
+        "packSeconds": 1.0671601691283286,
+        "hashSeconds": 6.589159607421607,
+        "socketSendSeconds": 2.0447285561822355,
+        "bytes": 8705622016.0,
+        "chunks": 2131.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 2,
+      "action": "upload",
+      "version": 2,
+      "bytes": 6525618176,
+      "seconds": 6.979138935916126,
+      "phases": {
+        "receiveWaitSeconds": 1.009525811765343,
+        "verifyHashSeconds": 4.909026990644634,
+        "finiteCheckSeconds": 0.4389953035861254,
+        "socketReceiveAndVerifySeconds": 6.388648037798703,
+        "installSeconds": 0.5494662844575942,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 1,
+      "action": "upload",
+      "version": 2,
+      "bytes": 6525618176,
+      "seconds": 7.183735569939017,
+      "phases": {
+        "receiveWaitSeconds": 1.2223399076610804,
+        "verifyHashSeconds": 4.920182286761701,
+        "finiteCheckSeconds": 0.43741556629538536,
+        "socketReceiveAndVerifySeconds": 6.60836500255391,
+        "installSeconds": 0.5340597378090024,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 0,
+      "action": "upload",
+      "version": 2,
+      "bytes": 8705607680,
+      "seconds": 9.11564511898905,
+      "phases": {
+        "receiveWaitSeconds": 1.2475774679332972,
+        "verifyHashSeconds": 6.51505119074136,
+        "finiteCheckSeconds": 0.5707021015696228,
+        "socketReceiveAndVerifySeconds": 8.368321261368692,
+        "installSeconds": 0.703028610907495,
+        "bytes": 8705607680.0,
+        "chunks": 2130.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 3,
+      "action": "upload",
+      "version": 2,
+      "bytes": 8705622016,
+      "seconds": 9.22816603537649,
+      "phases": {
+        "receiveWaitSeconds": 1.3112947475165129,
+        "verifyHashSeconds": 6.521924845408648,
+        "finiteCheckSeconds": 0.578398559242487,
+        "socketReceiveAndVerifySeconds": 8.447341127786785,
+        "installSeconds": 0.7353847245685756,
+        "bytes": 8705622016.0,
+        "chunks": 2131.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 2,
+      "action": "download",
+      "version": 3,
+      "bytes": 6525618176,
+      "seconds": 7.425571816973388,
+      "phases": {
+        "packSeconds": 0.9212937359698117,
+        "hashSeconds": 4.894466378260404,
+        "socketSendSeconds": 1.562100209761411,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 1,
+      "action": "download",
+      "version": 3,
+      "bytes": 6525618176,
+      "seconds": 7.4678943287581205,
+      "phases": {
+        "packSeconds": 0.9201344544999301,
+        "hashSeconds": 4.891690514981747,
+        "socketSendSeconds": 1.609789184294641,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 3,
+      "action": "download",
+      "version": 3,
+      "bytes": 8705622016,
+      "seconds": 9.757961639203131,
+      "phases": {
+        "packSeconds": 1.1495491173118353,
+        "hashSeconds": 6.520992344710976,
+        "socketSendSeconds": 2.0338190947659314,
+        "bytes": 8705622016.0,
+        "chunks": 2131.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 0,
+      "action": "download",
+      "version": 3,
+      "bytes": 8705607680,
+      "seconds": 9.885828677099198,
+      "phases": {
+        "packSeconds": 1.207516863476485,
+        "hashSeconds": 6.509677833877504,
+        "socketSendSeconds": 2.047559338621795,
+        "bytes": 8705607680.0,
+        "chunks": 2130.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 2,
+      "action": "upload",
+      "version": 3,
+      "bytes": 6525618176,
+      "seconds": 6.906785334926099,
+      "phases": {
+        "receiveWaitSeconds": 0.9808078343048692,
+        "verifyHashSeconds": 4.879825451876968,
+        "finiteCheckSeconds": 0.42582135275006294,
+        "socketReceiveAndVerifySeconds": 6.3136083064600825,
+        "installSeconds": 0.5546360029838979,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 1,
+      "action": "upload",
+      "version": 3,
+      "bytes": 6525618176,
+      "seconds": 7.271756573114544,
+      "phases": {
+        "receiveWaitSeconds": 1.2389075169339776,
+        "verifyHashSeconds": 4.965394658502191,
+        "finiteCheckSeconds": 0.4520359309390187,
+        "socketReceiveAndVerifySeconds": 6.6841656770557165,
+        "installSeconds": 0.5475834626704454,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 0,
+      "action": "upload",
+      "version": 3,
+      "bytes": 8705607680,
+      "seconds": 9.163163682911545,
+      "phases": {
+        "receiveWaitSeconds": 1.2658203998580575,
+        "verifyHashSeconds": 6.51472227787599,
+        "finiteCheckSeconds": 0.5696910684928298,
+        "socketReceiveAndVerifySeconds": 8.390021318104118,
+        "installSeconds": 0.7249735170044005,
+        "bytes": 8705607680.0,
+        "chunks": 2130.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 3,
+      "action": "upload",
+      "version": 3,
+      "bytes": 8705622016,
+      "seconds": 11.255629625637084,
+      "phases": {
+        "receiveWaitSeconds": 1.7109634624794126,
+        "verifyHashSeconds": 6.557073671370745,
+        "finiteCheckSeconds": 0.598532588686794,
+        "socketReceiveAndVerifySeconds": 8.901954115834087,
+        "installSeconds": 2.308784432243556,
+        "bytes": 8705622016.0,
+        "chunks": 2131.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 1,
+      "action": "download",
+      "version": 4,
+      "bytes": 6525618176,
+      "seconds": 7.364700252655894,
+      "phases": {
+        "packSeconds": 0.895981949288398,
+        "hashSeconds": 4.881895541213453,
+        "socketSendSeconds": 1.5407320535741746,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 2,
+      "action": "download",
+      "version": 4,
+      "bytes": 6525618176,
+      "seconds": 7.393460332881659,
+      "phases": {
+        "packSeconds": 0.9280417901463807,
+        "hashSeconds": 4.889861899893731,
+        "socketSendSeconds": 1.5291153257712722,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 0,
+      "action": "download",
+      "version": 4,
+      "bytes": 8705607680,
+      "seconds": 9.758253490086645,
+      "phases": {
+        "packSeconds": 1.1930119902826846,
+        "hashSeconds": 6.515857509337366,
+        "socketSendSeconds": 1.9966402011923492,
+        "bytes": 8705607680.0,
+        "chunks": 2130.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 3,
+      "action": "download",
+      "version": 4,
+      "bytes": 8705622016,
+      "seconds": 9.846736990381032,
+      "phases": {
+        "packSeconds": 1.2067501158453524,
+        "hashSeconds": 6.499678708612919,
+        "socketSendSeconds": 2.0141736115328968,
+        "bytes": 8705622016.0,
+        "chunks": 2131.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 2,
+      "action": "upload",
+      "version": 4,
+      "bytes": 6525618176,
+      "seconds": 6.8820765260607,
+      "phases": {
+        "receiveWaitSeconds": 0.9604209647513926,
+        "verifyHashSeconds": 4.883981366176158,
+        "finiteCheckSeconds": 0.4248124076984823,
+        "socketReceiveAndVerifySeconds": 6.295782808214426,
+        "installSeconds": 0.5477994149550796,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 1,
+      "action": "upload",
+      "version": 4,
+      "bytes": 6525618176,
+      "seconds": 6.996459044981748,
+      "phases": {
+        "receiveWaitSeconds": 1.024039446376264,
+        "verifyHashSeconds": 4.901668228209019,
+        "finiteCheckSeconds": 0.43833878077566624,
+        "socketReceiveAndVerifySeconds": 6.395536823198199,
+        "installSeconds": 0.5593291968107224,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 0,
+      "action": "upload",
+      "version": 4,
+      "bytes": 8705607680,
+      "seconds": 9.501168178860098,
+      "phases": {
+        "receiveWaitSeconds": 1.578551307786256,
+        "verifyHashSeconds": 6.538667468819767,
+        "finiteCheckSeconds": 0.5655517363920808,
+        "socketReceiveAndVerifySeconds": 8.719833546783775,
+        "installSeconds": 0.732452402357012,
+        "bytes": 8705607680.0,
+        "chunks": 2130.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 3,
+      "action": "upload",
+      "version": 4,
+      "bytes": 8705622016,
+      "seconds": 9.618221590295434,
+      "phases": {
+        "receiveWaitSeconds": 1.6820614240132272,
+        "verifyHashSeconds": 6.539271419402212,
+        "finiteCheckSeconds": 0.5919367889873683,
+        "socketReceiveAndVerifySeconds": 8.84975973982364,
+        "installSeconds": 0.7236053608357906,
+        "bytes": 8705622016.0,
+        "chunks": 2131.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 1,
+      "action": "download",
+      "version": 5,
+      "bytes": 6525618176,
+      "seconds": 7.386332833673805,
+      "phases": {
+        "packSeconds": 0.914989351760596,
+        "hashSeconds": 4.876484146807343,
+        "socketSendSeconds": 1.5493071875534952,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 2,
+      "action": "download",
+      "version": 5,
+      "bytes": 6525618176,
+      "seconds": 7.406430420000106,
+      "phases": {
+        "packSeconds": 0.9192325295880437,
+        "hashSeconds": 4.879679137840867,
+        "socketSendSeconds": 1.5605342732742429,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 0,
+      "action": "download",
+      "version": 5,
+      "bytes": 8705607680,
+      "seconds": 9.803577682003379,
+      "phases": {
+        "packSeconds": 1.1732473643496633,
+        "hashSeconds": 6.525140563491732,
+        "socketSendSeconds": 2.047144099138677,
+        "bytes": 8705607680.0,
+        "chunks": 2130.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 3,
+      "action": "download",
+      "version": 5,
+      "bytes": 8705622016,
+      "seconds": 9.899733782280236,
+      "phases": {
+        "packSeconds": 1.2280878578312695,
+        "hashSeconds": 6.486324468627572,
+        "socketSendSeconds": 2.05806559138,
+        "bytes": 8705622016.0,
+        "chunks": 2131.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 2,
+      "action": "upload",
+      "version": 5,
+      "bytes": 6525618176,
+      "seconds": 6.883696973789483,
+      "phases": {
+        "receiveWaitSeconds": 0.9698523357510567,
+        "verifyHashSeconds": 4.877846665214747,
+        "finiteCheckSeconds": 0.4258105377666652,
+        "socketReceiveAndVerifySeconds": 6.300835441797972,
+        "installSeconds": 0.543762153480202,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 1,
+      "action": "upload",
+      "version": 5,
+      "bytes": 6525618176,
+      "seconds": 7.042513101827353,
+      "phases": {
+        "receiveWaitSeconds": 1.0478463866747916,
+        "verifyHashSeconds": 4.922407497651875,
+        "finiteCheckSeconds": 0.4453087691217661,
+        "socketReceiveAndVerifySeconds": 6.445481034461409,
+        "installSeconds": 0.5548112522810698,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 3,
+      "action": "upload",
+      "version": 5,
+      "bytes": 8705622016,
+      "seconds": 9.359670505858958,
+      "phases": {
+        "receiveWaitSeconds": 1.4268354466184974,
+        "verifyHashSeconds": 6.515470537822694,
+        "finiteCheckSeconds": 0.5973068047314882,
+        "socketReceiveAndVerifySeconds": 8.576974797528237,
+        "installSeconds": 0.7365985410287976,
+        "bytes": 8705622016.0,
+        "chunks": 2131.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 0,
+      "action": "upload",
+      "version": 5,
+      "bytes": 8705607680,
+      "seconds": 9.43151213414967,
+      "phases": {
+        "receiveWaitSeconds": 1.4872188325971365,
+        "verifyHashSeconds": 6.5518931108526886,
+        "finiteCheckSeconds": 0.5795688941143453,
+        "socketReceiveAndVerifySeconds": 8.656399667728692,
+        "installSeconds": 0.7296495232731104,
+        "bytes": 8705607680.0,
+        "chunks": 2130.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 2,
+      "action": "download",
+      "version": 6,
+      "bytes": 6525618176,
+      "seconds": 7.403795323800296,
+      "phases": {
+        "packSeconds": 0.9461369602940977,
+        "hashSeconds": 4.911266630049795,
+        "socketSendSeconds": 1.4984490852802992,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 1,
+      "action": "download",
+      "version": 6,
+      "bytes": 6525618176,
+      "seconds": 7.450253662187606,
+      "phases": {
+        "packSeconds": 0.9281625719740987,
+        "hashSeconds": 4.899574630428106,
+        "socketSendSeconds": 1.5745386485941708,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 0,
+      "action": "download",
+      "version": 6,
+      "bytes": 8705607680,
+      "seconds": 9.787128101103008,
+      "phases": {
+        "packSeconds": 1.246110069565475,
+        "hashSeconds": 6.537048440426588,
+        "socketSendSeconds": 1.9504118841141462,
+        "bytes": 8705607680.0,
+        "chunks": 2130.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 3,
+      "action": "download",
+      "version": 6,
+      "bytes": 8705622016,
+      "seconds": 9.931576368864626,
+      "phases": {
+        "packSeconds": 1.1991724860854447,
+        "hashSeconds": 6.52367705386132,
+        "socketSendSeconds": 2.0828575752675533,
+        "bytes": 8705622016.0,
+        "chunks": 2131.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 2,
+      "action": "upload",
+      "version": 6,
+      "bytes": 6525618176,
+      "seconds": 6.920143702998757,
+      "phases": {
+        "receiveWaitSeconds": 0.9685752079822123,
+        "verifyHashSeconds": 4.892465074546635,
+        "finiteCheckSeconds": 0.44684628350660205,
+        "socketReceiveAndVerifySeconds": 6.335261314641684,
+        "installSeconds": 0.5459559904411435,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 1,
+      "action": "upload",
+      "version": 6,
+      "bytes": 6525618176,
+      "seconds": 7.159388188272715,
+      "phases": {
+        "receiveWaitSeconds": 1.1760568055324256,
+        "verifyHashSeconds": 4.920814005192369,
+        "finiteCheckSeconds": 0.4527035802602768,
+        "socketReceiveAndVerifySeconds": 6.57812553178519,
+        "installSeconds": 0.5403502751141787,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 0,
+      "action": "upload",
+      "version": 6,
+      "bytes": 8705607680,
+      "seconds": 9.245716683100909,
+      "phases": {
+        "receiveWaitSeconds": 1.2920742416754365,
+        "verifyHashSeconds": 6.520555974449962,
+        "finiteCheckSeconds": 0.6036760238930583,
+        "socketReceiveAndVerifySeconds": 8.454061248339713,
+        "installSeconds": 0.7449797228910029,
+        "bytes": 8705607680.0,
+        "chunks": 2130.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 3,
+      "action": "upload",
+      "version": 6,
+      "bytes": 8705622016,
+      "seconds": 9.35586559586227,
+      "phases": {
+        "receiveWaitSeconds": 1.2999169738031924,
+        "verifyHashSeconds": 6.584128391928971,
+        "finiteCheckSeconds": 0.6201041857711971,
+        "socketReceiveAndVerifySeconds": 8.545296630822122,
+        "installSeconds": 0.7598579823970795,
+        "bytes": 8705622016.0,
+        "chunks": 2131.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 2,
+      "action": "download",
+      "version": 7,
+      "bytes": 6525618176,
+      "seconds": 7.3431434370577335,
+      "phases": {
+        "packSeconds": 0.9467708989977837,
+        "hashSeconds": 4.866002757102251,
+        "socketSendSeconds": 1.482151972129941,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 1,
+      "action": "download",
+      "version": 7,
+      "bytes": 6525618176,
+      "seconds": 7.470413386821747,
+      "phases": {
+        "packSeconds": 0.9355720449239016,
+        "hashSeconds": 4.895275053102523,
+        "socketSendSeconds": 1.5913256658241153,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 3,
+      "action": "download",
+      "version": 7,
+      "bytes": 8705622016,
+      "seconds": 9.683208101894706,
+      "phases": {
+        "packSeconds": 1.1597806038334966,
+        "hashSeconds": 6.485359955113381,
+        "socketSendSeconds": 1.9834227403625846,
+        "bytes": 8705622016.0,
+        "chunks": 2131.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 0,
+      "action": "download",
+      "version": 7,
+      "bytes": 8705607680,
+      "seconds": 9.793195317965,
+      "phases": {
+        "packSeconds": 1.19092469336465,
+        "hashSeconds": 6.5189424329437315,
+        "socketSendSeconds": 1.964522800873965,
+        "bytes": 8705607680.0,
+        "chunks": 2130.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 2,
+      "action": "upload",
+      "version": 7,
+      "bytes": 6525618176,
+      "seconds": 6.816932206042111,
+      "phases": {
+        "receiveWaitSeconds": 0.9412986868992448,
+        "verifyHashSeconds": 4.8605007329024374,
+        "finiteCheckSeconds": 0.42363583482801914,
+        "socketReceiveAndVerifySeconds": 6.251294600777328,
+        "installSeconds": 0.5282206377014518,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 1,
+      "action": "upload",
+      "version": 7,
+      "bytes": 6525618176,
+      "seconds": 7.129347833339125,
+      "phases": {
+        "receiveWaitSeconds": 1.206581300124526,
+        "verifyHashSeconds": 4.894012704025954,
+        "finiteCheckSeconds": 0.4362361179664731,
+        "socketReceiveAndVerifySeconds": 6.564341947901994,
+        "installSeconds": 0.5261672511696815,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 3,
+      "action": "upload",
+      "version": 7,
+      "bytes": 8705622016,
+      "seconds": 9.224592812824994,
+      "phases": {
+        "receiveWaitSeconds": 1.3098698491230607,
+        "verifyHashSeconds": 6.516695033293217,
+        "finiteCheckSeconds": 0.5847472860477865,
+        "socketReceiveAndVerifySeconds": 8.450195277109742,
+        "installSeconds": 0.7263786043040454,
+        "bytes": 8705622016.0,
+        "chunks": 2131.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 0,
+      "action": "upload",
+      "version": 7,
+      "bytes": 8705607680,
+      "seconds": 9.469541687052697,
+      "phases": {
+        "receiveWaitSeconds": 1.5339421918615699,
+        "verifyHashSeconds": 6.517180223017931,
+        "finiteCheckSeconds": 0.5930850184522569,
+        "socketReceiveAndVerifySeconds": 8.681065400131047,
+        "installSeconds": 0.7433176729828119,
+        "bytes": 8705607680.0,
+        "chunks": 2130.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 2,
+      "action": "download",
+      "version": 8,
+      "bytes": 6525618176,
+      "seconds": 7.3337564039975405,
+      "phases": {
+        "packSeconds": 0.9271676372736692,
+        "hashSeconds": 4.864565114490688,
+        "socketSendSeconds": 1.4950984194874763,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 1,
+      "action": "download",
+      "version": 8,
+      "bytes": 6525618176,
+      "seconds": 7.4474179884418845,
+      "phases": {
+        "packSeconds": 0.9233350628055632,
+        "hashSeconds": 4.883908469695598,
+        "socketSendSeconds": 1.5926333190873265,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 0,
+      "action": "download",
+      "version": 8,
+      "bytes": 8705607680,
+      "seconds": 9.635408291127533,
+      "phases": {
+        "packSeconds": 1.1899171131663024,
+        "hashSeconds": 6.519971612840891,
+        "socketSendSeconds": 1.8725061635486782,
+        "bytes": 8705607680.0,
+        "chunks": 2130.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 3,
+      "action": "download",
+      "version": 8,
+      "bytes": 8705622016,
+      "seconds": 9.9191248039715,
+      "phases": {
+        "packSeconds": 1.2537215622141957,
+        "hashSeconds": 6.503503834363073,
+        "socketSendSeconds": 2.0341990147717297,
+        "bytes": 8705622016.0,
+        "chunks": 2131.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 2,
+      "action": "download",
+      "version": 8,
+      "bytes": 6525618176,
+      "seconds": 7.279365221969783,
+      "phases": {
+        "packSeconds": 0.8871408072300255,
+        "hashSeconds": 4.899204303044826,
+        "socketSendSeconds": 1.4471962051466107,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 1,
+      "action": "download",
+      "version": 8,
+      "bytes": 6525618176,
+      "seconds": 7.4018173180520535,
+      "phases": {
+        "packSeconds": 0.8900109445676208,
+        "hashSeconds": 4.925621479284018,
+        "socketSendSeconds": 1.540140270255506,
+        "bytes": 6525618176.0,
+        "chunks": 1610.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 0,
+      "action": "download",
+      "version": 8,
+      "bytes": 8705607680,
+      "seconds": 9.783740571700037,
+      "phases": {
+        "packSeconds": 1.180232712533325,
+        "hashSeconds": 6.60420529730618,
+        "socketSendSeconds": 1.9424427980557084,
+        "bytes": 8705607680.0,
+        "chunks": 2130.0
+      }
+    },
+    {
+      "workerId": "worker1",
+      "rank": 3,
+      "action": "download",
+      "version": 8,
+      "bytes": 8705622016,
+      "seconds": 9.852071109227836,
+      "phases": {
+        "packSeconds": 1.210488055832684,
+        "hashSeconds": 6.573805590625852,
+        "socketSendSeconds": 2.0144839510321617,
+        "bytes": 8705622016.0,
+        "chunks": 2131.0
+      }
+    }
+  ],
+  "initialization": {
+    "metadataOrRestoreVerificationSeconds": 0.34750839695334435,
+    "allocationSeconds": 0.08926435140892863,
+    "sourceInstallSeconds": 30.135598298162222
+  },
+  "workspacePreparationSeconds": 0.0,
+  "cpuAffinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159
+  ],
+  "maxHostRssBytes": 122467594240,
+  "formalMetadataCommit": true,
+  "durableStep": 8
+}

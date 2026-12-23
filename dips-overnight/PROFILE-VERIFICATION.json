@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "frozenInputFiles": 369,
+  "commonProfileSHA256": "838244a38e0c0d616740e66aabcbfc46bc81ec3a46bc1b5d9ae2263a765234c4",
+  "predictionSHA256": "d3839f9eb9c9fc16e5c9f8caea78710179c4b3dbda536d90893733a3523adb21",
+  "profileFilesReconstructed": 10,
+  "predictionArithmeticReplayed": true,
+  "deterministicScore": true,
+  "deterministicReport": true,
+  "independentParserChecks": [
+    {
+      "tag": "h16-b1",
+      "tokens": 12288,
+      "absoluteWallDifference": 0.0,
+      "absoluteRateDifference": 0.0
+    },
+    {
+      "tag": "h16-a1",
+      "tokens": 12288,
+      "absoluteWallDifference": 0.0,
+      "absoluteRateDifference": 0.0
+    },
+    {
+      "tag": "h128-b1",
+      "tokens": 98304,
+      "absoluteWallDifference": 0.0,
+      "absoluteRateDifference": 0.0
+    },
+    {
+      "tag": "h128-a1",
+      "tokens": 98304,
+      "absoluteWallDifference": 0.0,
+      "absoluteRateDifference": 0.0
+    },
+    {
+      "tag": "h128-a2",
+      "tokens": 98304,
+      "absoluteWallDifference": 0.0,
+      "absoluteRateDifference": 0.0
+    },
+    {
+      "tag": "h128-b2",
+      "tokens": 98304,
+      "absoluteWallDifference": 0.0,
+      "absoluteRateDifference": 0.0
+    },
+    {
+      "tag": "h16-a2",
+      "tokens": 12288,
+      "absoluteWallDifference": 0.0,
+      "absoluteRateDifference": 0.0
+    },
+    {
+      "tag": "h16-b2",
+      "tokens": 12288,
+      "absoluteWallDifference": 0.0,
+      "absoluteRateDifference": 0.0
+    },
+    {
+      "tag": "h16-b3",
+      "tokens": 12288,
+      "absoluteWallDifference": 0.0,
+      "absoluteRateDifference": 0.0
+    },
+    {
+      "tag": "h16-a3",
+      "tokens": 12288,
+      "absoluteWallDifference": 0.0,
+      "absoluteRateDifference": 0.0
+    },
+    {
+      "tag": "h128-b3",
+      "tokens": 98304,
+      "absoluteWallDifference": 0.0,
+      "absoluteRateDifference": 0.0
+    },
+    {
+      "tag": "h128-a3",
+      "tokens": 98304,
+      "absoluteWallDifference": 0.0,
+      "absoluteRateDifference": 0.0
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+All packaged SHA-256 entries verified before replay. Both-end full bias chain 84 x three rounds / 129024 elements per round passed. The one-bit negative control failed on the expected new export/ingress and key. The regenerated cross-run table was byte-identical. Both independent outer replays and their built-in negative controls passed.

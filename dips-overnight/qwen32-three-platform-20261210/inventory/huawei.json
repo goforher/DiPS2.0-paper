@@ -1,0 +1,108 @@
+{
+  "node": "huawei",
+  "host": "root@10.201.20.35",
+  "devices": {
+    "argv": [
+      "ssh",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=15",
+      "root@10.201.20.35",
+      "npu-smi info"
+    ],
+    "unixTime": 1796880054.5671287,
+    "returncode": 0,
+    "stdout": "+------------------------------------------------------------------------------------------------------------------+\n| npu-smi 26.1.1                              Version: 26.1.1                                                      |\n+---------------------------+---------------+----------------------------------------------------------------------+\n| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |\n| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |\n+===========================+===============+======================================================================+\n| 0     910B2               | OK            | 94.9                 33                      0    / 0                |\n| 0                         | 0000:C1:00.0  | 0                    0    / 0                3448 / 65536            |\n+===========================+===============+======================================================================+\n| 1     910B2               | OK            | 95.9                 36                      0    / 0                |\n| 0                         | 0000:01:00.0  | 0                    0    / 0                3442 / 65536            |\n+===========================+===============+======================================================================+\n| 2     910B2               | OK            | 95.6                 34                      0    / 0                |\n| 0                         | 0000:C2:00.0  | 0                    0    / 0                3442 / 65536            |\n+===========================+===============+======================================================================+\n| 3     910B2               | OK            | 95.8                 34                      0    / 0                |\n| 0                         | 0000:02:00.0  | 0                    0    / 0                3441 / 65536            |\n+===========================+===============+======================================================================+\n| 4     910B2               | OK            | 91.8                 34                      0    / 0                |\n| 0                         | 0000:81:00.0  | 0                    0    / 0                3442 / 65536            |\n+===========================+===============+======================================================================+\n| 5     910B2               | OK            | 94.5                 34                      0    / 0                |\n| 0                         | 0000:41:00.0  | 0                    0    / 0                3441 / 65536            |\n+===========================+===============+======================================================================+\n| 6     910B2               | OK            | 89.8                 33                      0    / 0                |\n| 0                         | 0000:82:00.0  | 0                    0    / 0                3443 / 65536            |\n+===========================+===============+======================================================================+\n| 7     910B2               | OK            | 93.3                 35                      0    / 0                |\n| 0                         | 0000:42:00.0  | 0                    0    / 0                3442 / 65536            |\n+===========================+===============+======================================================================+\n+---------------------------+---------------+----------------------------------------------------------------------+\n| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |\n+===========================+===============+======================================================================+\n| No running processes found in NPU 0                                                                              |\n+===========================+===============+======================================================================+\n| No running processes found in NPU 1                                                                              |\n+===========================+===============+======================================================================+\n| No running processes found in NPU 2                                                                              |\n+===========================+===============+======================================================================+\n| No running processes found in NPU 3                                                                              |\n+===========================+===============+======================================================================+\n| No running processes found in NPU 4                                                                              |\n+===========================+===============+======================================================================+\n| No running processes found in NPU 5                                                                              |\n+===========================+===============+======================================================================+\n| No running processes found in NPU 6                                                                              |\n+===========================+===============+======================================================================+\n| No running processes found in NPU 7                                                                              |\n+===========================+===============+======================================================================+\n",
+    "stderr": "\nAuthorized users only. All activities may be monitored and reported.\n"
+  },
+  "memory": {
+    "argv": [
+      "ssh",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=15",
+      "root@10.201.20.35",
+      "free -b"
+    ],
+    "unixTime": 1796880054.6876493,
+    "returncode": 0,
+    "stdout": "              total        used        free      shared  buff/cache   available\nMem:    1644803981312 31538610176 1054348214272 61922803712 558917156864 1465876348928\nSwap:             0           0           0\n",
+    "stderr": "\nAuthorized users only. All activities may be monitored and reported.\n"
+  },
+  "template": {
+    "argv": [
+      "ssh",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=15",
+      "root@10.201.20.35",
+      "docker inspect qwen3-sst2-sft-20261113-r1-huawei"
+    ],
+    "unixTime": 1796880054.831195,
+    "returncode": 0,
+    "stderr": "\nAuthorized users only. All activities may be monitored and reported.\n",
+    "selected": {
+      "name": "/qwen3-sst2-sft-20261113-r1-huawei",
+      "id": "135799b63edff5a19224ba855be8685fa3d0aefc4e4b33a0d6fd5b38611f4fb1",
+      "image": "sha256:4782c65a3390305b1465b3e81e5553dd24463da28e8fd305d4e9c049b28d9bba",
+      "running": true,
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/tmp/qwen3-sst2-sft-20261113-r1-source",
+          "Destination": "/workspace",
+          "Mode": "ro",
+          "RW": false,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/mnt/k8s/di-ps",
+          "Destination": "/assets",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/usr/local/Ascend/driver",
+          "Destination": "/usr/local/Ascend/driver",
+          "Mode": "ro",
+          "RW": false,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/usr/local/bin/npu-smi",
+          "Destination": "/usr/local/bin/npu-smi",
+          "Mode": "ro",
+          "RW": false,
+          "Propagation": "rprivate"
+        }
+      ],
+      "devices": [],
+      "privileged": true,
+      "network": "host",
+      "user": "root",
+      "entrypoint": [
+        "bash"
+      ],
+      "cmd": [
+        "-lc",
+        "sleep infinity"
+      ],
+      "runtimeEnv": [
+        "ASCEND_AICPU_PATH=/usr/local/Ascend/ascend-toolkit/latest",
+        "ASCEND_TOOLKIT_HOME=/usr/local/Ascend/ascend-toolkit/latest",
+        "LD_LIBRARY_PATH=/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64:/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64/plugin:/usr/local/Ascend/ascend-toolkit/latest/lib64:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/opskernel:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/nnengine:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/driver/lib64/common",
+        "PYTHONPATH=/workspace/src:/workspace/src:/usr/local/Ascend/ascend-toolkit/latest/python/site-packages:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe",
+        "ASCEND_OPP_PATH=/usr/local/Ascend/ascend-toolkit/latest/opp",
+        "PATH=/opt/di-ps-venv/bin:/usr/local/Ascend/ascend-toolkit/latest/bin:/usr/local/Ascend/ascend-toolkit/latest/compiler/ccec_compiler/bin:/usr/local/Ascend/ascend-toolkit/latest/tools/ccec_compiler/bin:/opt/di-ps-venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "ASCEND_HOME_PATH=/usr/local/Ascend/ascend-toolkit/latest"
+      ]
+    }
+  }
+}

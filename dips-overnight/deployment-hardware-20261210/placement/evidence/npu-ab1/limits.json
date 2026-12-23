@@ -1,0 +1,28 @@
+{
+  "0": [
+    "H",
+    "dep-shard-npu-ab1-0",
+    "2161fce8c03578c4b0d60f2551aff479a4e1f052e51ded477a06415bff477647",
+    {
+      "cpuset": "186-187",
+      "nanoCpus": 2000000000,
+      "memory": 2147483648,
+      "machine": "PJ910000110017",
+      "namespaceQdisc": "qdisc tbf 8008: root refcnt 2 rate 200Mbit burst 512Kb lat 50.0ms \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc ingress ffff: parent ffff:fff1 ---------------- \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+      "namespaceIngress": "filter protocol all pref 49152 u32 chain 0 \nfilter protocol all pref 49152 u32 chain 0 fh 800: ht divisor 1 \nfilter protocol all pref 49152 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 flowid :1 not_in_hw  (rule hit 0 success 0)\n  match 00000000/00000000 at 0 (success 0 ) \n police 0x1 rate 200Mbit burst 524250b mtu 2Kb action drop overhead 0b \n\tref 1 bind 1 installed 0 sec used 0 sec\n\n Sent 0 bytes 0 pkts (dropped 0, overlimits 0) \n"
+    }
+  ],
+  "1": [
+    "M",
+    "dep-shard-npu-ab1-1",
+    "15ba2043626b3dfe75aafb91bb35de93fc11e76a6ddfa8e533ed96e5573d69d8",
+    {
+      "cpuset": "154-155",
+      "nanoCpus": 2000000000,
+      "memory": 2147483648,
+      "machine": "shpj-muxi",
+      "namespaceQdisc": "qdisc tbf 8002: root refcnt 161 rate 200Mbit burst 512Kb lat 50ms \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc ingress ffff: parent ffff:fff1 ---------------- \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+      "namespaceIngress": "filter protocol all pref 49152 u32 chain 0 \nfilter protocol all pref 49152 u32 chain 0 fh 800: ht divisor 1 \nfilter protocol all pref 49152 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 flowid :1 not_in_hw \n  match 00000000/00000000 at 0\n police 0x1 rate 200Mbit burst 524250b mtu 2Kb action drop overhead 0b \n\tref 1 bind 1 \n\n Sent 0 bytes 0 pkts (dropped 0, overlimits 0) \n"
+    }
+  ]
+}

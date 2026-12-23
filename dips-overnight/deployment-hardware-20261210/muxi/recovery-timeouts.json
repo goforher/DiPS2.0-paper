@@ -1,0 +1,126 @@
+{
+  "source": "C500 native runtime copied from bd4c787, per-rank measurement patch",
+  "configurations": {
+    "slow-native1": {
+      "jobId": "8e79afcad19d4ec6b3e0816116f18582",
+      "checkpoint": {
+        "everySyncRounds": 8,
+        "timeoutSeconds": 1800
+      },
+      "outerAggregation": {
+        "format": "bounded-stale-async-v1",
+        "maxStaleness": 0,
+        "serverLearningRate": 0.5,
+        "stalenessDecay": 1.0,
+        "timeoutMs": 300000
+      },
+      "roles": {
+        "ps0": {
+          "ioTimeoutSeconds": 1800
+        },
+        "worker1": {
+          "ioTimeoutSeconds": 1800,
+          "timeoutSeconds": 43200
+        },
+        "worker2": {
+          "ioTimeoutSeconds": 1800,
+          "timeoutSeconds": 43200
+        }
+      },
+      "startupTimeoutSeconds": 180,
+      "cleanupTimeoutSeconds": 65
+    },
+    "slow-native2": {
+      "jobId": "7f2710ba315d4a7497a4979aa307f9c7",
+      "checkpoint": {
+        "everySyncRounds": 8,
+        "timeoutSeconds": 1800
+      },
+      "outerAggregation": {
+        "format": "bounded-stale-async-v1",
+        "maxStaleness": 0,
+        "serverLearningRate": 0.5,
+        "stalenessDecay": 1.0,
+        "timeoutMs": 300000
+      },
+      "roles": {
+        "ps0": {
+          "ioTimeoutSeconds": 7200
+        },
+        "worker1": {
+          "ioTimeoutSeconds": 7200,
+          "timeoutSeconds": 43200
+        },
+        "worker2": {
+          "ioTimeoutSeconds": 7200,
+          "timeoutSeconds": 43200
+        }
+      },
+      "startupTimeoutSeconds": 180,
+      "cleanupTimeoutSeconds": 65
+    }
+  },
+  "code": {
+    "distributed/async_ps.py": {
+      "sha256": "508f52a7e6df497bfd4a807521d5035b6cdf858a5425b38d9510771328b27368",
+      "evidence": {
+        "239": "self.arrivals[name] = dict(checkpointStep=step, updateSequence=seq)",
+        "241": "lambda: self.cut is not None and self.cut[\"step\"] == step,",
+        "242": "\"async checkpoint drain timed out\",",
+        "289": "deadline = time.monotonic() + self.io_timeout",
+        "296": "raise TimeoutError(message)"
+      }
+    },
+    "distributed/ps.py": {
+      "sha256": "ea341f7b521f869ad2d19d3eca7ab74099d2d4008a081660cf6ed01dc9387ec5",
+      "evidence": {
+        "538": "io_timeout=config.get(\"ioTimeoutSeconds\", 1800),"
+      }
+    },
+    "distributed/worker.py": {
+      "sha256": "d1d80bdbd43a52ca9fd37b97ced6f0cc939af8357a993e945beb6d103b72e1ba",
+      "evidence": {
+        "189": "ioTimeoutSeconds=config.get(\"ioTimeoutSeconds\", 1800),",
+        "383": "deadline = time.monotonic() + config.get(\"timeoutSeconds\", 43200)"
+      }
+    },
+    "training/tp_run_wire.py": {
+      "sha256": "b4ca2677d42018c8f36b3ac120a7be3c3c04cfd400808bac9a12943853b44895",
+      "evidence": {}
+    },
+    "training/tp_run_worker.py": {
+      "sha256": "9dfd108480c2b2e4c14d643b00a5a8f399da8c987efaf9280650a4da2170fb84",
+      "evidence": {
+        "510": "lambda: control(manifest, rank, \"async-checkpoint\", version),"
+      }
+    },
+    "distributed/async_rounds.py": {
+      "sha256": "f189bfb708796d9a68ad24c1f1f3636a46a9ad33aa22833e3bee6c381ef07085",
+      "evidence": {
+        "196": "if not isinstance(arrivals, dict) or not set(arrivals) <= set(c.workers):",
+        "290": "if self.pending and (c.clock() - self.opened) * 1000 > self.policy[\"timeoutMs\"]:",
+        "314": "if not rows or any(set(row) != set(c.workers) or row != rows[0] for row in rows):"
+      }
+    },
+    "distributed/checkpoint_files.py": {
+      "sha256": "be38b43f6f94a73f366ed7bd041e27cdeb494d69ccd94045635c2679f1b69f39",
+      "evidence": {
+        "127": "deadline = time.monotonic() + manifest[\"durableCheckpoint\"][\"timeoutSeconds\"]"
+      }
+    },
+    "distributed/launch.py": {
+      "sha256": "db7a5532655f1761bd88dd35ecb077c7f8b6c0cfaaee98afe37f46a5ae217fbc",
+      "evidence": {
+        "141": "deadline = time.monotonic() + config.get(\"startupTimeoutSeconds\", 120)",
+        "267": "deadline = time.monotonic() + config.get(\"cleanupTimeoutSeconds\", 60)"
+      }
+    },
+    "backends/torch_execution.py": {
+      "sha256": "537c23f40e8f062a0e21ba733e769b91aa400f7442adb1dd47b2f87868543162",
+      "evidence": {
+        "57": "def control_channel(self, manifest, rank):",
+        "63": "timeout=datetime.timedelta(seconds=manifest.get(\"ioTimeoutSeconds\", 1800) + 60),"
+      }
+    }
+  }
+}

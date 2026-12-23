@@ -1,0 +1,95 @@
+{
+  "collectedUtc": "2026-12-10T07:18:58.198910+00:00",
+  "files": {
+    "stop-audit.txt": {
+      "command": "sudo -n journalctl _COMM=sudo --since \"2026-12-10 15:12:00\" --until \"2026-12-10 15:18:00\" --no-pager -o short-iso | grep \"COMMAND=\" | grep \"q32-three-20261210-r5-kunlun\"",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=15",
+        "ailab@10.201.6.9",
+        "ssh -o BatchMode=yes -o ConnectTimeout=15 ailab@10.201.6.48 'sudo -n journalctl _COMM=sudo --since \"2026-12-10 15:12:00\" --until \"2026-12-10 15:18:00\" --no-pager -o short-iso | grep \"COMMAND=\" | grep \"q32-three-20261210-r5-kunlun\"'"
+      ],
+      "returncode": 0,
+      "size": 3761,
+      "sha256": "3a1401bdc241c012568c94bea2df1816cc80ebafd684a9fb3fe07d68a9f6c405"
+    },
+    "stop-session.txt": {
+      "command": "sudo -n journalctl _PID=789170 --since \"2026-12-10 15:12:00\" --until \"2026-12-10 15:18:00\" --no-pager -o verbose | grep -E \"^[[:space:]]+(_SYSTEMD_SESSION|_AUDIT_SESSION|_AUDIT_LOGINUID|_UID|_COMM|_EXE|_CMDLINE|MESSAGE|_PID|_SYSTEMD_CGROUP)=\"",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=15",
+        "ailab@10.201.6.9",
+        "ssh -o BatchMode=yes -o ConnectTimeout=15 ailab@10.201.6.48 'sudo -n journalctl _PID=789170 --since \"2026-12-10 15:12:00\" --until \"2026-12-10 15:18:00\" --no-pager -o verbose | grep -E \"^[[:space:]]+(_SYSTEMD_SESSION|_AUDIT_SESSION|_AUDIT_LOGINUID|_UID|_COMM|_EXE|_CMDLINE|MESSAGE|_PID|_SYSTEMD_CGROUP)=\"'"
+      ],
+      "returncode": 0,
+      "size": 1267,
+      "sha256": "5266246baff55b911016b255d71c2500f13d7eb6af39db3a98a9f1cd6649b755"
+    },
+    "kernel-order.txt": {
+      "command": "sudo -n journalctl -k --since \"2026-12-10 15:12:00\" --until \"2026-12-10 15:18:00\" --no-pager -o short-iso | grep -Ei \"Xid|err task|reason\\[|out of memory|oom-kill|killed process|kill process\"",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=15",
+        "ailab@10.201.6.9",
+        "ssh -o BatchMode=yes -o ConnectTimeout=15 ailab@10.201.6.48 'sudo -n journalctl -k --since \"2026-12-10 15:12:00\" --until \"2026-12-10 15:18:00\" --no-pager -o short-iso | grep -Ei \"Xid|err task|reason\\[|out of memory|oom-kill|killed process|kill process\"'"
+      ],
+      "returncode": 1,
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "r5-container-state.txt": {
+      "command": "date -u; sudo -n docker inspect --format \"Id={{.Id}} State={{json .State}} Labels={{json .Config.Labels}}\" q32-three-20261210-r5-kunlun",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=15",
+        "ailab@10.201.6.9",
+        "ssh -o BatchMode=yes -o ConnectTimeout=15 ailab@10.201.6.48 'date -u; sudo -n docker inspect --format \"Id={{.Id}} State={{json .State}} Labels={{json .Config.Labels}}\" q32-three-20261210-r5-kunlun'"
+      ],
+      "returncode": 0,
+      "size": 516,
+      "sha256": "e26627f2de1ef870e1fab3069c84286f1690c0559ae574a9a851419c88f64d55"
+    },
+    "xpu-smi.txt": {
+      "command": "date -u; xpu-smi",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=15",
+        "ailab@10.201.6.9",
+        "ssh -o BatchMode=yes -o ConnectTimeout=15 ailab@10.201.6.48 'date -u; xpu-smi'"
+      ],
+      "returncode": 0,
+      "size": 5021,
+      "sha256": "ff967f2f516b7d5d92ca447a8ee6bb3b7b86dc86aae45f4350f78a51c8b1bc61"
+    },
+    "vllm-owner.txt": {
+      "command": "date -u; for p in 795249 795250 795251 795252; do echo PID=$p; ps -o pid,ppid,lstart,comm -p \"$p\"; sudo -n cat /proc/$p/cgroup; done; sudo -n docker inspect --format \"Id={{.Id}} Name={{.Name}} Image={{.Config.Image}} Pid={{.State.Pid}} Status={{.State.Status}} Labels={{json .Config.Labels}}\" GuoWang-Qwen-Deploy-Matrix-20261210; sudo -n docker top GuoWang-Qwen-Deploy-Matrix-20261210 -eo pid,ppid,lstart,comm",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=15",
+        "ailab@10.201.6.9",
+        "ssh -o BatchMode=yes -o ConnectTimeout=15 ailab@10.201.6.48 'date -u; for p in 795249 795250 795251 795252; do echo PID=$p; ps -o pid,ppid,lstart,comm -p \"$p\"; sudo -n cat /proc/$p/cgroup; done; sudo -n docker inspect --format \"Id={{.Id}} Name={{.Name}} Image={{.Config.Image}} Pid={{.State.Pid}} Status={{.State.Status}} Labels={{json .Config.Labels}}\" GuoWang-Qwen-Deploy-Matrix-20261210; sudo -n docker top GuoWang-Qwen-Deploy-Matrix-20261210 -eo pid,ppid,lstart,comm'"
+      ],
+      "returncode": 0,
+      "size": 6153,
+      "sha256": "80bd8ed01b95917f09b73326dd6e85f8e9e014507867b294975f969bc37e8435"
+    }
+  }
+}

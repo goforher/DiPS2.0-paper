@@ -1,0 +1,133 @@
+{
+  "phase": "VERIFIED",
+  "files": [
+    {
+      "file": ".download-parts",
+      "bytes": 10,
+      "seconds": 0.22919487953186035
+    },
+    {
+      "file": "LICENSE",
+      "bytes": 11343,
+      "seconds": 0.22931218147277832
+    },
+    {
+      "file": "README.md",
+      "bytes": 16636,
+      "seconds": 0.2317957878112793
+    },
+    {
+      "file": "config.json",
+      "bytes": 728,
+      "seconds": 0.23450899124145508
+    },
+    {
+      "file": "di-ps-weights.lock.json",
+      "bytes": 3344,
+      "seconds": 0.2230827808380127
+    },
+    {
+      "file": "model-00001-of-00017.safetensors",
+      "bytes": 3957109648,
+      "seconds": 7.166883945465088
+    },
+    {
+      "file": "model-00002-of-00017.safetensors",
+      "bytes": 3900791760,
+      "seconds": 7.007324934005737
+    },
+    {
+      "file": "model-00003-of-00017.safetensors",
+      "bytes": 3900791760,
+      "seconds": 6.92657732963562
+    },
+    {
+      "file": "model-00004-of-00017.safetensors",
+      "bytes": 3900791800,
+      "seconds": 6.963250398635864
+    },
+    {
+      "file": "model-00005-of-00017.safetensors",
+      "bytes": 3900791800,
+      "seconds": 7.2044737339019775
+    },
+    {
+      "file": "model-00006-of-00017.safetensors",
+      "bytes": 3900791800,
+      "seconds": 7.170585870742798
+    },
+    {
+      "file": "model-00007-of-00017.safetensors",
+      "bytes": 3900791800,
+      "seconds": 7.078625917434692
+    },
+    {
+      "file": "model-00008-of-00017.safetensors",
+      "bytes": 3900791800,
+      "seconds": 7.253064393997192
+    },
+    {
+      "file": "model-00009-of-00017.safetensors",
+      "bytes": 3900791800,
+      "seconds": 6.874392032623291
+    },
+    {
+      "file": "model-00010-of-00017.safetensors",
+      "bytes": 3900791800,
+      "seconds": 7.108173608779907
+    },
+    {
+      "file": "model-00011-of-00017.safetensors",
+      "bytes": 3900791800,
+      "seconds": 6.9001288414001465
+    },
+    {
+      "file": "model-00012-of-00017.safetensors",
+      "bytes": 3900791800,
+      "seconds": 6.9289329051971436
+    },
+    {
+      "file": "model-00013-of-00017.safetensors",
+      "bytes": 3900791800,
+      "seconds": 6.926395654678345
+    },
+    {
+      "file": "model-00014-of-00017.safetensors",
+      "bytes": 3900791800,
+      "seconds": 6.567758083343506
+    },
+    {
+      "file": "model-00015-of-00017.safetensors",
+      "bytes": 3900791800,
+      "seconds": 7.152760982513428
+    },
+    {
+      "file": "model-00016-of-00017.safetensors",
+      "bytes": 3900791800,
+      "seconds": 6.633746147155762
+    },
+    {
+      "file": "model-00017-of-00017.safetensors",
+      "bytes": 3055341992,
+      "seconds": 5.313888788223267
+    },
+    {
+      "file": "model.safetensors.index.json",
+      "bytes": 58330,
+      "seconds": 0.2255723476409912
+    },
+    {
+      "file": "tokenizer.json",
+      "bytes": 11422654,
+      "seconds": 0.33307886123657227
+    },
+    {
+      "file": "tokenizer_config.json",
+      "bytes": 9732,
+      "seconds": 0.22326135635375977
+    }
+  ],
+  "startedUnix": 1796880276.1178627,
+  "seconds": 88.09140658378601,
+  "destination": "/data/di-ps/overnight-20261210/qwen32-three-platform/model"
+}

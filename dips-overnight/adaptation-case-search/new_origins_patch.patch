@@ -1,0 +1,2065 @@
+commit 215c5c6f14968a7f2a6a35a97b77d4bc3e72ccea
+Author:     feizaige <411679657@qq.com>
+AuthorDate: Sun Sep 27 02:30:31 2026 +0800
+Commit:     feizaige <411679657@qq.com>
+CommitDate: Sun Sep 27 02:30:31 2026 +0800
+
+    Support Qwen3 MoE parallelism and explicit attention backends
+    
+    Separate model architecture, parameter layout and Megatron backend adapters. Add EP/CP ownership, synchronization and strict recovery while preserving Dense behavior and NCCL coordination.
+    
+    Select local or native Transformer Engine attention explicitly, log the CP implementation, and preserve portable BF16 TE checkpoint state. Include reproducible GPU demos, regression tests and verification reports.
+    
+    Validation: Dense/MoE parallel matrices, legacy Dense regressions, two official Qwen3-30B-A3B training loops, native TE attention/gradient checks and small-model exact recovery passed in the recorded runs.
+
+diff --git a/src/di_ps/cli/__init__.py b/src/di_ps/cli/__init__.py
+index 76478f9..1e6bf5e 100644
+--- a/src/di_ps/cli/__init__.py
++++ b/src/di_ps/cli/__init__.py
+@@ -91,7 +91,7 @@ def main(argv: list[str] | None = None) -> int:
+                 timeout_seconds=options.timeout_seconds,
+             )
+         if options.command == "prepare-weights":
+-            from di_ps.weights.local_hf import pin_local_weights
++            from di_ps.weights.local_hf import pin_local_weights, pin_runtime_weights
+ 
+             model_root = options.model_dir
+             if options.checkpoint:
+@@ -108,7 +108,12 @@ def main(argv: list[str] | None = None) -> int:
+                 )
+             elif options.output is not None:
+                 raise ValueError("--output requires --checkpoint")
+-            fixed = pin_local_weights(model_root)
++            model_type = json.loads((model_root / "config.json").read_text()).get("model_type")
++            fixed = (
++                pin_runtime_weights(model_root)
++                if model_type == "qwen3_moe"
++                else pin_local_weights(model_root)
++            )
+             print(
+                 json.dumps(
+                     {
+diff --git a/src/di_ps/distributed/cli.py b/src/di_ps/distributed/cli.py
+index 116a5f5..7d3b0a5 100644
+--- a/src/di_ps/distributed/cli.py
++++ b/src/di_ps/distributed/cli.py
+@@ -10,15 +10,23 @@ import uuid
+ from pathlib import Path
+ 
+ from di_ps.distributed.common import TERMINAL, atomic_json, read_json
+-from di_ps.training.parallel_layout import topology
++from di_ps.training.parallel_layout import parallel_sizes
+ 
+ 
+ def init(args: argparse.Namespace) -> int:
+     root = args.output.resolve()
+     if args.workers < 1 or args.workers > 8 or args.tp not in (1, 2, 4, 8):
+         raise ValueError("supports 1..8 Workers, each TP1/2/4/8")
+-    tp, pp, dp = topology(dict(tp=args.tp, pp=getattr(args, "pp", 1), dp=getattr(args, "dp", 1)))
+-    size = tp * pp * dp
++    tp, pp, dp, ep, cp = parallel_sizes(
++        dict(
++            tp=args.tp,
++            pp=getattr(args, "pp", 1),
++            dp=getattr(args, "dp", 1),
++            ep=getattr(args, "ep", 1),
++            cp=getattr(args, "cp", 1),
++        )
++    )
++    size = tp * pp * dp * cp
+     root.mkdir(parents=True, exist_ok=False, mode=0o700)
+     workers = [
+         dict(
+@@ -26,6 +34,9 @@ def init(args: argparse.Namespace) -> int:
+             tensorParallelSize=tp,
+             pipelineParallelSize=pp,
+             dataParallelSize=dp,
++            expertParallelSize=ep,
++            contextParallelSize=cp,
++            attentionBackend=getattr(args, "attention_backend", "local"),
+             microBatchSize=1,
+             gradientAccumulationSteps=1,
+             sequenceLength=2048,
+@@ -108,11 +119,11 @@ def init(args: argparse.Namespace) -> int:
+                 tokenFile=name + ".token",
+                 sessionFile="runtime-session.json",
+                 gpuDevices=list(range(index * size, (index + 1) * size)),
+-                **(
+-                    {"tensorParallelSize": tp, "pipelineParallelSize": pp, "dataParallelSize": dp}
+-                    if pp != 1 or dp != 1
+-                    else {}
+-                ),
++                tensorParallelSize=tp,
++                pipelineParallelSize=pp,
++                dataParallelSize=dp,
++                expertParallelSize=ep,
++                contextParallelSize=cp,
+                 datasetDirectory=args.dataset_directory,
+                 output="runs/" + name,
+                 requireIdleGpu=True,
+@@ -174,6 +185,13 @@ def main() -> int:
+     create.add_argument("--ps-host", default="127.0.0.1")
+     create.add_argument("--model-directory", default="/assets/qwen3-8b")
+     create.add_argument("--dataset-directory", default="/assets/wikitext/data-seq2048")
++    create.add_argument(
++        "--ep", type=int, default=1, help="EP divides DP*CP, not an extra GPU multiplier"
++    )
++    create.add_argument("--cp", type=int, default=1)
++    create.add_argument(
++        "--attention-backend", choices=("local", "transformer-engine"), default="local"
++    )
+     create.add_argument("--checkpoint")
+     create.add_argument("--database-dsn-file", type=Path)
+     create.add_argument("--database-schema", default="public")
+diff --git a/src/di_ps/distributed/master.py b/src/di_ps/distributed/master.py
+index edf5359..d0a1b2d 100644
+--- a/src/di_ps/distributed/master.py
++++ b/src/di_ps/distributed/master.py
+@@ -25,7 +25,9 @@ from di_ps.distributed.common import (
+     secret,
+ )
+ from di_ps.distributed.rpc import Server
+-from di_ps.training.parallel_layout import topology, world_size
++from di_ps.models.attention import attention_policy
++from di_ps.models.runtime import architecture
++from di_ps.training.parallel_layout import parallel_sizes, topology, world_size
+ 
+ 
+ class Coordinator:
+@@ -64,8 +66,14 @@ class Coordinator:
+         if config["parameterDtype"] not in ("BFLOAT16", "FLOAT32"):
+             raise ValueError("invalid parameter dtype")
+         for worker in self.workers.values():
++            attention_policy(worker.get("attentionBackend", "local"))
+             tp, pp, dp = topology(worker)
+-            if worker.get("backend") == "protocol-probe" and (pp != 1 or dp != 1):
++            if worker.get("backend") == "protocol-probe" and parallel_sizes(worker)[1:] != (
++                1,
++                1,
++                1,
++                1,
++            ):
+                 raise ValueError("protocol-probe supports TP only")
+             for key in ("microBatchSize", "gradientAccumulationSteps", "sequenceLength"):
+                 positive(worker[key], key)
+@@ -209,6 +217,8 @@ class Coordinator:
+                 "tp": worker["tensorParallelSize"],
+                 "pp": worker.get("pipelineParallelSize", 1),
+                 "dp": worker.get("dataParallelSize", 1),
++                "ep": worker.get("expertParallelSize", 1),
++                "cp": worker.get("contextParallelSize", 1),
+                 "stepsToRun": self.config["steps"],
+                 "stepsPerSync": self.config["stepsPerSync"],
+                 "parameterDtype": self.config["parameterDtype"],
+@@ -240,9 +250,9 @@ class Coordinator:
+                     raise ValueError("invalid registration metadata")
+                 if principal.startswith("worker:"):
+                     expected_worker = self.workers[principal.split(":", 1)[1]]
+-                    if topology(info) != topology(expected_worker):
++                    if parallel_sizes(info) != parallel_sizes(expected_worker):
+                         raise ValueError(
+-                            "Worker registration TP/PP/DP differs from job configuration"
++                            "Worker registration TP/PP/DP/EP/CP differs from job configuration"
+                         )
+                     if info.get("worldSize", world_size(info)) != world_size(expected_worker):
+                         raise ValueError("Worker registration GPU count differs from job")
+@@ -306,23 +316,9 @@ class Coordinator:
+                     ):
+                         raise ValueError("model descriptor digest differs")
+                     for w in self.workers.values():
+-                        if any(
+-                            model["config"][key] % w["tensorParallelSize"]
+-                            for key in (
+-                                "num_attention_heads",
+-                                "num_key_value_heads",
+-                                "hidden_size",
+-                                "intermediate_size",
+-                                "vocab_size",
+-                            )
+-                        ):
+-                            raise ValueError("Worker TP incompatible with model")
+-                        if w["sequenceLength"] > model["config"]["max_position_embeddings"]:
+-                            raise ValueError("Worker sequence exceeds model context")
++                        tp, pp, _ = topology(w)
++                        architecture(model["config"]).validate_topology(model["config"], w)
+                         layers = model["config"]["num_hidden_layers"]
+-                        pp = w.get("pipelineParallelSize", 1)
+-                        if layers < pp or layers % pp:
+-                            raise ValueError("Worker PP must divide the model layer count")
+                         recompute = w.get("activationRecomputeLayers", 0)
+                         if recompute and (layers // pp) % recompute:
+                             raise ValueError("recomputation must divide the model layer count")
+diff --git a/src/di_ps/distributed/ps.py b/src/di_ps/distributed/ps.py
+index b6c8a4c..a78d435 100644
+--- a/src/di_ps/distributed/ps.py
++++ b/src/di_ps/distributed/ps.py
+@@ -13,9 +13,10 @@ import numpy as np
+ 
+ from di_ps.distributed.common import atomic_json, digest, endpoint, local_path, read_json
+ from di_ps.distributed.node import NodeSession
+-from di_ps.training.parallel_layout import coordinates, parameter_stage, topology, transfer_ranks
++from di_ps.models.runtime import parameter_layout
++from di_ps.training.parallel_layout import coordinates, owns_parameter, topology, transfer_ranks
+ from di_ps.training.tp_run_ps import ParameterServer
+-from di_ps.training.tp_run_wire import BLOCK, geometry, recv_json, send_json, stream_cpu_array
++from di_ps.training.tp_run_wire import BLOCK, recv_json, send_json, stream_cpu_array
+ from di_ps.training.train_command import _stop_server, _TrainingServer
+ 
+ 
+@@ -33,6 +34,7 @@ class DistributedPS(ParameterServer):
+         # Current + each Worker's full upload + one reusable aggregation workspace.
+         if (len(workers) + 2) * count * 4 > memory_budget:
+             raise ValueError("PS parameter buffers exceed memoryBudgetBytes before allocation")
++        self.layout = parameter_layout(manifest.get("config", {}))
+         super().__init__(manifest)
+         self.workers = {w["id"]: w for w in workers}
+         self.uploads = {
+@@ -56,7 +58,7 @@ class DistributedPS(ParameterServer):
+ 
+     def _view(self, storage: Any, name: str, rank: int, tp: int) -> Any:
+         shape = self.manifest["tensors"][name]["shape"]
+-        _, selection, _ = geometry(name, shape, rank, tp)
++        _, selection, _ = self.layout.geometry(name, shape, rank, tp)
+         offset = self.offsets[name]
+         return storage[offset : offset + math.prod(shape)].reshape(shape)[selection]
+ 
+@@ -124,13 +126,14 @@ class DistributedPS(ParameterServer):
+                 )
+                 tp, pp, _ = topology(worker)
+                 tp_rank, pp_rank, _ = coordinates(rank, worker)
+-                layers = self.manifest.get("config", {}).get("num_hidden_layers", 0)
+                 for tensor, spec in self.manifest["tensors"].items():
+-                    if parameter_stage(tensor, layers, pp) != pp_rank:
++                    if not owns_parameter(
++                        tensor, rank, worker, self.manifest.get("config", {}), transfer=True
++                    ):
+                         continue
+                     if self.stop_event.is_set():
+                         raise RuntimeError("job stopping")
+-                    shape, _, replicated = geometry(tensor, spec["shape"], tp_rank, tp)
++                    shape, _, replicated = self.layout.geometry(tensor, spec["shape"], tp_rank, tp)
+                     if action == "upload" and replicated and tp_rank != 0:
+                         continue
+                     view = self._view(storage, tensor, tp_rank, tp)
+@@ -227,9 +230,9 @@ def initial_manifest(path: Path, config: dict[str, Any]) -> dict[str, Any]:
+             source.get("maxBytes", 256 << 30),
+         )
+     else:
+-        from di_ps.weights.local_hf import open_local_weights
++        from di_ps.weights.local_hf import open_runtime_weights
+ 
+-        local = open_local_weights(model_dir, verifyPayload=False)
++        local = open_runtime_weights(model_dir, verifyPayload=False)
+         tensors = {
+             name: {
+                 "shape": list(item.storedShape),
+diff --git a/src/di_ps/distributed/worker.py b/src/di_ps/distributed/worker.py
+index eb4f829..5010383 100644
+--- a/src/di_ps/distributed/worker.py
++++ b/src/di_ps/distributed/worker.py
+@@ -9,7 +9,7 @@ from pathlib import Path
+ 
+ from di_ps.distributed.common import atomic_json, endpoint, local_path, read_json, terminate_group
+ from di_ps.distributed.node import NodeSession
+-from di_ps.training.parallel_layout import topology, world_size
++from di_ps.training.parallel_layout import parallel_sizes, world_size
+ 
+ 
+ def idle_gpus(devices: list[int]) -> None:
+@@ -39,23 +39,35 @@ def run(path: Path, *, run_id: str | None = None) -> int:
+         or len(devices) not in (1, 2, 4, 8)
+         or len(set(devices)) != len(devices)
+     ):
+-        raise ValueError("gpuDevices must select distinct local devices (TP*PP*DP = 1/2/4/8)")
++        raise ValueError("gpuDevices must select distinct local devices (TP*PP*DP*CP = 1/2/4/8)")
+     backend = config.get("backend", "megatron")
+     if backend not in ("megatron", "protocol-probe"):
+         raise ValueError("unsupported Worker backend")
+     output = local_path(path, config["output"])
+     output.mkdir(parents=True, exist_ok=False)
+-    tp, pp, dp = topology(
++    tp, pp, dp, ep, cp = parallel_sizes(
+         {
+             "tp": config.get("tensorParallelSize", len(devices)),
+             "pp": config.get("pipelineParallelSize", 1),
+             "dp": config.get("dataParallelSize", 1),
++            "ep": config.get("expertParallelSize", 1),
++            "cp": config.get("contextParallelSize", 1),
+         }
+     )
+-    if tp * pp * dp != len(devices):
+-        raise ValueError("gpuDevices count must equal TP*PP*DP")
++    if tp * pp * dp * cp != len(devices):
++        raise ValueError("gpuDevices count must equal TP*PP*DP*CP")
+     session = NodeSession(
+-        path, config, {"tp": tp, "pp": pp, "dp": dp, "worldSize": len(devices), "backend": backend}
++        path,
++        config,
++        {
++            "tp": tp,
++            "pp": pp,
++            "dp": dp,
++            "ep": ep,
++            "cp": cp,
++            "worldSize": len(devices),
++            "backend": backend,
++        },
+     )
+     process, completed, assignment = None, False, None
+     private = output / ".session.json"
+@@ -71,8 +83,8 @@ def run(path: Path, *, run_id: str | None = None) -> int:
+         if session.stop.is_set():
+             return 0
+         assert assignment is not None
+-        if topology(assignment) != (tp, pp, dp):
+-            raise ValueError("assignment TP/PP/DP differs from selected devices")
++        if parallel_sizes(assignment) != (tp, pp, dp, ep, cp):
++            raise ValueError("assignment TP/PP/DP/EP/CP differs from selected devices")
+         training = assignment["training"]
+         if training.get("backend", "megatron") != backend:
+             raise ValueError("Worker backend differs from job")
+@@ -99,6 +111,7 @@ def run(path: Path, *, run_id: str | None = None) -> int:
+             learningRate=training.get("learningRate", 1e-5),
+             activationRecomputeLayers=training.get("activationRecomputeLayers", 0),
+             allowTF32=training.get("allowTF32", False),
++            attentionBackend=training.get("attentionBackend", "local"),
+             tensorboard=training.get("tensorboard", True),
+             seed=training.get("seed", 20260923),
+         )
+diff --git a/src/di_ps/models/attention.py b/src/di_ps/models/attention.py
+new file mode 100644
+index 0000000..9c90c1a
+--- /dev/null
++++ b/src/di_ps/models/attention.py
+@@ -0,0 +1,21 @@
++"""Attention policy shared by admission, the Worker and execution logs (no Torch)."""
++
++from typing import Any
++
++
++def attention_policy(backend: str = "local", cp: int = 1) -> dict[str, Any]:
++    if backend not in ("local", "transformer-engine"):
++        raise ValueError("attentionBackend must be local or transformer-engine")
++    native = backend == "transformer-engine"
++    return {
++        "attentionBackend": backend,
++        "cpImplementation": (
++            "disabled" if cp == 1 else ("transformer-engine" if native else "project-all-gather")
++        ),
++        "attentionComputeDtype": "bfloat16" if native else "float32",
++        "fallbackReason": (
++            "local DotProductAttention does not support CP; using project ContextAttention"
++            if cp > 1 and not native
++            else None
++        ),
++    }
+diff --git a/src/di_ps/models/megatron_parallel.py b/src/di_ps/models/megatron_parallel.py
+new file mode 100644
+index 0000000..8ab3485
+--- /dev/null
++++ b/src/di_ps/models/megatron_parallel.py
+@@ -0,0 +1,102 @@
++"""Torch-only SP norms and CP attention for the pinned Megatron backend.
++
++CP gathers K/V, never model weights or queries. Autograd reduce-scatters K/V
++contributions in backward. This is a correctness-first all-gather CP backend;
++its K/V memory is global, unlike a ring attention implementation.
++"""
++
++import math
++
++import torch
++from megatron.core import parallel_state
++from megatron.core.transformer.module import MegatronModule
++from torch.distributed.nn.functional import all_gather
++
++
++class SequenceRMSNorm(torch.nn.RMSNorm):
++    def __init__(self, config, hidden_size, eps=1e-5, **kwargs):
++        super().__init__(hidden_size, eps=eps)
++        self.weight.sequence_parallel = config.sequence_parallel
++
++
++def context_indices(sequence: int, size: int, rank: int, device):
++    if sequence % (2 * size):
++        raise ValueError("CP sequence must divide 2*CP")
++    chunks = torch.arange(sequence, device=device).reshape(2 * size, -1)
++    return torch.cat((chunks[rank], chunks[2 * size - 1 - rank]))
++
++
++def context_batch(tokens, positions, labels, mask):
++    size = parallel_state.get_context_parallel_world_size()
++    if size == 1:
++        return tokens, positions, labels, mask
++    index = context_indices(
++        tokens.shape[1], size, parallel_state.get_context_parallel_rank(), tokens.device
++    )
++    return tuple(value.index_select(1, index) for value in (tokens, positions, labels, mask))
++
++
++class ContextAttention(MegatronModule):
++    def __init__(
++        self,
++        config,
++        layer_number,
++        attn_mask_type,
++        attention_type,
++        attention_dropout=None,
++        softmax_scale=None,
++        cp_comm_type=None,
++    ):
++        super().__init__(config=config)
++        if config.attention_dropout or config.window_size or config.apply_query_key_layer_scaling:
++            raise ValueError("CP attention currently requires zero dropout, full causal attention")
++        self.scale = softmax_scale or 1.0 / math.sqrt(config.kv_channels)
++
++    def forward(
++        self,
++        query,
++        key,
++        value,
++        attention_mask,
++        attn_mask_type=None,
++        attention_bias=None,
++        packed_seq_params=None,
++    ):
++        if (
++            attention_mask is not None
++            or attention_bias is not None
++            or packed_seq_params is not None
++        ):
++            raise ValueError("CP backend accepts un-packed causal sequences only")
++        size = parallel_state.get_context_parallel_world_size()
++        rank = parallel_state.get_context_parallel_rank()
++        group = parallel_state.get_context_parallel_group()
++        # Combine K/V in one collective and one autograd edge, fixing collective order.
++        gathered = all_gather(torch.stack((key, value)).contiguous(), group=group)
++        parts = [part.chunk(2, dim=1) for part in gathered]
++        full = torch.cat([p[0] for p in parts] + [p[1] for p in reversed(parts)], dim=1)
++        key, value = full.unbind(0)
++        repeats = query.shape[2] // key.shape[2]
++        if repeats > 1:
++            key = key.repeat_interleave(repeats, dim=2)
++            value = value.repeat_interleave(repeats, dim=2)
++        # Match pinned Megatron's baddbmm -> masked softmax -> bmm arithmetic.
++        # A different SDPA kernel changes rounding/reduction order; Adam can
++        # amplify the difference for very small gradients.
++        seq, batch, heads, dim = query.shape
++        length = key.shape[0]
++        q = query.reshape(seq, batch * heads, dim).transpose(0, 1)
++        k = key.reshape(length, batch * heads, dim).transpose(0, 1)
++        v = value.reshape(length, batch * heads, dim).transpose(0, 1)
++        scores = torch.baddbmm(
++            torch.empty(batch * heads, seq, length, device=query.device, dtype=query.dtype),
++            q,
++            k.transpose(1, 2),
++            beta=0.0,
++            alpha=self.scale,
++        )
++        indices = context_indices(length, size, rank, query.device)
++        mask = torch.arange(length, device=query.device)[None, :] > indices[:, None]
++        probs = scores.masked_fill(mask, -10000.0).softmax(dim=-1)
++        output = torch.bmm(probs, v)
++        return output.reshape(batch, heads, seq, dim).permute(2, 0, 1, 3).contiguous().flatten(2)
+diff --git a/src/di_ps/models/megatron_qwen.py b/src/di_ps/models/megatron_qwen.py
+new file mode 100644
+index 0000000..560e824
+--- /dev/null
++++ b/src/di_ps/models/megatron_qwen.py
+@@ -0,0 +1,185 @@
++"""Pinned Megatron backend; PS imports no accelerator libraries."""
++
++from typing import Any, cast
++
++import torch
++from megatron.core.models.gpt.gpt_layer_specs import get_gpt_layer_local_spec
++from megatron.core.models.gpt.gpt_model import GPTModel
++from megatron.core.transformer.transformer_config import TransformerConfig
++
++from di_ps.models.attention import attention_policy
++from di_ps.models.runtime import architecture
++
++
++def build_model(
++    config: dict[str, Any],
++    tp: int,
++    device: int,
++    *,
++    recompute_layers: int = 0,
++    pp: int = 1,
++    pp_rank: int = 0,
++    dp: int = 1,
++    ep: int = 1,
++    cp: int = 1,
++    attention_backend: str = "local",
++) -> torch.nn.Module:
++    attention_policy(attention_backend, cp)
++    if (
++        type(recompute_layers) is not int
++        or not 0 <= recompute_layers <= config["num_hidden_layers"]
++    ):
++        raise ValueError("activation recompute layers must be between 0 and model layer count")
++    if config["num_hidden_layers"] % pp or (
++        recompute_layers and (config["num_hidden_layers"] // pp) % recompute_layers
++    ):
++        raise ValueError("activation recompute layers must divide model layer count")
++    recompute = (
++        {
++            "recompute_granularity": "full",
++            "recompute_method": "uniform",
++            "recompute_num_layers": recompute_layers,
++        }
++        if recompute_layers
++        else {}
++    )
++    moe = config.get("model_type") == "qwen3_moe"
++    architecture(config).validate_parallel(config, tp, pp, 1)
++    extra = {}
++    if moe:
++        extra = dict(
++            num_moe_experts=config["num_experts"],
++            moe_ffn_hidden_size=config["moe_intermediate_size"],
++            moe_router_topk=config["num_experts_per_tok"],
++            moe_router_pre_softmax=False,
++            moe_router_score_function="softmax",
++            moe_router_load_balancing_type="aux_loss",
++            moe_aux_loss_coeff=config.get("router_aux_loss_coef", 0.0) / dp,
++            moe_token_dispatcher_type="allgather",
++            moe_grouped_gemm=False,
++            moe_expert_capacity_factor=None,
++        )
++    conf = TransformerConfig(
++        num_layers=config["num_hidden_layers"],
++        hidden_size=config["hidden_size"],
++        num_attention_heads=config["num_attention_heads"],
++        num_query_groups=config["num_key_value_heads"],
++        ffn_hidden_size=config["intermediate_size"],
++        kv_channels=config["head_dim"],
++        tensor_model_parallel_size=tp,
++        pipeline_model_parallel_size=pp,
++        expert_model_parallel_size=ep,
++        expert_tensor_parallel_size=tp,
++        context_parallel_size=cp,
++        sequence_parallel=moe and tp > 1,
++        pipeline_dtype=torch.float32,
++        hidden_dropout=0.0,
++        attention_dropout=0.0,
++        normalization="RMSNorm",
++        qk_layernorm=True,
++        layernorm_epsilon=config["rms_norm_eps"],
++        add_bias_linear=False,
++        gated_linear_unit=True,
++        activation_func=torch.nn.functional.silu,
++        perform_initialization=False,
++        use_cpu_initialization=True,
++        gradient_accumulation_fusion=False,
++        masked_softmax_fusion=False,
++        bias_activation_fusion=False,
++        bias_dropout_fusion=False,
++        apply_rope_fusion=False,
++        persist_layer_norm=False,
++        **recompute,
++        **extra,
++    )
++    spec = get_gpt_layer_local_spec(
++        qk_layernorm=True,
++        normalization="RMSNorm",
++        num_experts=config["num_experts"] if moe else None,
++    )
++    if attention_backend == "transformer-engine":
++        from di_ps.models.megatron_te_attention import NativeTEAttention
++
++        # Replace only core attention: preserve Qwen Q/K norms, canonical names,
++        # optimizer state and existing TP/PP/EP linear-layer implementations.
++        spec.submodules.self_attention.submodules.core_attention = NativeTEAttention
++    from megatron.core.transformer.torch_norm import WrappedTorchNorm
++    from megatron.core.transformer.transformer_block import TransformerBlockSubmodules
++
++    from di_ps.models.megatron_parallel import ContextAttention, SequenceRMSNorm
++
++    if conf.sequence_parallel:
++        spec.submodules.input_layernorm = SequenceRMSNorm
++        spec.submodules.pre_mlp_layernorm = SequenceRMSNorm
++        spec.submodules.self_attention.submodules.q_layernorm = SequenceRMSNorm
++        spec.submodules.self_attention.submodules.k_layernorm = SequenceRMSNorm
++    if cp > 1 and attention_backend == "local":
++        spec.submodules.self_attention.submodules.core_attention = ContextAttention
++    # Installing TE must not implicitly replace the final Torch RMSNorm.
++    # Keep the exact legacy local norm when SP and CP are both disabled.
++    spec = TransformerBlockSubmodules(
++        layer_specs=[spec] * (config["num_hidden_layers"] // pp),
++        layer_norm=SequenceRMSNorm if conf.sequence_parallel or cp > 1 else WrappedTorchNorm,
++    )
++    return cast(
++        torch.nn.Module,
++        GPTModel(
++            conf,
++            transformer_layer_spec=spec,
++            vocab_size=config["vocab_size"],
++            max_sequence_length=config["max_position_embeddings"],
++            share_embeddings_and_output_weights=False,
++            parallel_output=True,
++            pre_process=pp_rank == 0,
++            post_process=pp_rank == pp - 1,
++            position_embedding_type="rope",
++            rotary_base=int(config["rope_theta"]),
++        ).cuda(device),
++    )
++
++
++class MegatronQwenBackend:
++    def build(self, config: dict[str, Any], tp: int, device: int, **kwargs: Any) -> Any:
++        return build_model(config, tp, device, **kwargs)
++
++    def layout(self):
++        from di_ps.models.qwen_layout import QwenLayout
++
++        return QwenLayout()
++
++    def begin_step(self, model: Any, microbatches: int) -> None:
++        if model.config.num_moe_experts is None:
++            return
++        from megatron.core.transformer.moe.moe_utils import (
++            MoEAuxLossAutoScaler,
++            clear_aux_losses_tracker,
++        )
++
++        clear_aux_losses_tracker()
++        # Match the pinned PP schedule: it updates a one-element tensor in place.
++        # A scalar initializes incompatible storage and fails on the first PP forward.
++        MoEAuxLossAutoScaler.set_loss_scale(
++            torch.full((1,), 1.0 / microbatches, device=next(model.parameters()).device)
++        )
++
++    def step_metrics(self, model: Any, microbatches: int) -> dict[str, float]:
++        if model.config.num_moe_experts is None:
++            return {}
++        from megatron.core import parallel_state
++
++        tracker = parallel_state.get_moe_layer_wise_logging_tracker()
++        value = torch.zeros((), device=next(model.parameters()).device)
++        if "load_balancing_loss" in tracker:
++            value.copy_(tracker["load_balancing_loss"]["values"].sum() / microbatches)
++        if parallel_state.get_pipeline_model_parallel_world_size() > 1:
++            torch.distributed.all_reduce(
++                value, group=parallel_state.get_pipeline_model_parallel_group()
++            )
++        if parallel_state.get_tensor_and_context_parallel_world_size() > 1:
++            torch.distributed.all_reduce(
++                value, group=parallel_state.get_tensor_and_context_parallel_group()
++            )
++        if parallel_state.get_data_parallel_world_size() > 1:
++            torch.distributed.all_reduce(value, group=parallel_state.get_data_parallel_group())
++        # Coefficient was divided by DP at construction; this yields the DP mean.
++        return {"routerAuxLoss": float(value) * model.config.moe_aux_loss_coeff}
+diff --git a/src/di_ps/models/megatron_te_attention.py b/src/di_ps/models/megatron_te_attention.py
+new file mode 100644
+index 0000000..0853f36
+--- /dev/null
++++ b/src/di_ps/models/megatron_te_attention.py
+@@ -0,0 +1,42 @@
++"""Native Megatron/TE attention, with an explicit BF16 attention-only boundary.
++
++Parameters, local optimizer and residual stream remain FP32. TE CP kernels use
++BF16 Q/K/V; casts are differentiable. CP communication and attention mathematics
++are implemented entirely by TE, not by the project's ContextAttention.
++"""
++
++import torch
++
++try:
++    from megatron.core.extensions.transformer_engine import TEDotProductAttention
++except (ImportError, OSError) as exc:
++    raise RuntimeError(
++        "attentionBackend=transformer-engine requires a compatible Transformer Engine "
++        "PyTorch/CUDA installation; no fallback to project CP is performed"
++    ) from exc
++
++
++class NativeTEAttention(TEDotProductAttention):
++    def get_extra_state(self):
++        # TE 1.13 serializes even an empty FP8 state as BytesIO. This profile
++        # never enables FP8, so preserve its semantic None without an opaque
++        # pickle object in the framework's portable weights-only checkpoint.
++        if self.fp8 or self.fp8_calibration or self.fp8_meta.get("fp8_checkpoint", False):
++            raise ValueError("native TE attention profile does not support FP8 checkpoint state")
++        return None
++
++    def set_extra_state(self, state):
++        if state is not None:
++            raise ValueError("BF16 native TE attention expects empty extra state")
++
++    def forward(self, query, key, value, *args, **kwargs):
++        original_dtype = query.dtype
++        with torch.autocast(device_type="cuda", enabled=False):
++            result = super().forward(
++                query.to(torch.bfloat16),
++                key.to(torch.bfloat16),
++                value.to(torch.bfloat16),
++                *args,
++                **kwargs,
++            )
++        return result.to(original_dtype)
+diff --git a/src/di_ps/models/qwen_layout.py b/src/di_ps/models/qwen_layout.py
+new file mode 100644
+index 0000000..8229340
+--- /dev/null
++++ b/src/di_ps/models/qwen_layout.py
+@@ -0,0 +1,113 @@
++"""Qwen parameter ownership and native Megatron views, separate from transport."""
++
++import re
++from collections.abc import Sequence
++from typing import Any
++
++
++def geometry(
++    name: str, shape: Sequence[int], rank: int, tp: int
++) -> tuple[tuple[int, ...], tuple[slice, ...], bool]:
++    axis = None
++    if name in ("model.embed_tokens.weight", "lm_head.weight") or any(
++        term in name
++        for term in (
++            "q_proj.weight",
++            "k_proj.weight",
++            "v_proj.weight",
++            "gate_proj.weight",
++            "up_proj.weight",
++        )
++    ):
++        axis = 0
++    elif name.endswith(("o_proj.weight", "down_proj.weight")):
++        axis = 1
++    local = list(shape)
++    selection = [slice(None)] * len(shape)
++    if axis is not None:
++        if shape[axis] % tp:
++            raise ValueError("tensor parallel partition is not divisible")
++        width = shape[axis] // tp
++        local[axis] = width
++        selection[axis] = slice(rank * width, (rank + 1) * width)
++    return tuple(local), tuple(selection), axis is None
++
++
++def parameter_stage(name: str, layers: int, pp: int) -> int:
++    if pp == 1:
++        return 0
++    if type(layers) is not int or layers < pp or layers % pp:
++        raise ValueError("model layer count must be divisible by PP")
++    if name == "model.embed_tokens.weight":
++        return 0
++    if name in ("model.norm.weight", "lm_head.weight"):
++        return pp - 1
++    match = re.match(r"^model\.layers\.(\d+)\.", name)
++    if match and int(match[1]) < layers:
++        return int(match[1]) // (layers // pp)
++    raise ValueError("unrecognized pipeline parameter: " + name)
++
++
++def native_bindings(
++    model: Any,
++    config: dict[str, Any],
++    tp: int,
++    pp: int = 1,
++    pp_rank: int = 0,
++    ep: int = 1,
++    ep_rank: int = 0,
++) -> dict[str, Any]:
++    # Transfer views share parameter storage but never belong to the autograd graph.
++    values = {name: value.detach() for name, value in model.named_parameters()}
++    moe = config.get("model_type") == "qwen3_moe"
++    direct = {
++        "model.embed_tokens.weight": "embedding.word_embeddings.weight",
++        "model.norm.weight": "decoder.final_layernorm.weight",
++        "lm_head.weight": "output_layer.weight",
++    }
++    bindings: dict[str, Any] = {}
++    for local_layer in range(config["num_hidden_layers"] // pp):
++        layer = pp_rank * (config["num_hidden_layers"] // pp) + local_layer
++        hf, native = f"model.layers.{layer}.", f"decoder.layers.{local_layer}."
++        for source, target in (
++            ("input_layernorm.weight", "input_layernorm.weight"),
++            ("post_attention_layernorm.weight", "pre_mlp_layernorm.weight"),
++            ("self_attn.o_proj.weight", "self_attention.linear_proj.weight"),
++            ("self_attn.q_norm.weight", "self_attention.q_layernorm.weight"),
++            ("self_attn.k_norm.weight", "self_attention.k_layernorm.weight"),
++        ):
++            direct[hf + source] = native + target
++        qkv = values[native + "self_attention.linear_qkv.weight"]
++        groups = config["num_key_value_heads"] // tp
++        head = config["head_dim"]
++        qrows = config["num_attention_heads"] // config["num_key_value_heads"] * head
++        view = qkv.view(groups, qrows + 2 * head, config["hidden_size"])
++        for key, lo, hi in (
++            ("q", 0, qrows),
++            ("k", qrows, qrows + head),
++            ("v", qrows + head, qrows + 2 * head),
++        ):
++            bindings[hf + f"self_attn.{key}_proj.weight"] = view[:, lo:hi, :]
++        if moe:
++            direct[hf + "mlp.gate.weight"] = native + "mlp.router.weight"
++            for local_expert in range(config["num_experts"] // ep):
++                expert = ep_rank * (config["num_experts"] // ep) + local_expert
++                canonical = hf + f"mlp.experts.{expert}."
++                local = native + f"mlp.experts.local_experts.{local_expert}."
++                gate, up = values[local + "linear_fc1.weight"].chunk(2, dim=0)
++                bindings[canonical + "gate_proj.weight"] = gate
++                bindings[canonical + "up_proj.weight"] = up
++                direct[canonical + "down_proj.weight"] = local + "linear_fc2.weight"
++        else:
++            direct[hf + "mlp.down_proj.weight"] = native + "mlp.linear_fc2.weight"
++            gate, up = values[native + "mlp.linear_fc1.weight"].chunk(2, dim=0)
++            bindings[hf + "mlp.gate_proj.weight"] = gate
++            bindings[hf + "mlp.up_proj.weight"] = up
++    bindings.update({key: values[name] for key, name in direct.items() if name in values})
++    return bindings
++
++
++class QwenLayout:
++    geometry = staticmethod(geometry)
++    stage = staticmethod(parameter_stage)
++    bindings = staticmethod(native_bindings)
+diff --git a/src/di_ps/models/qwen_runtime.py b/src/di_ps/models/qwen_runtime.py
+new file mode 100644
+index 0000000..6eb36e7
+--- /dev/null
++++ b/src/di_ps/models/qwen_runtime.py
+@@ -0,0 +1,173 @@
++"""Canonical HF Qwen3 Dense/MoE names and admitted numerical semantics."""
++
++import math
++from typing import Any
++
++
++class QwenArchitecture:
++    def __init__(self, kind: str) -> None:
++        self.kind = kind
++
++    def parameter_shapes(self, config: dict[str, Any]) -> dict[str, tuple[int, ...]]:
++        c = config
++        from di_ps.training.hf_qwen3_config import _FIELDS
++
++        extra = (
++            {
++                "decoder_sparse_step",
++                "mlp_only_layers",
++                "moe_intermediate_size",
++                "norm_topk_prob",
++                "num_experts",
++                "num_experts_per_tok",
++                "output_router_logits",
++                "router_aux_loss_coef",
++            }
++            if self.kind == "qwen3_moe"
++            else set()
++        )
++        if set(c) != _FIELDS | extra:
++            raise ValueError("missing or unsupported Qwen configuration fields")
++        if c.get("model_type") != self.kind or c.get("architectures") != [
++            "Qwen3MoeForCausalLM" if self.kind == "qwen3_moe" else "Qwen3ForCausalLM"
++        ]:
++            raise ValueError("Qwen architecture/config mismatch")
++        for key in (
++            "vocab_size",
++            "hidden_size",
++            "intermediate_size",
++            "num_hidden_layers",
++            "num_attention_heads",
++            "num_key_value_heads",
++            "head_dim",
++            "max_position_embeddings",
++        ):
++            if type(c.get(key)) is not int or not 0 < c[key] <= 1_000_000:
++                raise ValueError("invalid model dimension: " + key)
++        if (
++            c.get("hidden_act") != "silu"
++            or c.get("attention_bias") is not False
++            or c.get("attention_dropout") != 0
++            or c.get("rope_scaling") is not None
++            or c.get("sliding_window") is not None
++            or c.get("use_sliding_window") is not False
++            or c.get("tie_word_embeddings") is not False
++            or c.get("torch_dtype") not in ("bfloat16", "float32")
++        ):
++            raise ValueError("unsupported Qwen numerical variant")
++        for key in ("rms_norm_eps", "rope_theta"):
++            if not isinstance(c.get(key), int | float) or not math.isfinite(c[key]) or c[key] <= 0:
++                raise ValueError("invalid " + key)
++        if c["num_attention_heads"] % c["num_key_value_heads"]:
++            raise ValueError("Q heads must divide evenly into KV groups")
++        h, d, q, k, f, v = (
++            c[key]
++            for key in (
++                "hidden_size",
++                "head_dim",
++                "num_attention_heads",
++                "num_key_value_heads",
++                "intermediate_size",
++                "vocab_size",
++            )
++        )
++        experts = 0
++        if self.kind == "qwen3_moe":
++            experts = c.get("num_experts")
++            topk = c.get("num_experts_per_tok")
++            f = c.get("moe_intermediate_size")
++            if (
++                type(experts) is not int
++                or not 1 <= experts <= 256
++                or type(topk) is not int
++                or not 1 <= topk <= experts
++                or type(f) is not int
++                or not 0 < f <= 1_000_000
++                or c.get("decoder_sparse_step") != 1
++                or c.get("mlp_only_layers") != []
++                or c.get("norm_topk_prob") is not True
++            ):
++                raise ValueError("unsupported Qwen3 MoE expert/routing layout")
++            aux = c.get("router_aux_loss_coef", 0.0)
++            if (
++                isinstance(aux, bool)
++                or not isinstance(aux, int | float)
++                or not math.isfinite(aux)
++                or aux < 0
++            ):
++                raise ValueError("invalid router auxiliary coefficient")
++        per_layer = 9 + 3 * experts if experts else 11
++        if c["num_hidden_layers"] * per_layer + 3 > 65536:
++            raise ValueError("runtime model parameter table exceeds budget")
++        shapes = {
++            "model.embed_tokens.weight": (v, h),
++            "model.norm.weight": (h,),
++            "lm_head.weight": (v, h),
++        }
++        for layer in range(c["num_hidden_layers"]):
++            p = f"model.layers.{layer}."
++            shapes.update(
++                {
++                    p + n: s
++                    for n, s in (
++                        ("input_layernorm.weight", (h,)),
++                        ("post_attention_layernorm.weight", (h,)),
++                        ("self_attn.q_proj.weight", (q * d, h)),
++                        ("self_attn.k_proj.weight", (k * d, h)),
++                        ("self_attn.v_proj.weight", (k * d, h)),
++                        ("self_attn.o_proj.weight", (h, q * d)),
++                        ("self_attn.q_norm.weight", (d,)),
++                        ("self_attn.k_norm.weight", (d,)),
++                    )
++                }
++            )
++            if experts:
++                shapes[p + "mlp.gate.weight"] = (experts, h)
++            for prefix in (
++                [p + f"mlp.experts.{e}." for e in range(experts)] if experts else [p + "mlp."]
++            ):
++                shapes.update(
++                    {
++                        prefix + "gate_proj.weight": (f, h),
++                        prefix + "up_proj.weight": (f, h),
++                        prefix + "down_proj.weight": (h, f),
++                    }
++                )
++        return dict(sorted(shapes.items()))
++
++    def validate_parallel(
++        self, config: dict[str, Any], tp: int, pp: int, sequence_length: int
++    ) -> None:
++        if any(
++            config[key] % tp
++            for key in (
++                "num_attention_heads",
++                "num_key_value_heads",
++                "hidden_size",
++                "intermediate_size",
++                "vocab_size",
++            )
++        ):
++            raise ValueError("Worker TP incompatible with model")
++        if sequence_length > config["max_position_embeddings"]:
++            raise ValueError("Worker sequence exceeds model context")
++        layers = config["num_hidden_layers"]
++        if layers < pp or layers % pp:
++            raise ValueError("Worker PP must divide the model layer count")
++        if self.kind == "qwen3_moe" and config["moe_intermediate_size"] % tp:
++            raise ValueError("MoE intermediate size must divide TP")
++
++    def validate_topology(self, config: dict[str, Any], worker: dict[str, Any]) -> None:
++        from di_ps.training.parallel_layout import parallel_sizes
++
++        tp, pp, _, ep, cp = parallel_sizes(worker)
++        sequence = worker["sequenceLength"]
++        self.validate_parallel(config, tp, pp, sequence)
++        if ep > 1 and self.kind != "qwen3_moe":
++            raise ValueError("EP requires a MoE model")
++        if self.kind == "qwen3_moe" and config["num_experts"] % ep:
++            raise ValueError("EP must divide the number of experts")
++        if cp > 1 and sequence % (2 * cp):
++            raise ValueError("CP requires sequenceLength divisible by 2*CP")
++        if self.kind == "qwen3_moe" and sequence % (tp * cp):
++            raise ValueError("MoE sequence parallelism requires sequenceLength divisible by TP*CP")
+diff --git a/src/di_ps/models/runtime.py b/src/di_ps/models/runtime.py
+new file mode 100644
+index 0000000..d49edeb
+--- /dev/null
++++ b/src/di_ps/models/runtime.py
+@@ -0,0 +1,77 @@
++"""Runtime extension points, independent of Torch, Megatron and the PS transport.
++
++The sealed reference-contract adapters remain separate. These interfaces serve
++independent Master/PS/Worker services and their canonical parameter stream.
++"""
++
++from collections.abc import Sequence
++from typing import Any, Protocol
++
++
++class ModelArchitecture(Protocol):
++    def validate_topology(self, config: dict[str, Any], worker: dict[str, Any]) -> None: ...
++    def parameter_shapes(self, config: dict[str, Any]) -> dict[str, tuple[int, ...]]: ...
++    def validate_parallel(
++        self, config: dict[str, Any], tp: int, pp: int, sequence_length: int
++    ) -> None: ...
++
++
++class ParameterLayout(Protocol):
++    def geometry(
++        self, name: str, shape: Sequence[int], rank: int, tp: int
++    ) -> tuple[tuple[int, ...], tuple[slice, ...], bool]: ...
++    def stage(self, name: str, layers: int, pp: int) -> int: ...
++    def bindings(
++        self,
++        model: Any,
++        config: dict[str, Any],
++        tp: int,
++        pp: int,
++        pp_rank: int,
++        ep: int = 1,
++        ep_rank: int = 0,
++    ) -> dict[str, Any]: ...
++
++
++class TrainingBackend(Protocol):
++    def build(
++        self,
++        config: dict[str, Any],
++        tp: int,
++        device: int,
++        *,
++        recompute_layers: int = 0,
++        pp: int = 1,
++        pp_rank: int = 0,
++        dp: int = 1,
++        ep: int = 1,
++        cp: int = 1,
++        attention_backend: str = "local",
++    ) -> Any: ...
++    def layout(self) -> ParameterLayout: ...
++    def begin_step(self, model: Any, microbatches: int) -> None: ...
++    def step_metrics(self, model: Any, microbatches: int) -> dict[str, float]: ...
++
++
++def architecture(config: dict[str, Any]) -> ModelArchitecture:
++    from di_ps.models.qwen_runtime import QwenArchitecture
++
++    kind = config.get("model_type", "qwen3")
++    if kind not in ("qwen3", "qwen3_moe"):
++        raise ValueError("unsupported model architecture: " + str(kind))
++    return QwenArchitecture(kind)
++
++
++def parameter_layout(config: dict[str, Any]) -> ParameterLayout:
++    architecture(config)  # Reject unknown families before interpreting tensor names.
++    from di_ps.models.qwen_layout import QwenLayout
++
++    return QwenLayout()
++
++
++def training_backend(name: str = "megatron") -> TrainingBackend:
++    if name != "megatron":
++        raise ValueError("unsupported training backend: " + name)
++    from di_ps.models.megatron_qwen import MegatronQwenBackend
++
++    return MegatronQwenBackend()
+diff --git a/src/di_ps/training/host_control.py b/src/di_ps/training/host_control.py
+new file mode 100644
+index 0000000..39a69c8
+--- /dev/null
++++ b/src/di_ps/training/host_control.py
+@@ -0,0 +1,30 @@
++"""Coordinate PS results and errors across Worker ranks using NCCL."""
++
++from collections.abc import Callable
++from typing import Any
++
++
++def coordinator_request(
++    request: Callable[[], dict[str, Any] | None], *, rank: int, group: Any
++) -> dict[str, Any]:
++    import torch
++    import torch.distributed as dist
++
++    if group is None or dist.get_backend(group) != "nccl":
++        raise ValueError("PS control coordination requires an explicit NCCL group")
++    packet: list[Any] = [None]
++    if rank == 0:
++        try:
++            result = request()
++            if not isinstance(result, dict):
++                raise ValueError("PS did not return a result")
++            packet[0] = dict(result=result)
++        except Exception as exc:
++            # Share only a bounded diagnostic, never the control capability/manifest.
++            packet[0] = dict(error=f"{type(exc).__name__}: {str(exc)[:512]}")
++    dist.broadcast_object_list(
++        packet, src=0, group=group, device=torch.device("cuda", torch.cuda.current_device())
++    )
++    if "error" in packet[0]:
++        raise RuntimeError("PS control request failed: " + packet[0]["error"])
++    return packet[0]["result"]
+diff --git a/src/di_ps/training/parallel_layout.py b/src/di_ps/training/parallel_layout.py
+index 8f427b4..59f4c8b 100644
+--- a/src/di_ps/training/parallel_layout.py
++++ b/src/di_ps/training/parallel_layout.py
+@@ -1,51 +1,100 @@
+-"""Dense TP/PP/DP layout shared by supervisors, PS and Megatron ranks.
++"""Megatron topology and canonical PS ownership, without accelerator imports.
+ 
+-Rank order is explicitly tp-pp-dp (TP varies fastest). DP replica zero owns
+-PS transfers; other replicas receive the installed version via NCCL broadcast.
++DP has Megatron semantics: EP partitions the DP*CP ranks, not an additional
++world-size multiplier. Old EP=CP=1 jobs retain tp-pp-dp rank ordering.
+ """
+ 
+ import re
+ from typing import Any
+ 
+ 
++def parallel_sizes(config: dict[str, Any]) -> tuple[int, int, int, int, int]:
++    sizes = tuple(
++        config.get(long, config.get(short, 1))
++        for long, short in (
++            ("tensorParallelSize", "tp"),
++            ("pipelineParallelSize", "pp"),
++            ("dataParallelSize", "dp"),
++            ("expertParallelSize", "ep"),
++            ("contextParallelSize", "cp"),
++        )
++    )
++    if any(type(v) is not int or v not in (1, 2, 4, 8) for v in sizes):
++        raise ValueError("TP, PP, DP, EP and CP must each be 1/2/4/8")
++    tp, pp, dp, ep, cp = sizes
++    if tp * pp * dp * cp > 8:
++        raise ValueError("this node-local Worker supports TP*PP*DP*CP <= 8 GPUs")
++    if (dp * cp) % ep:
++        raise ValueError("EP must divide DP*CP (EP is not an additional GPU multiplier)")
++    return sizes
++
++
+ def topology(config: dict[str, Any]) -> tuple[int, int, int]:
+-    tp = config.get("tensorParallelSize", config.get("tp", 1))
+-    pp = config.get("pipelineParallelSize", config.get("pp", 1))
+-    dp = config.get("dataParallelSize", config.get("dp", 1))
+-    if any(type(v) is not int or v not in (1, 2, 4, 8) for v in (tp, pp, dp)):
+-        raise ValueError("TP, PP and DP must each be 1/2/4/8")
+-    if tp * pp * dp > 8:
+-        raise ValueError("this node-local Worker supports TP*PP*DP <= 8 GPUs")
+-    return tp, pp, dp
++    return parallel_sizes(config)[:3]
+ 
+ 
+-def world_size(config: dict[str, Any]) -> int:
+-    tp, pp, dp = topology(config)
+-    return tp * pp * dp
++def rank_order(config: dict[str, Any]) -> str:
++    _, _, _, ep, cp = parallel_sizes(config)
++    return "tp-pp-dp" if ep == cp == 1 else "tp-cp-ep-dp-pp"
+ 
+ 
+-def transfer_ranks(config: dict[str, Any]) -> set[int]:
+-    tp, pp, _ = topology(config)
+-    return set(range(tp * pp))
++def world_size(config: dict[str, Any]) -> int:
++    tp, pp, dp, _, cp = parallel_sizes(config)
++    return tp * pp * dp * cp
+ 
+ 
+ def coordinates(rank: int, config: dict[str, Any]) -> tuple[int, int, int]:
+-    tp, pp, dp = topology(config)
+-    if type(rank) is not int or not 0 <= rank < tp * pp * dp:
++    tp, pp, dp, ep, cp = parallel_sizes(config)
++    if type(rank) is not int or not 0 <= rank < world_size(config):
+         raise ValueError("rank outside Worker topology")
+-    return rank % tp, (rank // tp) % pp, rank // (tp * pp)
++    if ep == cp == 1:
++        return rank % tp, (rank // tp) % pp, rank // (tp * pp)
++    return rank % tp, rank // (tp * cp * dp), (rank // (tp * cp)) % dp
++
++
++def expert_coordinates(rank: int, config: dict[str, Any]) -> tuple[int, int]:
++    tp, pp, dp, ep, cp = parallel_sizes(config)
++    if ep == cp == 1:
++        return 0, coordinates(rank, config)[2]
++    inner = (rank // tp) % (dp * cp)
++    return inner % ep, inner // ep
++
++
++def context_rank(rank: int, config: dict[str, Any]) -> int:
++    tp, _, _, _, cp = parallel_sizes(config)
++    return (rank // tp) % cp
++
++
++def expert_index(name: str) -> int | None:
++    match = re.search(r"\.mlp\.experts\.(\d+)\.", name)
++    return int(match[1]) if match else None
++
++
++def owns_parameter(
++    name: str, rank: int, config: dict[str, Any], model: dict[str, Any], *, transfer: bool = False
++) -> bool:
++    _, pp, _, ep, _ = parallel_sizes(config)
++    _, stage, replica = coordinates(rank, config)
++    if parameter_stage(name, model.get("num_hidden_layers", 0), pp) != stage:
++        return False
++    expert = expert_index(name)
++    if expert is None:
++        return not transfer or (replica == 0 and context_rank(rank, config) == 0)
++    owner, expert_replica = expert_coordinates(rank, config)
++    return expert // (model["num_experts"] // ep) == owner and (not transfer or expert_replica == 0)
++
++
++def transfer_ranks(config: dict[str, Any]) -> set[int]:
++    # Some ranks own only experts. Dense EP>1 is rejected at model registration.
++    return {
++        rank
++        for rank in range(world_size(config))
++        if (coordinates(rank, config)[2] == 0 and context_rank(rank, config) == 0)
++        or expert_coordinates(rank, config)[1] == 0
++    }
+ 
+ 
+ def parameter_stage(name: str, layers: int, pp: int) -> int:
+-    if pp == 1:
+-        return 0
+-    if type(layers) is not int or layers < pp or layers % pp:
+-        raise ValueError("model layer count must be divisible by PP")
+-    if name == "model.embed_tokens.weight":
+-        return 0
+-    if name in ("model.norm.weight", "lm_head.weight"):
+-        return pp - 1
+-    match = re.match(r"^model\.layers\.(\d+)\.", name)
+-    if match and int(match[1]) < layers:
+-        return int(match[1]) // (layers // pp)
+-    raise ValueError("unrecognized pipeline parameter: " + name)
++    from di_ps.models.qwen_layout import parameter_stage as qwen_stage
++
++    return qwen_stage(name, layers, pp)
+diff --git a/src/di_ps/training/torch_run_checkpoint.py b/src/di_ps/training/torch_run_checkpoint.py
+index ad1486b..9bf4cbc 100644
+--- a/src/di_ps/training/torch_run_checkpoint.py
++++ b/src/di_ps/training/torch_run_checkpoint.py
+@@ -202,8 +202,13 @@ def _validate_components(
+     if (
+         not isinstance(state, dict)
+         or type(state.get("format")) is not int
+-        or state["format"] not in (1, 2)
+-        or set(state) != (_REQUIRED if state["format"] == 1 else _REQUIRED | {"pp", "dp"})
++        or state["format"] not in (1, 2, 3)
++        or set(state)
++        != (
++            _REQUIRED
++            if state["format"] == 1
++            else _REQUIRED | ({"pp", "dp"} if state["format"] == 2 else {"pp", "dp", "ep", "cp"})
++        )
+     ):
+         raise ValueError("checkpoint rank format/components differ")
+     progress = {key: _integer(state[key], key) for key in ("localStep", "exampleCursor", "version")}
+@@ -288,6 +293,8 @@ def validate_checkpoint_file(
+     tp: int,
+     pp: int = 1,
+     dp: int = 1,
++    ep: int = 1,
++    cp: int = 1,
+     version: int,
+     accumulation: int,
+     expected_progress: Mapping[str, int] | None = None,
+@@ -298,9 +305,9 @@ def validate_checkpoint_file(
+     progress = _validate_components(state, accumulation, expected_progress)
+     if any(
+         type(state.get(k, 1)) is not int or state.get(k, 1) != v
+-        for k, v in (("pp", pp), ("dp", dp))
++        for k, v in (("pp", pp), ("dp", dp), ("ep", ep), ("cp", cp))
+     ):
+-        raise ValueError("checkpoint PP/DP layout differs; resharding is not implicit")
++        raise ValueError("checkpoint PP/DP/EP/CP layout differs; resharding is not implicit")
+     if require_cuda and (state["rng"]["cuda"] is None or not state["rng"]["megatron"]):
+         raise ValueError("checkpoint CUDA/Megatron RNG streams are missing")
+     for key, expected in {
+@@ -329,6 +336,8 @@ def load_rank_checkpoint(
+     tp: int,
+     pp: int = 1,
+     dp: int = 1,
++    ep: int = 1,
++    cp: int = 1,
+     version: int,
+     accumulation: int,
+     expected_progress: Mapping[str, int] | None = None,
+@@ -338,8 +347,13 @@ def load_rank_checkpoint(
+     if (
+         not isinstance(state, dict)
+         or type(state.get("format")) is not int
+-        or state["format"] not in (1, 2)
+-        or set(state) != (_REQUIRED if state["format"] == 1 else _REQUIRED | {"pp", "dp"})
++        or state["format"] not in (1, 2, 3)
++        or set(state)
++        != (
++            _REQUIRED
++            if state["format"] == 1
++            else _REQUIRED | ({"pp", "dp"} if state["format"] == 2 else {"pp", "dp", "ep", "cp"})
++        )
+     ):
+         raise ValueError("checkpoint rank format/components differ")
+     for key, expected in {
+@@ -354,9 +368,9 @@ def load_rank_checkpoint(
+     progress = _validate_components(state, accumulation, expected_progress)
+     if any(
+         type(state.get(k, 1)) is not int or state.get(k, 1) != v
+-        for k, v in (("pp", pp), ("dp", dp))
++        for k, v in (("pp", pp), ("dp", dp), ("ep", ep), ("cp", cp))
+     ):
+-        raise ValueError("checkpoint PP/DP layout differs; resharding is not implicit")
++        raise ValueError("checkpoint PP/DP/EP/CP layout differs; resharding is not implicit")
+     step, cursor = progress["localStep"], progress["exampleCursor"]
+     if cursor != step * accumulation:
+         raise ValueError("checkpoint data cursor differs from completed steps")
+@@ -394,13 +408,15 @@ def save_rank_checkpoint(
+     tp: int,
+     pp: int = 1,
+     dp: int = 1,
++    ep: int = 1,
++    cp: int = 1,
+     version: int,
+     local_step: int,
+     example_cursor: int,
+ ) -> dict[str, Any]:
+     """Called at an optimizer-step boundary, after all transfers have completed."""
+     state = {
+-        "format": _FORMAT if pp == dp == 1 else 2,
++        "format": (3 if ep != 1 or cp != 1 else (_FORMAT if pp == dp == 1 else 2)),
+         "model": model.state_dict(),
+         "optimizer": optimizer.state_dict(),
+         "scheduler": scheduler.state_dict(),  # type: ignore[no-untyped-call]
+@@ -414,8 +430,10 @@ def save_rank_checkpoint(
+         "rank": rank,
+         "tp": tp,
+     }
+-    if pp != 1 or dp != 1:
++    if state["format"] >= 2:
+         state.update(pp=pp, dp=dp)
++    if state["format"] == 3:
++        state.update(ep=ep, cp=cp)
+     path.parent.mkdir(parents=True, exist_ok=True)
+     temporary = path.with_suffix(".pt.tmp")
+     from di_ps.distributed.checkpoint_files import HashingWriter, describe
+diff --git a/src/di_ps/training/tp_run_wire.py b/src/di_ps/training/tp_run_wire.py
+index 9b4c8a0..792e5e1 100644
+--- a/src/di_ps/training/tp_run_wire.py
++++ b/src/di_ps/training/tp_run_wire.py
+@@ -148,29 +148,9 @@ def connect(manifest: dict[str, Any], rank: int, action: str, version: int) -> s
+ def geometry(
+     name: str, shape: Sequence[int], rank: int, tp: int
+ ) -> tuple[tuple[int, ...], tuple[slice, ...], bool]:
+-    axis = None
+-    if name in ("model.embed_tokens.weight", "lm_head.weight") or any(
+-        term in name
+-        for term in (
+-            "q_proj.weight",
+-            "k_proj.weight",
+-            "v_proj.weight",
+-            "gate_proj.weight",
+-            "up_proj.weight",
+-        )
+-    ):
+-        axis = 0
+-    elif name.endswith(("o_proj.weight", "down_proj.weight")):
+-        axis = 1
+-    local = list(shape)
+-    selection = [slice(None)] * len(shape)
+-    if axis is not None:
+-        if shape[axis] % tp:
+-            raise ValueError("tensor parallel partition is not divisible")
+-        width = shape[axis] // tp
+-        local[axis] = width
+-        selection[axis] = slice(rank * width, (rank + 1) * width)
+-    return tuple(local), tuple(selection), axis is None
++    from di_ps.models.qwen_layout import geometry as qwen_geometry
++
++    return qwen_geometry(name, shape, rank, tp)
+ 
+ 
+ def flat_segments(value: Any, offset: int, count: int) -> Iterator[Any]:
+diff --git a/src/di_ps/training/tp_run_worker.py b/src/di_ps/training/tp_run_worker.py
+index d79886c..cd270d7 100644
+--- a/src/di_ps/training/tp_run_worker.py
++++ b/src/di_ps/training/tp_run_worker.py
+@@ -19,20 +19,28 @@ from typing import Any, cast
+ import numpy as np
+ import torch
+ from megatron.core import parallel_state  # type: ignore[import-untyped]
+-from megatron.core.models.gpt.gpt_layer_specs import (  # type: ignore[import-untyped]
+-    get_gpt_layer_local_spec,
+-)
+-from megatron.core.models.gpt.gpt_model import GPTModel  # type: ignore[import-untyped]
+ from megatron.core.tensor_parallel.random import (  # type: ignore[import-untyped]
+     get_cuda_rng_tracker,
+     model_parallel_cuda_manual_seed,
+ )
+-from megatron.core.transformer.transformer_config import (  # type: ignore[import-untyped]
+-    TransformerConfig,
+-)
+ from numpy.typing import NDArray
+ 
+-from di_ps.training.parallel_layout import coordinates, parameter_stage, topology, world_size
++from di_ps.models.megatron_parallel import context_batch
++
++# Backwards-compatible imports for callers of the previous runner API.
++from di_ps.models.megatron_qwen import build_model  # noqa: E402, F401
++from di_ps.models.qwen_layout import native_bindings  # noqa: E402, F401
++from di_ps.models.runtime import parameter_layout, training_backend  # noqa: E402
++from di_ps.training.host_control import coordinator_request
++from di_ps.training.parallel_layout import (
++    coordinates,
++    expert_coordinates,
++    owns_parameter,
++    parallel_sizes,
++    rank_order,
++    transfer_ranks,
++    world_size,
++)
+ from di_ps.training.torch_run_checkpoint import (
+     capture_rng,
+     load_rank_checkpoint,
+@@ -40,121 +48,7 @@ from di_ps.training.torch_run_checkpoint import (
+     state_digest,
+ )
+ from di_ps.training.tp_run_pipeline import CudaTransferPool
+-from di_ps.training.tp_run_wire import connect, geometry, recv_json
+-
+-
+-def native_bindings(
+-    model: torch.nn.Module, config: dict[str, Any], tp: int, pp: int = 1, pp_rank: int = 0
+-) -> dict[str, torch.Tensor]:
+-    values = dict(model.named_parameters())
+-    direct = {
+-        "model.embed_tokens.weight": "embedding.word_embeddings.weight",
+-        "model.norm.weight": "decoder.final_layernorm.weight",
+-        "lm_head.weight": "output_layer.weight",
+-    }
+-    bindings: dict[str, torch.Tensor] = {}
+-    for local_layer in range(config["num_hidden_layers"] // pp):
+-        layer = pp_rank * (config["num_hidden_layers"] // pp) + local_layer
+-        hf, native = f"model.layers.{layer}.", f"decoder.layers.{local_layer}."
+-        for source, target in (
+-            ("input_layernorm.weight", "input_layernorm.weight"),
+-            ("post_attention_layernorm.weight", "pre_mlp_layernorm.weight"),
+-            ("self_attn.o_proj.weight", "self_attention.linear_proj.weight"),
+-            ("self_attn.q_norm.weight", "self_attention.q_layernorm.weight"),
+-            ("self_attn.k_norm.weight", "self_attention.k_layernorm.weight"),
+-            ("mlp.down_proj.weight", "mlp.linear_fc2.weight"),
+-        ):
+-            direct[hf + source] = native + target
+-        qkv = values[native + "self_attention.linear_qkv.weight"]
+-        groups = config["num_key_value_heads"] // tp
+-        head = config["head_dim"]
+-        qrows = config["num_attention_heads"] // config["num_key_value_heads"] * head
+-        view = qkv.view(groups, qrows + 2 * head, config["hidden_size"])
+-        for key, lo, hi in (
+-            ("q", 0, qrows),
+-            ("k", qrows, qrows + head),
+-            ("v", qrows + head, qrows + 2 * head),
+-        ):
+-            bindings[hf + f"self_attn.{key}_proj.weight"] = view[:, lo:hi, :]
+-        gate, up = values[native + "mlp.linear_fc1.weight"].chunk(2, dim=0)
+-        bindings[hf + "mlp.gate_proj.weight"] = gate
+-        bindings[hf + "mlp.up_proj.weight"] = up
+-    bindings.update({key: values[name] for key, name in direct.items() if name in values})
+-    return bindings
+-
+-
+-def build_model(
+-    config: dict[str, Any],
+-    tp: int,
+-    device: int,
+-    *,
+-    recompute_layers: int = 0,
+-    pp: int = 1,
+-    pp_rank: int = 0,
+-) -> torch.nn.Module:
+-    if (
+-        type(recompute_layers) is not int
+-        or not 0 <= recompute_layers <= config["num_hidden_layers"]
+-    ):
+-        raise ValueError("activation recompute layers must be between 0 and model layer count")
+-    if config["num_hidden_layers"] % pp or (
+-        recompute_layers and (config["num_hidden_layers"] // pp) % recompute_layers
+-    ):
+-        raise ValueError("activation recompute layers must divide model layer count")
+-    recompute = (
+-        {
+-            "recompute_granularity": "full",
+-            "recompute_method": "uniform",
+-            "recompute_num_layers": recompute_layers,
+-        }
+-        if recompute_layers
+-        else {}
+-    )
+-    conf = TransformerConfig(
+-        num_layers=config["num_hidden_layers"],
+-        hidden_size=config["hidden_size"],
+-        num_attention_heads=config["num_attention_heads"],
+-        num_query_groups=config["num_key_value_heads"],
+-        ffn_hidden_size=config["intermediate_size"],
+-        kv_channels=config["head_dim"],
+-        tensor_model_parallel_size=tp,
+-        pipeline_model_parallel_size=pp,
+-        pipeline_dtype=torch.float32,
+-        hidden_dropout=0.0,
+-        attention_dropout=0.0,
+-        normalization="RMSNorm",
+-        qk_layernorm=True,
+-        layernorm_epsilon=config["rms_norm_eps"],
+-        add_bias_linear=False,
+-        gated_linear_unit=True,
+-        activation_func=torch.nn.functional.silu,
+-        perform_initialization=False,
+-        use_cpu_initialization=True,
+-        gradient_accumulation_fusion=False,
+-        masked_softmax_fusion=False,
+-        bias_activation_fusion=False,
+-        bias_dropout_fusion=False,
+-        apply_rope_fusion=False,
+-        persist_layer_norm=False,
+-        **recompute,
+-    )
+-    return cast(
+-        torch.nn.Module,
+-        GPTModel(
+-            conf,
+-            transformer_layer_spec=get_gpt_layer_local_spec(
+-                qk_layernorm=True, normalization="RMSNorm"
+-            ),
+-            vocab_size=config["vocab_size"],
+-            max_sequence_length=config["max_position_embeddings"],
+-            share_embeddings_and_output_weights=False,
+-            parallel_output=True,
+-            pre_process=pp_rank == 0,
+-            post_process=pp_rank == pp - 1,
+-            position_embedding_type="rope",
+-            rotary_base=int(config["rope_theta"]),
+-        ).cuda(device),
+-    )
++from di_ps.training.tp_run_wire import connect, recv_json
+ 
+ 
+ def exchange(
+@@ -167,32 +61,35 @@ def exchange(
+     model: torch.nn.Module | None = None,
+ ) -> dict[str, Any]:
+     started = time.perf_counter()
+-    tp, pp, dp = topology(manifest)
++    tp, pp, dp, ep, cp = parallel_sizes(manifest)
+     tp_rank, _, dp_rank = coordinates(rank, manifest)
+     metrics: dict[str, Any] = {"bytes": 0}
+     response = None
+-    if dp_rank == 0:
++    layout = parameter_layout(manifest["config"])
++    if rank in transfer_ranks(manifest):
+         with connect(manifest, rank, action, version) as sock:
+             tensors = (
+                 bindings[name]
+                 for name, spec in manifest["tensors"].items()
+                 if name in bindings
++                and owns_parameter(name, rank, manifest, manifest["config"], transfer=True)
+                 and (
+                     action == "download"
+                     or tp_rank == 0
+-                    or not geometry(name, spec["shape"], tp_rank, tp)[2]
++                    or not layout.geometry(name, spec["shape"], tp_rank, tp)[2]
+                 )
+             )
+             metrics = pool.transfer(sock, tensors, receive=action == "download")
+             response = recv_json(sock)
+-    if action == "download" and dp > 1:
++    if action == "download" and dp * cp > 1:
+         if model is None:
+-            raise ValueError("DP installation requires native model parameters")
+-        # Broadcast native contiguous storage, not noncontiguous canonical QKV views.
+-        for parameter in model.parameters():
+-            torch.distributed.broadcast(
+-                parameter.data, src=rank % (tp * pp), group=parallel_state.get_data_parallel_group()
+-            )
++            raise ValueError("replica installation requires native model parameters")
++        for name, parameter in model.named_parameters():
++            group = replica_group(name)
++            if torch.distributed.get_world_size(group) > 1:
++                torch.distributed.broadcast(
++                    parameter.data, src=torch.distributed.get_global_rank(group, 0), group=group
++                )
+     torch.cuda.synchronize()
+     return {
+         "action": action,
+@@ -254,7 +151,8 @@ def _batch_loss(
+     positions = (
+         torch.arange(tokens.shape[1] - 1, device=device).unsqueeze(0).expand(tokens.shape[0], -1)
+     )
+-    losses = model(tokens[:, :-1], positions, None, labels=tokens[:, 1:])
++    inputs, positions, labels, mask = context_batch(tokens[:, :-1], positions, tokens[:, 1:], mask)
++    losses = model(inputs, positions, None, labels=labels)
+     return cast(torch.Tensor, (losses.float() * mask).sum())
+ 
+ 
+@@ -265,7 +163,9 @@ def sync_norm_gradients(model: torch.nn.Module) -> None:
+     gradients = [
+         cast(torch.Tensor, parameter.grad)
+         for name, parameter in parameters
+-        if "q_layernorm" in name or "k_layernorm" in name
++        if "q_layernorm" in name
++        or "k_layernorm" in name
++        or getattr(parameter, "sequence_parallel", False)
+     ]
+     if gradients:
+         flat = torch.cat([gradient.reshape(-1) for gradient in gradients])
+@@ -306,11 +206,20 @@ def pipeline_step(
+             .unsqueeze(0)
+             .expand(tokens.shape[0], -1)
+         )
+-        output = stage(tokens[:, :-1], positions, None, labels=tokens[:, 1:])
++        inputs, positions, labels, mask = context_batch(
++            tokens[:, :-1], positions, tokens[:, 1:], mask
++        )
++        output = stage(inputs, positions, None, labels=labels)
+ 
+         def loss_func(losses: torch.Tensor) -> tuple[torch.Tensor, dict[str, torch.Tensor]]:
+             total = (losses.float() * mask).sum()
+-            return total * len(batches) / denominator, {"sum": total.detach()}
++            return (
++                total
++                * len(batches)
++                / denominator
++                / parallel_state.get_context_parallel_world_size(),
++                {"sum": total.detach()},
++            )
+ 
+         return output, loss_func
+ 
+@@ -326,10 +235,16 @@ def pipeline_step(
+     return sum(float(item["sum"]) for item in reduced)
+ 
+ 
++def replica_group(name: str):
++    if ".experts.local_experts." in name:
++        return parallel_state.get_expert_data_parallel_group()
++    return parallel_state.get_data_parallel_group(with_context_parallel=True)
++
++
+ def sum_data_parallel_gradients(model: torch.nn.Module) -> None:
+     # Losses already use the total supervised-token denominator across DP replicas.
+     # SUM (not average) is necessary for uneven supervision masks.
+-    group = parallel_state.get_data_parallel_group()
++    group = None
+     limit = (16 << 20) // 4
+     pending: list[torch.Tensor] = []
+     count = 0
+@@ -345,7 +260,14 @@ def sum_data_parallel_gradients(model: torch.nn.Module) -> None:
+             offset += gradient.numel()
+         pending.clear()
+ 
+-    for parameter in model.parameters():
++    for name, parameter in model.named_parameters():
++        next_group = replica_group(name)
++        if next_group is not group:
++            flush()
++            count = 0
++            group = next_group
++        if torch.distributed.get_world_size(group) == 1:
++            continue
+         gradient = parameter.grad
+         if gradient is None:
+             raise ValueError("missing DP gradient")
+@@ -370,9 +292,9 @@ def _barrier(device: int) -> None:
+ 
+ def run(manifest: dict[str, Any]) -> None:
+     rank, device = int(os.environ["RANK"]), int(os.environ["LOCAL_RANK"])
+-    tp, pp, dp = topology(manifest)
+-    if int(os.environ["WORLD_SIZE"]) != tp * pp * dp or rank != device:
+-        raise ValueError("manifest must match one local TP*PP*DP Worker")
++    tp, pp, dp, ep, cp = parallel_sizes(manifest)
++    if int(os.environ["WORLD_SIZE"]) != world_size(manifest) or rank != device:
++        raise ValueError("manifest must match one local TP*PP*DP*CP Worker")
+     if manifest.get("transport") != "pipeline":
+         raise ValueError("installed TP runner requires bounded TCP pipeline")
+     torch.set_num_threads(1)
+@@ -380,7 +302,12 @@ def run(manifest: dict[str, Any]) -> None:
+     torch.backends.cuda.matmul.allow_tf32 = manifest.get("allowTF32", False)
+     torch.distributed.init_process_group("nccl", timeout=datetime.timedelta(seconds=1800))
+     parallel_state.initialize_model_parallel(
+-        tensor_model_parallel_size=tp, pipeline_model_parallel_size=pp, order="tp-pp-dp"
++        tensor_model_parallel_size=tp,
++        pipeline_model_parallel_size=pp,
++        expert_model_parallel_size=ep,
++        expert_tensor_parallel_size=tp,
++        context_parallel_size=cp,
++        order=rank_order(manifest),
+     )
+     if (
+         parallel_state.get_tensor_model_parallel_rank(),
+@@ -393,6 +320,12 @@ def run(manifest: dict[str, Any]) -> None:
+     np.random.seed(seed % (1 << 32))
+     torch.manual_seed(seed)
+     model_parallel_cuda_manual_seed(seed)
++    # Use NCCL for PS result/error fanout too. Allow the PS I/O deadline to
++    # expire before the coordination timeout, so RPC errors can reach all ranks.
++    control_group = torch.distributed.new_group(
++        backend="nccl",
++        timeout=datetime.timedelta(seconds=manifest.get("ioTimeoutSeconds", 1800) + 60),
++    )
+     pool = CudaTransferPool(manifest.get("parameterDtype", "BFLOAT16"))
+     try:
+         with ExitStack() as cleanup:
+@@ -404,9 +337,10 @@ def run(manifest: dict[str, Any]) -> None:
+                     log_dir=str(Path(manifest["output"]) / "tensorboard"), flush_secs=10
+                 )
+                 cleanup.callback(writer.close)
+-            _train(manifest, rank, tp, device, pool, writer=writer)
++            _train(manifest, rank, tp, device, pool, writer=writer, control_group=control_group)
+     finally:
+         pool.close()
++        torch.distributed.destroy_process_group(control_group)
+         parallel_state.destroy_model_parallel()
+         torch.distributed.destroy_process_group()
+ 
+@@ -419,23 +353,42 @@ def _train(
+     pool: CudaTransferPool,
+     *,
+     writer: Any = None,
++    control_group: Any = None,
+ ) -> None:
+     started = time.perf_counter()
+-    tp, pp, dp = topology(manifest)
++    tp, pp, dp, ep, cp = parallel_sizes(manifest)
+     _, pp_rank, dp_rank = coordinates(rank, manifest)
+-    model = build_model(
++    from di_ps.models.attention import attention_policy
++
++    attention = attention_policy(manifest.get("attentionBackend", "local"), cp)
++    backend = training_backend()
++    model = backend.build(
+         manifest["config"],
+         tp,
+         device,
+         recompute_layers=manifest.get("activationRecomputeLayers", 0),
+         pp=pp,
+         pp_rank=pp_rank,
++        dp=dp,
++        ep=ep,
++        cp=cp,
++        attention_backend=attention["attentionBackend"],
++    )
++    print("ATTENTION_BACKEND " + json.dumps(dict(rank=rank, cp=cp, **attention)), flush=True)
++    layout = backend.layout()
++    bindings = layout.bindings(
++        model,
++        manifest["config"],
++        tp,
++        pp,
++        pp_rank,
++        ep=ep,
++        ep_rank=expert_coordinates(rank, manifest)[0],
+     )
+-    bindings = native_bindings(model, manifest["config"], tp, pp, pp_rank)
+     expected = {
+         name
+         for name in manifest["tensors"]
+-        if parameter_stage(name, manifest["config"]["num_hidden_layers"], pp) == pp_rank
++        if owns_parameter(name, rank, manifest, manifest["config"])
+     }
+     if set(bindings) != expected:
+         raise ValueError("model canonical tensor names differ from PS layout")
+@@ -468,7 +421,10 @@ def _train(
+         "tp": tp,
+         "pp": pp,
+         "dp": dp,
++        "ep": ep,
++        "cp": cp,
+         "parallelRank": list(coordinates(rank, manifest)),
++        "attention": attention,
+         "activationRecomputeLayers": manifest.get("activationRecomputeLayers", 0),
+         "microBatchSize": manifest.get("microBatchSize", 1),
+         "allowTF32": manifest.get("allowTF32", False),
+@@ -479,6 +435,23 @@ def _train(
+         "jobId": manifest["jobId"],
+     }
+     version, step, cursor = manifest["startingVersion"], 0, 0
++
++    def write_progress(phase: str) -> None:
++        if rank == 0:
++            from di_ps.distributed.common import atomic_json
++
++            atomic_json(
++                root / "progress.json",
++                dict(
++                    localStep=step,
++                    exampleCursor=cursor,
++                    version=version,
++                    phase=phase,
++                    updatedUnixTime=time.time(),
++                    latest=evidence["steps"][-1] if evidence["steps"] else None,
++                ),
++            )
++
+     resume = manifest.get("resumeGeneration")
+     if resume is not None:
+         progress = load_rank_checkpoint(
+@@ -494,6 +467,8 @@ def _train(
+             tp=tp,
+             pp=pp,
+             dp=dp,
++            ep=ep,
++            cp=cp,
+             version=version,
+             accumulation=manifest["accumulation"] * manifest.get("microBatchSize", 1) * dp,
+             expected_progress=manifest.get("expectedProgress"),
+@@ -532,6 +507,8 @@ def _train(
+             tp=tp,
+             pp=pp,
+             dp=dp,
++            ep=ep,
++            cp=cp,
+             version=version,
+             local_step=step,
+             example_cursor=cursor,
+@@ -563,6 +540,7 @@ def _train(
+         torch.cuda.synchronize()
+         started, total_loss = time.perf_counter(), 0.0
+         optimizer.zero_grad(set_to_none=True)
++        backend.begin_step(model, len(local_indices) // micro_batch)
+         if pp == 1:
+             for at in range(0, len(local_indices), micro_batch):
+                 loss = _batch_loss(model, train, local_indices[at : at + micro_batch], device)
+@@ -573,15 +551,17 @@ def _train(
+                 model, train, local_indices, micro_batch, denominator, device
+             )
+         sync_norm_gradients(model)
+-        if dp > 1:
++        if dp * cp > 1:
+             sum_data_parallel_gradients(model)
+             if not bool(
+                 torch.stack([torch.isfinite(p.grad).all() for p in model.parameters()]).all()
+             ):
+                 raise ValueError("nonfinite DP-reduced gradient")
+         loss_sum = torch.tensor(total_loss, device=device, dtype=torch.float64)
+-        if dp > 1:
+-            torch.distributed.all_reduce(loss_sum, group=parallel_state.get_data_parallel_group())
++        if dp * cp > 1:
++            torch.distributed.all_reduce(
++                loss_sum, group=parallel_state.get_data_parallel_group(with_context_parallel=True)
++            )
+         if pp > 1:
+             torch.distributed.broadcast(
+                 loss_sum,
+@@ -589,10 +569,12 @@ def _train(
+                 group=parallel_state.get_pipeline_model_parallel_group(),
+             )
+         total_loss = float(loss_sum)
++        backend_metrics = backend.step_metrics(model, len(local_indices) // micro_batch)
+         optimizer.step()
+         scheduler.step()
+         torch.cuda.synchronize()
+         row = {
++            **backend_metrics,
+             "step": step,
+             "baseVersion": version,
+             "loss": total_loss / denominator,
+@@ -611,6 +593,9 @@ def _train(
+             print("SFT step", json.dumps(row), flush=True)
+             if writer is not None:
+                 writer.add_scalar("train/loss", row["loss"], step)
++                if "routerAuxLoss" in row:
++                    writer.add_scalar("train/router_aux_loss", row["routerAuxLoss"], step)
++                    writer.add_scalar("train/total_loss", row["loss"] + row["routerAuxLoss"], step)
+                 writer.add_scalar("train/learning_rate", optimizer.param_groups[0]["lr"], step)
+                 writer.add_scalar("train/step_seconds", row["seconds"], step)
+                 writer.add_scalar("train/tokens_per_second", denominator / row["seconds"], step)
+@@ -622,13 +607,19 @@ def _train(
+                     "gpu/peak_reserved_gib", torch.cuda.max_memory_reserved() / 2**30, step
+                 )
+         if step % manifest["stepsPerSync"] == 0:
++            write_progress("UPLOADING")
+             _barrier(device)
+             with torch.no_grad():
+                 evidence["transfers"].append(
+                     exchange(manifest, bindings, rank, "upload", version, pool, model)
+                 )
+             _barrier(device)
+-            response = control(manifest, rank, "aggregate", version)
++            write_progress("WAITING_PS")
++            response = coordinator_request(
++                lambda base=version: control(manifest, rank, "aggregate", base),
++                rank=rank,
++                group=control_group,
++            )
+             if rank == 0:
+                 if response is None:
+                     raise ValueError("PS aggregate did not return a result")
+@@ -639,6 +630,7 @@ def _train(
+             version += 1
+             round_tokens = 0
+             manifest["roundTokens"] = 0
++            write_progress("DOWNLOADING")
+             with torch.no_grad():
+                 evidence["transfers"].append(
+                     exchange(manifest, bindings, rank, "download", version, pool, model)
+@@ -646,19 +638,7 @@ def _train(
+             _barrier(device)
+         if checkpoint_due(manifest, step):
+             checkpoint()
+-        if rank == 0:
+-            (root / "progress.json").write_text(
+-                json.dumps(
+-                    {
+-                        "localStep": step,
+-                        "exampleCursor": cursor,
+-                        "version": version,
+-                        "latest": row,
+-                    },
+-                    indent=2,
+-                )
+-                + "\n"
+-            )
++        write_progress("TRAINING" if step < manifest["stepsToRun"] else "COMPLETING")
+     _barrier(device)
+     staging = manifest.get("checkpointStaging")
+     if staging is not None:
+@@ -675,6 +655,8 @@ def _train(
+             tp=tp,
+             pp=pp,
+             dp=dp,
++            ep=ep,
++            cp=cp,
+             version=version,
+             local_step=step,
+             example_cursor=cursor,
+diff --git a/src/di_ps/weights/local_hf.py b/src/di_ps/weights/local_hf.py
+index 99580ba..2b4904c 100644
+--- a/src/di_ps/weights/local_hf.py
++++ b/src/di_ps/weights/local_hf.py
+@@ -6,6 +6,7 @@ import os
+ import stat
+ from dataclasses import dataclass, replace
+ from pathlib import Path
++from typing import Any
+ 
+ from di_ps.contracts.errors import ErrorCode, failure
+ from di_ps.contracts.identity import Digest
+@@ -57,7 +58,16 @@ class LocalQwen3Weights:
+     resolved: ResolvedWeightSource
+ 
+ 
+-def open_local_weights(root: Path, *, verifyPayload: bool = True) -> LocalQwen3Weights:
++@dataclass(frozen=True)
++class RuntimeHFWeights:
++    config: dict[str, Any]
++    source: WeightSourceSpec
++    resolver: HFSafetensorsResolver
++    resolved: ResolvedWeightSource
++    tokenizer_sha256: str
++
++
++def open_runtime_weights(root: Path, *, verifyPayload: bool = False) -> RuntimeHFWeights:
+     """Open pinned weights; explicit metadata mode does not verify or read tensor payloads.
+ 
+     The caller may use ``resolved`` directly instead of resolving a second time.
+@@ -91,11 +101,6 @@ def open_local_weights(root: Path, *, verifyPayload: bool = True) -> LocalQwen3W
+     revision = _revision(config_sha, tokenizer_sha, pinned)
+     if revision != obj["revision"]:
+         raise failure(ErrorCode.CHECKSUM_MISMATCH, "local weight lock revision differs")
+-    model = import_qwen3_model_spec(
+-        config_raw,
+-        tokenizerDigest=Digest("sha256:" + tokenizer_sha),
+-        seed=20260918,
+-    )
+     resolver = HFSafetensorsResolver(
+         root=root,
+         repository="local-qwen3",
+@@ -119,25 +124,57 @@ def open_local_weights(root: Path, *, verifyPayload: bool = True) -> LocalQwen3W
+         ),
+     )
+     resolved = resolver.resolve(source)
+-    schema = describe_qwen3_schema(model)
+-    expected = {p.logicalName: p.shape for p in schema.parameters}
++    from di_ps.models.runtime import architecture
++
++    config = json.loads(config_raw)
++    expected = architecture(config).parameter_shapes(config)
+     actual = {name: loc.storedShape for f in resolved.files for name, loc in f.tensorIndex.items()}
+     if actual != expected:
+         raise failure(
+             ErrorCode.SCHEMA_MISMATCH,
+             "local weights have missing/extra parameters or incompatible shapes",
+         )
+-    return LocalQwen3Weights(
+-        model, replace(source, expectedDigest=resolved.contentDigest), resolver, resolved
++    return RuntimeHFWeights(
++        config,
++        replace(source, expectedDigest=resolved.contentDigest),
++        resolver,
++        resolved,
++        tokenizer_sha,
+     )
+ 
+ 
++def open_local_weights(root: Path, *, verifyPayload: bool = True) -> LocalQwen3Weights:
++    """Legacy dense reference API; runtime MoE consumers use open_runtime_weights."""
++    value = open_runtime_weights(root, verifyPayload=verifyPayload)
++    model = import_qwen3_model_spec(
++        (root / "config.json").read_bytes(),
++        tokenizerDigest=Digest("sha256:" + value.tokenizer_sha256),
++        seed=20260918,
++    )
++    # The sealed dense schema is deliberately not extended with runtime MoE semantics.
++    describe_qwen3_schema(model)
++    return LocalQwen3Weights(model, value.source, value.resolver, value.resolved)
++
++
+ def pin_local_weights(root: Path) -> LocalQwen3Weights:
++    result = _pin_weights(root, runtime=False)
++    assert isinstance(result, LocalQwen3Weights)
++    return result
++
++
++def pin_runtime_weights(root: Path) -> RuntimeHFWeights:
++    """Hash an unpinned source once; an existing lock only needs metadata checks."""
++    result = _pin_weights(root, runtime=True)
++    assert isinstance(result, RuntimeHFWeights)
++    return result
++
++
++def _pin_weights(root: Path, *, runtime: bool) -> LocalQwen3Weights | RuntimeHFWeights:
+     """Create once, verify every byte before making the lock visible. Never overwrite a lock."""
+     root = root.resolve(strict=True)
+     lock = root / LOCK_NAME
+     if lock.exists():
+-        return open_local_weights(root)
++        return open_runtime_weights(root) if runtime else open_local_weights(root)
+     config, tokenizer = (
+         _digest(root / "config.json", 65536),
+         _digest(root / "tokenizer.json", 64 << 20),
+@@ -161,7 +198,7 @@ def pin_local_weights(root: Path) -> LocalQwen3Weights:
+         json.dump(value, stream, indent=2)
+         stream.write("\n")
+     try:
+-        return open_local_weights(root)
++        return open_runtime_weights(root) if runtime else open_local_weights(root)
+     except BaseException:
+         lock.unlink()
+         raise

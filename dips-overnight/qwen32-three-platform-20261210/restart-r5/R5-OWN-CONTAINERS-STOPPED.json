@@ -1,0 +1,94 @@
+{
+  "unixTime": 1796887142.256483,
+  "summary": {
+    "status": "FAIL",
+    "failure": "RuntimeError('Roles failed: {\"worker3\": 137}'); verification/collection: RuntimeError('collect-kunlun exited 1; see /data/di-ps/overnight-20261202/qwen32-three-platform-20261210/artifacts/verification/q32-three-20261210-r5/training')",
+    "returncodes": {
+      "master": 137,
+      "ps0": 0,
+      "worker1": 0,
+      "worker2": 0,
+      "worker3": 137
+    },
+    "job": "/assets/jobs/q32-three-20261210-r5",
+    "runId": "f910bd954350403fb60331aa13ff77b5",
+    "topology": {
+      "master": "biren",
+      "ps0": "biren",
+      "worker1": "metax",
+      "worker2": "huawei",
+      "worker3": "kunlun"
+    }
+  },
+  "containers": [
+    {
+      "node": "metax",
+      "id": "befdeb83c394f5c70a0617d6fe78faf14e6aabb0f4cbdce4cb68f28223ba84ad",
+      "state": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 137,
+        "Error": "",
+        "StartedAt": "2026-12-10T07:02:28.701494698Z",
+        "FinishedAt": "2026-12-10T07:19:01.31714382Z"
+      }
+    },
+    {
+      "node": "huawei",
+      "id": "b02110d695581f8666718cc252f84373490368d4565c223b8c3b031b75712182",
+      "state": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 137,
+        "Error": "",
+        "StartedAt": "2026-12-10T07:02:29.578312443Z",
+        "FinishedAt": "2026-12-10T07:19:01.577037864Z"
+      }
+    },
+    {
+      "node": "kunlun",
+      "id": "6eacc690f17321f87e50fad2741f8476a28aee4ad50d60de2144f5950a19d5dd",
+      "state": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 137,
+        "Error": "",
+        "StartedAt": "2026-12-10T07:02:32.591240212Z",
+        "FinishedAt": "2026-12-10T07:14:47.98949131Z"
+      }
+    },
+    {
+      "node": "biren",
+      "id": "320f0b8defddc391472f7eac7a85628a3c960e753bd53866960737f713618c3e",
+      "state": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 137,
+        "Error": "",
+        "StartedAt": "2026-12-10T07:02:31.048283612Z",
+        "FinishedAt": "2026-12-10T07:19:01.604198752Z"
+      }
+    }
+  ],
+  "note": "Only own r5 containers stopped after FAIL; unrelated vLLM untouched"
+}

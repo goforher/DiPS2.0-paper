@@ -1,0 +1,17 @@
+{
+  "ranks": 8,
+  "versions": [
+    1,
+    2,
+    3
+  ],
+  "thirdStepUsesV2": true,
+  "losses": [
+    2.773540735244751,
+    3.0089592933654785,
+    2.7819011211395264
+  ],
+  "seconds": 1967.037665842101,
+  "maxCudaReservedBytes": 63120080896,
+  "note": "Existing transport verifies frame integrity; no full optimizer-state oracle for new target."
+}

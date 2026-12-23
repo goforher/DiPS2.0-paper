@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "checkedUTC": "2026-12-03T01:52:43.263102+00:00",
+  "archive": "ps-service-evidence.tar.gz",
+  "archiveBytes": 6132967,
+  "archiveSHA256": "8c8d16479b10684ab34cf3408c65c7a93eac3b089485721e52f1d619626a2622",
+  "manifestSHA256": "18aa54c3bb1bb98443618ce78a8458653915e6858afe4b410cd46aa28a7041ef",
+  "checkedTarFiles": 1744,
+  "standaloneContainer": {
+    "image": "sha256:912c1213ff84d82807907cf82690e6eef9ffdee1e2303c15bfeb3b6081d3f53d",
+    "network": "none",
+    "devicePassThrough": false,
+    "mountedEvidence": "read-only",
+    "originalRepositoriesMounted": false,
+    "verification": {
+      "passed": true,
+      "checks": [
+        {
+          "check": "archive file hashes",
+          "passed": true,
+          "files": 1743
+        },
+        {
+          "check": "frozen source / experiment contract",
+          "passed": true,
+          "stdout": "{\"passed\": true, \"checkCount\": 273, \"out\": \"/tmp/ps-bundle-verify-bx8hoc0f/contract.json\"}"
+        },
+        {
+          "check": "three historical cases",
+          "passed": true,
+          "stdout": "{\n  \"verifiedSourceAndRawFiles\": 45,\n  \"cases\": [\n    \"h16-a2\",\n    \"h128-b2\",\n    \"h128-b3\"\n  ],\n  \"rounds\": 9,\n  \"historicalJSONSHA256\": \"89ff1f60775dc7c738eaad6f8ea977b2a8e8ef698da0b513d7985c25434d15f2\",\n  \"byteIdentical\": true,\n  \"onlyReadRelativeReceipts\": true\n}"
+        },
+        {
+          "check": "all stage/service tables",
+          "passed": true,
+          "stdout": "{\n  \"verifiedBundledInputs\": 162,\n  \"recreatedWorkloads\": 9,\n  \"fromRelativePathsOnly\": true,\n  \"sanitizedFixtureDescriptors\": 9,\n  \"byteIdenticalOutputs\": [\n    \"baseline-b1.json\",\n    \"runtime-b1.json\",\n    \"baseline-a1.json\",\n    \"baseline-a2.json\",\n    \"runtime-b2.json\",\n    \"baseline-b2.json\",\n    \"baseline-b3.json\",\n    \"runtime-b3.json\",\n    \"baseline-a3.json\",\n    \"summary.json\",\n    \"SERVICE-RESULTS.md\",\n    \"baseline-summary.json\",\n    \"BASELINE-STAGES.md\",\n    \"runtime-paired.json\",\n    \"RUNTIME-PAIRED.md\",\n    \"transfer-actors.json\",\n    \"TRANSFER-ACTORS.md\",\n    \"paired-numa.json\",\n    \"PAIRED-NUMA.md\",\n    \"prior-process-cpu.json\",\n    \"PRIOR-PROCESS-CPU.md\"\n  ]\n}"
+        },
+        {
+          "check": "full-state receipts and independent periodic update",
+          "passed": true,
+          "stdout": ""
+        },
+        {
+          "check": "numerics JSON reproduction",
+          "passed": true,
+          "sha256": "56c2382f501dcc091fc901a68d020fc22454f9f083438b998d6af7beecec3334"
+        },
+        {
+          "check": "numerics Markdown reproduction",
+          "passed": true,
+          "sha256": "ab061f4fd62c1b420b2978ab318d335ca14c2f864e20d891b9ad6d4761c7eca5"
+        },
+        {
+          "check": "prior Emulator wire/clip identity",
+          "passed": true,
+          "stdout": ""
+        },
+        {
+          "check": "prior wire JSON reproduction",
+          "passed": true,
+          "sha256": "27fdd0b037afc33cd435b613bac36f746fdbb0b7ae26dc9ca0c93f2b28ecc45a"
+        },
+        {
+          "check": "prior wire Markdown reproduction",
+          "passed": true,
+          "sha256": "dad0f751cfbd3311fe471c3743c22efec340c8cb0df25dee14a9980f655f676b"
+        },
+        {
+          "check": "CPU, faults, NUMA, memory and readback resources",
+          "passed": true,
+          "stdout": "verified 9 jobs 27 versions"
+        },
+        {
+          "check": "resource JSON reproduction",
+          "passed": true,
+          "sha256": "079ac7cf7c8cd02dd0ca0031a83cf66b661d20aa53864ea649975d9871788c7e"
+        },
+        {
+          "check": "resource Markdown reproduction",
+          "passed": true,
+          "sha256": "0fb04e6282435b3fb0d1a253e50d720e14f26664779e188d9499ecac0776650c"
+        }
+      ],
+      "scope": "read-only raw evidence reconstruction; no network, GPU, PS job or full norm oracle invoked"
+    }
+  }
+}

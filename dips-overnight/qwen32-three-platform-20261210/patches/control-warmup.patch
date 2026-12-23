@@ -1,0 +1,18 @@
+--- a/src/di_ps/backends/torch_execution.py
++++ b/src/di_ps/backends/torch_execution.py
+@@ -63,6 +63,15 @@
+             timeout=datetime.timedelta(seconds=manifest.get("ioTimeoutSeconds", 1800) + 60),
+         )
+         try:
++            # Build the control communicator collectively before rank zero waits on PS.
++            packet = [{"controlWarmup": 1} if rank == 0 else None]
++            torch.distributed.broadcast_object_list(
++                packet, src=0, group=group,
++                device=torch.device("cuda", torch.cuda.current_device()),
++            )
++            self.synchronize()
++            if packet[0] != {"controlWarmup": 1}:
++                raise RuntimeError("control channel warmup payload differs")
+             yield TorchControlChannel(group, rank, backend)
+         finally:
+             torch.distributed.destroy_process_group(group)

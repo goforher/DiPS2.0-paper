@@ -1,0 +1,165 @@
+{
+  "checkedUnix": 1796883425.5173168,
+  "budget": {
+    "firstWorkerLaunchUnix": 1796880796.1026607,
+    "deadlineUnix": 1796891596.1026607,
+    "seconds": 10800,
+    "includes": [
+      "loading",
+      "first H16 qualification",
+      "training",
+      "cleanup"
+    ],
+    "inheritedFrom": "q32-three-20261210-r1"
+  },
+  "sample": {
+    "unixTime": 1796883404.2463543,
+    "devices": [
+      {
+        "node": "metax",
+        "raw": "mx-smi  version: 2.2.6\n\n=================== MetaX System Management Interface Log ===================\nTimestamp                                         : Thu Dec 10 15:16:44 2026\n\nAttached GPUs                                     : 8\n+---------------------------------------------------------------------------------+\n| MX-SMI 2.2.6                        Kernel Mode Driver Version: 2.16.0          |\n| MACA Version: 3.0.0.8               BIOS Version: 1.25.1.0                      |\n|------------------------------------+---------------------+----------------------+\n| GPU     NAME         Persistence-M | Bus-id              | GPU-Util      sGPU-M |\n| Temp    Pwr:Usage/Cap         Perf | Memory-Usage        | GPU-State            |\n|====================================+=====================+======================|\n| 0       MetaX C500             Off | 0000:08:00.0        | 0%            Native |\n| 35C     73W / 350W              P9 | 60887/65536 MiB     | Available            |\n+------------------------------------+---------------------+----------------------+\n| 1       MetaX C500             Off | 0000:09:00.0        | 1%            Native |\n| 35C     70W / 350W              P9 | 63815/65536 MiB     | Available            |\n+------------------------------------+---------------------+----------------------+\n| 2       MetaX C500             Off | 0000:0e:00.0        | 1%            Native |\n| 33C     68W / 350W              P9 | 62947/65536 MiB     | Available            |\n+------------------------------------+---------------------+----------------------+\n| 3       MetaX C500             Off | 0000:11:00.0        | 1%            Native |\n| 34C     70W / 350W              P9 | 63625/65536 MiB     | Available            |\n+------------------------------------+---------------------+----------------------+\n| 4       MetaX C500             Off | 0000:32:00.0        | 1%            Native |\n| 34C     71W / 350W              P9 | 62373/65536 MiB     | Available            |\n+------------------------------------+---------------------+----------------------+\n| 5       MetaX C500             Off | 0000:38:00.0        | 1%            Native |\n| 34C     71W / 350W              P9 | 62757/65536 MiB     | Available            |\n+------------------------------------+---------------------+----------------------+\n| 6       MetaX C500             Off | 0000:3b:00.0        | 1%            Native |\n| 34C     68W / 350W              P9 | 61581/65536 MiB     | Available            |\n+------------------------------------+---------------------+----------------------+\n| 7       MetaX C500             Off | 0000:3c:00.0        | 1%            Native |\n| 35C     69W / 350W              P9 | 63351/65536 MiB     | Available            |\n+------------------------------------+---------------------+----------------------+\n\n+---------------------------------------------------------------------------------+\n| Process:                                                                        |\n|  GPU                    PID         Process Name                 GPU Memory     |\n|                                                                  Usage(MiB)     |\n|=================================================================================|\n|  0                   280636         python                       60012          |\n|  1                   280637         python                       62940          |\n|  2                   280638         python                       62072          |\n|  3                   280639         python                       62750          |\n|  4                   280640         python                       61498          |\n|  5                   280641         python                       61882          |\n|  6                   280642         python                       60706          |\n|  7                   280643         python                       62476          |\n+---------------------------------------------------------------------------------+\n\nEnd of Log\n"
+      },
+      {
+        "node": "huawei",
+        "raw": "+------------------------------------------------------------------------------------------------------------------+\n| npu-smi 26.1.1                              Version: 26.1.1                                                      |\n+---------------------------+---------------+----------------------------------------------------------------------+\n| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |\n| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |\n+===========================+===============+======================================================================+\n| 0     910B2               | OK            | 95.2                 33                      0    / 0                |\n| 0                         | 0000:C1:00.0  | 0                    0    / 0                59829/ 65536            |\n+===========================+===============+======================================================================+\n| 1     910B2               | OK            | 103.8                37                      0    / 0                |\n| 0                         | 0000:01:00.0  | 0                    0    / 0                59824/ 65536            |\n+===========================+===============+======================================================================+\n| 2     910B2               | OK            | 104.1                34                      0    / 0                |\n| 0                         | 0000:C2:00.0  | 0                    0    / 0                59825/ 65536            |\n+===========================+===============+======================================================================+\n| 3     910B2               | OK            | 104.3                35                      0    / 0                |\n| 0                         | 0000:02:00.0  | 0                    0    / 0                59823/ 65536            |\n+===========================+===============+======================================================================+\n| 4     910B2               | OK            | 100.2                34                      0    / 0                |\n| 0                         | 0000:81:00.0  | 0                    0    / 0                59825/ 65536            |\n+===========================+===============+======================================================================+\n| 5     910B2               | OK            | 102.8                35                      0    / 0                |\n| 0                         | 0000:41:00.0  | 0                    0    / 0                59824/ 65536            |\n+===========================+===============+======================================================================+\n| 6     910B2               | OK            | 98.7                 34                      0    / 0                |\n| 0                         | 0000:82:00.0  | 0                    0    / 0                59823/ 65536            |\n+===========================+===============+======================================================================+\n| 7     910B2               | OK            | 101.4                35                      0    / 0                |\n| 0                         | 0000:42:00.0  | 0                    0    / 0                59824/ 65536            |\n+===========================+===============+======================================================================+\n+---------------------------+---------------+----------------------------------------------------------------------+\n| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |\n+===========================+===============+======================================================================+\n| 0       0                 | 3072515       | python             | 56473                 | NA                      |\n+===========================+===============+======================================================================+\n| 1       0                 | 3072516       | python             | 56479                 | NA                      |\n+===========================+===============+======================================================================+\n| 2       0                 | 3072517       | python             | 56479                 | NA                      |\n+===========================+===============+======================================================================+\n| 3       0                 | 3072518       | python             | 56479                 | NA                      |\n+===========================+===============+======================================================================+\n| 4       0                 | 3072519       | python             | 56479                 | NA                      |\n+===========================+===============+======================================================================+\n| 5       0                 | 3072520       | python             | 56479                 | NA                      |\n+===========================+===============+======================================================================+\n| 6       0                 | 3072521       | python             | 56479                 | NA                      |\n+===========================+===============+======================================================================+\n| 7       0                 | 3072522       | python             | 56479                 | NA                      |\n+===========================+===============+======================================================================+\n"
+      },
+      {
+        "node": "kunlun",
+        "raw": "Thu Dec 10 14:16:44 2026       \n+-----------------------------------------------------------------------------+\n| XPU-SMI               Driver Version: 5.0.21.26    XPU-RT Version: 5.0.21   |\n|-------------------------------+----------------------+----------------------+\n| XPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | XPU-Util  Compute M. |\n|                               |             L3-Usage |            SR-IOV M. |\n|===============================+======================+======================|\n|   0  P800 OAM           N/A   | 00000000:52:00.0 N/A |                    0 |\n| N/A   42C  N/A    100W / 400W |  57182MiB / 98304MiB |    100%      Default |\n|                               |      2MiB /    96MiB |             Disabled |\n+-------------------------------+----------------------+----------------------+\n|   1  P800 OAM           N/A   | 00000000:55:00.0 N/A |                    0 |\n| N/A   37C  N/A     87W / 400W |  57182MiB / 98304MiB |      0%      Default |\n|                               |      2MiB /    96MiB |             Disabled |\n+-------------------------------+----------------------+----------------------+\n|   2  P800 OAM           N/A   | 00000000:63:00.0 N/A |                    0 |\n| N/A   34C  N/A     92W / 400W |  57182MiB / 98304MiB |    100%      Default |\n|                               |      2MiB /    96MiB |             Disabled |\n+-------------------------------+----------------------+----------------------+\n|   3  P800 OAM           N/A   | 00000000:66:00.0 N/A |                    0 |\n| N/A   44C  N/A     98W / 400W |  57182MiB / 98304MiB |    100%      Default |\n|                               |      2MiB /    96MiB |             Disabled |\n+-------------------------------+----------------------+----------------------+\n|   4  P800 OAM           N/A   | 00000000:9A:00.0 N/A |                    0 |\n| N/A   42C  N/A     90W / 400W |  57182MiB / 98304MiB |    100%      Default |\n|                               |      2MiB /    96MiB |             Disabled |\n+-------------------------------+----------------------+----------------------+\n|   5  P800 OAM           N/A   | 00000000:9B:00.0 N/A |                    0 |\n| N/A   37C  N/A     96W / 400W |  57182MiB / 98304MiB |    100%      Default |\n|                               |      2MiB /    96MiB |             Disabled |\n+-------------------------------+----------------------+----------------------+\n|   6  P800 OAM           N/A   | 00000000:AA:00.0 N/A |                    0 |\n| N/A   37C  N/A     88W / 400W |  57182MiB / 98304MiB |    100%      Default |\n|                               |      2MiB /    96MiB |             Disabled |\n+-------------------------------+----------------------+----------------------+\n|   7  P800 OAM           N/A   | 00000000:AB:00.0 N/A |                    0 |\n| N/A   41C  N/A     88W / 400W |  57182MiB / 98304MiB |    100%      Default |\n|                               |      2MiB /    96MiB |             Disabled |\n+-------------------------------+----------------------+----------------------+\n                                                                               \n+-----------------------------------------------------------------------------+\n| Processes:                                                                  |\n|  XPU   XI   CI        PID   Type   Process name                  XPU Memory |\n|        ID   ID                                                   Usage      |\n|=============================================================================|\n|    0   N/A  N/A    550369      C   /opt/di-ps-venv/bin/python         32MiB |\n|    0   N/A  N/A    550370      C   /opt/di-ps-venv/bin/python      56960MiB |\n|    0   N/A  N/A    550371      C   /opt/di-ps-venv/bin/python         32MiB |\n|    0   N/A  N/A    550372      C   /opt/di-ps-venv/bin/python         32MiB |\n|    0   N/A  N/A    550373      C   /opt/di-ps-venv/bin/python         32MiB |\n|    0   N/A  N/A    550374      C   /opt/di-ps-venv/bin/python         32MiB |\n|    0   N/A  N/A    550376      C   /opt/di-ps-venv/bin/python         32MiB |\n|    0   N/A  N/A    550377      C   /opt/di-ps-venv/bin/python         32MiB |\n|    1   N/A  N/A    550369      C   /opt/di-ps-venv/bin/python      56960MiB |\n|    1   N/A  N/A    550370      C   /opt/di-ps-venv/bin/python         32MiB |\n|    1   N/A  N/A    550371      C   /opt/di-ps-venv/bin/python         32MiB |\n|    1   N/A  N/A    550372      C   /opt/di-ps-venv/bin/python         32MiB |\n|    1   N/A  N/A    550373      C   /opt/di-ps-venv/bin/python         32MiB |\n|    1   N/A  N/A    550374      C   /opt/di-ps-venv/bin/python         32MiB |\n|    1   N/A  N/A    550376      C   /opt/di-ps-venv/bin/python         32MiB |\n|    1   N/A  N/A    550377      C   /opt/di-ps-venv/bin/python         32MiB |\n|    2   N/A  N/A    550369      C   /opt/di-ps-venv/bin/python         32MiB |\n|    2   N/A  N/A    550370      C   /opt/di-ps-venv/bin/python         32MiB |\n|    2   N/A  N/A    550371      C   /opt/di-ps-venv/bin/python         32MiB |\n|    2   N/A  N/A    550372      C   /opt/di-ps-venv/bin/python      56960MiB |\n|    2   N/A  N/A    550373      C   /opt/di-ps-venv/bin/python         32MiB |\n|    2   N/A  N/A    550374      C   /opt/di-ps-venv/bin/python         32MiB |\n|    2   N/A  N/A    550376      C   /opt/di-ps-venv/bin/python         32MiB |\n|    2   N/A  N/A    550377      C   /opt/di-ps-venv/bin/python         32MiB |\n|    3   N/A  N/A    550369      C   /opt/di-ps-venv/bin/python         32MiB |\n|    3   N/A  N/A    550370      C   /opt/di-ps-venv/bin/python         32MiB |\n|    3   N/A  N/A    550371      C   /opt/di-ps-venv/bin/python      56960MiB |\n|    3   N/A  N/A    550372      C   /opt/di-ps-venv/bin/python         32MiB |\n|    3   N/A  N/A    550373      C   /opt/di-ps-venv/bin/python         32MiB |\n|    3   N/A  N/A    550374      C   /opt/di-ps-venv/bin/python         32MiB |\n|    3   N/A  N/A    550376      C   /opt/di-ps-venv/bin/python         32MiB |\n|    3   N/A  N/A    550377      C   /opt/di-ps-venv/bin/python         32MiB |\n|    4   N/A  N/A    550369      C   /opt/di-ps-venv/bin/python         32MiB |\n|    4   N/A  N/A    550370      C   /opt/di-ps-venv/bin/python         32MiB |\n|    4   N/A  N/A    550371      C   /opt/di-ps-venv/bin/python         32MiB |\n|    4   N/A  N/A    550372      C   /opt/di-ps-venv/bin/python         32MiB |\n|    4   N/A  N/A    550373      C   /opt/di-ps-venv/bin/python         32MiB |\n|    4   N/A  N/A    550374      C   /opt/di-ps-venv/bin/python      56960MiB |\n|    4   N/A  N/A    550376      C   /opt/di-ps-venv/bin/python         32MiB |\n|    4   N/A  N/A    550377      C   /opt/di-ps-venv/bin/python         32MiB |\n|    5   N/A  N/A    550369      C   /opt/di-ps-venv/bin/python         32MiB |\n|    5   N/A  N/A    550370      C   /opt/di-ps-venv/bin/python         32MiB |\n|    5   N/A  N/A    550371      C   /opt/di-ps-venv/bin/python         32MiB |\n|    5   N/A  N/A    550372      C   /opt/di-ps-venv/bin/python         32MiB |\n|    5   N/A  N/A    550373      C   /opt/di-ps-venv/bin/python      56960MiB |\n|    5   N/A  N/A    550374      C   /opt/di-ps-venv/bin/python         32MiB |\n|    5   N/A  N/A    550376      C   /opt/di-ps-venv/bin/python         32MiB |\n|    5   N/A  N/A    550377      C   /opt/di-ps-venv/bin/python         32MiB |\n|    6   N/A  N/A    550369      C   /opt/di-ps-venv/bin/python         32MiB |\n|    6   N/A  N/A    550370      C   /opt/di-ps-venv/bin/python         32MiB |\n|    6   N/A  N/A    550371      C   /opt/di-ps-venv/bin/python         32MiB |\n|    6   N/A  N/A    550372      C   /opt/di-ps-venv/bin/python         32MiB |\n|    6   N/A  N/A    550373      C   /opt/di-ps-venv/bin/python         32MiB |\n|    6   N/A  N/A    550374      C   /opt/di-ps-venv/bin/python         32MiB |\n|    6   N/A  N/A    550376      C   /opt/di-ps-venv/bin/python         32MiB |\n|    6   N/A  N/A    550377      C   /opt/di-ps-venv/bin/python      56960MiB |\n|    7   N/A  N/A    550369      C   /opt/di-ps-venv/bin/python         32MiB |\n|    7   N/A  N/A    550370      C   /opt/di-ps-venv/bin/python         32MiB |\n|    7   N/A  N/A    550371      C   /opt/di-ps-venv/bin/python         32MiB |\n|    7   N/A  N/A    550372      C   /opt/di-ps-venv/bin/python         32MiB |\n|    7   N/A  N/A    550373      C   /opt/di-ps-venv/bin/python         32MiB |\n|    7   N/A  N/A    550374      C   /opt/di-ps-venv/bin/python         32MiB |\n|    7   N/A  N/A    550376      C   /opt/di-ps-venv/bin/python      56960MiB |\n|    7   N/A  N/A    550377      C   /opt/di-ps-venv/bin/python         32MiB |\n+-----------------------------------------------------------------------------+\n"
+      }
+    ],
+    "progress": {
+      "metax": {
+        "localStep": 16,
+        "exampleCursor": 16,
+        "version": 0,
+        "phase": "WAITING_PS",
+        "updatedUnixTime": 1796883096.9401515,
+        "latest": {
+          "step": 15,
+          "baseVersion": 0,
+          "loss": 3.3565213680267334,
+          "lossSum": 429.6347351074219,
+          "examples": 1,
+          "supervisedTokens": 128,
+          "seconds": 3.0139284329488873,
+          "phaseSeconds": {
+            "zeroGradSeconds": 0.0003087669610977173,
+            "forwardBackwardSeconds": 0.47060737712308764,
+            "gradientFinalizeAndMetricsSeconds": 1.1106597511097789,
+            "optimizerSeconds": 1.4322965079918504,
+            "schedulerSeconds": 5.340576171875e-05
+          },
+          "startedUnixTime": 1796882983.3458474,
+          "completedUnixTime": 1796882986.3597755,
+          "learningRate": 1e-05,
+          "nextLearningRate": 1e-05,
+          "gradNorm": 4.598758697509766,
+          "optimizerStepSucceeded": true,
+          "optimizerShards": {
+            "dataParallelSize": 1,
+            "dataParallelRank": 0,
+            "modelElements": 4095857664,
+            "localOptimizerElements": 4095857664,
+            "masterBytes": 16383430656,
+            "shardedMomentBytes": 32766861312,
+            "hostMomentBytes": 8622645248,
+            "deviceMomentBytes": 24144216064,
+            "gradientShardBytes": 8191715328,
+            "optimizerDevice": "cuda",
+            "masterDtype": "FLOAT32",
+            "gradientDtype": "BFLOAT16"
+          }
+        }
+      },
+      "huawei": {
+        "localStep": 16,
+        "exampleCursor": 16,
+        "version": 0,
+        "phase": "WAITING_PS",
+        "updatedUnixTime": 1796883165.297924,
+        "latest": {
+          "step": 15,
+          "baseVersion": 0,
+          "loss": 2.3909881114959717,
+          "lossSum": 306.0464782714844,
+          "examples": 1,
+          "supervisedTokens": 128,
+          "seconds": 2.8844791082665324,
+          "phaseSeconds": {
+            "zeroGradSeconds": 0.0004809480160474777,
+            "forwardBackwardSeconds": 0.6942883641459048,
+            "gradientFinalizeAndMetricsSeconds": 0.5052535948343575,
+            "optimizerSeconds": 1.684281649067998,
+            "schedulerSeconds": 0.00017173215746879578
+          },
+          "startedUnixTime": 1796882988.7006092,
+          "completedUnixTime": 1796882991.5850883,
+          "learningRate": 1e-05,
+          "nextLearningRate": 1e-05,
+          "gradNorm": 2.8817405700683594,
+          "optimizerStepSucceeded": true,
+          "optimizerShards": {
+            "dataParallelSize": 1,
+            "dataParallelRank": 0,
+            "modelElements": 4095857664,
+            "localOptimizerElements": 4095857664,
+            "masterBytes": 16383430656,
+            "shardedMomentBytes": 32766861312,
+            "hostMomentBytes": 8622645248,
+            "deviceMomentBytes": 24144216064,
+            "gradientShardBytes": 8191715328,
+            "optimizerDevice": "npu",
+            "masterDtype": "FLOAT32",
+            "gradientDtype": "BFLOAT16"
+          }
+        }
+      },
+      "kunlun": {
+        "localStep": 16,
+        "exampleCursor": 16,
+        "version": 0,
+        "phase": "WAITING_PS",
+        "updatedUnixTime": 1796883279.3169951,
+        "latest": {
+          "step": 15,
+          "baseVersion": 0,
+          "loss": 2.6660239696502686,
+          "lossSum": 341.2510681152344,
+          "examples": 1,
+          "supervisedTokens": 128,
+          "seconds": 5.100965011864901,
+          "phaseSeconds": {
+            "zeroGradSeconds": 0.0001646634191274643,
+            "forwardBackwardSeconds": 0.5979212149977684,
+            "gradientFinalizeAndMetricsSeconds": 0.5460729636251926,
+            "optimizerSeconds": 3.956698624417186,
+            "schedulerSeconds": 0.00010517984628677368
+          },
+          "startedUnixTime": 1796882998.1093297,
+          "completedUnixTime": 1796883003.210294,
+          "learningRate": 1e-05,
+          "nextLearningRate": 1e-05,
+          "gradNorm": 4.871487140655518,
+          "optimizerStepSucceeded": true,
+          "optimizerShards": {
+            "dataParallelSize": 1,
+            "dataParallelRank": 0,
+            "modelElements": 4095857664,
+            "localOptimizerElements": 4095857664,
+            "masterBytes": 16383430656,
+            "shardedMomentBytes": 32766861312,
+            "hostMomentBytes": 8622645248,
+            "deviceMomentBytes": 24144216064,
+            "gradientShardBytes": 8191715328,
+            "optimizerDevice": "cuda",
+            "masterDtype": "FLOAT32",
+            "gradientDtype": "BFLOAT16"
+          }
+        }
+      }
+    }
+  },
+  "firstSyncGate": null,
+  "summary": null
+}

@@ -1,0 +1,53 @@
+{
+  "legacy": {
+    "command": [
+      "docker",
+      "exec",
+      "-e",
+      "CUDA_VISIBLE_DEVICES=",
+      "daimeng-3dps-mx",
+      "/opt/conda/bin/python",
+      "-c",
+      "import importlib.util,json,sys; import torch; print(json.dumps({\"python\":sys.executable,\"torch\":torch.__version__,\"grouped_gemm\":str(importlib.util.find_spec(\"grouped_gemm\")),\"transformer_engine\":str(importlib.util.find_spec(\"transformer_engine\")),\"megatron\":str(importlib.util.find_spec(\"megatron\"))}))"
+    ],
+    "returncode": 0,
+    "stdout": "{\"python\": \"/opt/conda/bin/python\", \"torch\": \"2.4.0+metax3.0.0.3\", \"grouped_gemm\": \"ModuleSpec(name='grouped_gemm', loader=<_frozen_importlib_external.SourceFileLoader object at 0x7fcc49dfb0a0>, origin='/opt/conda/lib/python3.10/site-packages/grouped_gemm/__init__.py', submodule_search_locations=['/opt/conda/lib/python3.10/site-packages/grouped_gemm'])\", \"transformer_engine\": \"ModuleSpec(name='transformer_engine', loader=<_frozen_importlib_external.SourceFileLoader object at 0x7fcc49dfb0a0>, origin='/opt/conda/lib/python3.10/site-packages/transformer_engine/__init__.py', submodule_search_locations=['/opt/conda/lib/python3.10/site-packages/transformer_engine'])\", \"megatron\": \"ModuleSpec(name='megatron', loader=None, submodule_search_locations=_NamespacePath(['/opt/conda/lib/python3.10/site-packages/megatron']))\"}\n",
+    "stderr": ""
+  },
+  "modern": {
+    "command": [
+      "docker",
+      "run",
+      "--pull",
+      "never",
+      "--network",
+      "none",
+      "--rm",
+      "--cpus",
+      "2",
+      "--memory",
+      "4g",
+      "--read-only",
+      "--tmpfs",
+      "/tmp:rw,size=134217728",
+      "--mount",
+      "type=bind,src=/opt/mxdriver,dst=/opt/mxdriver,readonly",
+      "-e",
+      "CUDA_VISIBLE_DEVICES=",
+      "-e",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "-e",
+      "OMP_NUM_THREADS=1",
+      "-e",
+      "LD_LIBRARY_PATH=/opt/mxdriver/lib:/opt/maca/lib:/opt/maca/mxgpu_llvm/lib:/opt/maca/ompi/lib:/opt/maca/ucx/lib",
+      "--entrypoint",
+      "/opt/di-ps-venv/bin/python",
+      "sha256:912c1213ff84d82807907cf82690e6eef9ffdee1e2303c15bfeb3b6081d3f53d",
+      "-c",
+      "import importlib.util,json,sys; import torch; print(json.dumps({\"python\":sys.executable,\"torch\":torch.__version__,\"grouped_gemm\":str(importlib.util.find_spec(\"grouped_gemm\")),\"transformer_engine\":str(importlib.util.find_spec(\"transformer_engine\")),\"megatron\":str(importlib.util.find_spec(\"megatron\"))}))"
+    ],
+    "returncode": 0,
+    "stdout": "{\"python\": \"/opt/di-ps-venv/bin/python\", \"torch\": \"2.4.0+metax3.0.0.3\", \"grouped_gemm\": \"ModuleSpec(name='grouped_gemm', loader=<_frozen_importlib_external.SourceFileLoader object at 0x7fa8aca56cb0>, origin='/opt/conda/lib/python3.10/site-packages/grouped_gemm/__init__.py', submodule_search_locations=['/opt/conda/lib/python3.10/site-packages/grouped_gemm'])\", \"transformer_engine\": \"ModuleSpec(name='transformer_engine', loader=<_frozen_importlib_external.SourceFileLoader object at 0x7fa8aca56cb0>, origin='/opt/conda/lib/python3.10/site-packages/transformer_engine/__init__.py', submodule_search_locations=['/opt/conda/lib/python3.10/site-packages/transformer_engine'])\", \"megatron\": \"ModuleSpec(name='megatron', loader=None, submodule_search_locations=_NamespacePath(['/opt/di-ps/megatron', '/opt/di-ps/megatron/megatron', '/opt/conda/lib/python3.10/site-packages/megatron', '/opt/conda/lib/python3.10/site-packages/megatron']))\"}\n",
+    "stderr": "[LogService] File logging is disabled due to no permission to access directory \"/root/mxlog/umd/\" \n"
+  }
+}

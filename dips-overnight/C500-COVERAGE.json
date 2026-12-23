@@ -1,0 +1,59 @@
+{
+  "entryPoint": "c500_audit:provider",
+  "identicalMegatronHooks": true,
+  "checks": {
+    "metax": {
+      "visibility": {
+        "ok": true,
+        "value": {
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "genericAdmission": {
+        "ok": true,
+        "value": "metax"
+      },
+      "namedProfile": {
+        "ok": true,
+        "value": {
+          "MCCL_P2P_DISABLE": "0",
+          "MCCL_SHM_DISABLE": "1",
+          "MACA_SMALL_PAGESIZE_ENABLE": "1",
+          "CUDA_DEVICE_MAX_CONNECTIONS": "1"
+        }
+      },
+      "officialImage": {
+        "ok": true,
+        "value": null
+      },
+      "overlapP2P": {
+        "ok": false,
+        "error": "vendor Megatron does not yet support virtual pipeline or P2P overlap"
+      }
+    },
+    "audit-c500": {
+      "visibility": {
+        "ok": true,
+        "value": {
+          "CUDA_VISIBLE_DEVICES": "0"
+        }
+      },
+      "genericAdmission": {
+        "ok": true,
+        "value": "audit-c500"
+      },
+      "namedProfile": {
+        "ok": false,
+        "error": "unsupported execution profile/platform combination"
+      },
+      "officialImage": {
+        "ok": false,
+        "error": "vendor Worker image requires platform=metax"
+      },
+      "overlapP2P": {
+        "ok": false,
+        "error": "vendor Megatron does not yet support virtual pipeline or P2P overlap"
+      }
+    }
+  }
+}

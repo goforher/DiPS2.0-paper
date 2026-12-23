@@ -1,0 +1,11 @@
+{
+  "firstGpuStartUnix": 1796664780.8283675,
+  "deadlineUnix": 1796686380.8283675,
+  "totalGpuWallBudgetSeconds": 21600,
+  "includes": [
+    "smoke",
+    "inter-run gap",
+    "long run",
+    "teardown"
+  ]
+}

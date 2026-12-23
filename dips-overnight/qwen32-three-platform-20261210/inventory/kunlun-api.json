@@ -1,0 +1,18 @@
+{
+  "node": "kunlun",
+  "host": "ailab@10.201.6.48",
+  "container": "qwen38-full-mm-kunlun-20261130-r1",
+  "argv": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=15",
+    "ailab@10.201.6.48",
+    "sudo -n docker exec qwen38-full-mm-kunlun-20261130-r1 /opt/di-ps-venv/bin/python -c 'import torch,inspect,json; print(json.dumps(dict(torchVersion=torch.__version__,synchronizeModule=torch.cuda.synchronize.__module__,synchronizeSignature=str(inspect.signature(torch.cuda.synchronize)),memoryAllocatedModule=torch.cuda.memory_allocated.__module__,maxMemoryAllocatedModule=torch.cuda.max_memory_allocated.__module__,note=\"CPU import only; no tensor/device allocation or synchronization performed\")))'"
+  ],
+  "unixTime": 1796880106.042972,
+  "returncode": 0,
+  "stdout": "{\"torchVersion\": \"2.9.0+cu128\", \"synchronizeModule\": \"torch.cuda\", \"synchronizeSignature\": \"(device: 'Device' = None) -> None\", \"memoryAllocatedModule\": \"torch.cuda.memory\", \"maxMemoryAllocatedModule\": \"torch.cuda.memory\", \"note\": \"CPU import only; no tensor/device allocation or synchronization performed\"}\n",
+  "stderr": "XCCL /opt/di-ps-venv/lib/python3.10/site-packages/torch_xmlir/libbkcl.so loaded\n\u001b[35mSYMBOL_REWRITE \u001b[0m\u001b[32mtorch success\u001b[0m\n"
+}

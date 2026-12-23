@@ -1,0 +1,94 @@
+{
+  "utc": "2026-12-07T16:09:13.655454+00:00",
+  "host": "10.201.6.9",
+  "trainingStarted": false,
+  "checks": {
+    "gpu": {
+      "argv": [
+        "mx-smi"
+      ],
+      "returncode": 0,
+      "stdout": "mx-smi  version: 2.2.6\n\n=================== MetaX System Management Interface Log ===================\nTimestamp                                         : Tue Dec  8 01:09:13 2026\n\nAttached GPUs                                     : 8\n+---------------------------------------------------------------------------------+\n| MX-SMI 2.2.6                        Kernel Mode Driver Version: 2.16.0          |\n| MACA Version: 3.0.0.8               BIOS Version: 1.25.1.0                      |\n|------------------------------------+---------------------+----------------------+\n| GPU     NAME         Persistence-M | Bus-id              | GPU-Util      sGPU-M |\n| Temp    Pwr:Usage/Cap         Perf | Memory-Usage        | GPU-State            |\n|====================================+=====================+======================|\n| 0       MetaX C500             Off | 0000:08:00.0        | 0%            Native |\n| 35C     73W / 350W              P9 | 43245/65536 MiB     | Available            |\n+------------------------------------+---------------------+----------------------+\n| 1       MetaX C500             Off | 0000:09:00.0        | 1%            Native |\n| 35C     70W / 350W              P9 | 43565/65536 MiB     | Available            |\n+------------------------------------+---------------------+----------------------+\n| 2       MetaX C500             Off | 0000:0e:00.0        | 1%            Native |\n| 33C     68W / 350W              P9 | 43181/65536 MiB     | Available            |\n+------------------------------------+---------------------+----------------------+\n| 3       MetaX C500             Off | 0000:11:00.0        | 1%            Native |\n| 34C     70W / 350W              P9 | 43245/65536 MiB     | Available            |\n+------------------------------------+---------------------+----------------------+\n| 4       MetaX C500             Off | 0000:32:00.0        | 1%            Native |\n| 34C     71W / 350W              P9 | 43245/65536 MiB     | Available            |\n+------------------------------------+---------------------+----------------------+\n| 5       MetaX C500             Off | 0000:38:00.0        | 1%            Native |\n| 35C     71W / 350W              P9 | 43565/65536 MiB     | Available            |\n+------------------------------------+---------------------+----------------------+\n| 6       MetaX C500             Off | 0000:3b:00.0        | 1%            Native |\n| 34C     68W / 350W              P9 | 43181/65536 MiB     | Available            |\n+------------------------------------+---------------------+----------------------+\n| 7       MetaX C500             Off | 0000:3c:00.0        | 1%            Native |\n| 35C     69W / 350W              P9 | 43245/65536 MiB     | Available            |\n+------------------------------------+---------------------+----------------------+\n\n+---------------------------------------------------------------------------------+\n| Process:                                                                        |\n|  GPU                    PID         Process Name                 GPU Memory     |\n|                                                                  Usage(MiB)     |\n|=================================================================================|\n|  0                  3474053         python                       42368          |\n|  1                  3474054         python                       42688          |\n|  2                  3474055         python                       42304          |\n|  3                  3474056         python                       42368          |\n|  4                  3474057         python                       42368          |\n|  5                  3474058         python                       42688          |\n|  6                  3474059         python                       42304          |\n|  7                  3474060         python                       42368          |\n+---------------------------------------------------------------------------------+\n\nEnd of Log\n",
+      "stderr": ""
+    },
+    "memory": {
+      "argv": [
+        "cat",
+        "/proc/meminfo"
+      ],
+      "returncode": 0,
+      "stdout": "MemTotal:       2113510660 kB\nMemFree:        701543608 kB\nMemAvailable:   1735855308 kB\nBuffers:            9816 kB\nCached:         1036596452 kB\nSwapCached:            0 kB\nActive:         670349972 kB\nInactive:       712717900 kB\nActive(anon):    6446988 kB\nInactive(anon): 339694336 kB\nActive(file):   663902984 kB\nInactive(file): 373023564 kB\nUnevictable:       27952 kB\nMlocked:           27952 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nDirty:             23136 kB\nWriteback:           176 kB\nAnonPages:      346490780 kB\nMapped:          6484124 kB\nShmem:            127516 kB\nKReclaimable:    8108900 kB\nSlab:           11023660 kB\nSReclaimable:    8108900 kB\nSUnreclaim:      2914760 kB\nKernelStack:      138224 kB\nPageTables:      4263876 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    1056755328 kB\nCommitted_AS:   1993751608 kB\nVmallocTotal:   13743895347199 kB\nVmallocUsed:      650488 kB\nVmallocChunk:          0 kB\nPercpu:           400640 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:    200704 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:    13449444 kB\nDirectMap2M:    488501248 kB\nDirectMap1G:    1647312896 kB\n",
+      "stderr": ""
+    },
+    "load": {
+      "argv": [
+        "cat",
+        "/proc/loadavg"
+      ],
+      "returncode": 0,
+      "stdout": "5.19 6.13 4.19 8/9020 3540655\n",
+      "stderr": ""
+    },
+    "models": {
+      "argv": [
+        "ls",
+        "-l",
+        "/data/di-ps/models"
+      ],
+      "returncode": 0,
+      "stdout": "total 36\ndrwxr-xr-x 2 ailab ailab 4096 Oct 21 17:05 GLM-4-9B-0414\ndrwxr-xr-x 2 ailab ailab 4096 Oct 21 17:17 Qwen2.5-7B-Instruct\ndrwxr-xr-x 3 ailab ailab 4096 Dec  8 00:34 Qwen3-14B\ndrwxr-xr-x 3 ailab ailab 4096 Dec  8 00:34 Qwen3-4B\ndrwxr-xr-x 2 root  root  4096 Oct 13 12:14 Qwen3-8B-old-init\ndrwxr-xr-x 2 root  root  4096 Nov 18 22:48 kunlun-megatron-sft-20261118-r4-best\ndrwxr-xr-x 2 root  root   123 Oct 20 13:43 megatron-tiny-backend-contract-prepare-smoke-20261020\ndrwxr-xr-x 2 root  root   123 Oct 20 13:44 megatron-tiny-backend-contract-prepare-smoke-r2\ndrwxr-xr-x 2 root  root  4096 Nov 13 14:02 qwen3-8b-eval-base-20261113\ndrwxr-xr-x 2 root  root  4096 Nov 13 10:10 qwen3-sft-tokenizer\ndrwxr-xr-x 2 ailab ailab 4096 Nov 13 11:06 qwen3-sst2-sft-20261113-r1-best\n",
+      "stderr": ""
+    },
+    "git_head": {
+      "argv": [
+        "git",
+        "-C",
+        "/home/ailab/fzg/git/Di-PS-Distribute-3nodes",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stdout": "bd4c787c18240215ad84a7c34615bc1ec734442f\n",
+      "stderr": ""
+    },
+    "git_status": {
+      "argv": [
+        "git",
+        "-C",
+        "/home/ailab/fzg/git/Di-PS-Distribute-3nodes",
+        "status",
+        "--porcelain"
+      ],
+      "returncode": 0,
+      "stdout": " M README.md\n M docs/development/megatron-integration.md\n M docs/development/model-adaptation-tutorial.md\n M docs/index.md\n M example/qwen3.6-27b/convert.py\n M example/qwen3.6-27b/prepare_media.py\n M example/worker-data-split/README.md\n M example/worker-data-split/report.py\n M example/worker-data-split/run.py\n M src/di_ps/backends/implementation.py\n M src/di_ps/backends/megatron/admission.py\n M src/di_ps/backends/megatron/hot_path.py\n M src/di_ps/backends/megatron/model_services.py\n M src/di_ps/backends/megatron/probe.py\n M src/di_ps/backends/megatron/qwen36.py\n M src/di_ps/backends/megatron/recipe_bridge.py\n M src/di_ps/backends/megatron/runtime.py\n M src/di_ps/backends/platform_runtime.py\n M src/di_ps/backends/plugin_contract.py\n M src/di_ps/backends/training_runtime.py\n M src/di_ps/backends/worker_backend.py\n M src/di_ps/backends/worker_services.py\n M src/di_ps/distributed/backend_options.py\n M src/di_ps/distributed/cli.py\n M src/di_ps/distributed/job_recipe.py\n?? docs/development/figures/\n?? docs/development/megatron-bridge-platforms.md\n?? docs/development/megatron-bridge.md\n?? docs/development/model-adaptation-self-service.md\n?? docs/development/model-adaptation-self-service.pdf\n?? docs/development/new-model-adaptation-quickstart.md\n?? docs/development/new-model-adaptation-quickstart.pdf\n?? docs/development/new-model-adaptation-reference.md\n?? docs/development/new-model-adaptation.md\n?? docs/development/new-model-adaptation.pdf\n?? docs/development/new-model-training-runbook.md\n?? docs/development/project-image-r1/\n?? example/ascend-project-delivery/\n?? example/hf-model-onboarding/\n?? example/hf-multimodal-onboarding/\n?? example/kunlun-project-delivery/\n?? example/megatron-bridge-qwen36/\n?? example/megatron-bridge/\n?? example/model-adaptation-self-service/\n?? example/new-model-tutorial/\n?? example/qwen36-multimodal-flickr/\n?? example/qwen38-multimodal-full/\n?? example/tier3-pythia/\n?? example/worker-data-split-sst2/\n?? scripts/docs/render_model_adaptation_self_service.py\n?? scripts/docs/render_model_registration_screenshots.py\n?? scripts/docs/render_new_model_quickstart.py\n?? scripts/docs/render_new_model_tutorial.py\n?? src/di_ps/backends/megatron/bridge_ascend.py\n?? src/di_ps/backends/megatron/bridge_ascend_sources.py\n?? src/di_ps/backends/megatron/bridge_bindings.py\n?? src/di_ps/backends/megatron/bridge_parameter_io.py\n?? src/di_ps/backends/megatron/bridge_profile.py\n?? src/di_ps/backends/megatron/bridge_runtime.py\n?? src/di_ps/backends/megatron/bridge_services.py\n?? src/di_ps/training/media_preparation.py\n?? src/di_ps/weights/qwen35.py\n",
+      "stderr": ""
+    }
+  },
+  "assets": {
+    "/data/di-ps/datasets/raw/qwen2-7b/wikitext-2-raw-train.parquet": {
+      "exists": true,
+      "bytes": 6357543,
+      "sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7"
+    },
+    "/data/di-ps/datasets/multi-model/raw/wikitext-2-raw-validation.parquet": {
+      "exists": true,
+      "bytes": 657209,
+      "sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+    },
+    "/data/di-ps/overnight-20261202/shared/metadata.json": {
+      "exists": true,
+      "bytes": 475,
+      "sha256": "1935e2a1a5c0fa892ba04ea6d3ea5454d2beff0fbc7cb0952c6534496e37c991"
+    },
+    "/home/ailab/fzg/git/Di-PS-Distribute-3nodes/example/worker-data-split/prepare.py": {
+      "exists": true,
+      "bytes": 5808,
+      "sha256": "45550c57a19b6f31757bf071d9209e88045e0d15a29d0e984472a637def32cc2"
+    },
+    "/home/ailab/fzg/git/Di-PS-Distribute-3nodes/example/worker-data-split/README.md": {
+      "exists": true,
+      "bytes": 5370,
+      "sha256": "e2fd9c255320df9e64d48e3e97da0e59fe83cab11c86ac29d7df90f960dc4c32"
+    }
+  }
+}

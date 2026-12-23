@@ -1,0 +1,24 @@
+{
+  "verifiedAtUtc": "2026-12-10T10:27:50.001155+00:00",
+  "device": "MetaX C500",
+  "deviceIndices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "acceleratorProcessTableIdle": true,
+  "runningStudyTrainingOrObserverContainers": [],
+  "masterStatus": "SUCCEEDED",
+  "launcherExitCode": 0,
+  "dedicatedPostgres": {
+    "version": "16.10",
+    "port": 55483,
+    "shutdown": "server stopped",
+    "verification": "Parent operator ran pg_ctl -w stop after GPU and container cleanup"
+  }
+}

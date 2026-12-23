@@ -1,0 +1,33 @@
+diff --git a/src/di_ps/models/qwen_layout.py b/src/di_ps/models/qwen_layout.py
+--- a/src/di_ps/models/qwen_layout.py
++++ b/src/di_ps/models/qwen_layout.py
+@@ -56,6 +56,8 @@
+     pp_rank: int = 0,
+     ep: int = 1,
+     ep_rank: int = 0,
++    etp: int | None = None,
++    moe_expert_backend: str = "sequential",
+ ) -> dict[str, Any]:
+     # Transfer views share parameter storage but never belong to the autograd graph.
+     values = {name: value.detach() for name, value in model.named_parameters()}
+@@ -94,10 +96,18 @@
+                 expert = ep_rank * (config["num_experts"] // ep) + local_expert
+                 canonical = hf + f"mlp.experts.{expert}."
+                 local = native + f"mlp.experts.local_experts.{local_expert}."
+-                gate, up = values[local + "linear_fc1.weight"].chunk(2, dim=0)
++                if moe_expert_backend == "grouped-gemm":
++                    count = config["num_experts"] // ep
++                    hidden = config["hidden_size"]
++                    w1 = values[native + "mlp.experts.impl.weight1"].view(count, hidden, -1)
++                    w2 = values[native + "mlp.experts.impl.weight2"].view(count, -1, hidden)
++                    gate, up = w1[local_expert].transpose(0, 1).chunk(2, dim=0)
++                    bindings[canonical + "down_proj.weight"] = w2[local_expert].transpose(0, 1)
++                else:
++                    gate, up = values[local + "linear_fc1.weight"].chunk(2, dim=0)
++                    direct[canonical + "down_proj.weight"] = local + "linear_fc2.weight"
+                 bindings[canonical + "gate_proj.weight"] = gate
+                 bindings[canonical + "up_proj.weight"] = up
+-                direct[canonical + "down_proj.weight"] = local + "linear_fc2.weight"
+         else:
+             direct[hf + "mlp.down_proj.weight"] = native + "mlp.linear_fc2.weight"
+             gate, up = values[native + "mlp.linear_fc1.weight"].chunk(2, dim=0)

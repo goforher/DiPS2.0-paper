@@ -1,0 +1,121 @@
+{
+  "job": "q32-three-20261210-r4",
+  "eventCounts": {
+    "observer_ready": 1,
+    "header_arrived": 102,
+    "transfer_admitted": 96,
+    "transfer_done": 96,
+    "seal_accepted": 6,
+    "aggregate_begin": 2,
+    "aggregate_end": 2,
+    "published": 2,
+    "model_snapshot_begin": 1,
+    "model_snapshot_end": 1
+  },
+  "rounds": [
+    {
+      "version": 1,
+      "publishedBeijing": "2026-12-10T14:26:33.433391+08:00",
+      "contributions": {
+        "worker1": 2048,
+        "worker2": 2048,
+        "worker3": 2048
+      },
+      "serviceSeconds": 714.0433717723936,
+      "aggregateSeconds": 598.5182397924364,
+      "applySeconds": 115.52498667314649,
+      "downloads": {
+        "worker1": {
+          "ranks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "lastBeijing": "2026-12-10T14:30:29.512088+08:00"
+        },
+        "worker2": {
+          "ranks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "lastBeijing": "2026-12-10T14:30:33.690942+08:00"
+        },
+        "worker3": {
+          "ranks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "lastBeijing": "2026-12-10T14:30:33.788497+08:00"
+        }
+      }
+    },
+    {
+      "version": 2,
+      "publishedBeijing": "2026-12-10T14:41:53.810643+08:00",
+      "contributions": {
+        "worker2": 2048,
+        "worker1": 2048,
+        "worker3": 2048
+      },
+      "serviceSeconds": 569.1199596822262,
+      "aggregateSeconds": 455.9326826110482,
+      "applySeconds": 113.18723378330469,
+      "downloads": {
+        "worker1": {
+          "ranks": [],
+          "lastBeijing": null
+        },
+        "worker2": {
+          "ranks": [],
+          "lastBeijing": null
+        },
+        "worker3": {
+          "ranks": [],
+          "lastBeijing": null
+        }
+      }
+    }
+  ],
+  "masterFinal": {
+    "version": 1,
+    "status": "STOPPING",
+    "reason": "cluster orchestration failure",
+    "targetStatus": "CANCELLED",
+    "failureEvents": [],
+    "unconfirmedCleanup": [
+      "worker:worker3"
+    ],
+    "snapshotUnixTime": 1796884929.4563658
+  },
+  "psFinal": {
+    "version": 2,
+    "failure": null,
+    "parameterElements": 32762123264,
+    "tensorCount": 707
+  },
+  "finding": "Only v1 completed a global publication/download/train loop. PS v2 has no downloads and Master remains v1; not two completed loops.",
+  "fixedTimeoutSeconds": {
+    "io": 3600,
+    "controlGroup": 3660,
+    "lease": 3600,
+    "join": 1800,
+    "workerRuntime": 10800
+  }
+}

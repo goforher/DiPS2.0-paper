@@ -1,0 +1,23 @@
+2026-12-10T07:57:38Z
+shpj-muxi
+5.15.0-119-generic x86_64
+Architecture:                         x86_64
+Model name:                           Intel(R) Xeon(R) Platinum 8460Y+
+Thread(s) per core:                   2
+Socket(s):                            2
+50000
+6c3ee76654d51333c6d62995d0c02354488b64c8862f7f1c1819cabae004a385  /data/di-ps/placement-native-q3-1210-v1/frozen/src/di_ps/distributed/master.py
+59f59f600ba97922ce877110a3f738350dc7ee01e476dfb3c34eb339dbde593f  /data/di-ps/placement-native-q3-1210-v1/frozen/src/di_ps/distributed/ps.py
+ae656860ace4b210c9024f57202b5da3a35cbb074e286c8a2d31670174d0b69c  /data/di-ps/placement-native-q3-1210-v1/frozen-prediction.json
+2026-12-10T07:57:38Z
+PJ910000110017
+4.19.90-2102.2.0.0068.3.ctl2.aarch64 aarch64
+Architecture:                    aarch64
+Model name:                      Kunpeng-920
+BIOS Model name:                 HUAWEI Kunpeng 920 5250
+Thread(s) per core:              1
+Socket(s):                       4
+25000
+6c3ee76654d51333c6d62995d0c02354488b64c8862f7f1c1819cabae004a385  /mnt/k8s/di-ps/paper-huawei-20261210.MPCzYP/authorized-kit/frozen/src/di_ps/distributed/master.py
+59f59f600ba97922ce877110a3f738350dc7ee01e476dfb3c34eb339dbde593f  /mnt/k8s/di-ps/paper-huawei-20261210.MPCzYP/authorized-kit/frozen/src/di_ps/distributed/ps.py
+ae656860ace4b210c9024f57202b5da3a35cbb074e286c8a2d31670174d0b69c  /mnt/k8s/di-ps/placement-native-q3-1210-v1/frozen-prediction.json

@@ -1,0 +1,65 @@
+{
+  "format": "observed-window-before-terminal-failure-v1",
+  "status": "FAILED",
+  "reason": "ps:ps0: TimeoutError: async checkpoint drain timed out",
+  "lastDurableStep": 0,
+  "lastVersion": 12,
+  "lastWorkerSequences": {
+    "worker1": 8,
+    "worker2": 7
+  },
+  "windowClosedBeforeFailureSeconds": 2150.8289935588837,
+  "stepEvidence": "Native rank-zero stdout and Worker progress.json",
+  "decisionEvidence": "Native stdout receipts, PS result, Master state, window database snapshot",
+  "requestedDurationSeconds": 786.0,
+  "windowScore": {
+    "format": "async-contribution-score-v1",
+    "jobId": "8e79afcad19d4ec6b3e0816116f18582",
+    "runId": "9908525c88bb4fb393f3799adc7662dd",
+    "stepsPerSync": 1,
+    "startUnixTime": 1796892165.665571,
+    "endUnixTime": 1796892951.762801,
+    "elapsedSeconds": 786.0972299575806,
+    "firstExcludedEvent": 0,
+    "lastIncludedEvent": 6,
+    "startWorkerSequences": {
+      "worker1": 0,
+      "worker2": 0
+    },
+    "workerClockErrorBoundSeconds": 0,
+    "workers": {
+      "worker1": {
+        "processedTokens": 640,
+        "observedStepsInComputeAtCutoff": 0,
+        "publishedTokens": 640,
+        "rejectedTokens": 0,
+        "appliedFractionOfProcessed": 1.0,
+        "shareOfPublishedTokens": 1.0,
+        "publishedCarryInTokens": 0,
+        "appliedFromWindowProcessedTokens": 640,
+        "staleFromWindowProcessedTokens": 0,
+        "unsubmittedPartialRoundTokens": 0,
+        "decidedAfterWindowAppliedTokens": 0,
+        "decidedAfterWindowStaleTokens": 0,
+        "withoutObservedDecisionTokens": 0
+      },
+      "worker2": {
+        "processedTokens": 128,
+        "observedStepsInComputeAtCutoff": 1,
+        "publishedTokens": 0,
+        "rejectedTokens": 128,
+        "appliedFractionOfProcessed": 0.0,
+        "shareOfPublishedTokens": 0.0,
+        "publishedCarryInTokens": 0,
+        "appliedFromWindowProcessedTokens": 0,
+        "staleFromWindowProcessedTokens": 128,
+        "unsubmittedPartialRoundTokens": 0,
+        "decidedAfterWindowAppliedTokens": 0,
+        "decidedAfterWindowStaleTokens": 0,
+        "withoutObservedDecisionTokens": 0
+      }
+    },
+    "publishedTokens": 640,
+    "publishedTokensPerSecond": 0.8141486518589256
+  }
+}

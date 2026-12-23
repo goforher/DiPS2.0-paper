@@ -1,0 +1,391 @@
+diff --git a/src/di_ps/backends/megatron/platform_flash.py b/src/di_ps/backends/megatron/platform_flash.py
+index a8b2235..1749595 100644
+--- a/src/di_ps/backends/megatron/platform_flash.py
++++ b/src/di_ps/backends/megatron/platform_flash.py
+@@ -2,7 +2,6 @@
+ 
+ from __future__ import annotations
+ 
+-import sys
+ from typing import Any
+ 
+ import torch
+@@ -10,27 +9,14 @@ from megatron.core.transformer.dot_product_attention import DotProductAttention
+ 
+ 
+ class PlatformFlashAttention(DotProductAttention):  # type: ignore[misc]
+-    _causal_mask: torch.Tensor | None
+-
+     def __init__(self, *args: Any, **kwargs: Any) -> None:
+         super().__init__(*args, **kwargs)
+-        self.register_buffer("_causal_mask", None, persistent=False)
+-        if "metax" in torch.__version__.lower() or torch.version.cuda:
+-            from flash_attn import flash_attn_func
+-
+-            self._operation = flash_attn_func
+-            self._platform = (
+-                "kunlun"
+-                if "torch_xmlir" in sys.modules
+-                else "metax"
+-                if "metax" in torch.__version__.lower()
+-                else "cuda"
+-            )
+-        else:
+-            import torch_npu
++        from di_ps.platform.providers import active_hardware, hardware_provider
+ 
+-            self._operation = torch_npu.npu_fusion_attention
+-            self._platform = "ascend"
++        self._platform = active_hardware.get()
++        self._operation = hardware_provider(self._platform).megatron.flash_factory()
++        if not callable(self._operation):
++            raise TypeError("hardware flash_factory must return a differentiable callable")
+ 
+     def forward(
+         self,
+@@ -51,29 +37,9 @@ class PlatformFlashAttention(DotProductAttention):  # type: ignore[misc]
+         q, k, v = (x.permute(1, 0, 2, 3).contiguous() for x in (query, key, value))
+         if q.shape[1] != k.shape[1]:
+             raise ValueError("platform-flash supports causal self-attention only")
+-        if self._platform == "ascend":
+-            if self._causal_mask is None:
+-                self._causal_mask = torch.triu(
+-                    torch.ones((2048, 2048), device=q.device, dtype=torch.bool), diagonal=1
+-                )
+-            out = self._operation(
+-                q,
+-                k,
+-                v,
+-                head_num=q.shape[2],
+-                input_layout="BSND",
+-                atten_mask=self._causal_mask,
+-                scale=self.softmax_scale,
+-                keep_prob=1.0 - self.config.attention_dropout,
+-                sparse_mode=3,
+-            )[0]
+-        else:
+-            out = self._operation(
+-                q,
+-                k,
+-                v,
+-                dropout_p=self.config.attention_dropout if self.training else 0.0,
+-                softmax_scale=self.softmax_scale,
+-                causal=True,
+-            )
++        out = self._operation(
++            q, k, v,
++            dropout_p=self.config.attention_dropout if self.training else 0.0,
++            softmax_scale=self.softmax_scale,
++        )
+         return out.permute(1, 0, 2, 3).contiguous().flatten(2)
+diff --git a/src/di_ps/platform/builtin_hardware.py b/src/di_ps/platform/builtin_hardware.py
+new file mode 100644
+index 0000000..2d06b20
+--- /dev/null
++++ b/src/di_ps/platform/builtin_hardware.py
+@@ -0,0 +1,133 @@
++"""Built-in vendor implementation details; SDKs load only in owning ranks."""
++
++import importlib
++from functools import partial
++
++from di_ps.platform.providers import HardwareProvider, MegatronHardware
++
++
++def _environment(platform, devices):
++    from di_ps.platform.accelerator import _builtin_device_environment
++
++    return _builtin_device_environment(platform, devices)
++
++
++def _idle(platform, devices):
++    from di_ps.platform.accelerator import _require_builtin_idle
++
++    return _require_builtin_idle(platform, devices)
++
++
++def _before(platform, manifest):
++    if platform == "ascend":
++        from di_ps.platform.megatron_ascend import configure_allocator_environment
++
++        configure_allocator_environment()
++
++
++def _initialize(platform, torch, manifest, deterministic):
++    from di_ps.platform.accelerator import configure_cuda_precision
++
++    if deterministic and platform != "ascend":
++        raise ValueError("the vendor deterministic option currently targets Ascend only")
++    if platform == "ascend":
++        from di_ps.platform.megatron_ascend import install
++
++        adapter = install(deterministic=deterministic)
++        return dict(
++            adapter=adapter,
++            precisionPolicy=adapter["precisionPolicy"],
++            collectiveBackend="hccl",
++            deviceRuntime={
++                "torchNpuVersion": str(importlib.import_module("torch_npu").__version__)
++            },
++        )
++    if platform == "kunlun":
++        vendor = importlib.import_module("torch_xmlir")
++        if tuple(int(v) for v in str(torch.__version__).split(".")[:2]) < (2, 9):
++            raise RuntimeError("Kunlun Megatron requires vendor XPyTorch 2.9 or newer")
++        adapter = {"name": "XPyTorch CUDA-compatible API", "module": vendor.__file__}
++    else:
++        if platform == "metax" and "metax" not in str(torch.__version__).lower():
++            raise RuntimeError("MetaX Megatron requires the vendor MACA Torch build")
++        adapter = {"name": "MACA CUDA-compatible API" if platform == "metax" else "CUDA"}
++    return dict(
++        adapter=adapter,
++        precisionPolicy=configure_cuda_precision(torch),
++        collectiveBackend="nccl",
++        deviceRuntime={
++            "torchCudaVersion": str(torch.version.cuda),
++            **({"vendor": "XPyTorch"} if platform == "kunlun" else {}),
++        },
++    )
++
++
++def _after(platform, manifest, adapter):
++    if platform == "ascend":
++        from di_ps.platform.megatron_ascend import finish_megatron_install
++
++        adapter = finish_megatron_install()
++        if manifest.get("optimizerMode") == "megatron-distributed":
++            from di_ps.platform.ascend_native_optimizer import install_native_optimizer_types
++
++            adapter["nativeOptimizerTensorTypeAdaptations"] = install_native_optimizer_types()
++    return adapter
++
++
++def _flash(platform):
++    from di_ps.platform.flash_ops import AscendFlash, CudaCompatibleFlash
++
++    return AscendFlash() if platform == "ascend" else CudaCompatibleFlash()
++
++
++def _options(platform, torch, manifest, device):
++    if manifest.get("_collectiveBackend", "nccl") == "nccl" and platform != "kunlun":
++        return {"device_id": torch.device("cuda", device)}
++    return {}
++
++
++def _warm(platform, manifest, parallel, distributed, device):
++    if platform != "kunlun":
++        return
++    # Current XCCL needs all members to initialize before subset pipeline P2P.
++    for group in (
++        parallel.get_pipeline_model_parallel_group(),
++        parallel.get_data_parallel_group(with_context_parallel=True),
++        parallel.get_tensor_model_parallel_group(),
++    ):
++        if distributed.get_world_size(group) > 1:
++            distributed.barrier(group=group, device_ids=[device])
++
++
++def _launch(platform, manifest):
++    return {"CUDA_DEVICE_MAX_CONNECTIONS": "8"} if platform == "kunlun" else {}
++
++
++def _validate(platform, manifest):
++    if manifest.get("_deterministicRequested") and platform != "ascend":
++        raise ValueError("the vendor deterministic option currently targets Ascend only")
++
++
++def providers():
++    for name in ("cuda", "metax", "ascend", "kunlun"):
++        yield HardwareProvider(
++            name,
++            "1",
++            partial(_environment, name),
++            partial(_idle, name),
++            MegatronHardware(
++                *(
++                    partial(callback, name)
++                    for callback in (
++                        _before,
++                        _initialize,
++                        _after,
++                        _flash,
++                        _options,
++                        _warm,
++                        _launch,
++                        _validate,
++                    )
++                )
++            ),
++        )
+diff --git a/src/di_ps/platform/flash_ops.py b/src/di_ps/platform/flash_ops.py
+new file mode 100644
+index 0000000..db7577c
+--- /dev/null
++++ b/src/di_ps/platform/flash_ops.py
+@@ -0,0 +1,44 @@
++"""Vendor Flash operators. Public adapter input/output is BF16 BSND, causal.
++
++Factories must return differentiable callables accepting q/k/v, dropout_p and
++softmax_scale. They must execute the vendor Flash operator or fail, never fall back.
++"""
++
++
++class CudaCompatibleFlash:
++    def __init__(self):
++        from flash_attn import flash_attn_func
++
++        self.operation = flash_attn_func
++
++    def __call__(self, q, k, v, *, dropout_p, softmax_scale):
++        return self.operation(
++            q, k, v, dropout_p=dropout_p, softmax_scale=softmax_scale, causal=True
++        )
++
++
++class AscendFlash:
++    def __init__(self):
++        import torch_npu
++
++        self.operation = torch_npu.npu_fusion_attention
++        self.mask = None
++
++    def __call__(self, q, k, v, *, dropout_p, softmax_scale):
++        import torch
++
++        if self.mask is None or self.mask.device != q.device:
++            self.mask = torch.triu(
++                torch.ones((2048, 2048), device=q.device, dtype=torch.bool), diagonal=1
++            )
++        return self.operation(
++            q,
++            k,
++            v,
++            head_num=q.shape[2],
++            input_layout="BSND",
++            atten_mask=self.mask,
++            scale=softmax_scale,
++            keep_prob=1.0 - dropout_p,
++            sparse_mode=3,
++        )[0]
+diff --git a/src/di_ps/platform/providers.py b/src/di_ps/platform/providers.py
+new file mode 100644
+index 0000000..04df9bf
+--- /dev/null
++++ b/src/di_ps/platform/providers.py
+@@ -0,0 +1,116 @@
++"""SDK-free hardware contracts, discovered only from installed, trusted packages.
++
++Entry points in ``di_ps.hardware`` return HardwareProvider objects. Discovery is
++identical in the coordinator, supervisor and ranks; task data cannot import code.
++Megatron is the first backend contract, not a replacement training runtime.
++"""
++
++import re
++import threading
++from collections.abc import Callable
++from contextlib import contextmanager
++from contextvars import ContextVar
++from dataclasses import dataclass, fields
++from importlib.metadata import entry_points
++from typing import Any
++
++
++@dataclass(frozen=True)
++class MegatronHardware:
++    before_import: Callable[[dict], None]
++    initialize: Callable[[Any, dict, bool], dict]
++    after_import: Callable[[dict, dict], dict]
++    flash_factory: Callable[[], Any]
++    group_options: Callable[[Any, dict, int], dict]
++    warm_groups: Callable[[dict, Any, Any, int], None]
++    launch_environment: Callable[[dict], dict]
++    validate: Callable[[dict], None]
++
++
++@dataclass(frozen=True)
++class HardwareProvider:
++    name: str
++    version: str
++    device_environment: Callable[[list[int]], dict[str, str]]
++    require_idle: Callable[[list[int]], None]
++    megatron: MegatronHardware
++
++
++_PROVIDERS: dict[str, HardwareProvider] = {}
++_LOCK = threading.RLock()
++_LOADED = False
++_LOADING = False
++
++
++def register_hardware(provider: HardwareProvider) -> None:
++    if (
++        not isinstance(provider, HardwareProvider)
++        or not isinstance(provider.name, str)
++        or not re.fullmatch(r"[a-z][a-z0-9-]*", provider.name)
++        or provider.name in {"cpu", "biren", "huawei", "npu", "muxi", "nvidia"}
++        or not isinstance(provider.version, str)
++        or not provider.version.strip()
++        or not callable(provider.device_environment)
++        or not callable(provider.require_idle)
++        or not isinstance(provider.megatron, MegatronHardware)
++        or any(not callable(getattr(provider.megatron, f.name)) for f in fields(MegatronHardware))
++    ):
++        raise ValueError("invalid hardware provider contract")
++    with _LOCK:
++        if provider.name in _PROVIDERS:
++            raise ValueError("hardware provider already registered: " + provider.name)
++        _PROVIDERS[provider.name] = provider
++
++
++def _bootstrap() -> None:
++    global _LOADED, _LOADING
++    with _LOCK:
++        if _LOADED or _LOADING:
++            return
++        previous = dict(_PROVIDERS)
++        _LOADING = True
++        try:
++            from di_ps.platform.builtin_hardware import providers
++
++            for provider in providers():
++                register_hardware(provider)
++            for entry in sorted(entry_points(group="di_ps.hardware"), key=lambda e: e.name):
++                provider = entry.load()()
++                if not isinstance(provider, HardwareProvider) or provider.name != entry.name:
++                    raise ValueError("hardware entry point must return its named provider")
++                register_hardware(provider)
++        except BaseException:
++            _PROVIDERS.clear()
++            _PROVIDERS.update(previous)
++            raise
++        finally:
++            _LOADING = False
++        _LOADED = True
++
++
++def hardware_names() -> tuple[str, ...]:
++    _bootstrap()
++    with _LOCK:
++        return tuple(sorted(_PROVIDERS))
++
++
++def hardware_provider(name: str) -> HardwareProvider:
++    _bootstrap()
++    with _LOCK:
++        try:
++            return _PROVIDERS[name]
++        except (KeyError, TypeError):
++            raise ValueError("Megatron GPU hardware provider unavailable: " + repr(name)) from None
++
++
++active_hardware: ContextVar[str] = ContextVar("di_ps_hardware", default="cuda")
++
++
++@contextmanager
++def use_hardware(name: str):
++    hardware_provider(name)
++    token = active_hardware.set(name)
++    try:
++        yield
++    finally:
++        active_hardware.reset(token)

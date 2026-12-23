@@ -1,0 +1,131 @@
+{
+  "controlRevision": 42911,
+  "jobId": "a16617417ce8449ab1e93a143c710342",
+  "runId": "d41bfa36afaf407493448d07baf69048",
+  "status": "STOPPING",
+  "reason": "cluster orchestration failure",
+  "targetStatus": "CANCELLED",
+  "version": 1,
+  "psIds": [
+    "ps0"
+  ],
+  "partitionDigest": "3b2f28fa99189f81c9d5ee55d0adc45d542ec1217e345908b87692971e53a398",
+  "preparedPSs": [],
+  "formalMetadataCommit": false,
+  "durableStep": null,
+  "checkpointState": null,
+  "snapshotUnixTime": 1796884929.4563658,
+  "nodes": {
+    "ps:ps0": {
+      "instanceId": "9f6d3789d49f44c9adb6c7a5d37c7e62",
+      "lastHeartbeat": 12110522.69735861,
+      "progressAt": 12108256.144692458,
+      "exited": true,
+      "phase": "EXITED",
+      "exitReason": "cluster orchestration failure"
+    },
+    "worker:worker1": {
+      "instanceId": "1616a865bbbb4167ad1988ff089c8c5b",
+      "lastHeartbeat": 12110523.989906907,
+      "progressAt": 12109911.84535295,
+      "exited": true,
+      "phase": "EXITED",
+      "localStep": 32,
+      "trainingPhase": "WAITING_PS",
+      "exitReason": "cluster orchestration failure"
+    },
+    "worker:worker2": {
+      "instanceId": "63e5342e5b5b420a9b6f48cc6ee6caf7",
+      "lastHeartbeat": 12110524.482238917,
+      "progressAt": 12109901.823471736,
+      "exited": true,
+      "phase": "EXITED",
+      "localStep": 32,
+      "trainingPhase": "WAITING_PS",
+      "exitReason": "cluster orchestration failure"
+    },
+    "worker:worker3": {
+      "instanceId": "2aba8fa662a54398a54cf18bbf691bee",
+      "lastHeartbeat": 12110511.057032844,
+      "progressAt": 12109928.491320455,
+      "exited": false,
+      "phase": "TRAINING",
+      "localStep": 32,
+      "trainingPhase": "WAITING_PS"
+    }
+  },
+  "finishedWorkers": [],
+  "unconfirmedCleanup": [
+    "worker:worker3"
+  ],
+  "events": [
+    {
+      "event": "registered",
+      "node": "ps:ps0"
+    },
+    {
+      "event": "registered",
+      "node": "worker:worker1"
+    },
+    {
+      "event": "registered",
+      "node": "worker:worker2"
+    },
+    {
+      "event": "registered",
+      "node": "worker:worker3"
+    },
+    {
+      "event": "running",
+      "workers": 3
+    },
+    {
+      "event": "stop-requested",
+      "target": "CANCELLED",
+      "reason": "cluster orchestration failure"
+    }
+  ],
+  "eventHistory": {
+    "total": 6,
+    "retained": 6,
+    "journal": "/assets/jobs/q32-three-20261210-r4/state/master.events.jsonl"
+  },
+  "failureEvents": [],
+  "pendingWorkerFailures": {},
+  "roleFailureObservationSeconds": 0,
+  "asyncAlignment": null,
+  "drainRequest": null,
+  "drainRejection": null,
+  "workerRecoveryEnabled": false,
+  "workerRecovery": null,
+  "psReplicationRequest": null,
+  "workerHealth": {
+    "elapsedSeconds": 2281.2360244262964,
+    "workers": {
+      "worker1": {
+        "registered": true,
+        "exited": true,
+        "localStep": 32,
+        "phase": "WAITING_PS",
+        "heartbeatAgeSeconds": 12.584535542875528,
+        "progressAgeSeconds": 624.7290895003825
+      },
+      "worker2": {
+        "registered": true,
+        "exited": true,
+        "localStep": 32,
+        "phase": "WAITING_PS",
+        "heartbeatAgeSeconds": 12.092203533276916,
+        "progressAgeSeconds": 634.7509707137942
+      },
+      "worker3": {
+        "registered": true,
+        "exited": false,
+        "localStep": 32,
+        "phase": "WAITING_PS",
+        "heartbeatAgeSeconds": 25.517409605905414,
+        "progressAgeSeconds": 608.0831219945103
+      }
+    }
+  }
+}

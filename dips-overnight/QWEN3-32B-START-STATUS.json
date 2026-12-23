@@ -1,0 +1,112 @@
+{
+  "observedUnix": 1796662893.0275953,
+  "remoteRoot": "/data/di-ps/overnight-20261202/qwen3-32b-performance-20261208",
+  "status": {
+    "phase": "WAITING_FOR_VERIFIED_DOWNLOAD",
+    "utc": "2026-12-07T17:00:13.935674+00:00",
+    "gpuTrainingStarted": false
+  },
+  "downloadedIncludingPartialBytes": 28095321959,
+  "downloadTail": [
+    "{\"event\": \"chunk\", \"file\": \"model-00002-of-00017.safetensors\", \"start\": 1610612736, \"bytes\": 15770583040, \"elapsed\": 708.72, \"MBps\": 22.25}",
+    "{\"event\": \"chunk\", \"file\": \"model-00008-of-00017.safetensors\", \"start\": 1610612736, \"bytes\": 15837691904, \"elapsed\": 712.36, \"MBps\": 22.23}",
+    "{\"event\": \"chunk\", \"file\": \"model-00007-of-00017.safetensors\", \"start\": 1610612736, \"bytes\": 15904800768, \"elapsed\": 713.85, \"MBps\": 22.28}",
+    "{\"event\": \"chunk\", \"file\": \"model-00010-of-00017.safetensors\", \"start\": 1610612736, \"bytes\": 15971909632, \"elapsed\": 733.25, \"MBps\": 21.78}",
+    "{\"event\": \"chunk\", \"file\": \"model-00011-of-00017.safetensors\", \"start\": 1610612736, \"bytes\": 16039018496, \"elapsed\": 734.57, \"MBps\": 21.83}"
+  ],
+  "data": {
+    "seed": 42,
+    "sequenceLength": 128,
+    "modelRevision": "9216db5781bf21249d130ec9da846c4624c16137",
+    "workerCount": 1,
+    "workerPartition": "full dataset (single Worker)",
+    "splits": {
+      "train": {
+        "rawPath": "/data/di-ps/datasets/raw/qwen2-7b/wikitext-2-raw-train.parquet",
+        "rawSha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "rows": 19697,
+        "supervisedTokens": 2521216,
+        "excludedMatchingTrainDocuments": 0,
+        "usedTokenStreamPrefix": 2540913,
+        "droppedOrUnusedTokens": 86,
+        "npzSha256": "c9101d6a43e6cd875df7b3c415885017fccca6598bfcd5d9a9f66e6ba3081320"
+      },
+      "validation": {
+        "rawPath": "/data/di-ps/datasets/multi-model/raw/wikitext-2-raw-validation.parquet",
+        "rawSha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "rows": 64,
+        "supervisedTokens": 8192,
+        "excludedMatchingTrainDocuments": 244,
+        "usedTokenStreamPrefix": 8256,
+        "droppedOrUnusedTokens": 254441,
+        "npzSha256": "2cf9636c588aaba96a45ca35587de701d9ad00f136c63326536ec664a354ff03"
+      }
+    },
+    "tokenizerSha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "note": "Fixed shuffled packed rows; one Worker; cyclic epochs counted as consumption, unique coverage separate. Validation first 64 packed rows after exact normalized train-text exclusion; evaluate 16 per sync, full 64 periodically."
+  },
+  "recipe": {
+    "model": "Qwen3-32B",
+    "tag": "smoke",
+    "workerCount": 1,
+    "devices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "tp": 8,
+    "pp": 1,
+    "dp": 1,
+    "sequenceLength": 128,
+    "microBatch": 1,
+    "accumulation": 1,
+    "stepsPerSync": 1,
+    "compute": "BF16",
+    "masterAndMoments": "FP32",
+    "optimizer": "existing DI_PS_MATCHED_DEVICE_ADAM=1 blockwise AdamW",
+    "source": "frozen layout-decision/source-bd4c787",
+    "noOldNewSpeedupClaim": true,
+    "budget": "21600 seconds from first GPU smoke container, including smoke and cleanup",
+    "noDurableResume": true
+  },
+  "toolHashes": {
+    "qwen32-prepare-data.py": "67ecaa4bea738f37249d6e852b22b7161152396711d47f11b2fa3605b51224ef",
+    "ps_observed.py": "67fe3540368a606d712b52b51cf20c86a1027ee39431786ea49230aa6a4caa00",
+    "qwen32-prepare-job.py": "1616ceaf450639159e0f42a2e26d055e8fc8a76768e49ab05cf952d59e6562e5",
+    "qwen32-container.sh": "9dff091bd1b785f31777b90b32816b375b66652e2abd63165d698e14cdf31b3b",
+    "qwen32-deadline.py": "50e7db673753d5af60a2c1b58666005d12f6beeceda88a9ff0cf00f0500ac326",
+    "qwen32_snapshot.py": "c242839e9cce0b6e093e66928ff2450f51c10eb8de6ba6d5c1656b141d8d8209",
+    "qwen32-supervise.py": "414c2a1d5ce78a5143266024d9ab3111e90283318e6c6fc1ed807f26891d0f28"
+  },
+  "snapshotProbe": {
+    "valuesEqual": true,
+    "hashEqual": true,
+    "events": [
+      [
+        [
+          "model_snapshot_begin"
+        ],
+        {
+          "version": 1,
+          "bytes": 128
+        }
+      ],
+      [
+        [
+          "model_snapshot_end"
+        ],
+        {
+          "version": 1,
+          "seconds": 0.0007452769204974174
+        }
+      ]
+    ]
+  },
+  "gpu": "mx-smi  version: 2.2.6\n\n=================== MetaX System Management Interface Log ===================\nTimestamp                                         : Tue Dec  8 02:01:33 2026\n\nAttached GPUs                                     : 8\n+---------------------------------------------------------------------------------+\n| MX-SMI 2.2.6                        Kernel Mode Driver Version: 2.16.0          |\n| MACA Version: 3.0.0.8               BIOS Version: 1.25.1.0                      |\n|------------------------------------+---------------------+----------------------+\n| GPU     NAME         Persistence-M | Bus-id              | GPU-Util      sGPU-M |\n| Temp    Pwr:Usage/Cap         Perf | Memory-Usage        | GPU-State            |\n|====================================+=====================+======================|\n| 0       MetaX C500             Off | 0000:08:00.0        | 0%            Native |\n| 33C     61W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 1       MetaX C500             Off | 0000:09:00.0        | 0%            Native |\n| 33C     57W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 2       MetaX C500             Off | 0000:0e:00.0        | 0%            Native |\n| 32C     56W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 3       MetaX C500             Off | 0000:11:00.0        | 0%            Native |\n| 32C     57W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 4       MetaX C500             Off | 0000:32:00.0        | 0%            Native |\n| 32C     58W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 5       MetaX C500             Off | 0000:38:00.0        | 0%            Native |\n| 33C     58W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 6       MetaX C500             Off | 0000:3b:00.0        | 0%            Native |\n| 32C     56W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n| 7       MetaX C500             Off | 0000:3c:00.0        | 0%            Native |\n| 33C     56W / 350W              P0 | 858/65536 MiB       | Available            |\n+------------------------------------+---------------------+----------------------+\n\n+---------------------------------------------------------------------------------+\n| Process:                                                                        |\n|  GPU                    PID         Process Name                 GPU Memory     |\n|                                                                  Usage(MiB)     |\n|=================================================================================|\n|  no process found                                                               |\n+---------------------------------------------------------------------------------+\n\nEnd of Log\n",
+  "supervisorProcesses": "3770952 python3 -u /data/di-ps/overnight-20261202/qwen3-32b-performance-20261208/tools/qwen32-supervise.py\n"
+}
