@@ -1,0 +1,68 @@
+% Official ACM SIGCOMM 2027 two-column 10pt review template
+\documentclass[sigplan,review]{acmart}
+
+\usepackage{balance}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{enumitem}
+
+\emergencystretch=1em
+\setlist[itemize]{leftmargin=1.2em, topsep=3pt, itemsep=2.5pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.4em, topsep=3pt, itemsep=2.5pt, parsep=0pt}
+
+% Copyright and Conference settings (matching official SIGCOMM 2027 template)
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\settopmatter{printacmref=false, printccs=false, printfolios=true}
+\acmConference{ACM SIGCOMM 2027 Conference}{August 8--12, 2027}{Bangkok, Thailand}
+
+% Helper macro for pending quantitative placeholders
+\definecolor{todocolor}{HTML}{864421}
+\newcommand{\todo}[1]{{\color{todocolor}\textbf{[TBD:}\enspace\emph{#1}\textbf{]}}}
+\newcommand{\paperid}{TBD}
+\pdfstringdefDisableCommands{\def\\{ - }}
+
+\title[Beyond Di-PS]{Experience: Beyond Di-PS\\Building a Composable, Predictable, and Operable Platform for Heterogeneous LLM Training}
+
+\author{Paper \#\paperid}
+\renewcommand{\shortauthors}{Paper \#\paperid}
+
+\begin{document}
+
+\maketitle
+
+\input{introduction}
+
+% Section stubs so cross-references (\S3--\S8) resolve to real section numbers
+\section{Background and Operational Characterization}
+\label{sec:background}
+\todo{Background, $D_{\mathrm{WAN}}$ communication demand model, and motivating operational characterization.}
+
+\section{Composable Platform Architecture}
+\label{sec:composable}
+\todo{Model, Hardware Provider, Training Backend, and Communication Backend decoupling; canonical parameter representation; export--readback contract.}
+
+\section{Pre-Launch Planning and CPU Emulation}
+\label{sec:planning}
+\todo{Planner formulation under low-frequency synchronization and CPU Emulator design.}
+
+\section{Stabilizing Low-Frequency Synchronization}
+\label{sec:stability}
+\todo{Improved gradient descent algorithm for mitigating loss spikes under low-frequency global synchronization while preserving high compute efficiency.}
+
+\section{Operable Fleet Management and Recovery}
+\label{sec:operable}
+\todo{Unified Dashboard \& Telemetry, Coordinator fault diagnosis/recovery, and cursor-based Data Distributor.}
+
+\section{Evaluation}
+\label{sec:eval}
+\todo{Full-scale 10K+ deployment of Di-PS 2.0 and controlled multi-vendor ablations.}
+
+\section{Operational Lessons and Related Work}
+\label{sec:lessons}
+\todo{Transferable operational lessons, related work, and conclusion.}
+
+\balance
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{reference}
+
+\end{document}
