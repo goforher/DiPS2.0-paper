@@ -5,6 +5,8 @@
 \usepackage{xcolor}
 \usepackage{array}
 \usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,fit,backgrounds,positioning}
 
 \emergencystretch=1em
 \setlist[itemize]{leftmargin=1.2em, topsep=3pt, itemsep=2.5pt, parsep=0pt}
@@ -32,10 +34,7 @@
 
 \input{introduction}
 
-% Section stubs so cross-references (\S3--\S8) resolve to real section numbers
-\section{Background and Operational Characterization}
-\label{sec:background}
-\todo{Background, $D_{\mathrm{WAN}}$ communication demand model, and motivating operational characterization.}
+\input{background}
 
 \section{Composable Platform Architecture}
 \label{sec:composable}
