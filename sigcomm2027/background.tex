@@ -2,50 +2,84 @@
 \section{Background and Operational Characterization}
 \label{sec:background}
 
-To ground the design of Di-PS~2.0, we first review the execution and state lifecycle of the original Di-PS framework~(\S\ref{sec:bg-model}), then analyze why inter-cluster communication and PS bottlenecks emerge even when average PS utilization appears low~(\S\ref{sec:bg-network}), summarize empirical findings from multi-vendor production operation~(\S\ref{sec:bg-prod}), and present the Di-PS~2.0 platform architecture~(\S\ref{sec:bg-overview}).
+We review Di-PS's execution model and four-state operational lifecycle~(\S\ref{sec:bg-model}), analyze why average cross-cluster bandwidth hides peak PS contention~(\S\ref{sec:bg-network}), present empirical observations across composability, provisioning, and operability~(\S\ref{sec:bg-prod}), and summarize the Di-PS~2.0 platform architecture~(\S\ref{sec:bg-overview}).
 
-\subsection{Di-PS Execution Model and State Lifecycle}
+\subsection{Di-PS Execution Model and Four-State Lifecycle}
 \label{sec:bg-model}
 
-\textbf{Two-stage cross-cluster training.}
-Di-PS~\cite{li2026dips} decouples frequent intra-cluster communication from infrequent inter-cluster synchronization. Accelerators within each cluster are grouped into one or more \emph{workers}. Each worker~$i$ maintains a local model replica partitioned across its processes---each identified by a \emph{rank}---using intra-cluster hybrid parallelism (tensor, pipeline, data, and/or expert parallelism) over high-bandwidth RDMA fabrics. Worker~$i$ runs $H_i$ local optimization steps (e.g., AdamW) independently, then exports its updated parameters to a logically centralized, physically distributed Parameter Server (PS) over inter-cluster TCP links. A \emph{leader PS} orchestrates control signaling (gRPC), while $K$ CPU \emph{follower PSs} shard model layers and outer optimizer states (Nesterov) and stream parameters via multi-threaded ZeroMQ~\cite{li2026dips}.
+\textbf{Two-stage cross-cluster execution.}
+Di-PS~\cite{li2026dips} separates frequent intra-cluster communication from infrequent inter-cluster synchronization. Accelerators within a cluster are grouped into one or more \emph{workers}. Each worker~$i$ partitions a local model replica across processes---each identified by a \emph{rank}---using intra-cluster hybrid parallelism (TP, PP, DP, and/or EP) over high-bandwidth RDMA fabrics. Worker~$i$ executes $H_i$ local optimizer steps (e.g., AdamW), then exports parameters over inter-cluster TCP links to a logically centralized, physically distributed Parameter Server (PS): a \emph{leader PS} coordinates control signaling (gRPC), while $K$ CPU \emph{follower PSs} shard model layers and outer optimizer states (Nesterov) and stream tensors via multi-threaded ZeroMQ~\cite{li2026dips}.
 
-\textbf{Asynchronous outer optimization and update admission.}
-After $H_i$ local steps, worker~$i$ submits its local weights~$\theta_i$ together with its base global version~$b_i$ and consumed token count~$n_i$. Unlike synchronous two-stage methods (e.g., DiLoCo~\cite{diloco}) that block until all workers finish, the leader PS waits up to a bounded grace period~$\tau_{\mathrm{grace}}$ after an arrival to batch nearby submissions. It then aggregates per-shard pseudo-gradient norms $G_t^i = \sum_{k=1}^{K} \|\Delta_t^{k,i}\|_2$ across all $K$ follower PSs and evaluates an exponentially weighted moving-average anomaly score~$E_t^i$. Submissions exceeding the outlier threshold ($\beta\max(E)$) are excluded from the round; accepted submissions are combined via consumed-token weighted averaging to update the global model~$\theta$, after which participating workers fetch the new global version~\cite{li2026dips}.
+\textbf{Asynchronous outer update and admission.}
+Upon completing $H_i$ steps, worker~$i$ submits local weights~$\theta_i$ with its base global version~$b_i$ and consumed token count~$n_i$. Unlike synchronous two-stage methods (e.g., DiLoCo~\cite{diloco}), the leader PS waits up to a dynamic grace period~$\tau_{\mathrm{grace}}$ to batch concurrent arrivals, while deferring new push requests during active update and pull phases~\cite[\S4.1]{li2026dips}. Follower PSs compute per-shard pseudo-gradient norms $G_t^i = \sum_{k=1}^{K} \|\Delta_t^{k,i}\|_2$; the leader evaluates an exponentially weighted anomaly score~$E_t^i$, excludes outliers exceeding $\beta\max(E)$, averages accepted updates weighted by consumed tokens to produce a new global model~$\theta$, and notifies participants to pull the updated parameters~\cite{li2026dips}.
 
-\textbf{Three distinct operational milestones.}
-Operating Di-PS across heterogeneous deployments requires distinguishing three milestones that conventional single-cluster training metrics often conflate:
+\textbf{Four distinct operational milestones.}
+Single-cluster metrics conflate execution progress with global training progress. Operating heterogeneous cross-cluster training requires tracking four distinct states (Figure~\ref{fig:lifecycle}):
 \begin{enumerate}
-\item \emph{Local completion}: a worker finishes $H_i$ local steps and reports local throughput and accelerator utilization.
-\item \emph{Global publication}: the PS accepts the submission into a new global version~$v$, translating local work into \emph{published tokens}.
-\item \emph{Readback and durable checkpointing}: workers download and install version~$v$ into their next forward pass, and the platform persists consistent model, optimizer, and data-cursor state required for fault recovery.
+\item \emph{Local completion}: a worker executes $H_i$ steps and reports local throughput and accelerator utilization.
+\item \emph{Global publication}: the PS accepts the submission into a new global version~$v$, converting local work into \emph{accepted tokens}.
+\item \emph{Local installation}: participating workers (and excluded workers resynchronizing after rejection) fetch and install version~$v$ into their next forward pass.
+\item \emph{Durable commitment}: consistent global weights, optimizer state, and data-stream cursor are persisted so training can safely resume after failures.
 \end{enumerate}
-Operational failures in Di-PS~2.0 consistently manifest in the gaps between these milestones: a worker can complete local steps while contributing zero publications (excluded stale updates), transmit outdated local weights despite wire-level agreement, or receive a published version without a durable checkpoint from which training can safely resume.
 
-\subsection{Communication Demand and the Peak--Average Mismatch}
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+    font=\sffamily\scriptsize,
+    >=Stealth,
+    st/.style={draw=black!80, rounded corners=2pt, fill=white, align=center, minimum height=0.62cm, inner xsep=4.5pt, inner ysep=2.5pt},
+    acc/.style={st, fill=blue!7, thick},
+    rej/.style={st, fill=red!7, draw=red!65!black},
+    arr/.style={->, thick, draw=black!75}
+]
+\node[st]  (comp) at (0.0,  0.00) {\textbf{1. Local Completion}\\{\tiny Local util.\ \& tok/s}};
+\node[acc] (pub)  at (3.95, 0.00) {\textbf{2. Global Publication}\\{\tiny Accepted into version $v$}};
+\node[rej] (rej)  at (3.95, 0.96) {\textbf{Excluded / Stale}\\{\tiny 0 accepted tokens}};
+\node[st]  (inst) at (7.95, 0.48) {\textbf{3. Local Installation}\\{\tiny Active in next forward}};
+\node[st, fill=green!7] (dur) at (7.95,-0.48) {\textbf{4. Durable Commitment}\\{\tiny Recoverable ckpt + cursor}};
+
+\draw[arr] (comp.east) -- node[above, font=\sffamily\tiny]{Accepted} (pub.west);
+\draw[arr, draw=red!65!black] (comp.north) |- node[pos=0.72, above, font=\sffamily\tiny, text=red!65!black]{Outlier} (rej.west);
+\draw[arr, dashed, draw=black!60] (rej.east) -- ++(0.92,0) node[midway, above, font=\sffamily\tiny]{Resync} |- ([yshift=0.12cm]inst.west);
+\draw[arr] ([yshift=0.10cm]pub.east) -- ++(0.35,0) |- node[pos=0.74, below, font=\sffamily\tiny]{Readback} ([yshift=-0.12cm]inst.west);
+\draw[arr] ([yshift=-0.10cm]pub.east) -- ++(0.35,0) |- node[pos=0.74, below, font=\sffamily\tiny]{Persist} (dur.west);
+\end{tikzpicture}%
+}
+\caption{Four operational milestones separating local compute from verified global progress and recoverability.}
+\label{fig:lifecycle}
+\end{figure}
+
+Every platform pillar maps directly to transitions in Figure~\ref{fig:lifecycle}: \emph{Composability} guarantees correct parameter export and installation ($1{\to}2{\to}3$); \emph{Predictability} maximizes conversion from local completion to global publication ($1{\to}2$); and \emph{Operability} exposes all four states while ensuring durable commitment and restored publication after faults ($2{\to}4$, recovery$\,{\to}\,2$).
+
+\subsection{Communication Demand and Peak--Average Mismatch}
 \label{sec:bg-network}
 
-A central question raised by our prior work is why PS contention and network bottlenecks become critical in Di-PS~2.0 when the original Di-PS reported over 95\% average idle time at follower PSs during its 100B production run~\cite{li2026dips}. Answering this question requires distinguishing \emph{average} inter-cluster traffic from \emph{peak} concurrent load.
+Why do PS contention and inter-cluster network bottlenecks become critical in Di-PS~2.0 when the original Di-PS reported over 95\% average idle time at follower PSs during its 100B production run~\cite{li2026dips}? The answer lies in the gap between \emph{average} traffic and \emph{peak} concurrent load.
 
-\textbf{A first-order average demand model.}
-Let $S$ denote the one-way byte size of one full model exchange (e.g., $S \approx 200\,\text{GB}$ for a 100B model in 16-bit precision), $H_i$ the local synchronization interval of worker~$i$, and $t_i$ its mean local step time. When local computation dominates each exchange cycle, the aggregate average bidirectional inter-cluster bandwidth demand across $N$ active workers is approximated by
+\textbf{Communication demand and efficiency metrics.}
+Let $S$ be the one-way transfer size of a full model copy (e.g., $S \approx 200\,\text{GB}$ for a 100B model in 16-bit precision), $H_i$ the local interval of worker~$i$, $t_i$ its mean local step time, and $T_i^{\mathrm{exposed}}$ the exchange and wait time not overlapped with local computation. Across $N$ active workers, average bidirectional inter-cluster bandwidth demand is
 \begin{equation}
 \label{eq:dwan}
-D_{\mathrm{WAN}} \approx \sum_{i=1}^{N} \frac{2S}{H_i t_i}.
+D_{\mathrm{WAN}} \approx \sum_{i=1}^{N} \frac{2S}{H_i t_i + T_i^{\mathrm{exposed}}},
 \end{equation}
-Equation~\eqref{eq:dwan} captures three fundamental scaling levers: (i)~sustaining high compute efficiency over slow inter-cluster links favors large~$H_i$ (low global synchronization frequency) to amortize transfer time; (ii)~splitting the same pool of accelerators into more independent workers increases~$N$ and directly multiplies full-model traffic (in our controlled eight-accelerator trials in \S\ref{sec:eval}, splitting one worker into two doubled bidirectional traffic from 30.46\,GB to 60.92\,GB per round); and (iii)~deploying faster accelerators shrinks~$t_i$ and raises inter-cluster bandwidth demand unless $H_i$ grows proportionally.
+which simplifies to $\sum_i 2S/(H_i t_i)$ when local computation dominates. Evaluating heterogeneous layouts requires separating three distinct metrics: (i)~\emph{bytes per worker exchange} ($2S$ bidirectional per submission/readback; e.g., splitting one eight-accelerator worker into two in \S\ref{sec:eval} doubled total per-round volume from 30.46\,GB to 60.92\,GB across the two workers); (ii)~\emph{aggregate WAN rate} $D_{\mathrm{WAN}}$ (bytes/s); and (iii)~\emph{WAN bytes per accepted token},
+\begin{equation}
+\label{eq:cwan}
+C_{\mathrm{WAN}} = \frac{\text{Total inter-cluster bytes transferred}}{\text{Tokens represented by accepted updates}},
+\end{equation}
+which jointly captures synchronization frequency, worker partitioning, and bandwidth wasted on excluded updates.
 
-\textbf{Why average headroom hides peak bottlenecks.}
-Equation~\eqref{eq:dwan} fails to predict real deployment bottlenecks because cross-cluster exchanges are highly bursty, all-or-nothing transfers coupled with stateful CPU aggregation. In the original Di-PS 100B deployment~\cite{li2026dips}, nine clusters synchronized roughly once every two hours across 16 follower PSs, keeping average PS utilization below 5\% even though individual readback bursts reached 16.4\,Gb/s on 25\,Gb/s links and aggregate PS memory exceeded 2,000\,GB. Under broader multi-team platform usage, three factors drive severe peak contention regardless of low average~$D_{\mathrm{WAN}}$:
+\textbf{Why low average demand conceals peak contention.}
+In the original 100B deployment~\cite{li2026dips}, nine clusters exchanged roughly every two hours across 16 follower PSs, keeping average PS utilization below 5\% even as readback bursts reached 16.4\,Gb/s on 25\,Gb/s links (65.6\% instantaneous load) and aggregate PS memory exceeded 2,000\,GB. While that deployment did not saturate its links, its bursty profile foreshadows three operational pitfalls as workloads diversify:
 \begin{itemize}
-\item \emph{Matching update frequencies vs.\ aligning arrival times.}
-To prevent slower heterogeneous workers from computing on stale global versions and being excluded as outliers, operators adjust $H_i$ so that $H_i t_i$ is comparable across workers. However, matching update \emph{frequencies} is not equivalent to aligning update \emph{arrivals}: two workers can each synchronize every 100 seconds while staggering their uploads by 50 seconds. When exchanges become temporally aligned, $N$ concurrent full-model transfers collide at the PS, creating an $N\times$ burst across ingress/egress links, receive buffers, and CPU aggregation queues.
-\item \emph{Non-monotonic scaling of PS resources.}
-Naive over-\hspace{0pt}provisioning cannot eliminate these bottlenecks. Increasing follower PS shards~$K$ beyond the active per-worker sender concurrency ($|W_t| = \min(|M_t|, K)$~\cite{li2026dips}) yields no additional transfer parallelism while shrinking per-shard messages (degrading ZeroMQ throughput), amplifying tail latency across the leader PS's global norm barrier ($\max_{k \le K} T_{\mathrm{PS},k}$), and increasing PS-layer failure exposure ($\propto K$). Similarly, PS outer updates (subtraction, L2 norms, Nesterov momentum, and serialization) are memory-bandwidth-bound rather than compute-bound: adding CPU cores beyond DRAM-channel saturation induces cross-NUMA traffic and kernel memory-allocation contention without accelerating service time.
-\item \emph{Compute-efficiency vs.\ convergence tension.}
-While increasing~$H_i$ lowers average $D_{\mathrm{WAN}}$, large intervals allow local replicas to drift further apart between exchanges and trigger disruptive loss spikes upon global updates---a convergence constraint that cannot be resolved by adding network bandwidth or PS servers alone.
+\item \emph{Arrival coordination under $\tau_{\mathrm{grace}}$ is non-monotonic.}
+Matching heterogeneous update \emph{frequencies} ($H_i t_i \approx H_j t_j$) does not imply aligning arrival \emph{timestamps}. Because Di-PS batches arrivals within $\tau_{\mathrm{grace}}$ and defers new pushes during active update/pull phases~\cite[\S4.1]{li2026dips}, arrival timing creates a three-way trade-off: tightly aligned arrivals share one outer update but trigger $N\times$ concurrent transfer and memory-buffer bursts; moderately staggered arrivals within $\tau_{\mathrm{grace}}$ soften instantaneous link contention while preserving shared updates; overly dispersed arrivals reduce link bursts but trigger more serialized outer updates, block subsequent pushes during restricted phases, and widen version staleness. \todo{Insert motivating experiment comparing staggered, partially overlapping, and aligned arrivals at equal $D_{\mathrm{WAN}}$ on peak link util, PS queueing/memory, P95 latency, and accepted tok/s.}
+\item \emph{PS scaling exhibits diminishing and negative returns.}
+Throwing more PS shards or CPU cores at bursty exchanges is not monotonically beneficial: communication parallelism ($\min(|M_t|, K)$~\cite{li2026dips}), DRAM memory bandwidth for outer updates, leader-PS global norm dependencies, and multi-shard fault probability ($1-(1-p)^K$) impose competing scaling limits that we quantify in \S\ref{sec:planning} and \S\ref{sec:eval}.
+\item \emph{Large $H_i$ trades network overhead against convergence stability.}
+Raising $H_i$ lowers $D_{\mathrm{WAN}}$ to keep compute efficiency high, yet wider local drift can trigger loss spikes upon global updates (\S\ref{sec:stability})---a constraint that extra network or PS capacity alone cannot fix.
 \end{itemize}
-Consequently, turning heterogeneous clusters into effective training capacity requires joint compute--network--PS planning (\S\ref{sec:planning}) paired with spike-resilient low-frequency optimization (\S\ref{sec:stability}).
 
 \begin{figure*}[t]
 \centering
@@ -53,73 +87,93 @@ Consequently, turning heterogeneous clusters into effective training capacity re
 \begin{tikzpicture}[
     font=\sffamily\footnotesize,
     >=Stealth,
-    phase/.style={draw=black!35, dashed, rounded corners=4pt, fill=black!2, inner sep=7pt},
-    box/.style={draw=black!75, rounded corners=2.5pt, fill=white, align=center, minimum height=0.88cm, inner xsep=6pt, inner ysep=4pt},
-    hi/.style={draw=black!85, thick, rounded corners=2.5pt, fill=blue!7, align=center, minimum height=0.88cm, inner xsep=6pt, inner ysep=4pt},
-    core/.style={draw=black!90, thick, rounded corners=2.5pt, fill=orange!10, align=center, minimum height=0.88cm, inner xsep=6pt, inner ysep=4pt},
+    phase/.style={draw=black!35, dashed, rounded corners=4pt, fill=black!2, inner sep=6pt},
+    cluster/.style={draw=teal!60!black, dotted, thick, rounded corners=3pt, fill=teal!4, inner sep=4pt},
+    box/.style={draw=black!75, rounded corners=2.5pt, fill=white, align=center, minimum height=0.78cm, inner xsep=5pt, inner ysep=3pt},
+    hi/.style={draw=black!85, thick, rounded corners=2.5pt, fill=blue!7, align=center, minimum height=0.78cm, inner xsep=5pt, inner ysep=3pt},
+    core/.style={draw=black!90, thick, rounded corners=2.5pt, fill=orange!10, align=center, minimum height=0.72cm, inner xsep=5pt, inner ysep=2.5pt},
     arr/.style={->, thick, draw=black!75},
-    darr/.style={<->, thick, draw=black!75}
+    darr/.style={<->, thick, draw=black!75},
+    lbl/.style={font=\sffamily\tiny, fill=white, inner sep=1pt}
 ]
-% Phase 1: Composable Integration (x = 0)
-\node[box, minimum width=3.6cm] (model) at (0, 2.55) {\textbf{Model Interface}\\Canonical names \& shapes};
-\node[box, minimum width=3.6cm] (hw)    at (0, 1.30) {\textbf{Hardware Provider}\\Kernels \& collectives};
-\node[box, minimum width=3.6cm] (bk)    at (0, 0.05) {\textbf{Training / Comm Backend}\\Sharding \& export contract};
+% Stage 1: Composable Integration (x = 0)
+\node[box, minimum width=3.3cm] (model) at (0, 2.95) {\textbf{Model Interface}\\Canonical names \& shapes};
+\node[box, minimum width=3.3cm] (hw)    at (0, 1.62) {\textbf{Hardware Provider}\\Kernels \& collectives};
+\node[box, minimum width=3.3cm] (bk)    at (0, 0.28) {\textbf{Training / Comm Backend}\\Sharding \& export contract};
 
-% Phase 2: Predictable Provisioning (x = 4.85)
-\node[hi, minimum width=3.7cm]  (plan)   at (4.85, 2.55) {\textbf{Planner} (\S\ref{sec:planning})\\Groupings, layouts \& $H_i$};
-\node[hi, minimum width=3.7cm]  (emu)    at (4.85, 1.30) {\textbf{CPU Emulator} (\S\ref{sec:planning})\\Full-exchange TCP replay};
-\node[box, minimum width=3.7cm, fill=green!8] (launch) at (4.85, 0.05) {\textbf{Validated Launch Plan}\\Screened config \& budgets};
+% Stage 2: Predictable Provisioning (x = 5.05)
+\node[hi, minimum width=3.4cm]  (plan)   at (5.05, 2.95) {\textbf{Planner} (\S\ref{sec:planning})\\Groupings, layouts \& $H_i$};
+\node[hi, minimum width=3.4cm]  (emu)    at (5.05, 1.62) {\textbf{CPU Emulator} (\S\ref{sec:planning})\\Full-exchange TCP replay};
+\node[box, minimum width=3.4cm, fill=green!8] (launch) at (5.05, 0.28) {\textbf{Validated Launch Plan}\\Screened config \& budgets};
 
-% Phase 3: Operable & Stable Execution (left col x = 9.85, right col x = 14.25)
-\node[box, minimum width=7.85cm] (dash)    at (12.05, 2.55) {\textbf{Dashboard \& Telemetry} (\S\ref{sec:operable}): Loss, efficiency, host \& PS accounting};
-\node[box, minimum width=3.45cm] (coord)  at (9.85,  1.30) {\textbf{Coordinator}\\Fault diagnosis \& recovery};
-\node[box, minimum width=3.45cm] (data)   at (14.25, 1.30) {\textbf{Data Distributor}\\Cursor-based sharding};
-\node[core, minimum width=3.45cm] (workers) at (9.85,  0.05) {\textbf{Heterogeneous Workers}\\Multi-vendor / multi-stack};
-\node[core, minimum width=3.45cm] (ps)      at (14.25, 0.05) {\textbf{Distributed PS} (\S\ref{sec:stability})\\Stabilized low-freq.\ update};
+% Stage 3: Operable Runtime with explicit network topology
+\node[box, minimum width=8.7cm] (dash)  at (13.00, 3.00) {\textbf{Dashboard \& Telemetry} (\S\ref{sec:operable})\\Loss, efficiency, host events \& 4-state accounting};
+\node[box, minimum width=3.35cm] (coord) at (10.30, 1.80) {\textbf{Coordinator} (\S\ref{sec:operable})\\Diagnosis \& recovery};
+\node[box, minimum width=3.55cm] (data)  at (15.60, 1.80) {\textbf{Data Distributor} (\S\ref{sec:operable})\\Cursor-based sharding};
+
+% Multi-vendor heterogeneous clusters (RDMA)
+\node[core, minimum width=3.15cm] (ca) at (10.30, 0.45) {\textbf{Cluster A} (Vendor 1)\\{\scriptsize Intra-cluster RDMA}};
+\node[core, minimum width=3.15cm] (cb) at (10.30,-0.60) {\textbf{Cluster B} (Vendor 2)\\{\scriptsize Intra-cluster RDMA}};
+
+% Distributed PS (Leader + Followers)
+\node[core, minimum width=3.55cm, fill=purple!8] (lps) at (15.60, 0.45) {\textbf{Leader PS} (gRPC)\\{\scriptsize Admission \& $\tau_{\mathrm{grace}}$}};
+\node[core, minimum width=3.55cm, fill=purple!8] (fps) at (15.60,-0.60) {\textbf{Follower PS $1{\dots}K$} (\S\ref{sec:stability})\\{\scriptsize ZeroMQ + stabilized update}};
 
 % Phase titles
-\node[anchor=south, font=\sffamily\footnotesize\bfseries] at (0,     3.22) {1. Composable Integration (\S\ref{sec:composable})};
-\node[anchor=south, font=\sffamily\footnotesize\bfseries] at (4.85,  3.22) {2. Predictable Provisioning (\S\ref{sec:planning})};
-\node[anchor=south, font=\sffamily\footnotesize\bfseries] at (12.05, 3.22) {3. Operable \& Stable Execution (\S\ref{sec:stability}--\S\ref{sec:operable})};
+\node[anchor=south, font=\sffamily\footnotesize\bfseries] at (0,     3.65) {1. Composable Integration (\S\ref{sec:composable})};
+\node[anchor=south, font=\sffamily\footnotesize\bfseries] at (5.05,  3.65) {2. Predictable Provisioning (\S\ref{sec:planning})};
+\node[anchor=south, font=\sffamily\footnotesize\bfseries] at (13.00, 3.65) {3. Operable \& Stable Cross-Cluster Execution (\S\ref{sec:stability}--\S\ref{sec:operable})};
 
-% Background phase boxes
-\coordinate (ps_route) at (16.42, 0.05);
+\coordinate (ps_route) at (18.00, -0.60);
+\coordinate (ps_lbl)   at (18.42,  1.20);
+\coordinate (tcp_bot)  at (12.95, -1.12);
 \begin{scope}[on background layer]
   \node[phase, fit=(model)(hw)(bk)] (p1) {};
   \node[phase, fit=(plan)(emu)(launch)] (p2) {};
-  \node[phase, fit=(dash)(coord)(data)(workers)(ps)(ps_route)] (p3) {};
+  \node[cluster, fit=(ca)(cb)] (wgrp) {};
+  \node[phase, fit=(dash)(coord)(data)(wgrp)(lps)(fps)(ps_route)(ps_lbl)(tcp_bot)] (p3) {};
 \end{scope}
 
-% Stage 1 -> Stage 2
-\draw[arr] (model.east) -- ++(0.45,0) |- (plan.west);
-\draw[arr] (hw.east)    -- ++(0.45,0) |- (plan.west);
-\draw[arr] (bk.east)    -- ++(0.45,0) |- (plan.west);
+% Stage 1 -> Stage 2 labeled edges
+\draw[arr] (model.east) -- ++(0.35,0) |- (plan.west);
+\draw[arr] (hw.east)    -- ++(0.35,0) |- (plan.west);
+\draw[arr] (bk.east)    -- ++(0.35,0) |- node[pos=0.18, below, lbl, yshift=-2pt]{Sender ranks \& bytes} (plan.west);
 
-% Stage 2 internal & Stage 2 -> Stage 3
-\draw[darr] (plan.south) -- (emu.north);
-\draw[arr]  (emu.south)  -- (launch.north);
-\draw[arr]  (launch.east) -- (workers.west);
+% Stage 2 internal labeled edges
+\draw[arr] ([xshift=-0.45cm]plan.south) -- node[left, lbl]{Candidate configs} ([xshift=-0.45cm]emu.north);
+\draw[arr] ([xshift=0.45cm]emu.north)   -- node[right, lbl]{Feasibility \& costs} ([xshift=0.45cm]plan.south);
+\draw[arr] (emu.south) -- (launch.north);
 
-% Stage 3 internal (clean non-overlapping routing)
-\draw[darr] (workers.east) -- node[above, font=\sffamily\scriptsize]{TCP} (ps.west);
-\draw[darr] (coord.south) -- (workers.north);
-\draw[arr]  (coord.east)  -- (data.west);
-\draw[arr]  (data.south west) -- (workers.north east);
+% Stage 2 -> Stage 3
+\draw[arr] (launch.east) -- node[above, lbl]{Layouts \& $H_i$} (wgrp.west |- launch.east);
+
+% Inter-cluster TCP links (explicit contention boundary)
+\draw[darr] (ca.east) -- node[above, lbl, yshift=1pt]{Control (gRPC)} (lps.west);
+\draw[darr] (cb.east) -- node[below, lbl, yshift=-1pt, align=center]{Inter-cluster\\TCP (shared)} (fps.west);
+\draw[darr, dashed, draw=black!55] (ca.south east) -- (fps.north west);
+\draw[darr] (lps.south) -- (fps.north);
+
+% Control & telemetry loops in Stage 3
+\draw[darr] (coord.south) -- node[left, lbl, xshift=-2pt]{Recovery} (wgrp.north);
+\draw[arr]  (coord.east)  -- node[above, lbl]{Membership} (data.west);
+\draw[arr]  (data.south west) -- node[lbl, sloped, above, yshift=1pt]{Sample cursors} (wgrp.north east);
 \draw[darr] (coord.north) -- (dash.south -| coord.north);
-\draw[arr]  (ps.east) -- (ps_route) |- (dash.east);
+\draw[arr]  (lps.east) -- (ps_route |- lps.east) |- (dash.east);
+\draw[arr]  (fps.east) -- (ps_route) |- (dash.east);
+\node[lbl, rotate=90, anchor=north] at (18.08, 1.20) {Versions \& admission};
 \end{tikzpicture}%
 }
-\caption{Di-PS~2.0 platform lifecycle. Decoupled interfaces (\S\ref{sec:composable}) expose backend transfer characteristics to pre-launch planning and CPU emulation (\S\ref{sec:planning}); at runtime, stabilized low-frequency updates (\S\ref{sec:stability}) preserve convergence while telemetry, coordination, and dynamic data distribution (\S\ref{sec:operable}) sustain effective capacity.}
+\caption{Di-PS~2.0 architecture across integration, provisioning, and cross-cluster runtime. Explicit network boundaries separate intra-cluster RDMA from shared inter-cluster TCP links between heterogeneous worker clusters and the Leader/Follower PSs.}
 \label{fig:platform}
 \end{figure*}
 
 \subsection{Operational Characterization from Production}
 \label{sec:bg-prod}
 
-To anchor these design trade-offs in practice, we summarize three empirical observations from operating the original Di-PS stack across production deployments.
+Four empirical findings from operating the original Di-PS stack ground our three platform pillars.
 
-\textbf{Manual multi-vendor tuning is multi-dimensional and opaque.}
-Table~\ref{tab:multivendor} summarizes a 10,240-accelerator multi-vendor deployment of the original Di-PS stack combining four 2,048-unit Huawei Ascend workers with one 2,048-unit MetaX worker. Because the two accelerator architectures differ in memory capacity, interconnect topology, and per-device speed (108.56 vs.\ 60.90\,TFLOP/s in standalone 1,024-unit runs), engineers had to co-tune intra-worker parallelism ($1/64/32$ vs.\ $2/32/32$) and manually assign $H{=}10$ for Ascend and $H{=}5$ for MetaX to match their update cadences. With careful hand tuning, the mixed deployment sustained 92.43\% of the projected aggregate floating-point rate (93.64\% on Ascend and 83.80\% on MetaX).
+\textbf{Composability: silent export of outdated weights.}
+Even when tensor shapes match, tight coupling across training backends hides subtle cross-rank bugs. On eight MetaX C500s running Qwen3-8B with four pipeline stages and two data-parallel replicas, the second replica owned the optimizer shard and updated weight index 52,297,727 in the first feed-forward layer from $-2.05994{\times}10^{-3}$ to $-2.07520{\times}10^{-3}$, while the first replica exported it. Because the backend overlapped communication with computation by deferring updated-weight gathers until the next forward pass, the exporter read and transmitted the pre-update value ($-2.05994{\times}10^{-3}$): wire-level checks confirmed identical buffers at sender and PS, yet the global model received no update (\S\ref{sec:composable}).
 
 \begin{table}[t]
 \centering
@@ -136,27 +190,20 @@ Tensor / pipeline / data parallelism & $1 / 64 / 32$ & $2 / 32 / 32$ \\
 Local steps per exchange ($H_i$) & 10 & 5 \\
 Baseline TFLOP/s per unit & 108.56 & 60.90 \\
 Mixed TFLOP/s per unit & 101.65 & 51.04 \\
-Fraction of baseline & 93.64\% & 83.80\% \\
+Projected compute efficiency & 93.64\% & 83.80\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-However, this deployment highlights two practical limits of manual operation. First, the resulting configuration is tightly bound to one specific model, hardware ratio, and cluster topology; adapting it to a new model architecture or changing cluster allocation requires repeating standalone profiling and manual trial-and-error across both parallelism and synchronization intervals. Second, coarse aggregate FLOP/s offers little diagnostic visibility: although MetaX retained 83.80\% of its standalone rate compared with 93.64\% on Ascend, the original stack lacked per-version PS admission accounting and exchange-phase breakdowns, preventing operators from systematically attributing that efficiency gap (e.g., to transfer overhead, PS queueing, or excluded updates) or screening alternative worker groupings before committing 10,240 accelerators.
+\textbf{Predictability: opaque manual tuning and limited config diversity.}
+Table~\ref{tab:multivendor} summarizes a manual 10,240-accelerator multi-vendor deployment on the original Di-PS stack combining four 2,048-unit Huawei Ascend workers with one 2,048-unit MetaX worker. Differing memory, interconnect, and speed profiles (108.56 vs.\ 60.90\,TFLOP/s in standalone 1,024-unit runs) forced engineers to hand-tune both intra-worker parallelism ($1/64/32$ vs.\ $2/32/32$) and intervals ($H{=}10$ vs.\ $H{=}5$), yielding a \emph{projected aggregate compute efficiency} of 92.43\%. Yet two blind spots stand out. First, although MetaX represented 20\% of devices, it accounted for only 12.3\% of projected aggregate FLOP/s (versus 87.7\% for Ascend), allowing aggregate metrics to look healthy while masking MetaX's steeper efficiency drop (83.80\% vs.\ 93.64\%). Second, comparing 2,048-unit mixed workers against 1,024-unit standalone baselines confounds intra-worker scaling, parallelism, transfer overhead, and PS wait time---and excluded updates need not reduce local FLOP/s at all---highlighting the need for per-version admission accounting.
 
-\textbf{Default configurations dominate daily multi-job operation.}
-Auditing 200 distinct archived jobs with readable configurations on one production MetaX host revealed 125 runs with verifiable PS and worker processes. Only 13 of these reached 128 local steps, and 12 of the 13 relied on the same default synchronization interval of $H{=}64$. While the archive mixes development and longer validation runs, this concentration confirms that manual profiling and per-workload tuning rarely carry over into routine platform usage.
+To assess routine configuration practices beyond single hero runs, we audited 200 archived jobs with readable configurations on one production MetaX host (125 with verifiable PS and worker processes). Across all 200 jobs, 151 used short bring-up intervals ($H{\le}5$), 19 used $H{\in}\{16,32\}$, and 30 used $H{=}64$ (none exceeded 64). Among the 13 verified runs reaching 128 local steps, 12 used $H{=}64$, suggesting limited configuration diversity in sustained runs at the observed site.
 
-\textbf{Heterogeneous failure rates erode capacity under passive isolation.}
-In our 33-day production trace across nine heterogeneous clusters~\cite{li2026dips}, failures averaged 1.3 events per day, but cluster MTBFs varied by over $60\times$---from 0.9 days on a newly deployed cluster (31 failures) to 55.0 days on mature clusters. Major hardware and software faults (such as collective timeouts, faulty NPUs, HBM overflows, configuration errors, and cluster-management failures) required 40--160 minutes to recover, with subtle misconfigurations detected slowly through throughput degradation~\cite[\S6]{li2026dips}. Under passive fault isolation, each unrecovered failure permanently reduces active capacity and leaves statically sharded data partitions unresolved.
+\textbf{Operability: uneven failure rates across clusters.}
+In the 33-day production trace across nine clusters~\cite{li2026dips}, failures averaged 1.3 events/day, with cluster MTBFs spanning over $60\times$ (0.9 to 55.0 days) and major hardware or software faults requiring 40--160 minutes to recover. Without automated diagnosis, cursor-based data reassignment, and post-recovery admission verification, repeated faults erode effective capacity and complicate recovery.
 
 \subsection{Di-PS 2.0 Platform Overview}
 \label{sec:bg-overview}
 
-These observations motivate separating \emph{reusable platform abstractions} from \emph{deployment-specific decisions}. In Di-PS~2.0, model checkpoints specify logical parameter schemas once; hardware providers and training backends encapsulate vendor kernels, collective libraries, and rank-to-parameter mappings once; and per-device workload profiles capture reusable local step costs. For each new allocation, the platform combines these reusable inputs into a validated launch plan and continuously closes the operational loop during training.
-
-Figure~\ref{fig:platform} illustrates the resulting three-stage platform lifecycle:
-\begin{itemize}
-\item \textbf{Stage 1: Composable Integration (\S\ref{sec:composable})} decouples models, hardware, and training/communication backends behind canonical parameter semantics and an explicit export--readback contract, exposing exact sender counts and byte volumes to downstream planning.
-\item \textbf{Stage 2: Predictable Provisioning (\S\ref{sec:planning})} uses the Planner to select worker groupings, parallel layouts, and per-worker intervals~$H_i$, and validates candidate exchanges on CPUs via the Emulator before committing accelerator allocations.
-\item \textbf{Stage 3: Operable and Stable Execution (\S\ref{sec:stability}--\S\ref{sec:operable})} pairs a stabilized low-frequency gradient descent algorithm on the PS with unified telemetry, automated fault coordination, and cursor-based dynamic data distribution to sustain effective training capacity under failures and churn.
-\end{itemize}
+Figure~\ref{fig:platform} illustrates how Di-PS~2.0 separates \emph{reusable platform abstractions} (canonical model schemas, hardware and backend providers, and per-device profiles) from \emph{deployment-specific decisions} (validated launch plans and runtime control). Decoupled interfaces (\S\ref{sec:composable}) expose exact sender ranks and byte volumes to the Planner and CPU Emulator (\S\ref{sec:planning}); at runtime, stabilized low-frequency updates on the Follower PSs (\S\ref{sec:stability}) maintain convergence over shared inter-cluster TCP links, while unified telemetry, the Coordinator, and the Data Distributor (\S\ref{sec:operable}) track all four lifecycle milestones and restore effective capacity across heterogeneous clusters.
