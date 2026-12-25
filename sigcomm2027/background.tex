@@ -2,7 +2,7 @@
 \section{Background and Operational Characterization}
 \label{sec:background}
 
-We review Di-PS's execution model and four-state operational lifecycle~(\S\ref{sec:bg-model}), analyze why average cross-cluster bandwidth hides peak PS contention~(\S\ref{sec:bg-network}), present empirical observations across composability, provisioning, and operability~(\S\ref{sec:bg-prod}), and summarize the Di-PS~2.0 platform architecture~(\S\ref{sec:bg-overview}).
+We review Di-PS's execution model and four-state operational lifecycle~(\S\ref{sec:bg-model}), analyze why low average inter-cluster load hides severe peak PS and network bottlenecks at scale~(\S\ref{sec:bg-network}), present empirical observations from production~(\S\ref{sec:bg-prod}), and introduce the Di-PS~2.0 platform architecture~(\S\ref{sec:bg-overview}).
 
 \subsection{Di-PS Execution Model and Four-State Lifecycle}
 \label{sec:bg-model}
@@ -52,34 +52,53 @@ Single-cluster metrics conflate execution progress with global training progress
 
 Every platform pillar maps directly to transitions in Figure~\ref{fig:lifecycle}: \emph{Composability} guarantees correct parameter export and installation ($1{\to}2{\to}3$); \emph{Predictability} maximizes conversion from local completion to global publication ($1{\to}2$); and \emph{Operability} exposes all four states while ensuring durable commitment and restored publication after faults ($2{\to}4$, recovery$\,{\to}\,2$).
 
-\subsection{Communication Demand and Peak--Average Mismatch}
+\subsection{Why Low Average Load Hides Peak Bottlenecks}
 \label{sec:bg-network}
 
-Why do PS contention and inter-cluster network bottlenecks become critical in Di-PS~2.0 when the original Di-PS reported over 95\% average idle time at follower PSs during its 100B production run~\cite{li2026dips}? The answer lies in the gap between \emph{average} traffic and \emph{peak} concurrent load.
+In its original 100B deployment~\cite{li2026dips}, nine clusters exchanged roughly every two hours across 16 Follower PSs, leaving Follower PSs idle over 95\% of the time on average. Yet even there, readback bursts reached 16.4\,Gb/s on 25\,Gb/s links (65.6\% instantaneous load) and aggregate PS memory exceeded 2,000\,GB. As models grow and deployments add more concurrent workers, \emph{peak} concurrent demand---not long-term average bandwidth---governs whether the PS and inter-cluster links saturate.
 
-\textbf{Communication demand and efficiency metrics.}
-Let $S$ be the one-way transfer size of a full model copy (e.g., $S \approx 200\,\text{GB}$ for a 100B model in 16-bit precision), $H_i$ the local interval of worker~$i$, $t_i$ its mean local step time, and $T_i^{\mathrm{exposed}}$ the exchange and wait time not overlapped with local computation. Across $N$ active workers, average bidirectional inter-cluster bandwidth demand is
+\textbf{First-principles peak-load scaling.}
+Let $S$ be the 16-bit size of one model copy (2 bytes per parameter: 64\,GB for 32B, 200\,GB for 100B, and 2\,TB for 1T), and let $N_{\mathrm{conc}}$ be the number of workers arriving concurrently within the grace period~$\tau_{\mathrm{grace}}$. Follower PSs must hold persistent FP32 global weights and outer-optimizer momentum ($4S$, i.e., 8 bytes/parameter) alongside incoming 16-bit parameter buffers for every concurrent contributor ($N_{\mathrm{conc}}S$), giving a lower bound on aggregate peak PS memory (before temporary aggregation buffers and runtime overhead):
 \begin{equation}
-\label{eq:dwan}
-D_{\mathrm{WAN}} \approx \sum_{i=1}^{N} \frac{2S}{H_i t_i + T_i^{\mathrm{exposed}}},
+\label{eq:psmem}
+M_{\mathrm{PS}}^{\mathrm{peak}} \;\ge\; (4 + N_{\mathrm{conc}})\,S.
 \end{equation}
-which simplifies to $\sum_i 2S/(H_i t_i)$ when local computation dominates. Evaluating heterogeneous layouts requires separating three distinct metrics: (i)~\emph{bytes per worker exchange} ($2S$ bidirectional per submission/readback; e.g., splitting one eight-accelerator worker into two in \S\ref{sec:eval} doubled total per-round volume from 30.46\,GB to 60.92\,GB across the two workers); (ii)~\emph{aggregate WAN rate} $D_{\mathrm{WAN}}$ (bytes/s); and (iii)~\emph{WAN bytes per accepted token},
+Meanwhile, across $K$ Follower PSs each served by an inter-cluster link of bandwidth~$B$, sequentially pushing and pulling $N_{\mathrm{conc}}$ full model copies moves $2 N_{\mathrm{conc}} S$ bytes in a single burst, requiring wire time at least
 \begin{equation}
-\label{eq:cwan}
-C_{\mathrm{WAN}} = \frac{\text{Total inter-cluster bytes transferred}}{\text{Tokens represented by accepted updates}},
+\label{eq:burst}
+T_{\mathrm{burst}} \;\ge\; \frac{2 N_{\mathrm{conc}} S}{K B},
 \end{equation}
-which jointly captures synchronization frequency, worker partitioning, and bandwidth wasted on excluded updates.
+before adding CPU norm computation and outer-update time. Table~\ref{tab:scaling} applies Equations~\eqref{eq:psmem}--\eqref{eq:burst} to 32B, 100B, and 1T models with $N_{\mathrm{conc}}{=}8$ concurrent workers and $K{=}16$ Follower PSs on 25\,Gb/s links (50\,GB/s aggregate capacity). Even when infrequent exchanges keep average link utilization below 5\%, concurrent arrivals push a 100B run past 2.4\,TB of PS memory and 64\,s of wire time, and push a 1T run to 24\,TB of PS memory and over 10 minutes per burst.
 
-\textbf{Why low average demand conceals peak contention.}
-In the original 100B deployment~\cite{li2026dips}, nine clusters exchanged roughly every two hours across 16 follower PSs, keeping average PS utilization below 5\% even as readback bursts reached 16.4\,Gb/s on 25\,Gb/s links (65.6\% instantaneous load) and aggregate PS memory exceeded 2,000\,GB. While that deployment did not saturate its links, its bursty profile foreshadows three operational pitfalls as workloads diversify:
+\begin{table}[t]
+\centering
+\caption{Lower-bound peak PS memory and inter-cluster burst transfer time across model scales for $N_{\mathrm{conc}}{=}8$ concurrent workers and $K{=}16$ Follower PSs on 25\,Gb/s links (50\,GB/s aggregate), excluding CPU aggregation and allocator overhead.}
+\label{tab:scaling}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Metric & 32B & 100B & 1T \\
+\midrule
+16-bit model copy ($S$) & 64\,GB & 200\,GB & 2.0\,TB \\
+Persistent FP32 PS state ($4S$) & 256\,GB & 800\,GB & 8.0\,TB \\
+Peak PS memory lower bound ($12S$) & 768\,GB & 2.40\,TB & 24.0\,TB \\
+Bidirectional burst ($2 N_{\mathrm{conc}} S$) & 1.02\,TB & 3.20\,TB & 32.0\,TB \\
+Min.\ burst wire time ($T_{\mathrm{burst}}$) & 20.5\,s & 64.0\,s & 640\,s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Two system dynamics behind peak contention.}
+Beyond raw model size, two runtime interactions amplify peak pressure:
 \begin{itemize}
-\item \emph{Arrival coordination under $\tau_{\mathrm{grace}}$ is non-monotonic.}
-Matching heterogeneous update \emph{frequencies} ($H_i t_i \approx H_j t_j$) does not imply aligning arrival \emph{timestamps}. Because Di-PS batches arrivals within $\tau_{\mathrm{grace}}$ and defers new pushes during active update/pull phases~\cite[\S4.1]{li2026dips}, arrival timing creates a three-way trade-off: tightly aligned arrivals share one outer update but trigger $N\times$ concurrent transfer and memory-buffer bursts; moderately staggered arrivals within $\tau_{\mathrm{grace}}$ soften instantaneous link contention while preserving shared updates; overly dispersed arrivals reduce link bursts but trigger more serialized outer updates, block subsequent pushes during restricted phases, and widen version staleness. \todo{Insert motivating experiment comparing staggered, partially overlapping, and aligned arrivals at equal offered exchange load on peak/avg link util, PS peak RSS, queueing delay, P95 latency, and outer update count.}
-\item \emph{PS scaling exhibits diminishing and negative returns.}
-Throwing more PS shards or CPU cores at bursty exchanges is not monotonically beneficial: communication parallelism ($\min(|M_t|, K)$~\cite{li2026dips}), DRAM memory bandwidth for outer updates, leader-PS global norm dependencies, and multi-shard fault probability ($1-(1-p)^K$) impose competing scaling limits that we quantify in \S\ref{sec:planning} and \S\ref{sec:eval}.
-\item \emph{Large $H_i$ trades network overhead against convergence stability.}
-Raising $H_i$ lowers $D_{\mathrm{WAN}}$ to keep compute efficiency high, yet wider local drift can trigger loss spikes upon global updates (\S\ref{sec:stability})---a constraint that extra network or PS capacity alone cannot fix.
+\item \emph{Arrival timing under $\tau_{\mathrm{grace}}$ is non-monotonic.}
+Matching worker update \emph{rates} ($H_i t_i \approx H_j t_j$) does not imply aligning arrival \emph{timestamps}. Tightly aligned arrivals share one outer update but maximize $N_{\mathrm{conc}}$, triggering the full memory and link bursts in Table~\ref{tab:scaling}. Moderately staggered arrivals inside $\tau_{\mathrm{grace}}$ soften instantaneous link pressure while still sharing an outer update. Overly dispersed arrivals ease link bursts but trigger more serialized outer updates, defer subsequent pushes during active update and pull phases~\cite[\S4.1]{li2026dips}, and widen version staleness. \todo{Validate this analytical peak-vs-dispersion trade-off experimentally in \S7 (E1) across aligned, staggered, and over-dispersed arrivals at equal offered exchange load.}
+\item \emph{PS scaling hits diminishing returns.}
+Adding Follower PS shards or CPU threads does not eliminate bursts linearly: per-round communication parallelism (bounded by the smaller of active senders and~$K$~\cite{li2026dips}), host DRAM bandwidth during outer updates, leader-PS global norm synchronization, and multi-shard failure risk ($1 - (1 - p)^K$ at per-shard failure rate~$p$) impose competing scaling limits (\S\ref{sec:planning}, \S\ref{sec:eval}).
 \end{itemize}
+
+Separately, while raising $H_i$ keeps average inter-cluster overhead small so compute efficiency stays high, larger intervals allow local replicas to drift farther apart and can trigger loss spikes upon global updates (\S\ref{sec:stability}).
 
 \begin{figure*}[t]
 \centering
@@ -170,10 +189,10 @@ Raising $H_i$ lowers $D_{\mathrm{WAN}}$ to keep compute efficiency high, yet wid
 \subsection{Operational Characterization from Production}
 \label{sec:bg-prod}
 
-Four empirical findings from operating the original Di-PS stack ground our three platform pillars.
+Three empirical observations from operating the original Di-PS stack motivate our platform design.
 
-\textbf{Composability: cross-layer adaptation coupling and boundary hazards.}
-Operating the original Di-PS stack across models, MoE layouts, and accelerator vendors revealed pervasive cross-layer coupling. Adding grouped-expert MoE support touched three coupled production files across worker send/receive logic, PS shape tables, and patch entrypoints (+211/$-$11 lines), while even deploying a new checkpoint in a supported dense family (Qwen2.5-7B) required coordinated edits to both PS geometry and worker launchers (26 lines across two files) plus custom flat-checkpoint conversion. Vendor operator dispatch was likewise entangled across launch flags, vendor layer specifications, and forked Transformer Engine hooks. Compounding this adaptation cost, injecting ad-hoc PS hooks without lifecycle contracts hid silent correctness bugs: on eight MetaX C500s running Qwen3-8B (PP4/DP2), deferred distributed-optimizer gathers caused replica~0 to export pre-update weights while replica~1 held the updated shard, producing zero PS updates even though wire-level checks passed (\S\ref{sec:composable}).
+\textbf{Composability: cross-stack integration friction.}
+In the original Megatron-only Di-PS codebase, adding a new model family, Mixture-of-Experts (MoE) layout, or accelerator vendor required coordinated edits across worker launchers, vendor framework forks, checkpoint converters, and PS tensor-shape tables. Because all workers had to share one framework fork, clusters running different vendor-optimized stacks could not participate in the same training job (\S\ref{sec:composable}).
 
 \begin{table}[t]
 \centering
@@ -195,15 +214,15 @@ Projected compute efficiency & 93.64\% & 83.80\% \\
 \end{tabular}
 \end{table}
 
-\textbf{Predictability: opaque manual tuning and limited config diversity.}
-Table~\ref{tab:multivendor} summarizes a manual 10,240-accelerator multi-vendor deployment on the original Di-PS stack combining four 2,048-unit Huawei Ascend workers with one 2,048-unit MetaX worker. Differing memory, interconnect, and speed profiles (108.56 vs.\ 60.90\,TFLOP/s in standalone 1,024-unit runs) forced engineers to hand-tune both intra-worker parallelism ($1/64/32$ vs.\ $2/32/32$) and intervals ($H{=}10$ vs.\ $H{=}5$), yielding a \emph{projected aggregate compute efficiency} of 92.43\%. Yet two blind spots stand out. First, although MetaX represented 20\% of devices, it accounted for only 12.3\% of projected aggregate FLOP/s (versus 87.7\% for Ascend), allowing aggregate metrics to look healthy while masking MetaX's steeper efficiency drop (83.80\% vs.\ 93.64\%). Second, comparing 2,048-unit mixed workers against 1,024-unit standalone baselines confounds intra-worker scaling, parallelism, transfer overhead, and PS wait time---and excluded updates need not reduce local FLOP/s at all---highlighting the need for per-version admission accounting.
+\textbf{Predictability: costly manual tuning and narrow configuration reuse.}
+Table~\ref{tab:multivendor} summarizes a manual 10,240-accelerator deployment on the original Di-PS stack combining four 2,048-unit Huawei Ascend workers with one 2,048-unit MetaX worker. Because Ascend and MetaX differed by nearly $1.8\times$ in per-unit speed (108.56 vs.\ 60.90\,TFLOP/s) and had distinct memory and interconnect profiles, engineers had to manually profile both platforms and hand-tune separate parallelism strategies ($1/64/32$ vs.\ $2/32/32$) and sync intervals ($H{=}10$ vs.\ $H{=}5$). Even after manual tuning, MetaX saw a noticeably steeper efficiency drop than Ascend (83.80\% vs.\ 93.64\%), and standalone profiling neither predicted inter-cluster contention nor tracked how much local compute entered published global versions. Whenever the model, cluster count, or vendor mix changes, engineers must repeat this costly tuning.
 
-To assess routine configuration practices beyond single hero runs, we audited 200 archived jobs with readable configurations on one production MetaX host (125 with verifiable PS and worker processes). Across all 200 jobs, 151 used short bring-up intervals ($H{\le}5$), 19 used $H{\in}\{16,32\}$, and 30 used $H{=}64$ (none exceeded 64). Among the 13 verified runs reaching 128 local steps, 12 used $H{=}64$, suggesting limited configuration diversity in sustained runs at the observed site.
+Routine job logs reflect this friction. Across 200 archived jobs with readable configurations on one production MetaX host (125 with verifiable PS and worker records), 151 used short bring-up intervals ($H{\le}5$), 19 used $H{\in}\{16,32\}$, and 30 used $H{=}64$ (none exceeded 64). Among the 13 sustained runs reaching 128 local steps, 12 stayed at $H{=}64$, illustrating how manual tuning pushes operators toward a single familiar default rather than adapting intervals to each deployment.
 
 \textbf{Operability: uneven failure rates across clusters.}
-In the 33-day production trace across nine clusters~\cite{li2026dips}, failures averaged 1.3 events/day, with cluster MTBFs spanning over $60\times$ (0.9 to 55.0 days) and major hardware or software faults requiring 40--160 minutes to recover. Without automated diagnosis, cursor-based data reassignment, and post-recovery admission verification, repeated faults erode effective capacity and complicate recovery.
+In the 33-day production trace across nine clusters~\cite{li2026dips}, failures averaged 1.3 events/day, with cluster MTBFs spanning over $60\times$ (0.9 to 55.0 days) and major hardware or software faults requiring 40--160 minutes to recover. Without automated diagnosis, cursor-based data reassignment, and post-recovery admission verification, repeated faults steadily erode effective capacity.
 
 \subsection{Di-PS 2.0 Platform Overview}
 \label{sec:bg-overview}
 
-Figure~\ref{fig:platform} illustrates how Di-PS~2.0 separates \emph{reusable platform abstractions} (canonical model schemas, hardware and backend providers, and per-device profiles) from \emph{deployment-specific decisions} (validated launch plans and runtime control). Decoupled interfaces (\S\ref{sec:composable}) expose exact sender ranks and byte volumes to the Planner and CPU Emulator (\S\ref{sec:planning}); at runtime, stabilized low-frequency updates on the Follower PSs (\S\ref{sec:stability}) maintain convergence over shared inter-cluster TCP links, while unified telemetry, the Coordinator, and the Data Distributor (\S\ref{sec:operable}) track all four lifecycle milestones and restore effective capacity across heterogeneous clusters.
+Figure~\ref{fig:platform} illustrates Di-PS~2.0 across three stages. First, decoupled model, hardware, and backend interfaces isolate onboarding across heterogeneous stacks (\S\ref{sec:composable}). Second, before reserving clusters, the Planner and CPU Emulator combine per-device profiles with backend transfer maps to screen feasible layouts and intervals~$H_i$ (\S\ref{sec:planning}). Third, during training, stabilized outer updates on the Follower PSs preserve convergence under large~$H_i$ (\S\ref{sec:stability}), while unified telemetry, the Coordinator, and the Data Distributor track all four lifecycle milestones and restore effective capacity after faults (\S\ref{sec:operable}).
