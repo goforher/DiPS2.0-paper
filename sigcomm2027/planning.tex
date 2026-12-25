@@ -1,0 +1,153 @@
+% SIGCOMM 2027 Experience Track — Section 4: Pre-Launch Planning and CPU Emulation
+\section{Pre-Launch Planning and CPU Emulation}
+\label{sec:planning}
+
+Once clusters can run a workload across decoupled stacks (\S\ref{sec:composable}), operators still face a costly provisioning decision before booking thousands of accelerators: how to partition each cluster into workers, select intra-cluster parallelism layouts, size Follower PS shards, and set per-worker synchronization intervals~$H_i$. As our manual 10,240-accelerator deployment showed (\S\ref{sec:bg-prod}), standalone profiling leaves operators blind to inter-cluster contention and stale-update exclusion. Di-PS~2.0 replaces trial-and-error tuning with an explicit throughput objective (\S\ref{sec:plan-obj}), an automated pre-launch Planner (\S\ref{sec:planner}), and a full-exchange CPU Emulator with clearly bounded decision rules (\S\ref{sec:emulator}).
+
+\subsection{Planning Objective: Effective Published Throughput}
+\label{sec:plan-obj}
+
+\textbf{Why local step matching is insufficient.}
+Let $t_i$ denote the steady-state time of one local optimizer step on worker~$i$. A natural starting point---used manually in Table~\ref{tab:multivendor} ($H{=}10$ vs.\ $H{=}5$)---is to choose intervals~$H_i$ so that $H_i t_i$ is roughly equal across workers. While aligning $H_i t_i$ approximates when workers finish local computation, it omits three system effects that govern real progress: post-readback step overhead, shared PS aggregation and inter-cluster transfer time, and whether a worker's late updates survive Di-PS's outlier filter.
+
+\textbf{Measuring global progress via published rate.}
+Consistent with the four-state lifecycle in Figure~\ref{fig:lifecycle}, planning must optimize \emph{global publication} ($1{\to}2$), not raw local step completion. Let $P_i(I)$ be the set of submissions from worker~$i$ admitted into global versions published during an observation window~$I$, and let $n_u$ denote the supervised tokens processed by submission~$u$. We define worker~$i$'s \emph{published throughput} and the fleet's aggregate published throughput as:
+\begin{equation}
+\label{eq:published}
+R_i(I) = \frac{\sum_{u \in P_i(I)} n_u}{|I|}, \qquad R(I) = \sum_{i} R_i(I).
+\end{equation}
+Each accepted submission counts $n_u$ once regardless of how many ranks stream its parameter shards; stale or outlier submissions rejected by the PS contribute zero. Tracking both the aggregate rate~$R(I)$ and per-worker shares~$R_i(I)$ exposes silent starvation---where a slower cluster runs at high local utilization yet lands near-zero accepted updates---while normalizing by active accelerators ($R(I)/N$) separates faster wall-clock completion from device-hour efficiency.
+
+\textbf{When adding heterogeneous capacity helps.}
+Adding a slower cluster to an active pool increases nominal compute, yet it also adds concurrent traffic, extends PS aggregation, and can increase version staleness for peers. Let $R_{\mathrm{alone}}$ be the published throughput of the existing fleet, and let $R_{\mathrm{kept}}$ and $R_{\mathrm{added}}$ be the published rates of the original and newly added workers after expansion. Including the new capacity improves aggregate training throughput only when its published contribution exceeds any slowdown imposed on existing peers:
+\begin{equation}
+\label{eq:marginal}
+R_{\mathrm{added}} > R_{\mathrm{alone}} - R_{\mathrm{kept}}.
+\end{equation}
+In the manual 10,240-accelerator deployment (Table~\ref{tab:multivendor}), adding a fifth (MetaX) worker only pays off if its extra exchange and PS service time stays smaller than the tokens it adds to published versions---a trade-off that standalone single-cluster profiling cannot evaluate.
+
+\textbf{Worker partitioning couples compute and inter-cluster load.}
+The same tension arises inside a single cluster when deciding how finely to partition accelerators into independent workers. Splitting one large worker into $m$ smaller workers reduces intra-cluster data-parallel synchronization and per-device memory, often accelerating local steps. However, each independent worker maintains its own model replica and exports full parameters per round, multiplying concurrent arrivals~$N_{\mathrm{conc}}$ and total inter-cluster payload by~$m$---directly raising both peak PS memory (Eq.~\eqref{eq:psmem}) and burst wire time (Eq.~\eqref{eq:burst}). On eight MetaX C500 accelerators training Qwen2.5-7B, splitting one 8-card worker (TP1/PP4/DP2) into two 4-card workers ($2{\times}$TP1/PP4/DP1) accelerates local computation, yet doubles bidirectional exchange traffic from 30.46\,GB to 60.92\,GB per round. Under frequent exchanges ($H{=}1$), the extra PS load makes the single 8-card worker 39.0\% faster end to end; under infrequent exchanges ($H{=}181$), local compute dominates and the split two-worker layout pulls ahead by 16.4\% (\S\ref{sec:eval}). Planning must therefore jointly evaluate compute layouts, worker groupings, and exchange intervals~$H_i$.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    >=Stealth,
+    panel/.style={draw=black!35, dashed, rounded corners=4pt, fill=black!2, inner sep=4.5pt},
+    sbox/.style={draw=black!75, rounded corners=2.5pt, fill=white, align=center, minimum width=2.98cm, minimum height=0.68cm, inner xsep=3.5pt, inner ysep=2pt},
+    pbox/.style={sbox, fill=blue!6, draw=black!85},
+    ebox/.style={sbox, fill=purple!6, draw=black!85},
+    okbox/.style={sbox, minimum width=2.82cm, fill=green!9, draw=green!50!black, thick},
+    warnbox/.style={sbox, minimum width=2.82cm, fill=orange!11, draw=orange!65!black, thick},
+    badbox/.style={sbox, minimum width=2.82cm, fill=red!7, draw=red!60!black},
+    arr/.style={->, thick, draw=black!75},
+    lbl/.style={font=\sffamily\scriptsize, align=center, inner sep=1.5pt}
+]
+% Stage 1: Inputs & Short Profiles (x = 1.55)
+\node[sbox] (i1) at (1.55,  1.54) {\textbf{Model \& Transfer Map (\S\ref{sec:composable})}\\{\scriptsize Shapes, senders \& bytes}};
+\node[sbox] (i2) at (1.55,  0.64) {\textbf{Per-Vendor Step Profiles}\\{\scriptsize Cold, warm \& post-readback}};
+\node[sbox] (i3) at (1.55, -0.26) {\textbf{Cluster \& PS Pool}\\{\scriptsize Accelerators, links \& hosts}};
+
+% Stage 2: Automated Planner (x = 6.08)
+\node[pbox] (p1) at (6.08,  1.54) {\textbf{Candidate Enumeration}\\{\scriptsize Groupings, layouts, $K$, $H_i$}};
+\node[pbox] (p2) at (6.08,  0.64) {\textbf{Hard Budget Filters}\\{\scriptsize Device \& PS $(4{+}N_{\mathrm{conc}})S$}};
+\node[pbox] (p3) at (6.08, -0.26) {\textbf{Cadence \& Initial Rank}\\{\scriptsize Align large $H_i t_i$, max $\widehat{R}$}};
+
+% Stage 3: CPU Emulator (x = 10.61)
+\node[ebox] (e1) at (10.61,  1.54) {\textbf{Synthetic Workers (0 Accel.)}\\{\scriptsize Sleep $t_i$, full TCP tensors}};
+\node[ebox] (e2) at (10.61,  0.64) {\textbf{Real Leader \& Follower PSs}\\{\scriptsize Live ZeroMQ, $\tau_{\mathrm{grace}}$ \& updates}};
+\node[ebox] (e3) at (10.61, -0.26) {\textbf{Peak \& Regression Checks}\\{\scriptsize Process/host RSS \& readback}};
+
+% Stage 4: Launch Gate (x = 15.05)
+\node[okbox]   (g1) at (15.05,  1.54) {\textbf{Clear Winner}\\{\scriptsize Commit launch plan}};
+\node[warnbox] (g2) at (15.05,  0.64) {\textbf{Close Margin}\\{\scriptsize Short hardware pilot}};
+\node[badbox]  (g3) at (15.05, -0.26) {\textbf{Infeasible / Regressed}\\{\scriptsize Reject before booking}};
+
+\begin{scope}[on background layer]
+  \node[panel, fit=(i1)(i2)(i3)] (pan1) {};
+  \node[panel, fit=(p1)(p2)(p3)] (pan2) {};
+  \node[panel, fit=(e1)(e2)(e3)] (pan3) {};
+  \node[panel, fit=(g1)(g2)(g3)] (pan4) {};
+\end{scope}
+
+% Aligned phase titles
+\node[anchor=south, font=\sffamily\footnotesize\bfseries] at ([yshift=2pt]pan1.north) {1. Inputs \& Profiles};
+\node[anchor=south, font=\sffamily\footnotesize\bfseries] at ([yshift=2pt]pan2.north) {2. Planner (\S\ref{sec:planner})};
+\node[anchor=south, font=\sffamily\footnotesize\bfseries] at ([yshift=2pt]pan3.north) {3. CPU Emulator (\S\ref{sec:emulator})};
+\node[anchor=south, font=\sffamily\footnotesize\bfseries] at ([yshift=2pt]pan4.north) {4. Launch Gate};
+
+% Forward stage arrows
+\draw[arr] (pan1.east) -- node[above, lbl, yshift=1pt]{Profiles} node[below, lbl, yshift=-1pt]{\& maps} (pan2.west);
+\draw[arr] (pan2.east) -- node[above, lbl, yshift=1pt]{Top-$k$} node[below, lbl, yshift=-1pt]{configs} (pan3.west);
+\draw[arr] (pan3.east) -- node[above, lbl, yshift=1pt]{Traces} node[below, lbl, yshift=-1pt]{\& RSS} (pan4.west);
+
+% Feedback loop from Infeasible/Regressed back to Planner
+\draw[arr, dashed, draw=red!60!black] (g3.south) -- ++(0,-0.44) -| node[pos=0.25, below, lbl, text=red!60!black]{Revise worker grouping, PS shards $K$, or intervals $H_i$} (pan2.south);
+\end{tikzpicture}
+\caption{Di-PS~2.0 pre-launch screening pipeline. The Planner filters infeasible layouts and aligns low-frequency cadences using backend transfer maps; the CPU Emulator replays full exchanges on production PS binaries at zero accelerator cost; and a Launch Gate triggers short hardware pilots only when surviving candidates sit within host-variability margins.}
+\label{fig:planning}
+\end{figure*}
+
+\subsection{Automated Pre-Launch Planner}
+\label{sec:planner}
+
+Figure~\ref{fig:planning} shows our four-stage pre-launch workflow. The Planner automates configuration generation and feasibility screening across four steps before any multi-cluster reservation is committed.
+
+\textbf{Separating local step regimes during profiling.}
+For each candidate accelerator platform, the operator runs a brief single-worker profile with the target model checkpoint, precision, optimizer, and sequence length. Rather than recording a single average step duration, the profile separates three distinct timings: startup/loading time, \emph{post-readback first-step time}, and \emph{steady-state ordinary step time}~$t_i$, alongside peak device memory and tokens per step. Separating the post-readback step is essential for planning across large~$H_i$: when $H_i$ grows from $1$ to $64$ or $181$, the worker pays post-readback installation and cache-warmup overhead only once per round instead of every step. In our 8-card layout trials, extrapolating multi-step runs from $H{=}1$ profiles (where every measured warm step immediately followed a readback) distorted total compute predictions by over 100\,s at $H{=}181$ (\S\ref{sec:eval}).
+
+\textbf{Enumerating feasible layouts from backend transfer maps.}
+Given the available clusters, CPU PS hosts, and profiled platforms, the Planner enumerates candidate configurations across four coupled dimensions: (i)~how each cluster is partitioned into disjoint workers, (ii)~each worker's intra-cluster parallelism layout (TP, PP, DP, EP), (iii)~Follower PS shard count~$K$ and host placement, and (iv)~per-worker intervals~$H_i$. Because the Training Backend (\S\ref{sec:composable}) exports an explicit transfer map listing every parameter-owning rank and its byte count, the Planner derives exact sender counts, per-round payloads, and concurrent arrival volumes~$N_{\mathrm{conc}}$ directly from the model schema without launching distributed training.
+
+\textbf{Hard resource budgets and low-frequency cadence alignment.}
+The Planner filters and scores candidates under three constraints:
+\begin{enumerate}
+\item \emph{Memory feasibility.} Discard plans exceeding device limits or PS host memory---reserving persistent FP32 state ($4S$), concurrent incoming buffers ($N_{\mathrm{conc}}S$, Eq.~\eqref{eq:psmem}), aggregation workspace, and container headroom.
+\item \emph{Infrequent sync with matched cadences.} Keep global synchronization infrequent (large~$H_i$, stabilized against loss spikes in \S\ref{sec:stability}) to preserve high compute efficiency, while scaling~$H_i$ inversely with worker step time so slower clusters match peer round durations ($H_i t_i$ plus exchange time) instead of triggering stale-outlier exclusion.
+\item \emph{Bounded PS shard sizing.} Co-select Follower PS shard count~$K$ against burst wire time (Eq.~\eqref{eq:burst}), host DRAM bandwidth, and failure risk (\S\ref{sec:bg-network}), rejecting expansions that violate Eq.~\eqref{eq:marginal}.
+\end{enumerate}
+
+\textbf{Analytical pre-ranking and its blind spots.}
+To prune large search spaces rapidly, the Planner ranks feasible candidates using profiled local step sums~$\widehat{C}_i(H_i)$ and baseline exchange time~$\widehat{E}$ to estimate published rate~$\widehat{R}$. Because this static estimate cannot observe TCP queueing under overlapping uploads, $\tau_{\mathrm{grace}}$ batching, container memory spikes, or PS stack regressions, top-$k$ candidates advance to CPU emulation.
+
+\subsection{Full-Exchange CPU Emulation and Decision Boundaries}
+\label{sec:emulator}
+
+\textbf{Replaying real exchanges at zero accelerator cost.}
+Our CPU Emulator evaluates candidate configurations by executing the \emph{actual production Leader PS, Follower PSs, and ZeroMQ/TCP transport} on CPU hosts while replacing accelerator computation with profiled delays (Figure~\ref{fig:planning}, Stage~3). Each emulated worker sleeps for its profiled $H_i$-step duration, streams full-sized synthetic tensors matching every canonical parameter shape in the target model over real TCP sockets, waits for the PS to compute norms, apply admission and outer-optimizer updates, and blocks its next interval until full readback completes. All server-side events are timestamped on the PS clock and joined with worker transfer receipts to measure exact upload spans, aggregation/apply time, readback duration, peak RSS, and admitted token counts under $\tau_{\mathrm{grace}}$.
+
+\textbf{What CPU emulation reliably catches.}
+Because replay drives the full PS execution path at real tensor sizes without booking accelerators, it excels at three pre-launch screening tasks:
+\begin{itemize}
+\item \emph{Process vs.\ host memory ceilings.} Emulation exposes runtime memory overhead that formulaic lower bounds miss. Across nine 7.6B-parameter CPU replays, median PS process high-water mark was 117.9\,GiB, whereas median sampled container memory (including co-located transport buffers and page cache) reached 175.0\,GiB---a 48\% gap that directly governs safe PS host placement.
+\item \emph{End-to-end communication and stack regressions.} Replaying full push--update--pull cycles catches regressions hidden from aggregation-only microbenchmarks. When evaluating a PS runtime upgrade (Python, PyTorch, NumPy, and BLAS), pure PS aggregation and outer-update time changed by only $-4.3\%$ to $+6.9\%$ across three paired runs, yet full-exchange CPU replay exposed consistent $+5.7\%$ to $+25.6\%$ end-to-end request-window slowdowns caused by BF16 readback packing---halting the rollout before any accelerators were reserved (\S\ref{sec:eval}).
+\item \emph{Arrival contention and admission bottlenecks.} Replaying candidate worker timings under real $\tau_{\mathrm{grace}}$ reveals whether tightly aligned arrivals saturate inter-cluster links or whether a slower worker repeatedly arrives after version publication.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Capabilities and boundaries across the three pre-launch screening stages in Di-PS~2.0.}
+\label{tab:screening}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{1.65cm} >{\centering\arraybackslash}p{1.25cm} >{\centering\arraybackslash}p{1.55cm} >{\centering\arraybackslash}p{1.45cm} >{\centering\arraybackslash}p{1.45cm} @{}}
+\toprule
+\textbf{Stage} & \textbf{Accel.\ Cost} & \textbf{Memory Check} & \textbf{PS / Link Regress.} & \textbf{Overlap \& Gradients} \\
+\midrule
+Planner & 0 & Lower bound & No & No \\
+CPU Emulator & 0 & Process + host & Yes & Partial \\
+Hardware Pilot & Small slice & Full stack & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Where CPU emulation reaches its limits.}
+Operational experience taught us that CPU emulation is a \emph{feasibility screen}, not an infallible ranking oracle (Lesson~2, \S\ref{sec:intro}):
+\begin{enumerate}
+\item \emph{Host-side variability can flip close rankings.} Even with identical PS code, thread counts, and bit-exact updates, OS memory-management variability on CPU hosts can add tens of seconds to norm or packing phases. In our 8-card layout trials, one anomalous norm phase in replay (119.7\,s vs.\ ${\sim}25$\,s typical) flipped the predicted winner between close layouts ($1{\times}8$ vs.\ $2{\times}4$), even though revised step profiles were accurate within 1.1\% (\S\ref{sec:eval}).
+\item \emph{Simplified concurrency and synthetic values.} Replay omits intra-cluster DP all-reduce, device-to-host copies, and accelerator installation (proxying multi-replica DP workers with one owner set), and synthetic tensors cannot trigger gradient-dependent outlier rejections.
+\end{enumerate}
+
+\textbf{Hybrid launch gate.}
+Table~\ref{tab:screening} summarizes how Di-PS~2.0 combines all three stages: the Planner prunes infeasible plans and aligns large~$H_i$; the CPU Emulator screens memory ceilings, arrival contention, and PS stack regressions at zero accelerator cost; and only when surviving candidates sit within host-jitter margins or depend on unmodeled intra-cluster overlap does the Launch Gate run a brief hardware pilot on a small slice before reserving the full fleet. \todo{Report E2/E6 prediction accuracy, Top-1 ranking regret, and planning cost savings in \S7.}
