@@ -101,27 +101,8 @@ Table~\ref{tab:isolation} compares onboarding blast radius across both stacks. A
 
 Isolating onboarding edits around canonical tensor shapes is necessary, yet operational bring-up proved it insufficient: when autonomous vendor backends with intra-cluster overlap and hybrid parallelism plug into an asynchronous PS, shape- and wire-level checks alone miss two subtle boundary hazards.
 
-\begin{table}[t]
-\centering
-\caption{Traced Qwen3-8B weight ({\small\texttt{linear\_fc1}} index 52,297,727; canonical {\small\texttt{up\_proj}} 1,966,079; $\times 10^{-3}$, BF16) on 8$\times$C500 (PP4/DP2). DP1 updates; DP0 exports.}
-\label{tab:coordinate}
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Observation & Overlap & Fence & Off \\
-\midrule
-Initial weight ($v_0$) & $-2.05994$ & $-2.05994$ & $-2.05994$ \\
-Updated owner (DP1) & $-2.07520$ & $-2.07520$ & $-2.07520$ \\
-Exporter pre-fence (DP0) & $-2.05994$ & $-2.05994$ & $-2.07520$ \\
-Received at Follower PS & $-2.05994$ & $-2.07520$ & $-2.07520$ \\
-Next forward pass ($v_1$) & $-2.05994$ & $-2.09045$ & $-2.09045$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
 \textbf{Hazard 1: Deferred materialization (\emph{outdated local weights}).}
-Table~\ref{tab:coordinate} dissects the Qwen3-8B trace (\S\ref{sec:bg-prod}) on 8$\times$C500 (PP4/DP2). To overlap intra-cluster communication with computation, the backend deferred gathering updated distributed-optimizer shards from owner DP1 to exporter DP0 until the next forward pass---valid in standalone training, where the next forward pass is the first consumer. PS export introduced an \emph{earlier external reader}: DP0 sent $-2.05994{\times}10^{-3}$, sender--PS wire checks matched identically, yet the PS computed a zero pseudo-gradient and reinstalled the unmodified weight into step~2. This boundary violation transmits \emph{outdated local weights} within one worker, distinct from \emph{stale global model versions} caused by cross-worker asynchronous lag (\S\ref{sec:planning}).
+In our Qwen3-8B deployment on 8$\times$C500 (PP4/DP2, \S\ref{sec:bg-prod}), the backend overlapped intra-cluster communication with computation by deferring gathers of updated distributed-optimizer shards from owner DP1 to exporter DP0 until the next forward pass---valid in standalone training, where the next forward pass is the first consumer. PS export introduced an \emph{earlier external reader}: tracing layer~0's feed-forward weight ({\small\texttt{linear\_fc1}} index 52,297,727) confirmed that DP1 updated its shard while DP0 still packed and transmitted the pre-update value. Sender--PS wire checks matched identically, yet the PS computed a zero pseudo-gradient and reinstalled the unmodified weight into step~2. This boundary violation exports \emph{outdated local weights} within one worker, distinct from \emph{stale global model versions} caused by cross-worker asynchronous lag (\S\ref{sec:planning}).
 
 \textbf{Hazard 2: Parallelism-domain misrouting during readback.}
 Decoupling tensor views also breaks silently if installation broadcasts infer replica groups from ad-hoc name substrings. In a four-process CPU regression extending MoE bindings from sequential ({\small\texttt{local\_experts}}) to grouped-GEMM tensors ({\small\texttt{impl.weight1}}/\allowbreak{\small\texttt{weight2}}), a narrow name predicate misclassified grouped weights as DP-replicated, collapsing EP broadcast sources from {\small\texttt{[0,1,2,3]}} to {\small\texttt{[0,0,2,2]}} under PP2/EP2/EDP1 and from {\small\texttt{[0,1,0,1]}} to {\small\texttt{[0,0,0,0]}} under PP1/EP2/EDP2. Generalizing classification to all expert tensors restored bit-exact three-round parity across 18,432 synthetic expert tensors (9.44M elements).
