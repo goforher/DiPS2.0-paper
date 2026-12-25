@@ -17,8 +17,8 @@ Prior work, \textbf{Di-PS}~\cite{li2026dips}, addressed this communication wall 
 \textbf{Property} & \textbf{Operational Challenge} & \textbf{Key Insight} & \textbf{Mechanisms} \\
 \midrule
 \textbf{Composability} &
-Incompatible training stacks; silent export of outdated local weights &
-Correct cross-stack exchange requires explicit parameter semantics and export lifecycle guarantees &
+Cross-layer model, vendor, and framework adaptation; boundary bugs &
+Canonical parameter decoupling isolates onboarding, but needs lifecycle contracts &
 Layered interfaces, canonical mapping, export--readback contract (\S\ref{sec:composable}) \\
 \addlinespace[4pt]
 \textbf{Predictability} &
@@ -40,8 +40,8 @@ That initial milestone, however, was a single, heavily tuned deployment running 
 Our operational experience reveals a fundamental mismatch between \emph{resource availability} and \emph{effective training capacity}: accelerators may be physically available yet incompatible with the training stack, actively computing yet contributing few accepted updates, or restarted yet unable to resume meaningful participation. Bridging this mismatch across the integration, provisioning, and operation lifecycle requires overcoming three challenges---extending the open issues noted in Di-PS~\cite[\S6]{li2026dips}:
 
 \begin{itemize}
-\item \textbf{Heterogeneous training stacks complicate correct parameter exchange.}
-Hardware heterogeneity brings \emph{software-stack heterogeneity}: each vendor optimizes its own training framework, collective library, and tensor or parallelism layouts (e.g., fused versus split projections, or dense versus MoE grouped experts). Forcing all workers onto one monolithic codebase forfeits vendor optimizations or requires invasive cross-layer edits. Worse, adding PS exchanges without explicit lifecycle contracts creates silent correctness risks: intra-cluster overlap may legitimately defer weight gathers until the next forward pass, causing an external PS exporter to transmit \emph{outdated local weights that do not reflect the latest optimizer step}, even when wire-level checks match at sender and server (\S\ref{sec:bg-prod}).
+\item \textbf{Heterogeneous software stacks create a combinatorial integration barrier.}
+Hardware heterogeneity brings \emph{software-stack heterogeneity}: each vendor optimizes its own training framework, collective library, kernel dispatch, and parameter layouts (e.g., fused versus split projections, or dense versus MoE sequential and grouped experts). In the original Di-PS codebase, model geometry, vendor operator specs, sharding hooks, and PS tensor schemas were tightly intertwined---forcing coordinated cross-layer edits across worker launchers, framework forks, checkpoint converters, and the PS whenever onboarding new models or chips, while preventing clusters in the same job from running different frameworks. Even after separating these layers, inserting asynchronous PS exchanges without explicit lifecycle contracts creates silent correctness risks: intra-cluster overlap can defer weight gathers until the next forward pass, causing an external exporter to transmit \emph{outdated local weights} even when wire-level checks match (\S\ref{sec:bg-prod}, \S\ref{sec:composable}).
 
 \item \textbf{Asynchrony can hide ineffective resource utilization.}
 Asynchrony removes waiting barriers, \emph{not} wasted compute or wasted inter-cluster traffic. Under poorly balanced configurations, slower workers compute updates from increasingly stale global versions that can become outliers under Di-PS's pseudo-gradient verification and be excluded from aggregation---leaving those accelerators making little effective contribution while still reporting high utilization and healthy local throughput. Matching heterogeneous update frequencies via per-worker intervals~$H_i$, while keeping global synchronization infrequent (large~$H_i$) to sustain high compute efficiency, still faces two distinct obstacles: (i)~on the system side, low average traffic does not eliminate peak pressure---temporally aligned arrivals, finer worker partitioning multiplying concurrent model copies, larger models, or faster accelerators can exhaust PS memory and saturate CPU aggregation and inter-cluster links even when average PS idle time exceeds 95\%~\cite{li2026dips}; and (ii)~on the convergence side, large intervals allow local replicas to drift farther apart and can trigger disruptive loss spikes upon global updates, whereas reverting to frequent synchronization sacrifices compute efficiency and full-scale trial-and-error tuning is prohibitively expensive.
@@ -68,8 +68,8 @@ Following production practice for large-scale AI systems~\cite{li2026dips,zeng20
 
 Operating Di-PS~2.0 yields three transferable lessons:
 \begin{enumerate}
-\item \textbf{Validate parameter freshness at the first external reader.}
-Wire-level checks can miss outdated local weights when training backends defer materialization; correctness validation must span optimizer owner, exporter, and subsequent installation.
+\item \textbf{Decoupling requires lifecycle contracts, not just shape schemas.}
+Canonical schemas isolate model and vendor onboarding, yet wire-level checks still miss outdated local weights when backends defer materialization; correctness validation must span optimizer owner, exporter, and next-step installation.
 \item \textbf{CPU emulation excels at feasibility screening but has ranking limits.}
 Full-scale CPU replay reliably exposes memory ceilings and communication regressions before accelerator allocation, yet host-side execution variability can flip close layout rankings, motivating targeted hardware validation.
 \item \textbf{Measure recovery by restored training contribution.}

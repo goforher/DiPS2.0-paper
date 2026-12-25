@@ -2,12 +2,12 @@
 \section{Composable Platform Architecture}
 \label{sec:composable}
 
-Available accelerators cannot provide effective training capacity unless their vendor stacks safely exchange parameters with the Parameter Server (PS). In the original Di-PS stack~\cite{li2026dips}, model geometry, operator specs, sharding hooks, and PS transport were interleaved inside one Megatron codebase---requiring cross-layer edits for new models or chips and barring mixed frameworks within a job. Di-PS~2.0 breaks this coupling via four layers pivoted on a \emph{canonical logical parameter representation}~(\S\ref{sec:comp-layers}), an explicit \emph{export--readback contract}~(\S\ref{sec:comp-contract}), and declarative pre-launch admission boundaries~(\S\ref{sec:comp-scope}).
+Pooling heterogeneous clusters stalls before training begins when onboarding every combination of model architecture ($M$), vendor hardware stack ($V$), and training framework ($F$) demands invasive cross-layer engineering. In the original Di-PS stack~\cite{li2026dips}, model geometry, vendor operator specs, sharding hooks, and PS schemas were interleaved inside one Megatron fork: adding a new model layout or chip leaked across launchers, framework patches, checkpoint converters, and the PS, and prevented clusters in the same job from running distinct vendor-optimized frameworks. Di-PS~2.0 breaks this $M{\times}V{\times}F$ coupling via four layers pivoted on a \emph{canonical logical parameter representation}~(\S\ref{sec:comp-layers}), enforces a four-phase \emph{export--readback contract} to close subtle boundary hazards missed by shape schemas~(\S\ref{sec:comp-contract}), and captures remaining hardware knobs in pre-launch admission gates~(\S\ref{sec:comp-scope}).
 
-\subsection{Layered Interfaces and Canonical Representation}
+\subsection{Layered Interfaces and Onboarding Isolation}
 \label{sec:comp-layers}
 
-Di-PS~2.0 defines a \textbf{canonical logical parameter representation} as the sole worker--PS boundary (Figure~\ref{fig:composable}). Every parameter exchanged with Follower PSs carries a backend-agnostic name (e.g., {\small\texttt{model.layers.0.mlp.\allowbreak up\_proj.weight}}), unsharded shape, and uniform wire precision (BF16 over TCP; FP32 outer optimizer state on Follower PSs). Four decoupled layers translate between local execution and this canonical plane:
+Di-PS~2.0 defines a \textbf{canonical logical parameter representation} as the sole worker--PS boundary (Figure~\ref{fig:composable}). Every parameter exchanged with Follower PSs carries a backend-agnostic name (e.g., {\small\texttt{model.layers.0.mlp.\allowbreak up\_proj.weight}}), unsharded shape, and uniform wire precision (BF16 over TCP; FP32 outer state on Follower PSs). Four decoupled layers localize onboarding edits to one axis at a time:
 
 \begin{figure}[t]
 \centering
@@ -16,27 +16,27 @@ Di-PS~2.0 defines a \textbf{canonical logical parameter representation} as the s
     font=\sffamily\scriptsize,
     >=Stealth,
     grp/.style={draw=black!40, dashed, rounded corners=3pt, fill=black!2, inner sep=4pt},
-    wbox/.style={draw=black!80, rounded corners=2pt, fill=orange!10, align=center, minimum width=2.45cm, minimum height=0.72cm, inner xsep=3.5pt, inner ysep=2pt},
-    lbox/.style={draw=black!80, rounded corners=2pt, fill=white, align=center, minimum width=2.90cm, minimum height=0.50cm, inner xsep=3.5pt, inner ysep=1.5pt},
-    pbox/.style={draw=black!85, thick, rounded corners=2pt, fill=purple!8, align=center, minimum width=2.35cm, minimum height=0.72cm, inner xsep=3.5pt, inner ysep=2pt},
-    qbox/.style={draw=black!85, thick, rounded corners=2pt, fill=blue!7, align=center, minimum width=2.35cm, minimum height=0.72cm, inner xsep=3.5pt, inner ysep=2pt},
+    wbox/.style={draw=black!80, rounded corners=2pt, fill=orange!10, align=center, minimum width=2.45cm, minimum height=0.70cm, inner xsep=3.5pt, inner ysep=2pt},
+    lbox/.style={draw=black!80, rounded corners=2pt, fill=white, align=center, minimum width=2.90cm, minimum height=0.48cm, inner xsep=3.5pt, inner ysep=1.5pt},
+    pbox/.style={draw=black!85, thick, rounded corners=2pt, fill=purple!8, align=center, minimum width=2.35cm, minimum height=0.70cm, inner xsep=3.5pt, inner ysep=2pt},
+    qbox/.style={draw=black!85, thick, rounded corners=2pt, fill=blue!7, align=center, minimum width=2.35cm, minimum height=0.70cm, inner xsep=3.5pt, inner ysep=2pt},
     arr/.style={->, thick, draw=black!75},
     darr/.style={<->, thick, draw=black!75},
     lbl/.style={font=\sffamily\tiny, align=center, inner sep=1pt}
 ]
 % Left: Heterogeneous Workers
-\node[wbox] (wa) at (0.0, 1.18) {\textbf{Worker A} (Vendor 1)\\{\tiny Megatron; fused QKV / MoE}};
-\node[wbox] (wb) at (0.0, 0.08) {\textbf{Worker B} (Vendor 2)\\{\tiny FSDP / fork; split tensors}};
+\node[wbox] (wa) at (0.0, 1.14) {\textbf{Worker A} (Vendor 1)\\{\tiny Megatron; fused QKV / MoE}};
+\node[wbox] (wb) at (0.0, 0.06) {\textbf{Worker B} (Vendor 2)\\{\tiny FSDP / fork; split tensors}};
 
 % Center: Four Decoupled Platform Layers
-\node[lbox] (mod) at (4.35, 1.66) {\textbf{Model Adapter}\\{\tiny Canonical names, shapes, MoE}};
-\node[lbox] (tbk) at (4.35, 0.98) {\textbf{Training Backend}\\{\tiny Bindings, fence \& ownership}};
+\node[lbox] (mod) at (4.35, 1.62) {\textbf{Model Adapter}\\{\tiny Canonical names, shapes, MoE}};
+\node[lbox] (tbk) at (4.35, 0.96) {\textbf{Training Backend}\\{\tiny Bindings, fence \& ownership}};
 \node[lbox] (hwp) at (4.35, 0.30) {\textbf{Hardware Provider}\\{\tiny Kernels, collectives, staging}};
-\node[lbox] (cbk) at (4.35,-0.38) {\textbf{Comm Backend}\\{\tiny Canonical TCP / ZeroMQ}};
+\node[lbox] (cbk) at (4.35,-0.36) {\textbf{Comm Backend}\\{\tiny Canonical TCP / ZeroMQ}};
 
 % Right: PS and Planner
-\node[pbox] (ps)  at (8.70, 1.18) {\textbf{Follower PSs}\\{\tiny Canonical shards}\\{\tiny (framework-agnostic)}};
-\node[qbox] (pln) at (8.70, 0.08) {\textbf{Planner \& Emu (\S\ref{sec:planning})}\\{\tiny Sender ranks, groups}\\{\tiny \& bytes per exchange}};
+\node[pbox] (ps)  at (8.70, 1.14) {\textbf{Follower PSs}\\{\tiny Canonical shards}\\{\tiny (framework-agnostic)}};
+\node[qbox] (pln) at (8.70, 0.06) {\textbf{Planner \& Emu (\S\ref{sec:planning})}\\{\tiny Sender ranks, groups}\\{\tiny \& bytes per exchange}};
 
 % Enclosing dashed groups and headers
 \begin{scope}[on background layer]
@@ -58,25 +58,48 @@ Di-PS~2.0 defines a \textbf{canonical logical parameter representation} as the s
 
 \begin{itemize}
 \item \textbf{Model Layer (Model Adapter).}
-Parses standard checkpoint metadata (Hugging Face {\small\texttt{config.json}} and sharded manifests) once to declare logical names, unsharded shapes, attention/GQA geometry, biases, and MoE topology. Both loaders and Follower PSs read this single specification, removing duplicated geometry tables.
+Parses standard checkpoint metadata (Hugging Face {\small\texttt{config.json}} and sharded manifests) once to declare logical names, unsharded shapes, attention/GQA geometry, biases, and MoE topology. Workers load standard sharded checkpoints directly and Follower PSs read the same schema---eliminating custom flat-checkpoint converters and duplicated PS geometry tables.
 
 \item \textbf{Hardware Provider Layer.}
-Isolates vendor setup behind a narrow plugin interface: device discovery, idle checks, runtime hooks, collective process-group warmup, host-memory staging (for optimizer moments or export buffers), and kernel factories. For causal grouped-query attention on MetaX C500, shared code validates semantics and transposes {\small\texttt{SBHD}} to {\small\texttt{BSND}}, while the provider invokes the vendor FlashAttention extension directly---decoupling operator selection from vendor model specs and Transformer Engine hooks with bit-exact forward and gradient parity (\S\ref{sec:eval}).
+Isolates vendor runtime dependencies behind a discoverable plugin interface ({\small\texttt{di\_ps.hardware}}): device visibility, idle checks, runtime hooks, collective warmup, host-memory staging (for optimizer moments or export buffers), and kernel factories. For causal grouped-query attention on MetaX C500, shared code validates semantics and transposes {\small\texttt{SBHD}} to {\small\texttt{BSND}}, while the provider calls the vendor FlashAttention extension directly---decoupling kernel selection from vendor model specs and Transformer Engine forks with bit-exact forward and gradient parity (\S\ref{sec:eval}).
 
 \item \textbf{Training Backend Layer.}
-Declarative \emph{native-to-canonical bindings} bridge each worker's local framework (Megatron-\hspace{0pt}Core, FSDP, or vendor forks) and hybrid parallelism (TP, PP, DP, EP, distributed optimizers) to canonical slices. Bindings unpack fused QKV/SwiGLU ({\small\texttt{linear\_fc1}}) and dense or MoE layouts (sequential or grouped-\hspace{0pt}GEMM {\small\texttt{weight1}}/\allowbreak{\small\texttt{weight2}}), tracking optimizer ownership, export ranks, and readback installation. Because Follower PSs see only canonical tensors, clusters in the \emph{same} job can run different frameworks without modifying the PS.
+Declarative \emph{native-to-canonical bindings} connect each worker's framework (Megatron-\hspace{0pt}Core, FSDP, or vendor forks) and hybrid parallelism (TP, PP, DP, EP, distributed optimizers) to canonical slices. Bindings unpack fused QKV/SwiGLU ({\small\texttt{linear\_fc1}}) and dense or MoE layouts (sequential or grouped {\small\texttt{weight1}}/\allowbreak{\small\texttt{weight2}}), tracking optimizer ownership, export ranks, and readback installation. Because Follower PSs see only canonical tensors, clusters in the \emph{same} job can run different frameworks with zero PS edits.
 
 \item \textbf{Communication Backend Layer.}
 Separates intra-cluster RDMA collectives (NCCL, HCCL, MCCL, XCCL via the Hardware Provider) from inter-cluster worker--PS transport (gRPC control and multi-threaded ZeroMQ/\allowbreak TCP streaming, pluggable for other transports), streaming contiguous canonical buffers free of parallelism logic.
 \end{itemize}
 
-\textbf{Bridging composability to predictability.}
-The Training and Communication Backends emit a machine-readable \emph{transfer map} listing exporting ranks, ownership groups, and canonical bytes per exchange (Figure~\ref{fig:composable}). The Planner and Emulator (\S\ref{sec:planning}) consume this map directly: splitting an eight-accelerator worker into two four-accelerator workers automatically doubles bidirectional volume (30.46 to 60.92\,GB, \S\ref{sec:bg-network}) and updates per-rank concurrency.
+\begin{table}[t]
+\centering
+\caption{Adaptation blast radius across onboarding tasks. Di-PS~2.0 keeps Follower PSs and inter-cluster transport unmodified (0 edits) across model, layout, hardware, and framework extensions; audited diffs appear in \S\ref{sec:eval}.}
+\label{tab:isolation}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.38cm} >{\raggedright\arraybackslash}p{2.68cm} >{\raggedright\arraybackslash}p{2.80cm} @{}}
+\toprule
+\textbf{Onboarding Task} & \textbf{Legacy Di-PS} & \textbf{Di-PS~2.0 (Localized)} \\
+\midrule
+New checkpoint (known family) & Launcher, PS config, ckpt conv.\ (26\,L) & Auto-parsed; image list (+1/$-$1; PS: 0) \\
+\addlinespace[2pt]
+New model family (Qwen2, GLM-4) & Launcher, vendor fork, PS schemas & Model Adapter \& bindings (PS: 0) \\
+\addlinespace[2pt]
+MoE grouped-expert layout & Send/recv, PS config, patch (3 files) & Native views + domain pred.\ (PS: 0) \\
+\addlinespace[2pt]
+Vendor kernel / runtime stack & Launcher, model spec, TE fork & Hardware Provider plugin (PS/Model: 0) \\
+\addlinespace[2pt]
+Mixed frameworks in one job & Unsupported (single Megatron fork) & Per-worker Training Backend (PS: 0) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\subsection{The Export--Readback Contract}
+\textbf{Reduced blast radius and transfer map to planning.}
+Table~\ref{tab:isolation} compares onboarding blast radius across both stacks. After the one-time platform extraction of the adapter and hardware-provider layers, onboarding new model families (e.g., Qwen2 and GLM-4-9B, which reuse shared fused-bias bindings) or grouped-expert MoE views leaves Follower PSs and cross-cluster transport untouched---though, as \S\ref{sec:comp-contract} shows, novel parallelism layouts still require explicit ownership declarations rather than ad-hoc name matching. Moreover, the Training and Communication Backends emit a machine-readable \emph{transfer map} (exporting ranks, ownership groups, and canonical bytes per exchange; Figure~\ref{fig:composable}) consumed directly by the Planner and Emulator (\S\ref{sec:planning}), so splitting an eight-accelerator worker into two four-accelerator workers automatically doubles bidirectional volume (30.46 to 60.92\,GB, \S\ref{sec:bg-network}).
+
+\subsection{Beyond Shape Schemas: The Export--Readback Contract}
 \label{sec:comp-contract}
 
-Uniform shapes prevent launch-time mismatches, yet asynchronous PS exchanges can fail silently when interacting with intra-cluster overlap or complex parallelism domains.
+Isolating onboarding edits around canonical tensor shapes is necessary, yet operational bring-up proved it insufficient: when autonomous vendor backends with intra-cluster overlap and hybrid parallelism plug into an asynchronous PS, shape- and wire-level checks alone miss two subtle boundary hazards.
 
 \begin{table}[t]
 \centering
@@ -97,19 +120,22 @@ Next forward pass ($v_1$) & $-2.05994$ & $-2.09045$ & $-2.09045$ \\
 \end{tabular}
 \end{table}
 
-\textbf{Why wire checks miss outdated local weights.}
-Table~\ref{tab:coordinate} dissects the Qwen3-8B deferred-gather trace (\S\ref{sec:bg-prod}) on 8$\times$C500 (PP4/DP2). To overlap intra-cluster communication with computation, the backend deferred gathering updated distributed-optimizer shards from owner DP1 to exporter DP0 until the next forward pass---safe in standalone training, where the next forward pass is the first consumer. PS export introduced an \emph{earlier external reader}: DP0 sent $-2.05994{\times}10^{-3}$. Sender--PS wire checks matched identically, yet the PS computed a zero pseudo-gradient and reinstalled the unmodified weight into step~2. This defect exports \emph{outdated local weights} inside one worker, distinct from \emph{stale global model versions} from cross-worker asynchronous lag (\S\ref{sec:planning}).
+\textbf{Hazard 1: Deferred materialization (\emph{outdated local weights}).}
+Table~\ref{tab:coordinate} dissects the Qwen3-8B trace (\S\ref{sec:bg-prod}) on 8$\times$C500 (PP4/DP2). To overlap intra-cluster communication with computation, the backend deferred gathering updated distributed-optimizer shards from owner DP1 to exporter DP0 until the next forward pass---valid in standalone training, where the next forward pass is the first consumer. PS export introduced an \emph{earlier external reader}: DP0 sent $-2.05994{\times}10^{-3}$, sender--PS wire checks matched identically, yet the PS computed a zero pseudo-gradient and reinstalled the unmodified weight into step~2. This boundary violation transmits \emph{outdated local weights} within one worker, distinct from \emph{stale global model versions} caused by cross-worker asynchronous lag (\S\ref{sec:planning}).
+
+\textbf{Hazard 2: Parallelism-domain misrouting during readback.}
+Decoupling tensor views also breaks silently if installation broadcasts infer replica groups from ad-hoc name substrings. In a four-process CPU regression extending MoE bindings from sequential ({\small\texttt{local\_experts}}) to grouped-GEMM tensors ({\small\texttt{impl.weight1}}/\allowbreak{\small\texttt{weight2}}), a narrow name predicate misclassified grouped weights as DP-replicated, collapsing EP broadcast sources from {\small\texttt{[0,1,2,3]}} to {\small\texttt{[0,0,2,2]}} under PP2/EP2/EDP1 and from {\small\texttt{[0,1,0,1]}} to {\small\texttt{[0,0,0,0]}} under PP1/EP2/EDP2. Generalizing classification to all expert tensors restored bit-exact three-round parity across 18,432 synthetic expert tensors (9.44M elements).
 
 \textbf{Four-phase export--readback contract.}
-Every Training Backend enforces four lifecycle phases across transitions $1{\to}2{\to}3$ in Figure~\ref{fig:lifecycle}:
+To prevent both failure modes across heterogeneous backends, every Training Backend enforces four phases spanning transitions $1{\to}2{\to}3$ in Figure~\ref{fig:lifecycle}:
 \begin{enumerate}
-\item \emph{Materialize (export fence).} Before packing an exchange, the backend flushes pending parameter gathers so exporting ranks see the latest local update, keeping overlap intact on the other $H_i{-}1$ steps. On Qwen3-8B, this fence matched disabling overlap bit-for-bit across all 291 tensors (8.19B FP32 values) over three publications (\S\ref{sec:eval}).
-\item \emph{Canonicalize and stage.} Exporting ranks map native storage to canonical slices---using Hardware Provider host staging when device memory is tight---and stream via the Communication Backend.
-\item \emph{Install across declared ownership domains.} Receiving ranks inverse-map global version~$v$ and broadcast across replica groups. Layout decoupling alone is insufficient if replica classification relies on ad-hoc naming: in a four-process CPU regression extending MoE from sequential ({\small\texttt{.experts.\allowbreak local\_experts.}}) to grouped-GEMM tensors ({\small\texttt{.experts.\allowbreak impl.\allowbreak weight1/\allowbreak weight2}}), a narrow predicate misclassified grouped weights as DP-replicated, collapsing EP broadcast sources from {\small\texttt{[0,1,2,3]}} to {\small\texttt{[0,0,2,2]}} under PP2/EP2/EDP1 (and {\small\texttt{[0,1,0,1]}} to {\small\texttt{[0,0,0,0]}} under PP1/EP2/EDP2). Generalizing classification restored bit-exact three-round parity across 18,432 synthetic expert tensors (9.44M elements). Di-PS~2.0 thus requires bindings to declare each parameter's ownership domain (DP vs.\ EP/EDP) explicitly.
-\item \emph{Refresh optimizer and verify end-to-end.} The backend refreshes FP32 optimizer master weights from version~$v$ before step $t{+}1$. Because wire checks certified the outdated weight in Table~\ref{tab:coordinate}, qualification tests verify the full chain: \emph{optimizer owner (transfer precision) $\to$ export buffer $\to$ PS input $\to$ next-step forward weights}.
+\item \emph{Materialize (export fence).} Before packing an exchange, the backend flushes pending parameter gathers so exporting ranks see the latest local update, preserving overlap on the other $H_i{-}1$ steps. On Qwen3-8B, this fence matched disabling overlap bit-for-bit across all 291 tensors (8.19B FP32 values) over three publications (\S\ref{sec:eval}).
+\item \emph{Canonicalize and stage.} Exporting ranks project native storage into canonical slices---invoking Hardware Provider host staging when device memory is tight---and stream via the Communication Backend.
+\item \emph{Install across declared ownership domains.} Receiving ranks inverse-map global version~$v$ and broadcast across replica groups determined by each binding's explicitly declared ownership domain (DP vs.\ EP/EDP).
+\item \emph{Refresh optimizer and verify end-to-end.} The backend refreshes FP32 optimizer master weights from version~$v$ before step $t{+}1$. Qualification tests verify the full chain: \emph{optimizer owner (transfer precision) $\to$ export buffer $\to$ PS input $\to$ next-step forward weights}.
 \end{enumerate}
 
 \subsection{Admission and Coupling Boundaries}
 \label{sec:comp-scope}
 
-Decoupling isolates model schemas, kernel dispatch, and layout bindings from the PS, yet not all vendor dependencies vanish behind generic APIs: low-level runtime knobs (e.g., MetaX small-page flags whose omission caused step-2 out-of-memory failures on 32B bring-up), collective P2P/shared-memory settings, and multi-host backend scheduling constraints remain hardware-specific. Di-PS~2.0 captures these in declarative hardware execution profiles and enforces pre-launch admission over model family, parallelism topology, and image eligibility before allocating clusters. Section~\ref{sec:eval} evaluates operator parity, fence equivalence, MoE acceptance, and extensibility.
+Even with layered decoupling, not all hardware dependencies disappear behind generic interfaces: vendor memory knobs (e.g., MetaX small-page flags whose omission caused step-2 out-of-memory failures on 32B bring-up), collective P2P/shared-memory settings, and multi-host backend scheduling restrictions remain platform-specific. Di-PS~2.0 records them in declarative hardware execution profiles and enforces pre-launch admission over model family, parallelism topology, and container-image eligibility before allocating clusters. Section~\ref{sec:eval} evaluates operator parity, export-fence equivalence, MoE acceptance, and audited extensibility diffs.

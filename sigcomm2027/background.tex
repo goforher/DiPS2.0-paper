@@ -172,8 +172,8 @@ Raising $H_i$ lowers $D_{\mathrm{WAN}}$ to keep compute efficiency high, yet wid
 
 Four empirical findings from operating the original Di-PS stack ground our three platform pillars.
 
-\textbf{Composability: silent export of outdated weights.}
-Even when tensor shapes match, tight coupling across training backends hides subtle cross-rank bugs. On eight MetaX C500s running Qwen3-8B with four pipeline stages and two data-parallel replicas, the second replica owned the optimizer shard and updated weight index 52,297,727 in the first feed-forward layer from $-2.05994{\times}10^{-3}$ to $-2.07520{\times}10^{-3}$, while the first replica exported it. Because the backend overlapped communication with computation by deferring updated-weight gathers until the next forward pass, the exporter read and transmitted the pre-update value ($-2.05994{\times}10^{-3}$): wire-level checks confirmed identical buffers at sender and PS, yet the global model received no update (\S\ref{sec:composable}).
+\textbf{Composability: cross-layer adaptation coupling and boundary hazards.}
+Operating the original Di-PS stack across models, MoE layouts, and accelerator vendors revealed pervasive cross-layer coupling. Adding grouped-expert MoE support touched three coupled production files across worker send/receive logic, PS shape tables, and patch entrypoints (+211/$-$11 lines), while even deploying a new checkpoint in a supported dense family (Qwen2.5-7B) required coordinated edits to both PS geometry and worker launchers (26 lines across two files) plus custom flat-checkpoint conversion. Vendor operator dispatch was likewise entangled across launch flags, vendor layer specifications, and forked Transformer Engine hooks. Compounding this adaptation cost, injecting ad-hoc PS hooks without lifecycle contracts hid silent correctness bugs: on eight MetaX C500s running Qwen3-8B (PP4/DP2), deferred distributed-optimizer gathers caused replica~0 to export an outdated local weight ($-2.05994{\times}10^{-3}$) instead of replica~1's updated value ($-2.07520{\times}10^{-3}$) while wire-level checks passed (\S\ref{sec:composable}).
 
 \begin{table}[t]
 \centering
