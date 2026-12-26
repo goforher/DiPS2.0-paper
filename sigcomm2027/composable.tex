@@ -1,138 +1,166 @@
-% SIGCOMM 2027 Experience Track — Section 3: Composable Platform Architecture
-\section{Composable Platform Architecture}
+% SIGCOMM 2027 Experience Track — Section 3: Composing Heterogeneous Training Stacks
+\section{Composing Heterogeneous Training Stacks}
 \label{sec:composable}
 
-Pooling heterogeneous clusters only works if each site can join a training job without rewriting the rest of the system. In the original Di-PS stack~\cite{li2026dips}, model definitions, hardware optimizations, parallelism hooks, and PS tensor tables lived inside a single Megatron codebase. Supporting a new model architecture or accelerator vendor meant modifying multiple layers together, and all clusters in a job were locked into one training framework. Di-PS~2.0 replaces this monolithic design with four decoupled layers around a common parameter format (\S\ref{sec:comp-layers}), reducing cross-layer onboarding effort while allowing mixed frameworks to co-train (\S\ref{sec:comp-scope}).
+Our 10,240-accelerator deployment (\S\ref{sec:bg-prod}) showed that workers with distinct accelerator architectures (\emph{hardware heterogeneity}) and distinct intra-cluster TP/PP/DP layouts (\emph{parallelism heterogeneity}) can jointly train a shared model. Achieving that interoperability, however, forced both vendor stacks onto one Megatron implementation---sharing its fused tensor layouts, export hooks, and hard-coded PS shape tables. That coupling breaks down under \emph{training-stack heterogeneity}: vendors ship independently optimized frameworks, kernels, and storage layouts, and forcing every site onto one stack sacrifices vendor-native optimizations while multiplying cross-layer maintenance as new models enter production.
+
+This experience raised a central systems question: \emph{what is the minimum information that heterogeneous training stacks must agree on to jointly train a shared global model?} Di-PS~2.0 answers this by separating a common logical parameter exchange abstraction (\S\ref{sec:comp-abstraction}) from four decoupled layers (\S\ref{sec:comp-layers}) and enforcing an explicit handoff contract (\S\ref{sec:comp-correctness}).
 
 \begin{figure*}[t]
 \centering
 \begin{tikzpicture}[
     font=\sffamily\footnotesize,
     >=Stealth,
-    panel/.style={draw=black!35, dashed, rounded corners=4pt, fill=black!2, inner sep=6pt},
-    bad/.style={draw=red!55!black, rounded corners=2.5pt, fill=red!6, align=center, inner xsep=5pt, inner ysep=3pt},
-    wbox/.style={draw=black!80, rounded corners=2.5pt, fill=orange!10, align=center, minimum width=2.85cm, minimum height=0.88cm, inner xsep=4pt, inner ysep=2.5pt},
-    lbox/.style={draw=black!80, rounded corners=2.5pt, fill=white, align=center, minimum width=3.55cm, minimum height=0.64cm, inner xsep=4pt, inner ysep=2pt},
-    pbox/.style={draw=black!85, thick, rounded corners=2.5pt, fill=purple!8, align=center, minimum width=2.65cm, minimum height=0.88cm, inner xsep=4pt, inner ysep=2.5pt},
-    qbox/.style={draw=black!85, thick, rounded corners=2.5pt, fill=blue!7, align=center, minimum width=2.65cm, minimum height=0.88cm, inner xsep=4pt, inner ysep=2.5pt},
+    wbox/.style={draw=black!80, rounded corners=2.5pt, fill=orange!9, align=left, inner xsep=4.5pt, inner ysep=3pt},
+    wboxb/.style={draw=black!80, rounded corners=2.5pt, fill=teal!8, align=left, inner xsep=4.5pt, inner ysep=3pt},
+    cbox/.style={draw=black!85, thick, rounded corners=2.5pt, fill=white, align=left, inner xsep=4.5pt, inner ysep=3pt},
+    psbox/.style={draw=black!85, thick, rounded corners=2.5pt, fill=purple!8, align=center, inner xsep=5pt, inner ysep=3pt},
+    mbox/.style={draw=black!75, rounded corners=2.5pt, fill=blue!7, align=center, inner xsep=4.5pt, inner ysep=2.5pt},
+    pbox/.style={draw=black!85, thick, rounded corners=2.5pt, fill=green!9, align=center, inner xsep=5pt, inner ysep=2.5pt},
     arr/.style={->, thick, draw=black!75},
     darr/.style={<->, thick, draw=black!75},
     lbl/.style={font=\sffamily\scriptsize, align=center, inner sep=1.5pt}
 ]
-% ===== Left Panel: (a) Legacy Di-PS (Coupled) =====
-\node[bad, minimum width=4.25cm, minimum height=1.56cm] (lw) at (0.0, 1.32)
-  {\textbf{Worker (Single Megatron Fork)}\\[2pt]
-   {\scriptsize Model geometry \& launch flags}\\
-   {\scriptsize Vendor specs \& kernel hooks}\\
-   {\scriptsize Sharding \& PS send/receive}};
+% Top Row (centers at 0, 6.1, 12.2; widths 4.65 -> total span 16.85cm < 17.78cm textwidth)
+\node[wbox, minimum width=4.65cm] (wa) at (0.0, 2.18) {%
+  \textbf{Worker A: Megatron Native} {\scriptsize(199)}\\
+  {\scriptsize\texttt{linear\_qkv.weight} $[4608, 3584]$}\\
+  {\scriptsize\;\;Grp~0: $[\,896\,\text{Q}\mid 128\,\text{K}\mid 128\,\text{V}\,]$}\\
+  {\scriptsize\;\;Grp~1--3: $[\,896\,\text{Q}\mid 128\,\text{K}\mid 128\,\text{V}\,]$}\\
+  {\scriptsize\texttt{linear\_fc1}: fused $[\,\text{gate}\mid\text{up}\,]$}%
+};
 
-\node[bad, minimum width=4.25cm, minimum height=0.96cm] (lps) at (0.0, -0.56)
-  {\textbf{Parameter Server (Coupled)}\\[1pt]
-   {\scriptsize Hard-coded shapes + outer update}};
+\node[cbox, minimum width=4.65cm] (can) at (6.10, 2.18) {%
+  \textbf{Canonical Schema $\mathcal{S}$} {\scriptsize(339 logical)}\\
+  {\scriptsize\texttt{q\_proj.weight}\;\;$[3584, 3584]$}\\
+  {\scriptsize\texttt{k\_proj.weight}\;\;$[\phantom{0}512, 3584]$}\\
+  {\scriptsize\texttt{v\_proj.weight}\;\;$[\phantom{0}512, 3584]$}\\
+  {\scriptsize\texttt{gate\_proj}, \texttt{up\_proj} {\scriptsize(unsharded)}}%
+};
 
-\draw[darr, draw=red!65!black] (lw.south) -- node[right, lbl, xshift=3pt, text=red!65!black]{Native framework\\tensors} (lps.north);
+\node[wboxb, minimum width=4.65cm] (wb) at (12.20, 2.18) {%
+  \textbf{Worker B: Alt.\ Layout / Stack$^\ast$}\\
+  {\scriptsize Split projections \& distinct sharding}\\
+  {\scriptsize\;\;\texttt{q\_proj} shards $0\dots n$}\\
+  {\scriptsize\;\;\texttt{k\_proj}, \texttt{v\_proj} shards $0\dots n$}\\
+  {\scriptsize\;\;Independent \texttt{gate\_proj} / \texttt{up\_proj}}%
+};
 
-% ===== Right Panel: (b) Di-PS 2.0 (Decoupled) =====
-\node[wbox] (wa) at (4.35, 1.26) {\textbf{Cluster A} (Vendor 1)\\{\scriptsize Framework 1 (e.g., Megatron)}};
-\node[wbox] (wb) at (4.35,-0.22) {\textbf{Cluster B} (Vendor 2)\\{\scriptsize Framework 2 (e.g., FSDP)}};
+% Middle: Follower PSs
+\node[psbox, minimum width=4.65cm] (ps) at (6.10, 0.25) {%
+  \textbf{Distributed Follower PSs $1\dots K$}\\
+  {\scriptsize Shard \& outer-update in $\mathcal{S}$ (0 framework logic)}%
+};
 
-\node[lbox] (mod) at (8.95, 1.84) {\textbf{1. Model Adapter}\\{\scriptsize Standard config $\to$ canonical schema}};
-\node[lbox] (tbk) at (8.95, 0.98) {\textbf{2. Training Backend}\\{\scriptsize Sharding, export \& readback}};
-\node[lbox] (hwp) at (8.95, 0.12) {\textbf{3. Hardware Provider}\\{\scriptsize Kernels, collectives \& staging}};
-\node[lbox] (cbk) at (8.95,-0.74) {\textbf{4. Comm Backend}\\{\scriptsize Inter-cluster gRPC / ZeroMQ TCP}};
+% Bottom Row: Transfer Maps -> Planner
+\node[mbox, minimum width=4.65cm] (ma) at (0.0, -0.78) {%
+  \textbf{Transfer Map $\mathcal{M}_A$}\\
+  {\scriptsize Param ID, logical slice, sender rank,}\\
+  {\scriptsize payload bytes, DP/EDP replica group}%
+};
+\node[mbox, minimum width=4.65cm] (mb) at (12.20, -0.78) {%
+  \textbf{Transfer Map $\mathcal{M}_B$}\\
+  {\scriptsize Param ID, logical slice, sender rank,}\\
+  {\scriptsize payload bytes, DP/EDP replica group}%
+};
+\node[pbox, minimum width=4.65cm] (pln) at (6.10, -0.78) {%
+  \textbf{Planner \& CPU Emulator (\S\ref{sec:planning})}\\
+  {\scriptsize Derives senders, payloads \&}\\
+  {\scriptsize schedules directly from $\mathcal{M}$}%
+};
 
-\node[pbox] (ps)  at (13.45, 1.26) {\textbf{Follower PSs}\\{\scriptsize Canonical shards}\\{\scriptsize (0 framework logic)}};
-\node[qbox] (pln) at (13.45,-0.22) {\textbf{Planner \& Emu (\S\ref{sec:planning})}\\{\scriptsize Transfer map: ranks,}\\{\scriptsize groups \& bytes}};
+% Flows
+\draw[darr] (wa.east) -- node[above, lbl, yshift=1pt]{Rank-local} node[below, lbl, yshift=-1pt]{repack} (can.west);
+\draw[darr] (wb.west) -- node[above, lbl, yshift=1pt]{Distributed} node[below, lbl, yshift=-1pt]{slices} (can.east);
+\draw[darr] (can.south) -- node[left, lbl, xshift=-3pt]{Sharded streaming} node[right, lbl, xshift=3pt]{(no full gather)} (ps.north);
 
-\begin{scope}[on background layer]
-  \node[draw=teal!60!black, dotted, thick, rounded corners=3pt, fill=teal!4, inner sep=4pt, fit=(wa)(wb)] (gw) {};
-  \node[draw=black!50, dashed, rounded corners=3pt, fill=white, inner sep=4pt, fit=(mod)(tbk)(hwp)(cbk)] (gl) {};
-  \node[panel, fit=(gw)(gl)(ps)(pln)] (pnew) {};
-  \coordinate (ltop) at (lw |- gl.north);
-  \coordinate (lbot) at (lw |- gl.south);
-  \node[panel, fit=(lw)(lps)(ltop)(lbot)] (pleg) {};
-\end{scope}
-\node[anchor=south, font=\sffamily\footnotesize\bfseries] at ([yshift=2pt]pleg.north) {(a) Legacy Di-PS (Cross-Layer Coupled)};
-\node[anchor=south, font=\sffamily\footnotesize\bfseries] at ([yshift=2pt]pnew.north) {(b) Di-PS~2.0 (Four-Layer Decoupled Architecture)};
-
-\draw[darr] (gw.east) -- node[above, lbl, yshift=1pt]{Native} node[below, lbl, yshift=-1pt]{layouts} (gl.west |- gw.east);
-\draw[darr] (gl.east |- ps.west) -- node[above, lbl, yshift=1pt]{Canonical} node[below, lbl, yshift=-1pt]{weights} (ps.west);
-\draw[arr]  (gl.east |- pln.west) -- node[above, lbl, yshift=1pt]{Transfer} node[below, lbl, yshift=-1pt]{map} (pln.west);
+\draw[arr, dashed] (wa.south) -- node[right, lbl, xshift=2pt]{Emits metadata} (ma.north);
+\draw[arr, dashed] (wb.south) -- node[left, lbl, xshift=-2pt]{Emits metadata} (mb.north);
+\draw[arr] (ma.east) -- (pln.west);
+\draw[arr] (mb.west) -- (pln.east);
 \end{tikzpicture}
-\caption{Comparison between (a)~Legacy Di-PS, where model, hardware, and parallelism edits leak across worker forks and the PS, and (b)~Di-PS~2.0, which isolates onboarding across four decoupled layers and exposes transfer maps directly to pre-launch planning.}
-\label{fig:composable}
+\caption{Logical-to-physical parameter decoupling (Qwen2.5-7B). Workers map native layouts (e.g., grouped fused QKV) to a shared schema~$\mathcal{S}$ while streaming slices to Follower PSs, and emit transfer maps~$\mathcal{M}$ for planning (\S\ref{sec:planning}). $^\ast$Worker~B represents another TP/PP layout or framework (e.g., FSDP; cross-framework co-training evaluated in \S\ref{sec:eval}).}
+\label{fig:canonical}
 \end{figure*}
 
-\subsection{Four Decoupled Layers and Canonical Parameters}
-\label{sec:comp-layers}
+\subsection{A Common Parameter Exchange Abstraction}
+\label{sec:comp-abstraction}
 
-Di-PS~2.0 uses a \textbf{canonical parameter representation} as the sole boundary between workers and Follower PSs (Figure~\ref{fig:composable}b). Rather than exposing framework-specific sharded or fused tensors to the server, every worker exchanges standard unsharded model parameters (following standard checkpoint naming and shapes) in a uniform transfer precision. Follower PSs shard and update parameters purely in this canonical space, staying independent of worker frameworks. Four layers translate between local execution and this boundary:
+Di-PS~2.0 narrows cross-stack agreement to two abstractions: \emph{what} logical parameters define the model, and \emph{who} exchanges each distributed region (Figure~\ref{fig:canonical}).
 
-\begin{itemize}
-\item \textbf{Model Layer (Model Adapter).}
-Parses standard checkpoint metadata (e.g., Hugging Face configurations and sharded manifests) once to define logical parameter names, unsharded shapes, attention geometry, and MoE structure. Both worker loaders and Follower PSs read this single specification, removing duplicated PS shape tables and custom offline checkpoint converters.
+\textbf{Logical parameter identity ($\mathcal{S}$).}
+Workers and Follower PSs share a \emph{canonical schema} $\mathcal{S} = \{(\text{name}, \allowbreak\text{shape}, \allowbreak\text{dtype})\}$ parsed from standard checkpoint manifests (e.g., Hugging Face configs and safetensors indices). Crucially, $\mathcal{S}$ defines the \emph{logical}, unsharded parameter space---not a single-rank tensor: physical storage, local repacking, and inter-cluster ZeroMQ streaming remain distributed across exporting ranks and Follower PSs, so no rank materializes a full 100B- or 1T-parameter model.
 
-\item \textbf{Hardware Provider Layer.}
-Isolates accelerator-specific setup behind a plugin interface covering device discovery, collective group initialization, host-memory staging when device memory is tight, and vendor kernel dispatch (such as vendor FlashAttention libraries). Moving operator selection into the provider decouples hardware support from model definitions and framework forks while preserving vendor kernel performance (\S\ref{sec:eval}).
+\textbf{Native-to-canonical layout mapping.}
+Identical models and wire byte counts still diverge physically across stacks. On a real Qwen2.5-7B checkpoint (7,615,616,512 BF16 parameters; 28 layers, hidden size 3,584, 28 query heads, 4 KV heads), the canonical Hugging Face space has 339 tensors versus 199 in Megatron. Per layer, logical \texttt{q\_proj} ($[3584,3584]$), \texttt{k\_proj} ($[512,3584]$), and \texttt{v\_proj} ($[512,3584]$) weights pack into an interleaved \texttt{linear\_qkv} tensor ($[4608,3584]$) of 4 GQA groups---each holding 896~Q, 128~K, and 128~V rows---while MLP \texttt{gate\_proj} and \texttt{up\_proj} fuse into \texttt{linear\_fc1}. Training Backends slice and repack locally between native buffers and canonical views (using host staging when device memory is tight). Bidirectional CPU validation between the legacy converter and Di-PS~2.0's bindings matches bit-for-bit across all 7,615,616,512 BF16 elements, while negative controls swapping \texttt{gate}/\texttt{up} or flattening QKV bias fail on 28/28 layers. We evaluate repacking overhead in \S\ref{sec:eval}~\todo{report conversion time, copy overhead, and vendor-native vs.\ unified-stack speedup in \S7}.
 
-\item \textbf{Training Backend Layer.}
-Maps each worker's local framework and intra-cluster hybrid parallelism (TP, PP, DP, EP, and distributed optimizers) to and from canonical parameters. It handles framework-specific storage layouts---such as fused versus split projections and dense versus MoE experts---and reports which ranks send parameters and how many bytes they transfer to the Planner and Emulator (\S\ref{sec:planning}). Because Follower PSs see only canonical parameters, clusters in the same job can run different frameworks with zero PS edits.
-
-\item \textbf{Communication Backend Layer.}
-Separates intra-cluster RDMA collectives (configured through the Hardware Provider) from inter-cluster worker--PS transport (gRPC control and multi-threaded ZeroMQ/TCP streaming, pluggable for alternative transports), keeping wire transport free of model layout and parallelism logic.
-\end{itemize}
+\textbf{Distributed transfer maps ($\mathcal{M}$).}
+Logical names alone do not specify which ranks send data or how to avoid duplicate uploads across replicas. Each Training Backend therefore emits a \emph{transfer map} $\mathcal{M}$ mapping every canonical parameter (or logical shard under TP/PP/EP) to its exporting rank, logical slice, byte count, and local replica group (DP or expert-DP). For a fixed model, $\mathcal{S}$ stays invariant while changing local parallelism updates $\mathcal{M}$---letting the Planner (\S\ref{sec:planning}) derive exact sender ranks and per-round payloads directly from $\mathcal{M}$ without launching training.
 
 \begin{table*}[t]
 \centering
-\caption{Adaptation scope before and after decoupling across five onboarding tasks. Line edits report audited additions plus deletions from production repositories. Row~2 isolates the verified grouped-expert parameter-exchange boundary (excluding full GroupedMLP kernels), and Row~4 separates the one-time provider interface (${\sim}300$ lines) from built-in vendor registrations (${\sim}185$ lines across four hardware backends); full evaluation appears in \S\ref{sec:eval}.}
-\label{tab:isolation}
+\caption{Four decoupled platform layers in Di-PS~2.0, separating intra-cluster execution from inter-cluster parameter exchange.}
+\label{tab:interfaces}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.4cm} @{}}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.45cm} >{\raggedright\arraybackslash}p{7.4cm} >{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}p{3.35cm} @{}}
 \toprule
-\textbf{Onboarding Task} & \textbf{Legacy Di-PS: Affected Modules} & \textbf{Legacy Di-PS: Audited Scope} & \textbf{Di-PS~2.0: Affected Modules} & \textbf{Di-PS~2.0: Audited Scope (PS Edits)} \\
+\textbf{Layer} & \textbf{Owned Responsibilities} & \textbf{Exported Interface} & \textbf{Isolation Boundary} \\
 \midrule
-Deploy new dense checkpoint (Qwen2.5-7B, known family) &
-Worker launcher, PS shape table, offline checkpoint flattener &
-26 lines (2 files) + 152-line offline converter &
-Container model allowlist only (auto-parses config) &
-2 lines (1 config; \textbf{PS:~0}) \\
-\addlinespace[3pt]
-Add grouped-expert MoE exchange (layout boundary) &
-Worker send/receive EP logic, PS tensor-shape table &
-127 lines across 2 coupled files &
-Layout mapping + expert replica rule &
-15 lines across 2 hooks (\textbf{PS:~0}) \\
-\addlinespace[3pt]
-Add new model family (e.g., Qwen2, GLM-4-9B) &
-Worker launcher, vendor fork, PS geometry \& shapes &
-Cross-layer edits (e.g., 222 lines / 3 files for Qwen3 MoE) &
-Model Adapter \& backend bindings &
-192--199 lines localized (\textbf{PS:~0}) \\
-\addlinespace[3pt]
-Add vendor accelerator stack (MetaX, Ascend, Kunlun) &
-Worker launcher, vendor model spec, forked framework &
-Per-vendor framework fork \& custom attention dispatch &
-Hardware Provider plugin (after ${\sim}300$-line one-time API) &
-${\sim}185$ lines for 4 built-in vendors (\textbf{PS:~0}) \\
-\addlinespace[3pt]
-Mix training frameworks in one job (Megatron + FSDP) &
-Unsupported (all workers locked to one framework) &
-Not supported &
-Independent Training Backend per cluster &
-Enabled natively (\textbf{PS:~0}) \\
+\textbf{Model Adapter} &
+Parses checkpoint manifests for layer counts, GQA/MoE geometry, and canonical tensor identities. &
+Canonical schema $\mathcal{S}$ &
+Shared by workers \& PS; removes PS shape tables \\
+\addlinespace[2pt]
+\textbf{Hardware Provider} &
+Device discovery, vendor kernels (e.g., FlashAttention), intra-cluster collectives, and host staging. &
+Device \& kernel primitives &
+Decouples kernels from framework forks \\
+\addlinespace[2pt]
+\textbf{Training Backend} &
+Local sharding (TP/PP/DP/EP/EDP), native-to-canonical bindings, export readiness, and installation. &
+Bindings \& transfer map $\mathcal{M}$ &
+Hides framework layouts from Follower PSs \\
+\addlinespace[2pt]
+\textbf{Comm Backend} &
+Inter-cluster gRPC control and multi-threaded ZeroMQ/TCP streaming to Follower PSs. &
+Parameter exchange ops &
+Strictly inter-cluster; zero sharding logic \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\subsection{Onboarding Isolation, Exchange Contract, and Boundaries}
-\label{sec:comp-scope}
+\subsection{Decoupling Model, Hardware, and Training Backends}
+\label{sec:comp-layers}
 
-\textbf{Quantified onboarding isolation.}
-Table~\ref{tab:isolation} compares adaptation scope before and after decoupling across five onboarding tasks. Deploying a new dense checkpoint within a supported family (Qwen2.5-7B) dropped from 26 lines across coupled PS and launcher files---plus a 152-line offline checkpoint-flattening script---to a 2-line container allowlist update with zero PS or code changes. On the isolated grouped-expert MoE exchange boundary, separating layout bindings from transport reduced edits from 127 lines across worker send/receive and PS shape tables to 15 lines with zero PS edits. New model families (Qwen2: 199 lines; GLM-4-9B: 192 lines) stay confined to Model Adapters and backend bindings, and four built-in accelerator stacks (CUDA, MetaX, Ascend, Kunlun) share one ${\sim}300$-line provider API with ${\sim}185$ lines of vendor registration and kernel wrappers---leaving Follower PSs and inter-cluster transport untouched throughout.
+\textbf{Four non-overlapping interfaces.}
+Table~\ref{tab:interfaces} summarizes how Di-PS~2.0 separates local training execution from inter-cluster exchange. Intra-cluster RDMA collectives stay inside the Hardware Provider, while the Communication Backend handles only inter-cluster control and streaming. Because Follower PSs consume only $\mathcal{S}$ and exchange operations, worker-side model, hardware, and layout changes require zero PS edits.
 
-\textbf{Exchange handoff contract.}
-Decoupling independent training backends from an asynchronous PS requires two explicit handoff rules across transitions $1{\to}2{\to}3$ in Figure~\ref{fig:lifecycle}. First, immediately before exporting parameters, the Training Backend must complete any deferred intra-cluster weight gathers from distributed optimizers so exporting ranks send the latest local updates while keeping overlap enabled on all non-exchange steps. Second, upon readback, the backend must broadcast returned weights strictly within each parameter's declared parallelism domain (such as data-parallel versus expert-parallel replica groups) and refresh FP32 optimizer master states before the next forward pass. Our qualification checks validate this end-to-end chain from optimizer owner through PS publication into the next forward pass rather than relying on wire-level checksums alone.
+\textbf{Audited onboarding isolation and honest scope.}
+Production repository audits confirm zero PS edits across all tested onboarding tasks while delineating remaining validation scope:
+\begin{itemize}
+\item \emph{Dense checkpoint (Qwen2.5-7B):} On Qwen2-capable bases, legacy Di-PS needed 26 production lines (PS geometry config + launcher flags) plus offline flattening to a 15.23\,GB \texttt{.pt} file (reusing converter helpers via wrappers); Di-PS~2.0 read the four HF shards directly with 0 code/PS edits and a 2-line (\texttt{+1/-1}) allowlist entry.
+\item \emph{Layout--transport separation (MoE boundary):} Isolating grouped-expert (\texttt{weight1}/\texttt{weight2}) exchange on a predecessor commit separating native views from transport cut boundary edits from 127 lines (including PS shapes) to 15 lines (PS:~0; full GroupedMLP onboarding in \S\ref{sec:eval}).
+\item \emph{Hardware stacks and new families:} Four built-in stacks (CUDA, MetaX, Ascend, Kunlun) share one ${\sim}300$-line provider API (${\sim}185$ vendor lines; PS:~0), keeping bit-exact MetaX C500 FlashAttention parity (0 bit diffs on forward, $\mathrm{d}Q$, $\mathrm{d}K$, $\mathrm{d}V$). Novel families (e.g., GLM-4-9B, 192 lines) may extend shared metadata/layout helpers while leaving PS and transport untouched.
+\item \emph{Cross-framework scope:} Operating PSs strictly in $\mathcal{S}$ enables mixing frameworks (e.g., Megatron and PyTorch FSDP) at the interface layer with zero PS edits; multi-vendor Megatron jobs with distinct parallelisms are verified end to end, while multi-round Megatron+FSDP co-training and vendor-stack speedups are evaluated in \S\ref{sec:eval}~\todo{add Megatron+FSDP and vendor-stack speedup in \S7}.
+\end{itemize}
 
 \textbf{Remaining hardware boundaries.}
-Not all vendor dependencies disappear behind generic interfaces: low-level memory allocation flags, collective P2P/shared-memory settings, and multi-host backend scheduling limits remain hardware-specific. Di-PS~2.0 declares these explicitly in per-platform execution profiles and checks model, topology, and runtime-image eligibility before allocating clusters. Section~\ref{sec:eval} evaluates vendor kernel parity, end-to-end exchange correctness, MoE acceptance, and audited extensibility.
+Low-level collective P2P/SHM flags, memory allocation settings, non-CUDA multi-host scheduling limits, and runtime-image policies remain hardware-specific; Di-PS~2.0 declares them in per-platform execution profiles and checks topology/image eligibility prior to allocation.
+
+\subsection{Ensuring Correct Parameter Exchange}
+\label{sec:comp-correctness}
+
+Separating independent training stacks from an asynchronous PS enforces three cross-layer correctness contracts across transitions $1{\to}2{\to}3$ in Figure~\ref{fig:lifecycle}.
+
+\textbf{Export readiness.}
+Distributed optimizers overlap intra-cluster parameter gathers with training steps, guaranteeing weight readiness only before the next forward pass. Before exporting to the PS, the Training Backend flushes pending gathers so exporting ranks send updated weights rather than stale replicas---keeping overlap on non-exchange steps (bit-exact across 8.19B FP32 elements in \S\ref{sec:eval}).
+
+\textbf{Ownership and replica-group semantics.}
+Agreeing on logical names and shapes ($\mathcal{S}$) alone cannot determine local parameter installation: backends must also declare \emph{ownership} and \emph{replica groups}. In MoE training, \emph{Expert Parallel (EP)} ranks hold different experts, whereas \emph{Expert Data Parallel (EDP)} ranks hold replicas of the same experts. In a controlled 4-process CPU component test over 18,432 grouped-expert tensors (48 layers $\times$ 128 experts across 3 rounds), topology \texttt{PP1/EP2/EDP2} places Expert group~0 on ranks~$\{0,2\}$ and Expert group~1 on ranks~$\{1,3\}$ (expected broadcast markers $[0,1,0,1]$). When grouped-expert names fell through to the standard DP broadcast predicate, markers silently collapsed to $[0,0,0,0]$ (and $[0,0,2,2]$ vs.\ $[0,1,2,3]$ under \texttt{PP2/EP2/EDP1}); fixing the single predicate (\texttt{+1/-1}) restored exact broadcast domains across all three rounds.
+
+\textbf{Readback, installation, and two-chain verification.}
+Upon readback, each backend unpacks canonical shards into native buffers, broadcasts strictly within each parameter's replica group (DP vs.\ EDP), and refreshes \emph{FP32 optimizer master weights} (distinct from local Adam moments) before the next forward pass. Because PS aggregation transforms weights, qualification verifies two chains separately: (i)~optimizer owner $\to$ exporter $\to$ PS candidate, and (ii)~PS published version $\to$ local installation $\to$ next forward pass.
+
+\textbf{Design takeaway.}
+\emph{Heterogeneous training stacks can share a global model without sharing its physical representation, provided they declare logical identity, ownership, and exchange duties}---feeding \S\ref{sec:planning}.
