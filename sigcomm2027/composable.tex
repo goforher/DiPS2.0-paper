@@ -34,7 +34,9 @@ Why did deploying a checkpoint require editing a shared parameter server? In a t
 
 The reason lay in a choice that had worked well for our 10,240-unit job (\S\ref{sec:bg-prod}). All five workers used the same Megatron implementation, so the PS could locate each weight using a table of Megatron tensor shapes. This also meant that a change in how one worker stored weights could require a coordinated change to the server.
 
-Di-PS~2.0 lets the PS identify weights by their role in the model. Each worker translates between this shared description and its own storage layout. For the same Qwen2.5-7B checkpoint, the only edit was to allow the model family in the worker image (Table~\ref{tab:adaptation}).
+Reading tensor dimensions from checkpoint metadata addresses model-specific configuration, yet a deeper problem remains when two workers load the same checkpoint through different training frameworks. Each framework may independently fuse, partition, and replicate the same logical weights, making their physical representations incompatible at the PS.
+
+Di-PS~2.0 therefore lets the PS identify weights by their role in the model, while each worker translates between this shared description and its own storage layout. For the same Qwen2.5-7B checkpoint, the only edit was to allow the model family in the worker image (Table~\ref{tab:adaptation}).
 
 \subsection{What workers share}
 \label{sec:comp-abstraction}
