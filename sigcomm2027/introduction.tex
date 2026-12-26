@@ -1,16 +1,17 @@
-% SIGCOMM 2027 Experience Track — Section 1: Introduction (v6, tightened & human-toned)
+% SIGCOMM 2027 Experience Track — Section 1: Introduction (v7, tightened & grounded)
 \section{Introduction}
 \label{sec:intro}
 
 Training frontier large language models (LLMs) at extreme scale can exceed the capacity of any single datacenter~\cite{mega}. Because low-oversubscription intra-cluster fabrics scale superlinearly in cost and hit site power and cooling ceilings, operators increasingly pool heterogeneous clusters across hardware generations and accelerator vendors~\cite{whale,li2026dips,deeplink2025}. Yet inter-cluster links are orders of magnitude slower than intra-cluster RDMA fabrics: in the 1,500\,km DeepLink deployment~\cite{deeplink2025}, a 100B-parameter model occupies 200\,GB at 16-bit precision---taking at least 16\,s per one-way transfer even on a dedicated 100\,Gb/s link. Step-by-step synchronous training across such links stalls faster clusters behind the slowest compute and network paths.
 
-Prior work, \textbf{Di-PS}~\cite{li2026dips}, addressed this communication wall with an asynchronous, logically centralized Parameter Server (PS) framework for two-stage cross-cluster training. Each group of accelerators---a \emph{worker}---runs $H$ local training steps over its intra-cluster fabric and periodically exchanges model parameters with physically distributed CPU follower PSs over inter-cluster TCP links. In a 33-day production run spanning nine clusters and 10,112 NPUs, Di-PS showed that cross-cluster pretraining of a 100B LLM can be \emph{efficient, convergent, and resilient}, incurring approximately 6\% synchronization overhead~\cite{li2026dips}.
+Prior work, \textbf{Di-PS}~\cite{li2026dips}, addressed this communication wall with an asynchronous, logically centralized Parameter Server (PS) framework for two-stage cross-cluster training. Each group of accelerators---a \emph{worker}---runs $H$ local steps over its intra-cluster fabric and periodically exchanges parameters with physically distributed CPU follower PSs over inter-cluster TCP links. Across nine clusters and 10,112 NPUs over 33 days, Di-PS showed that cross-cluster pretraining of a 100B LLM can be \emph{efficient, convergent, and resilient}, incurring roughly 6\% synchronization overhead~\cite{li2026dips}.
 
 \begin{table*}[t]
 \centering
 \caption{Operational challenges, key insights, and platform mechanisms in Di-PS~2.0.}
 \label{tab:overview}
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{4.2cm} @{}}
+\small
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{4.2cm} @{}}
 \toprule
 \textbf{Property} & \textbf{Operational Challenge} & \textbf{Key Insight} & \textbf{Mechanisms} \\
 \midrule
@@ -18,14 +19,14 @@ Prior work, \textbf{Di-PS}~\cite{li2026dips}, addressed this communication wall 
 Cross-layer model, hardware, and framework coupling &
 Decouple stacks around a canonical parameter plane with an explicit exchange contract &
 Four-layer interfaces, canonical schemas, exchange contract (\S\ref{sec:composable}) \\
-\addlinespace[4pt]
+\addlinespace[3pt]
 \textbf{Predictability} &
-Hidden stale-update waste; bursty PS contention; loss spikes under low-frequency sync &
-Sustaining high compute efficiency requires joint compute--network--PS planning paired with spike-resilient low-frequency updates &
+Compute, contention, and convergence trade-offs at provisioning &
+Sustaining effective capacity requires joint compute--network--PS planning with spike-resilient low-frequency updates &
 Planner, CPU Emulator, Stabilized Outer Optimization (\S\ref{sec:planning}--\S\ref{sec:stability}) \\
-\addlinespace[4pt]
+\addlinespace[3pt]
 \textbf{Operability} &
-Lost capacity and orphaned data under churn; fragmented SSH diagnosis &
+Lost capacity and orphaned data under churn; fragmented SSH logs &
 Recovery must be verified through sustained global participation and consistent data accounting &
 Dashboard \& Telemetry, Coordinator, Data Distributor (\S\ref{sec:operable}) \\
 \bottomrule
@@ -33,43 +34,41 @@ Dashboard \& Telemetry, Coordinator, Data Distributor (\S\ref{sec:operable}) \\
 \end{table*}
 
 \textbf{From an expert-tuned deployment to a general-purpose platform.}
-That initial milestone, however, was a single, heavily tuned deployment running one dense model on one training framework (Megatron). When operating the original Di-PS stack repeatedly across diverse models, accelerator vendors, and changing allocations---including a subsequent manual 10,240-accelerator deployment spanning two accelerator vendors (\S\ref{sec:bg-prod})---configuring parallelism and per-worker intervals required repeated standalone profiling and expert tuning that rarely generalized across jobs.
+That initial milestone, however, ran one heavily tuned dense model on a single training framework (Megatron). In a subsequent deployment spanning 10,240 accelerator units across two vendors (\S\ref{sec:bg-prod}), engineers organized four 2,048-unit Huawei Ascend workers and one 2,048-unit MetaX worker into a single training job. Despite identical worker sizes, the two platforms required different parallelism layouts and synchronization intervals ($H{=}10$ vs.\ $H{=}5$) to accommodate their nearly $1.8\times$ speed disparity. Although the deployment retained 92.43\% of the aggregate floating-point rate projected from smaller homogeneous runs, that metric alone could not reveal how much of each worker's computation contributed to published global updates, nor how to reconfigure the job under a different model or resource pool.
 
-Our operational experience reveals a fundamental mismatch between \emph{resource availability} and \emph{effective training capacity}: accelerators may be physically available yet incompatible with the training stack, actively computing yet contributing few accepted updates, or restarted yet unable to resume meaningful participation. Bridging this mismatch across integration, provisioning, and runtime operations requires overcoming three challenges---extending the open issues noted in Di-PS~\cite[\S6]{li2026dips}:
+Our operational experience reveals a fundamental mismatch between \emph{resource availability} and \emph{effective training capacity}: accelerators may be physically available yet incompatible with the training stack, actively computing yet contributing little to global progress, or restarted yet unable to resume meaningful participation. Bridging this mismatch requires overcoming three operational challenges---extending the open issues noted in Di-PS~\cite[\S6]{li2026dips}:
 
 \begin{itemize}
 \item \textbf{Heterogeneous software stacks create an integration bottleneck.}
-Hardware heterogeneity brings software heterogeneity: each accelerator vendor optimizes its own training framework, collective library, and tensor layouts (e.g., fused versus split projections, or dense versus MoE experts). In the original Di-PS implementation, model definitions, hardware optimizations, and Parameter Server logic lived inside a single Megatron codebase. Supporting a new model architecture or accelerator vendor meant modifying multiple parts of the stack in lockstep, and prevented clusters in the same job from running different frameworks (\S\ref{sec:composable}).
+Each accelerator vendor optimizes its own training framework, collective library, and tensor layouts. In the original Di-PS implementation, model definitions, hardware optimizations, and PS tensor tables lived inside one Megatron codebase; onboarding a new model or vendor required coordinated cross-layer edits and prevented clusters in the same job from running distinct frameworks (\S\ref{sec:composable}).
 
-\item \textbf{Asynchrony can hide ineffective resource utilization.}
-Asynchrony removes waiting barriers, \emph{not} wasted compute or wasted inter-cluster traffic. Under poorly balanced configurations, slower workers compute updates from increasingly stale global model versions that can become outliers under Di-PS's pseudo-gradient verification and be excluded from aggregation---leaving those accelerators contributing little to global progress despite high local utilization. Matching heterogeneous update frequencies via per-worker intervals~$H_i$, while keeping global synchronization infrequent (large~$H_i$) to sustain high compute efficiency, still faces two distinct obstacles: (i)~on the system side, low average traffic does not eliminate peak pressure---concurrent arrivals, finer worker partitioning, larger models, or faster accelerators can exhaust PS memory and saturate inter-cluster links even when average PS idle time exceeds 95\%~\cite{li2026dips}; and (ii)~on the convergence side, large intervals allow local replicas to drift farther apart and can trigger disruptive loss spikes upon global updates, whereas reverting to frequent synchronization sacrifices compute efficiency and full-scale trial-and-error tuning is prohibitively expensive.
+\item \textbf{Provisioning heterogeneous workers requires balancing compute, communication, and convergence.}
+Asynchronous execution lets heterogeneous workers progress independently, making local utilization an incomplete indicator of global training contribution. Provisioning a job therefore couples three decisions: (i)~\emph{compute}---a poorly configured worker may continuously consume accelerators and bandwidth while updates computed from increasingly outdated model versions are repeatedly excluded by the PS, so operators must decide how to group accelerators and set per-worker intervals~$H_i$; (ii)~\emph{communication}---worker groupings and sync schedules govern peak PS memory and inter-cluster download bursts even when average PS load is low (\S\ref{sec:bg-network}); and (iii)~\emph{convergence}---keeping~$H_i$ large to sustain high compute efficiency allows local replicas to drift farther apart and can trigger loss spikes upon global updates, while trial-and-error tuning at scale is prohibitively costly.
 
 \item \textbf{Fault isolation alone cannot sustain training capacity.}
-Large heterogeneous deployments experience frequent, uneven failures across clusters~\cite{li2026dips}. While Di-PS already supported heartbeat-based membership management, failure isolation, and PS checkpoint recovery, restoring a failed training worker's effective capacity still lacked three capabilities: (i)~dynamic reassignment of unprocessed samples when static partitions lose a worker; (ii)~cross-layer root-cause diagnosis, resource reconciliation, and verification that a recovered worker resumes landing accepted updates; and (iii)~unified observability replacing per-host SSH logs that obscure whether slowdowns or timeouts stem from stragglers, PS queueing, misconfiguration, or host-level faults.
+Large heterogeneous deployments face frequent, uneven failures~\cite{li2026dips}. While Di-PS already supported heartbeat membership, failure isolation, and PS checkpoint recovery, restoring effective capacity still lacked dynamic reassignment of unprocessed samples under membership changes, cross-layer diagnosis with verification that a recovered worker resumes landing accepted updates, and unified observability replacing per-host SSH logs.
 \end{itemize}
 
-To close this gap, we evolve Di-PS into a general-purpose platform (\textbf{Di-PS~2.0}) built around three properties complementing Di-PS's efficiency, convergence, and resilience: \textbf{composability}, \textbf{predictability}, and \textbf{operability} (Table~\ref{tab:overview}). These layers work together: decoupled backends report exact parameter transfer volumes to pre-launch planning, stabilized outer updates preserve convergence under infrequent exchanges, and unified coordination sustains effective capacity across failures.
+To close this gap, we evolve Di-PS into \textbf{Di-PS~2.0} around three properties complementing Di-PS's efficiency, convergence, and resilience: \textbf{composability}, \textbf{predictability}, and \textbf{operability} (Table~\ref{tab:overview}). Across all three layers, decoupled backends feed exact transfer maps to pre-launch planning, stabilized outer updates preserve convergence under large~$H_i$, and unified coordination tracks every worker across four explicit milestones (\S\ref{sec:bg-model}):
 
 \begin{itemize}
 \item \textbf{Composable (\S\ref{sec:composable}).}
-We decouple \textbf{Model}, \textbf{Hardware Provider}, \textbf{Training Backend}, and \textbf{Communication Backend} layers around a canonical unsharded parameter format, isolating model and vendor onboarding while allowing clusters in the same job to run different frameworks. An explicit export--readback contract ensures cross-stack parameter consistency without disabling intra-cluster overlap.
+Decoupled Model, Hardware, Training, and Communication layers meet at a canonical parameter schema with an explicit exchange contract, isolating onboarding with zero PS edits.
 
 \item \textbf{Predictable (\S\ref{sec:planning}--\S\ref{sec:stability}).}
-Before reserving clusters, our \textbf{Planner} uses per-device profiles, backend transfer maps, and memory budgets to choose worker groupings, layouts, and intervals~$H_i$ that sustain high compute efficiency while aligning cadences and limiting PS contention. Our \textbf{Emulator} replays full-sized synthetic exchanges over TCP on CPUs to screen PS memory bottlenecks, contention, and software regressions prior to allocation. To keep low-\hspace{0pt}frequency synchronization convergent, we introduce a \textbf{stabilized outer-update optimization scheme} (\S\ref{sec:stability}) that complements Di-PS's outlier filter by damping update disturbances from local drift across large~$H_i$~\todo{specify exact update mechanism from \S5}.
+Our \textbf{Planner} uses per-device profiles and transfer maps to select groupings, layouts, and large~$H_i$; our \textbf{CPU Emulator} replays full exchanges on live PS binaries to screen memory, contention, and stack regressions; and a \textbf{stabilized outer-update scheme} (\S\ref{sec:stability}) curbs drift-induced loss spikes~\todo{specify exact update mechanism from \S5}.
 
 \item \textbf{Operable (\S\ref{sec:operable}).}
-A unified \textbf{Dashboard and telemetry layer} correlates worker loss, efficiency, host events, and PS version accounting across local completion, global publication, installation, and durable commitment (\S\ref{sec:bg-model}). Guided by this telemetry, a \textbf{Coordinator} separates PS waiting from true faults or preemptions and orchestrates recovery until sustained global contribution returns, while a \textbf{Data Distributor} dynamically reassigns unprocessed samples from a checkpointed global cursor.
+A unified \textbf{Dashboard} correlates worker telemetry with four-state PS accounting; a \textbf{Coordinator} isolates faults and verifies restored publication; and a \textbf{Data Distributor} reassigns unprocessed samples from a checkpointed cursor.
 \end{itemize}
 
 \textbf{Validation and operational lessons (\S\ref{sec:eval}--\S\ref{sec:lessons}).}
-Following production practice for large-scale AI systems~\cite{li2026dips,zeng2026connecting}, we evaluate Di-PS~2.0 in two tiers: (1)~a full-scale end-to-end pretraining run on \todo{10K+} heterogeneous accelerators across \todo{$X$ clusters and $Y$ vendors} (where live ablations are prohibitive); and (2)~controlled multi-vendor testbeds across dense and MoE models for mechanism ablations, predictability accuracy, and platform extensibility~\todo{insert key gains: Planner throughput ($A\%$), CPU replay catching 25.6\% readback regressions, spike-free low-frequency convergence, and recovery time ($C$~min)}.
-
-Operating Di-PS~2.0 yields three transferable lessons:
+Following large-scale AI systems practice~\cite{li2026dips,zeng2026connecting}, we evaluate Di-PS~2.0 in two tiers: (1)~a full-scale pretraining deployment on \todo{10K+} heterogeneous accelerators across \todo{$X$ clusters and $Y$ vendors}; and (2)~controlled multi-vendor testbeds across dense and MoE models for ablations, predictability accuracy, and extensibility~\todo{insert verified gains: Planner throughput ($A\%$), CPU replay catching up to 25.6\% full-exchange request-window slowdowns, spike-free low-frequency convergence, and recovery time ($C$~min)}. Operating Di-PS~2.0 yields three transferable lessons:
 \begin{enumerate}
 \item \textbf{Decouple heterogeneous clusters around parameters, not frameworks.}
-Standardizing an unsharded parameter format at the PS boundary lets each cluster keep its vendor-optimized framework while leaving the PS untouched; pairing that schema with an explicit export--readback contract keeps cross-stack training correct.
+Standardizing a canonical parameter boundary lets each cluster keep vendor-optimized execution while leaving the PS untouched; pairing it with an explicit export--readback contract keeps cross-stack training consistent.
 \item \textbf{CPU emulation excels at feasibility screening but has ranking limits.}
-Full-scale CPU replay reliably exposes memory ceilings and communication regressions before accelerator allocation, yet host-side execution variability can flip close layout rankings, motivating targeted hardware validation.
+Full-exchange CPU replay reliably exposes memory ceilings and stack regressions before allocation, yet host-side execution variability can flip close layout rankings, motivating targeted hardware pilots.
 \item \textbf{Measure recovery by restored training contribution.}
-Heartbeats and local throughput can indicate nominal recovery even when a worker lands zero accepted updates; correlating host events with PS admission records confirms restored effective capacity.
+Heartbeats and local throughput can look nominal even when a worker lands zero accepted updates; correlating host events with PS admission records confirms restored effective capacity.
 \end{enumerate}
